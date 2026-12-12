@@ -1635,11 +1635,30 @@ f_fb1a(n) int n;
 	}
 }
 
+/* Barlone' (11) never travels, and two of his scripts send him away for good (bits 40 and 55 of map 30).  If he has maps then, he
+ * comes back, so that they are not lost; if he has none, nobody meets him any more and he gets none */
+barlone()
+{
+	int i;
+	if (g_84e8[11].hp <= 0) return;
+	if (g_84e8[11].holds[0] || g_84e8[11].holds[1])
+		for (i = 40; i < 56; i += 15) {
+			f_3c88(g_8d14[30], i, 0);
+			f_3c88(g_5642[30], i, 0);
+		}
+	else if (f_3cbb(g_5642[30], 40))
+		for (i = 0; i < 22; i++) {
+			g_9c42[i][11] = 1;
+			if (g_84e8[i].state == 5 && g_84e8[i].who == 11) g_84e8[i].state = 0;
+		}
+}
+
 /* an hour in the lives of the 22 people of the world, in random order */
 f_fbe2()
 {
 	int i, j, k, done[22];
 	setmem(g_9c42, 484, 0);
+	barlone();
 	setmem(done, 44, 0);
 	for (j = 0; j < 26; j++) {
 		if (g_8976[j].map == g_830c) {

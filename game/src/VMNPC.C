@@ -1155,9 +1155,11 @@ f_7bd5(who, n) int who, n;
 			f_c475(a);
 			break;
 		case 37:
-			if (g_9138.who != -1)
-				for (m = 0; m < 11; m++)
-					if (f_3cbb(g_84e8[g_9138.who].holds, m)) f_79f8(who, m + 400, b);
+			for (m = 0; m < 11; m++)	/* only Barlone' has this: he gives up his maps */
+				if (f_3cbb(g_84e8[g_9138.who].holds, m)) {
+					f_79f8(who, m + 400, b);
+					f_a4fb(21, g_9138.who, m);
+				}
 			break;
 		case 38:
 			if (f_1acc(who) == 0 && f_7bd5(who, b) == 1) return 1;

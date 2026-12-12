@@ -34,6 +34,11 @@ PART 1 - OUR FIXES (2026-12-12)
 9. Not a bug fix: key Q while exploring saves as QUICKSAV.DBS, beside the other saved games; key Q in the window LOAD SAVEGAME
    loads it.  The usual file and its name stay as they are.  VBASE quicksave, f_88d3, f_8036, f_5f3e.  Seen in the running game.
    V closes the map too (no. 6).  VDOPT mapdone.
+10. Maps could be lost for good with Don BARLONE', *LEGEND* too, and the game could not be finished.  He never travels, but other
+   people bring him maps; after his deal for 40000 gold, or once he has attacked the party, he was gone, with any map he still had
+   or got later.  Now he comes back within an hour of game time while he has a map (also in games saved before this fix), gives
+   his maps away in the deal instead of copies, and gets no more maps when he is gone.
+   VMAZE3 barlone, f_fbe2; VMNPC f_7bd5 operation 37.  Seen in the running game: gone, back, the deal, the attack.
 
 Saved games are not affected.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
@@ -44,7 +49,7 @@ WANTED NEXT (not in the code yet)
 - Fighter double damage bug.  This is a no-brainer.  (Part 2, no. 5 and part 3, no. 1: the party's Fighters are safe through the
   patched data; the faulty test in VMEXE f_c9a9 is still there.)
 - Dropping critical items.  (Not looked into yet.)
-- Maps never being given up.  (Not looked into yet.)
+- Maps never being given up.  (BARLONE' is done, part 1, no. 10.  The other people: not looked into yet.)
 
 
 PART 2 - THE THIRD-PARTY PATCH (files dated 2017-04-01, SCENARIO.DBS 2017-04-09)
