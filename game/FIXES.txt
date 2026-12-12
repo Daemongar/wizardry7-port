@@ -12,17 +12,24 @@ Names such as VDOPT f_6d16 are file and function in game/src.  Exact text of par
 
 PART 1 - OUR FIXES (2026-12-12)
 -------------------------------
-1. WATCHBELLS woke only one character when cast outside combat.  Now the whole party.
+1. WATCHBELLS woke only one character when cast outside combat.  Now it works on everybody.
    VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.  (In combat, VMEXE, it always worked.)
 2. Cancelling "which character?" for a spell still cast it, on memory in front of the party, and took the spell points and
-   stamina.  Now nothing happens.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests).
+   stamina.  Now it doesn't consume mana and stamina.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests).
 3. A gift never changed the standing with the person's people.  Now +5 to +9 per gift, whatever it is worth.  VMNPC2 f_abbb.
 4. A very expensive gift turned negative and made the person hate the giver.  Its effect is now limited to 200 (the scale is
-   -100 to 100).  VMNPC2 f_abbb.
+   -100 to 100).  Kind of like Gandhi in Civilization!  VMNPC2 f_abbb.
 
 Saved games are not affected.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
 dungeon, search, character sheet.  NOT yet seen in the running game: casting in the dungeon, chests, a meeting.
+
+
+WANTED NEXT (not in the code yet)
+- Fighter double damage bug.  This is a no-brainer.  (Part 2, no. 5 and part 3, no. 1: the party's Fighters are safe through the
+  patched data; the faulty test in VMEXE f_c9a9 is still there.)
+- Dropping critical items.  (Not looked into yet.)
+- Maps never being given up.  (Not looked into yet.)
 
 
 PART 2 - THE THIRD-PARTY PATCH (files dated 2017-04-01, SCENARIO.DBS 2017-04-09)
