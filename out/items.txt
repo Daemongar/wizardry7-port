@@ -1,0 +1,3058 @@
+#  0 BROKEN ITEM  [misc; unidentified 'GLOBE']
+     price 0  weight 0.0 lb  tier 0
+     classes NONE  races NONE  gender none  flags 0x02
+
+#  1 DAGGER  [melee weapon; unidentified 'DAGGER']
+     price 15  weight 1.0 lb  tier 0
+     damage 1d4  to-hit +0  range 0  modes THRUST THROW
+     classes all but PRI BIS MON  races ALL  flags 0x08
+
+#  2 MAIN GAUCHE  [melee weapon; unidentified 'DAGGER']
+     price 30  weight 2.0 lb  tier 0
+     damage 1d5  to-hit +0  range 0  modes SWING THRUST
+     classes FIG RAN VAL LOR  races ALL  flags 0x08
+
+#  3 BASELARD  [melee weapon; unidentified 'SWORD']
+     price 45  weight 3.0 lb  tier 0
+     damage 1d6  to-hit +0  range 0  modes SWING THRUST
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x08
+
+#  4 WAKIZASHI  [melee weapon; unidentified 'SWORD']
+     price 240  weight 3.0 lb  tier 0
+     damage 1d6  to-hit +0  range 0  modes SWING THRUST
+     classes SAM NIN  races ALL  flags 0x08
+
+#  5 RAPIER  [melee weapon; unidentified 'SWORD']
+     price 125  weight 4.0 lb  tier 0
+     damage 1d7  to-hit +1  range 0  modes THRUST
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x00
+
+#  6 CUTLASS  [melee weapon; unidentified 'SWORD']
+     price 50  weight 4.5 lb  tier 0
+     damage 1d6+1  to-hit +0  range 0  modes SWING THRUST
+     classes FIG THI RAN BAR VAL SAM  races ALL  flags 0x00
+
+#  7 TARNISHED SWORD  [melee weapon; unidentified 'SWORD']
+     price 35  weight 5.0 lb  tier 4
+     damage 1d5  to-hit -1  range 0  modes SWING THRUST  initiative -1
+     classes FIG THI RAN BAR VAL LOR SAM NIN  races all but FAE  flags 0x00
+
+#  8 LONGSWORD  [melee weapon; unidentified 'SWORD']
+     price 60  weight 5.0 lb  tier 0
+     damage 1d7+1  to-hit +0  range 0  modes SWING THRUST
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#  9 BROADSWORD  [melee weapon; unidentified 'SWORD']
+     price 85  weight 6.0 lb  tier 0
+     damage 1d6+2  to-hit +0  range 0  modes SWING THRUST
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+# 10 KATANA  [melee weapon; unidentified 'SWORD']
+     price 400  weight 4.0 lb  tier 0
+     damage 1d6+1  to-hit +1  range 0  modes SWING THRUST  initiative +1
+     classes SAM NIN  races ALL  flags 0x00
+
+# 11 BASTARD SWORD  [melee weapon; unidentified 'SWORD']
+     price 120  weight 10.0 lb  tier 0
+     damage 2d4+1  to-hit -1  range 0  modes SWING THRUST  initiative -1
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+# 12 CLAYMORE  [melee weapon; unidentified 'SWORD']
+     price 600  weight 15.0 lb  tier 0
+     damage 2d4+2  to-hit +0  range 0  modes SWING THRUST MELEE
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 13 BEARDED WAR AXE  [melee weapon; unidentified 'AXE']
+     price 50  weight 4.0 lb  tier 0
+     damage 1d5  to-hit +0  range 0  modes SWING
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x08
+
+# 14 BATTLE AXE  [melee weapon; unidentified 'AXE']
+     price 100  weight 8.5 lb  tier 0
+     damage 2d4  to-hit +0  range 0  modes SWING MELEE
+     classes FIG VAL LOR SAM NIN  races all but FAE  flags 0x00
+
+# 15 ANOINTED FLAIL  [melee weapon; unidentified 'FLAIL']
+     price 140  weight 15.0 lb  tier 0
+     damage 1d6+1  to-hit +0  range 0  modes BASH
+     on-hit KO 5%
+     classes FIG PRI RAN VAL BIS LOR NIN  races all but FAE  flags 0x00
+
+# 16 WAR SCEPTRE  [melee weapon; unidentified 'MACE']
+     price 75  weight 6.0 lb  tier 0
+     damage 1d5+1  to-hit +0  range 0  modes BASH
+     on-hit KO 5%
+     classes FIG PRI RAN VAL BIS LOR  races all but FAE  flags 0x08
+
+# 17 MACE  [melee weapon; unidentified 'MACE']
+     price 65  weight 10.0 lb  tier 0
+     damage 1d6+1  to-hit +0  range 0  modes BASH
+     on-hit KO 5%
+     classes FIG PRI RAN VAL BIS LOR  races all but FAE  flags 0x00
+
+# 18 STAFF  [melee weapon; unidentified 'STAFF']
+     price 5  weight 4.0 lb  tier 0
+     damage 1d4  to-hit +0  range 0  modes BASH
+     classes ALL  races ALL  flags 0x00
+
+# 19 MORNING STAR  [melee weapon; unidentified 'MACE']
+     price 100  weight 12.0 lb  tier 0
+     damage 2d4  to-hit +0  range 0  modes BASH
+     on-hit KO 5%
+     classes FIG PRI RAN VAL BIS LOR  races all but FAE  flags 0x00
+
+# 20 HAMMER  [melee weapon; unidentified 'HAMMER']
+     price 15  weight 4.0 lb  tier 0
+     damage 1d4+1  to-hit -1  range 0  modes BASH THROW  initiative -1
+     on-hit KO 5%
+     classes FIG THI RAN VAL LOR  races all but FAE  flags 0x08
+
+# 21 WAR HAMMER  [melee weapon; unidentified 'HAMMER']
+     price 70  weight 6.5 lb  tier 0
+     damage 1d5+2  to-hit +0  range 0  modes BASH
+     on-hit KO 5%
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+# 22 SPEAR  [special weapon; unidentified 'SPEAR']
+     price 20  weight 5.0 lb  tier 0
+     damage 1d6  to-hit +0  range 1  modes THRUST
+     classes FIG RAN VAL LOR NIN  races ALL  flags 0x04
+
+# 23 AWL PIKE  [special weapon; unidentified 'SPEAR']
+     price 135  weight 12.0 lb  tier 0
+     damage 1d6+2  to-hit +0  range 1  modes THRUST
+     classes FIG RAN VAL LOR SAM NIN  races all but FAE  flags 0x04
+
+# 24 QUARTER STAFF  [special weapon; unidentified 'BO']
+     price 10  weight 4.5 lb  tier 0
+     damage 1d5  to-hit +0  range 1  modes THRUST BASH
+     classes ALL  races ALL  flags 0x04
+
+# 25 BO  [special weapon; unidentified 'BO']
+     price 12  weight 5.0 lb  tier 0
+     damage 1d6  to-hit +1  range 1  modes THRUST BASH  initiative +1
+     classes SAM MON NIN  races ALL  flags 0x04
+
+# 26 HALBERD  [special weapon; unidentified 'POLE AXE']
+     price 135  weight 15.0 lb  tier 0
+     damage 1d10  to-hit +0  range 1  modes SWING THRUST
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 27 BITE DAGGER  [thrown weapon; unidentified 'DAGGER']
+     price 5  weight 1.0 lb  tier 0
+     damage 1d5+1  to-hit +0  range 2  modes THROW
+     classes all but MAG PRI ALC PSI BIS  races ALL  flags 0x08
+
+# 28 FEATHER DARTS  [thrown weapon; unidentified 'DARTS']
+     price 10  weight 0.2 lb  tier 0
+     damage 1d5  to-hit +0  range 2  modes THROW
+     classes ALL  races ALL  flags 0x08
+
+# 29 SLING  [launcher; unidentified 'SLING']
+     price 35  weight 1.0 lb  tier 0
+     classes ALL  races ALL  flags 0x00
+
+# 30 BULLET STONE  [ammo; unidentified 'BULLETS']
+     price 1  weight 0.5 lb  tier 0
+     damage 1d4  to-hit +0  range 3  modes BASH
+     on-hit KO 4%
+     classes ALL  races ALL  flags 0x08
+
+# 31 SHORT BOW  [launcher; unidentified 'BOW']
+     price 250  weight 2.5 lb  tier 0
+     to-hit -3  initiative -3
+     classes all but PRI BIS  races ALL  flags 0x00
+
+# 32 LONG BOW  [launcher; unidentified 'BOW']
+     price 600  weight 4.5 lb  tier 0
+     classes FIG RAN VAL LOR SAM MON NIN  races ALL  flags 0x00
+
+# 33 WILLOW ARROW  [ammo; unidentified 'ARROWS']
+     price 2  weight 0.2 lb  tier 0
+     damage 1d5+2  to-hit +0  range 3  modes THRUST
+     on-hit critical 1%
+     classes ALL  races ALL  flags 0x08
+
+# 34 LT. CROSSBOW  [launcher; unidentified 'CROSSBOW']
+     price 375  weight 7.5 lb  tier 0
+     to-hit -2  initiative -2
+     classes FIG THI RAN BAR VAL LOR MON  races all but FAE  flags 0x00
+
+# 35 QUARREL  [ammo; unidentified 'QUARRELS']
+     price 3  weight 0.2 lb  tier 0
+     damage 2d4+1  to-hit +0  range 3  modes THRUST
+     on-hit critical 2%
+     classes ALL  races ALL  flags 0x08
+
+# 36 POIGNARD  [melee weapon; unidentified 'DAGGER']
+     price 420  weight 3.5 lb  tier 2
+     damage 1d6  to-hit +1  range 0  modes THRUST  initiative +1
+     classes FIG RAN BAR VAL LOR  races ALL  flags 0x08
+
+# 37 STILETTO  [thrown weapon; unidentified 'DAGGER']
+     price 85  weight 0.5 lb  tier 2
+     damage 2d3  to-hit +2  range 2  modes THROW  initiative +2
+     on-hit critical 10%
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x08
+
+# 38 WALRIBLADE  [melee weapon; unidentified 'SWORD']
+     price 145  weight 12.0 lb  tier 2
+     damage 3d3  to-hit +0  range 0  modes SWING THRUST  initiative +1
+     classes FIG VAL LOR SAM NIN  races all but FAE  flags 0x00
+
+# 39 NINJATO  [melee weapon; unidentified 'SWORD']
+     price 700  weight 3.5 lb  tier 2
+     damage 2d4  to-hit +1  range 0  modes SWING THRUST  initiative +1
+     on-hit critical 5%
+     classes NIN  races ALL  flags 0x08
+
+# 40 FLAMBERGE  [melee weapon; unidentified 'SWORD']
+     price 3000  weight 14.0 lb  tier 2
+     damage 2d5+2  to-hit +0  range 0  modes SWING THRUST MELEE
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 41 ZWEIHANDER  [melee weapon; unidentified 'SWORD']
+     price 4000  weight 16.0 lb  tier 3
+     damage 3d5  to-hit +0  range 0  modes SWING THRUST MELEE
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 42 NO-DACHI  [melee weapon; unidentified 'SWORD']
+     price 4000  weight 13.0 lb  tier 4
+     damage 2d7  to-hit +0  range 0  modes SWING THRUST MELEE
+     on-hit critical 2%
+     classes SAM NIN  races all but FAE  flags 0x04
+
+# 43 BIPENNIS  [melee weapon; unidentified 'AXE']
+     price 3250  weight 18.0 lb  tier 4
+     damage 2d6+2  to-hit +0  range 0  modes SWING MELEE
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 44 ZIZKA STAR  [melee weapon; unidentified 'FLAIL']
+     price 1400  weight 13.0 lb  tier 4
+     damage 2d5  to-hit +0  range 0  modes BASH
+     on-hit KO 5%
+     classes FIG PRI RAN VAL BIS LOR NIN  races all but FAE  flags 0x00
+
+# 45 BEC DE CORBIN  [melee weapon; unidentified 'HAMMER']
+     price 935  weight 4.0 lb  tier 4
+     damage 2d3+1  to-hit +1  range 0  modes THRUST BASH  initiative +1
+     on-hit KO 5%
+     classes FIG VAL LOR  races all but FAE  flags 0x08
+
+# 46 BULLWHIP  [special weapon; unidentified 'WHIP']
+     price 185  weight 2.5 lb  tier 0
+     damage 1d4  to-hit +1  range 1  modes LASH  initiative +1
+     classes all but SAM  races ALL  flags 0x00
+
+# 47 SHURIKEN  [thrown weapon; unidentified 'STARS']
+     price 20  weight 0.5 lb  tier 0
+     damage 1d6+1  to-hit +0  range 2  modes THROW
+     on-hit critical 1%
+     classes SAM MON NIN  races ALL  flags 0x08
+
+# 48 SAI  [melee weapon; unidentified 'WEAPON']
+     price 1250  weight 3.5 lb  tier 2
+     damage 2d5  to-hit +1  range 0  modes THRUST  initiative +1
+     on-hit critical 5%
+     classes NIN  races ALL  flags 0x08
+
+# 49 NUNCHAKA  [melee weapon; unidentified 'STICKS']
+     price 800  weight 3.5 lb  tier 4
+     damage 3d3  to-hit +1  range 0  modes BASH  initiative +1
+     on-hit KO 15%
+     classes NIN  races ALL  flags 0x08
+
+# 50 LANCE  [special weapon; unidentified 'LANCE']
+     price 450  weight 18.0 lb  tier 0
+     damage 1d12  to-hit -2  range 1  modes THRUST  initiative -2
+     classes VAL LOR  races all but FAE  flags 0x04
+
+# 51 MONSTRANCE  [special weapon; unidentified 'STAFF']
+     price 450  weight 9.0 lb  tier 0
+     damage 1d8  to-hit -1  range 1  modes BASH  initiative -1
+     on-hit KO 5%
+     classes PRI BIS  races ALL  flags 0x04
+
+# 52 FAUCHARD  [special weapon; unidentified 'POLE AXE']
+     price 2000  weight 13.5 lb  tier 3
+     damage 1d12  to-hit +0  range 1  modes SWING
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 53 NAGINATA  [special weapon; unidentified 'POLE AXE']
+     price 2500  weight 13.5 lb  tier 3
+     damage 1d12  to-hit +0  range 1  modes SWING
+     classes SAM MON NIN  races all but FAE  flags 0x04
+
+# 54 CHROMATIC LYRE  [misc; unidentified 'LYRE']
+     price 600  weight 10.0 lb  tier 5
+     casts ITCHING SKIN (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 55 POET'S LUTE  [misc; unidentified 'LUTE']
+     price 250  weight 4.0 lb  tier 5
+     casts SLEEP (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 56 SPIKE STONE  [ammo; unidentified 'BULLETS']
+     price 40  weight 0.5 lb  tier 4
+     damage 3d3+2  to-hit +0  range 3  modes BASH
+     on-hit KO 4%
+     classes ALL  races ALL  flags 0x08
+
+# 57 SHRIKE ARROW  [ammo; unidentified 'ARROWS']
+     price 7  weight 0.2 lb  tier 4
+     damage 1d4+3  to-hit +2  range 3
+     on-hit critical 2%
+     classes ALL  races ALL  flags 0x08
+
+# 58 BARBED ARROW  [ammo; unidentified 'ARROWS']
+     price 18  weight 0.3 lb  tier 4
+     damage 1d6+6  to-hit +1  range 3
+     on-hit critical 4%
+     classes ALL  races ALL  flags 0x08
+
+# 59 ANGEL'S TONGUE  [misc; unidentified 'HORN']
+     price 1000  weight 2.0 lb  tier 5
+     casts BLESS (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 60 POISON DAGGER  [melee weapon; unidentified 'DAGGER']
+     price 450  weight 1.0 lb  tier 4
+     damage 2d3+1  to-hit +0  range 0  modes THRUST THROW  initiative +1
+     on-hit poison 50%  (poison str 1)
+     classes all but PRI BIS MON  races ALL  flags 0x08
+     unknown 3d=01
+
+# 61 SPEAR+2  [special weapon; unidentified 'SPEAR']
+     price 2500  weight 6.0 lb  tier 5
+     damage 2d6+2  to-hit +2  range 1  modes THRUST  initiative +2
+     classes FIG RAN VAL LOR NIN  races all but FAE  flags 0x04
+
+# 62 BROADSWORD +1  [melee weapon; unidentified 'SWORD']
+     price 3000  weight 6.2 lb  tier 5
+     damage 1d8+4  to-hit +1  range 0  modes SWING THRUST  initiative +1
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+# 63 VORPAL BLADE  [melee weapon; unidentified 'SWORD']
+     price 6750  weight 6.0 lb  tier 8
+     damage 2d6+2  to-hit +1  range 0  modes SWING THRUST  initiative +1
+     on-hit poison 35%  (poison str 2)
+     classes FIG THI RAN BAR NIN  races all but FAE  flags 0x00
+
+# 64 DRAGON SLAYER  [melee weapon; unidentified 'SWORD']
+     price 6000  weight 6.5 lb  tier 8
+     damage 1d10+5  to-hit +1  range 0  modes SWING THRUST MELEE  initiative +1
+     slays race 24
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 65 BUSHIDO BLADE  [melee weapon; unidentified 'SWORD']
+     price 7500  weight 4.0 lb  tier 8
+     damage 2d7+2  to-hit +2  range 0  modes SWING THRUST  initiative +2
+     on-hit critical 5%
+     classes SAM NIN  races ALL  flags 0x00
+
+# 66 POISON DART  [thrown weapon; unidentified 'DARTS']
+     price 95  weight 0.2 lb  tier 2
+     damage 1d5+3  to-hit +0  range 2  modes THROW
+     on-hit poison 100%  (poison str 2)
+     classes all but PRI VAL BIS LOR  races ALL  flags 0x08
+
+# 67 CRUSADER'S 2H AXE+1  [melee weapon; unidentified 'AXE']
+     price 8000  weight 20.0 lb  tier 8
+     damage 2d7+4  to-hit +1  range 0  modes SWING MELEE
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 68 HAYAI BO  [special weapon; unidentified 'BO']
+     price 1750  weight 5.0 lb  tier 8
+     damage 1d6+3  to-hit +2  range 1  modes THRUST BASH  initiative +2
+     on-hit KO 5%
+     classes SAM MON NIN  races ALL  flags 0x04
+
+# 69 HOLY BASHER  [special weapon; unidentified 'STAFF']
+     price 12000  weight 9.0 lb  tier 5
+     damage 1d8+4  to-hit +1  range 1  modes BASH  initiative +1
+     on-hit KO 10%
+     classes PRI BIS  races ALL  flags 0x04
+
+# 70 LUTE = SLOTH  [misc; unidentified 'LUTE']
+     price 3000  weight 1.0 lb  tier 7
+     casts SLOW (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 71 PIPES = DOOM  [misc; unidentified 'PIPES']
+     price 5000  weight 8.0 lb  tier 7
+     casts TERROR (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 72 IMPALING STONE  [ammo; unidentified 'BULLETS']
+     price 135  weight 0.5 lb  tier 6
+     damage 4d4+2  to-hit +1  range 3  modes THRUST BASH  initiative +1
+     on-hit critical 5%, KO 5%
+     classes ALL  races ALL  flags 0x08
+
+# 73 TA-LI STONE  [ammo; unidentified 'BULLETS']
+     price 125  weight 0.5 lb  tier 6
+     damage 2d5+2  to-hit +0  range 3  modes BASH  initiative -4
+     on-hit paralyze 10%, KO 10%
+     classes ALL  races ALL  flags 0x08
+
+# 74 ENCHANTED BOW  [launcher; unidentified 'BOW']
+     price 2000  weight 5.0 lb  tier 6
+     to-hit +2  initiative -8
+     on-hit critical 2%
+     classes FIG RAN VAL LOR SAM MON NIN  races all but FAE  flags 0x00
+
+# 75 ARMOR PIERCER  [ammo; unidentified 'ARROWS']
+     price 36  weight 0.2 lb  tier 6
+     damage 1d8+8  to-hit +2  range 3  modes THRUST  initiative +2
+     on-hit critical 6%
+     classes ALL  races ALL  flags 0x08
+
+# 76 VIPER ARROW  [ammo; unidentified 'ARROWS']
+     price 75  weight 0.2 lb  tier 6
+     damage 1d7+7  to-hit +3  range 3  modes THRUST  initiative +1
+     on-hit poison 100%, critical 4%  (poison str 3)
+     classes ALL  races ALL  flags 0x08
+
+# 77 HV. CROSSBOW  [launcher; unidentified 'CROSSBOW']
+     price 1250  weight 14.5 lb  tier 4
+     classes FIG RAN VAL LOR MON  races all but FAE  flags 0x00
+
+# 78 HUNTER QUARREL  [ammo; unidentified 'QUARRELS']
+     price 45  weight 0.3 lb  tier 6
+     damage 3d4+4  to-hit +1  range 3  modes THRUST  initiative +1
+     on-hit critical 5%
+     classes ALL  races ALL  flags 0x08
+
+# 79 SIREN'S WAIL  [misc; unidentified 'HORN']
+     price 8000  weight 2.0 lb  tier 9
+     casts CONFUSION (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 80 THIEVES DAGGER  [melee weapon; unidentified 'DAGGER']
+     price 8500  weight 3.5 lb  tier 9
+     damage 3d4  to-hit +2  range 0  modes THRUST THROW  initiative +2
+     on-hit poison 20%, critical 5%  (poison str 2)
+     invoke (special power): SKULDUGGERY skill +3..6 (cap 100)  charges 1d1
+     classes THI  races ALL  flags 0x28
+     unknown 3d=01
+
+# 81 BLADE CUISINART  [melee weapon; unidentified 'SWORD']
+     price 15000  weight 5.5 lb  tier 10
+     damage 4d4+2  to-hit +2  range 0  modes SWING THRUST MELEE  initiative +2
+     on-hit critical 5%
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+# 82 SPEAR = DEATH  [special weapon; unidentified 'SPEAR']
+     price 3000  weight 9.0 lb  tier 10
+     damage 1d5+4  to-hit +1  range 1  modes THRUST
+     on-hit poison 15%, critical 2%  (poison str 2)
+     classes FIG RAN VAL LOR SAM MON NIN  races all but FAE  flags 0x00
+
+# 83 SWORD = FIRE  [melee weapon; unidentified 'SWORD']
+     price 20000  weight 14.0 lb  tier 10
+     damage 2d8  to-hit +2  range 0  modes SWING THRUST  initiative +2
+     casts FIREBALL power 4  charges 4d3
+     menu verb INVOKE
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+# 84 AXE = MANY RUNES  [melee weapon; unidentified 'AXE']
+     price 6500  weight 18.0 lb  tier 10
+     damage 2d6+2  to-hit -8  range 0  modes SWING MELEE
+     while equipped: HP -1 per 10 min
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+     unknown 3d=01
+
+# 85 MAIDEN HEAD  [melee weapon; unidentified 'MACE']
+     price 7750  weight 12.0 lb  tier 10
+     damage 1d16  to-hit +2  range 0  modes BASH  initiative +2
+     on-hit KO 10%
+     casts CHARM power 5  charges 3d4
+     classes FIG PRI RAN VAL BIS LOR  races all but FAE  flags 0x00
+
+# 86 VULCAN HAMMER  [melee weapon; unidentified 'HAMMER']
+     price 15000  weight 8.0 lb  tier 10
+     damage 3d4+4  to-hit +2  range 2  modes BASH THROW  initiative +2
+     on-hit KO 10%
+     casts FIREBALL power 5  charges 3d3
+     classes FIG VAL LOR  races all but FAE  flags 0x20
+
+# 87 RAVEN'S BILL  [special weapon; unidentified 'POLE AXE']
+     price 17500  weight 20.0 lb  tier 10
+     damage 4d4+2  to-hit +2  range 1  modes SWING THRUST  initiative +2
+     on-hit poison 25%, critical 5%  (poison str 2)
+     while equipped: HP -1 per 10 min
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+     unknown 3d=01
+
+# 88 CAT'O NINE TAIL  [special weapon; unidentified 'WHIP']
+     price 20000  weight 6.5 lb  tier 7
+     damage 6d3  to-hit +3  range 1  modes LASH  initiative +3
+     classes all but PRI BIS SAM  races all but FAE  flags 0x00
+
+# 89 HORN = PROMETHEUS  [misc; unidentified 'HORN']
+     price 50000  weight 7.0 lb  tier 12
+     casts FIREBALL (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 90 SILENT LYRE  [misc; unidentified 'LYRE']
+     price 10000  weight 18.0 lb  tier 9
+     casts SILENCE (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 91 WRIST ROCKET  [launcher; unidentified 'SLING']
+     price 2400  weight 2.5 lb  tier 9
+     to-hit +3  initiative +3
+     on-hit KO 10%
+     classes ALL  races ALL  flags 0x00
+
+# 92 MEDUSA STONE  [ammo; unidentified 'BULLETS']
+     price 250  weight 0.3 lb  tier 9
+     damage 4d4+4  to-hit +2  range 0  modes BASH  initiative +2
+     on-hit stone 10%, KO 10%
+     classes ALL  races ALL  flags 0x08
+
+# 93 GREAT BOW  [launcher; unidentified 'BOW']
+     price 3500  weight 7.5 lb  tier 7
+     to-hit +4  initiative +2
+     on-hit critical 5%
+     classes FIG RAN VAL LOR SAM MON NIN  races ALL  flags 0x00
+
+# 94 MYSTIC ARROW  [ammo; unidentified 'ARROWS']
+     price 125  weight 0.2 lb  tier 9
+     damage 4d4+4  to-hit +3  range 3  modes THRUST  initiative +2
+     on-hit paralyze 35%, critical 5%
+     classes ALL  races ALL  flags 0x08
+
+# 95 PEACEMAKER  [ammo; unidentified 'ARROWS']
+     price 2500  weight 0.4 lb  tier 11
+     damage 6d6+6  to-hit +3  range 3  modes THRUST  initiative +3
+     on-hit critical 50%
+     classes ALL  races ALL  flags 0x08
+
+# 96 SEIGE ARBALEST  [launcher; unidentified 'CROSSBOW']
+     price 8000  weight 19.0 lb  tier 10
+     to-hit +4  initiative +4
+     on-hit critical 5%
+     classes FIG RAN VAL LOR MON  races all but FAE  flags 0x00
+
+# 97 LIGHTNING BOLT  [ammo; unidentified 'QUARRELS']
+     price 1250  weight 0.4 lb  tier 10
+     damage 5d5+5  to-hit +4  range 3  modes THRUST  initiative +2
+     on-hit critical 15%
+     classes ALL  races ALL  flags 0x08
+
+# 98 TOMB = DEMONS  [misc; unidentified 'HORN']
+     price 40000  weight 1.0 lb  tier 16
+     casts CONJURATION (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+# 99 LYRE = CAKES  [misc; unidentified 'LYRE']
+     price 100000  weight 12.0 lb  tier 16
+     casts HEALTHFULL (power from MUSIC skill, combat only)  (unlimited)
+     classes BAR  races ALL  flags 0x00
+
+#100 SWORD = 4 WINDS  [melee weapon; unidentified 'SWORD']
+     price 20000  weight 15.0 lb  tier 8
+     damage 4d4+4  to-hit +2  range 0  modes SWING THRUST MELEE  initiative +1
+     on-hit drain 10%, critical 2%
+     casts ASPHYXIATION power 6  charges 1d1+3
+     invoke (special power): max HP +2..6
+     classes FIG RAN VAL LOR SAM MON NIN  races ALL  flags 0x05
+     unknown 3d=01
+
+#101 STAVE = 12 STARS  [special weapon; unidentified 'STAFF']
+     price 20000  weight 12.0 lb  tier 8
+     damage 3d3+3  to-hit +1  range 1  modes BASH  initiative +3
+     on-hit sleep 35%
+     casts MAGICFOOD power 6  charges 1d1+11
+     invoke (special power): all spell points restored
+     classes ALL  races ALL  flags 0x01
+     unknown 3d=01
+
+#102 SWORD = HEARTS  [melee weapon; unidentified 'SWORD']
+     price 4000  weight 4.5 lb  tier 9
+     damage 1d7+4  to-hit +2  range 0  modes THRUST  initiative +2
+     on-hit critical 2%
+     classes THI RAN BAR  races ALL  flags 0x00
+
+#103 SAINT BASTARD  [melee weapon; unidentified 'SWORD']
+     price 5000  weight 11.0 lb  tier 9
+     damage 2d4+5  to-hit +2  range 0  modes SWING THRUST BASH  initiative +2
+     on-hit KO 5%
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#104 FANG  [melee weapon; unidentified 'SWORD']
+     price 25000  weight 5.0 lb  tier 12
+     damage 2d8+8  to-hit +2  range 0  modes SWING THRUST  initiative +2
+     on-hit critical 10%
+     invoke (special power): +1 STR (max 20)  charges 2d1
+     classes FIG VAL LOR  races ALL  flags 0x00
+
+#105 ESTOC DE OLIVIA  [melee weapon; unidentified 'SWORD']
+     price 40000  weight 5.0 lb  tier 15
+     damage 2d7+4  to-hit +3  range 0  modes THRUST  initiative +3
+     on-hit critical 5%
+     invoke (special power): +1 VIT (max 20)  charges 3d1
+     classes RAN  races ALL  flags 0x00
+
+#106 THE AVENGER  [melee weapon; unidentified 'SWORD']
+     price 50000  weight 7.5 lb  tier 16
+     damage 3d8+4  to-hit +3  range 0  modes SWING THRUST  initiative +3
+     on-hit critical 10%
+     casts LIGHTNING power 5  charges 3d4
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#107 MURAMASA BLADE  [melee weapon; unidentified 'SWORD']
+     price 100000  weight 4.0 lb  tier 16
+     damage 3d7+4  to-hit +4  range 0  modes SWING THRUST MELEE  initiative +4
+     on-hit critical 15%
+     invoke (special power): attacks (DEX) raised to at least 4
+     classes SAM  races ALL  flags 0x00
+
+#108 EXCALIBER  [melee weapon; unidentified 'SWORD']
+     price 200000  weight 24.0 lb  tier 17
+     damage 4d8+4  to-hit +4  range 0  modes SWING THRUST MELEE  initiative +4
+     on-hit stone 25%, critical 5%
+     casts LIGHTNING power 6  charges 5d5
+     while equipped: HP +1 per 10 min
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+#109 BLADES = AESIR  [melee weapon; unidentified 'AXE']
+     price 32000  weight 18.0 lb  tier 16
+     damage 2d12  to-hit +2  range 0  modes SWING THRUST MELEE  initiative +2
+     on-hit critical 5%, KO 5%
+     casts ICEBALL power 5  charges 4d4
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+
+#110 DIAMOND EYES  [melee weapon; unidentified 'MACE']
+     price 32000  weight 4.0 lb  tier 15
+     damage 3d4+4  to-hit +2  range 0  modes BASH  initiative +2
+     on-hit paralyze 20%
+     invoke (special power): +1 PER (max 20)  charges 3d1
+     classes FIG PRI RAN VAL BIS LOR  races all but FAE  flags 0x08
+
+#111 MAENAD'S LANCE  [special weapon; unidentified 'LANCE']
+     price 40000  weight 19.0 lb  tier 15
+     damage 2d12  to-hit +3  range 1  modes THRUST  initiative +3
+     on-hit critical 10%
+     invoke (special power): +1 STR (max 20)  charges 3d1
+     while equipped: HP +1 per 10 min
+     classes VAL  races ALL  flags 0x04
+
+#112 ZATOICHI BO  [special weapon; unidentified 'BO']
+     price 100000  weight 5.0 lb  tier 16
+     damage 3d6+6  to-hit +4  range 1  modes THRUST BASH  initiative +4
+     on-hit paralyze 15%, critical 5%, KO 15%
+     casts BLINDING FLASH power 6  charges 10d10
+     invoke (special power): attacks (SPD) raised to at least 4
+     classes SAM MON  races ALL  flags 0x04
+
+#113 FAUST HALBERD  [special weapon; unidentified 'POLE AXE']
+     price 25000  weight 17.5 lb  tier 16
+     damage 4d4+2  to-hit +2  range 1  modes SWING THRUST  initiative +2
+     on-hit paralyze 5%, critical 5%
+     casts LIFESTEAL power 5  charges 4d4+4
+     while equipped: HP -3 per 10 min
+     classes FIG VAL LOR  races all but FAE  flags 0x04
+     unknown 3d=01
+
+#114 ELVEN BOW  [launcher; unidentified 'BOW']
+     price 35000  weight 4.5 lb  tier 15
+     to-hit +6  initiative +4
+     on-hit critical 5%
+     invoke (special power): +1 SPD (max 20)  charges 2d1
+     while equipped: HP +1 per 10 min
+     classes FIG RAN VAL LOR SAM MON NIN  races ELF  flags 0x00
+
+#115 RAMMBUS STAFF  [special weapon; unidentified 'STAFF']
+     price 25000  weight 12.0 lb  tier 15
+     damage 2d4+4  to-hit +2  range 1  modes BASH  initiative +2
+     on-hit KO 15%
+     casts LIGHTNING power 5  charges 1d2+1
+     while equipped: HP -1 per 10 min
+     classes PRI BIS  races ALL  flags 0x04
+     unknown 3d=01
+
+#116 WAKIZASHI +1  [melee weapon; unidentified 'SWORD']
+     price 20000  weight 3.5 lb  tier 12
+     damage 1d9+1  to-hit +1  range 0  modes SWING THRUST  initiative +1
+     on-hit critical 2%
+     classes SAM NIN  races ALL  flags 0x08
+
+#117 DEATH STAR  [thrown weapon; unidentified 'STARS']
+     price 850  weight 0.5 lb  tier 8
+     damage 2d5+5  to-hit +1  range 2  modes THROW  initiative +1
+     on-hit poison 100%, critical 10%  (poison str 15)
+     classes SAM MON NIN  races ALL  flags 0x08
+
+#118 STUN ROD  [special weapon; unidentified 'POLEARM']
+     price 2800  weight 18.0 lb  tier 5
+     damage 1d8+4  to-hit +0  range 1  modes THRUST  initiative +1
+     on-hit paralyze 20%, drain 75%
+     classes FIG RAN VAL LOR NIN  races all but FAE  flags 0x04
+
+#119 SHOCK ROD  [special weapon; unidentified 'POLEARM']
+     price 450  weight 18.0 lb  tier 8
+     damage 1d6+1  to-hit +0  range 1  modes THRUST  initiative -8
+     on-hit drain 50%
+     classes FIG RAN VAL LOR NIN  races all but ELF GNO HOB FAE  flags 0x04
+
+#120 CLOTH SHIRT  [armor (upper); unidentified 'ARMOR (U)']
+     price 10  weight 2.5 lb  tier 0
+     AC 1
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  flags 0x00
+
+#121 CLOTH PANTS  [armor (lower); unidentified 'ARMOR (L)']
+     price 10  weight 3.5 lb  tier 0
+     AC 1
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  flags 0x00
+
+#122 ROBES (U)  [armor (upper); unidentified 'ROBES (U)']
+     price 15  weight 3.0 lb  tier 0
+     AC 2
+     classes all but NIN  races ALL  flags 0x00
+
+#123 ROBES (L)  [armor (lower); unidentified 'ROBES (L)']
+     price 15  weight 4.0 lb  tier 0
+     AC 2
+     classes all but NIN  races ALL  flags 0x00
+
+#124 FUR HALTER  [armor (upper); unidentified 'ARMOR (U)']
+     price 25  weight 2.5 lb  tier 0
+     AC 2
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  gender female  flags 0x00
+
+#125 CHAMOIS SKIRT  [armor (lower); unidentified 'ARMOR (L)']
+     price 25  weight 4.5 lb  tier 0
+     AC 3
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  gender female  flags 0x00
+
+#126 SUEDE DOUBLET  [armor (upper); unidentified 'ARMOR (U)']
+     price 85  weight 5.0 lb  tier 0
+     AC 3
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x00
+
+#127 SUEDE PANTS  [armor (lower); unidentified 'ARMOR (L)']
+     price 60  weight 6.5 lb  tier 0
+     AC 3
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x00
+
+#128 SKULLCAP  [helm; unidentified 'HAT']
+     price 30  weight 0.5 lb  tier 0
+     AC 1
+     classes MAG PRI ALC PSI BIS MON  races ALL  flags 0x00
+
+#129 FEATHERED HAT  [helm; unidentified 'HAT']
+     price 75  weight 1.5 lb  tier 0
+     AC 2
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x00
+
+#130 SANDALS  [boots; unidentified 'SANDALS']
+     price 25  weight 1.5 lb  tier 0
+     AC 1
+     classes all but NIN  races ALL  flags 0x00
+
+#131 BUSKINS  [boots; unidentified 'BOOTS']
+     price 50  weight 3.0 lb  tier 0
+     AC 3
+     classes all but MAG ALC PSI MON NIN  races all but FAE  flags 0x00
+
+#132 FUR LEGGING  [armor (lower); unidentified 'ARMOR (L)']
+     price 165  weight 5.0 lb  tier 0
+     AC 4
+     classes FIG THI RAN BAR VAL LOR SAM  races all but FAE  flags 0x00
+
+#133 QUILT TUNIC  [armor (upper); unidentified 'ARMOR (U)']
+     price 175  weight 10.0 lb  tier 0
+     AC 4
+     classes FIG PRI RAN VAL BIS LOR SAM  races all but FAE  flags 0x00
+
+#134 QUILT LEGGING  [armor (lower); unidentified 'ARMOR (L)']
+     price 190  weight 9.0 lb  tier 0
+     AC 4
+     classes FIG PRI RAN VAL BIS LOR SAM  races all but FAE  flags 0x00
+
+#135 LEATHER CUIRASS  [armor (upper); unidentified 'ARMOR (U)']
+     price 285  weight 14.0 lb  tier 0
+     AC 5
+     classes FIG THI RAN BAR VAL LOR SAM  races all but FAE  flags 0x00
+
+#136 LEATHER HAUBERK  [armor (upper); unidentified 'ARMOR (U)']
+     price 450  weight 18.0 lb  tier 0
+     AC 7
+     classes FIG THI RAN BAR VAL LOR SAM  races all but FAE  flags 0x00
+
+#137 LEATHER LEGGING  [armor (lower); unidentified 'ARMOR (L)']
+     price 240  weight 11.0 lb  tier 0
+     AC 5
+     classes FIG THI RAN BAR VAL LOR SAM  races all but FAE  flags 0x00
+
+#138 LEATHER HELM  [helm; unidentified 'HELMET']
+     price 145  weight 3.5 lb  tier 0
+     AC 3
+     classes FIG RAN VAL LOR SAM  races all but FAE  flags 0x00
+
+#139 CUIR GAUNTLETS  [gauntlets; unidentified 'GLOVES']
+     price 240  weight 3.5 lb  tier 0
+     AC 5
+     classes FIG VAL LOR SAM  races all but FAE  flags 0x00
+
+#140 LEATHER BOOTS  [boots; unidentified 'BOOTS']
+     price 325  weight 5.0 lb  tier 0
+     AC 5
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  flags 0x00
+
+#141 BUCKLER SHIELD  [shield; unidentified 'SHIELD']
+     price 65  weight 4.0 lb  tier 0
+     AC 1
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  flags 0x00
+
+#142 BREAST PLATE  [armor (upper); unidentified 'ARMOR (U)']
+     price 600  weight 18.0 lb  tier 0
+     AC 8
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#143 STEEL HELM  [helm; unidentified 'HELMET']
+     price 300  weight 4.0 lb  tier 0
+     AC 4
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#144 TARNISHED MAIL  [armor (upper); unidentified 'ARMOR (U)']
+     price 400  weight 28.0 lb  tier 4
+     AC 4
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#145 CHAIN HAUBERK  [armor (upper); unidentified 'ARMOR (U)']
+     price 1250  weight 28.0 lb  tier 0
+     AC 9
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#146 CHAIN CHAUSSES  [armor (lower); unidentified 'ARMOR (L)']
+     price 1150  weight 20.0 lb  tier 0
+     AC 9
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#147 MAIL COIF  [helm; unidentified 'HOOD']
+     price 350  weight 6.0 lb  tier 0
+     AC 5
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#148 MAIL MITTENS  [gauntlets; unidentified 'GLOVES']
+     price 450  weight 6.0 lb  tier 0
+     AC 6
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#149 CHAIN HOSEN  [boots; unidentified 'BOOTS']
+     price 485  weight 9.0 lb  tier 0
+     AC 8
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#150 ROUND SHIELD  [shield; unidentified 'SHIELD']
+     price 350  weight 10.0 lb  tier 0
+     AC 2
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#151 OLIVESKIN DOUBLET  [armor (upper); unidentified 'ARMOR (U)']
+     price 800  weight 35.0 lb  tier 7
+     AC -2
+     classes FIG THI RAN BAR VAL LOR SAM  races ALL  flags 0x00
+     unknown 3d=01
+
+#152 PLATE MAIL (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 1850  weight 33.0 lb  tier 0
+     AC 10
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#153 PLATE MAIL (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 1600  weight 26.0 lb  tier 0
+     AC 10
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#154 BASCINET  [helm; unidentified 'HELMET']
+     price 850  weight 6.5 lb  tier 0
+     AC 6
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#155 STEEL GAUNTLETS  [gauntlets; unidentified 'GAUNTLETS']
+     price 1500  weight 8.0 lb  tier 0
+     AC 8
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#156 SOLLERET  [boots; unidentified 'BOOTS']
+     price 1650  weight 10.0 lb  tier 0
+     AC 10
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#157 HEATER SHIELD  [shield; unidentified 'SHIELD']
+     price 750  weight 17.0 lb  tier 0
+     AC 3
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#158 NINJA GARB (U)  [armor (upper); unidentified 'ROBES (U)']
+     price 80  weight 3.0 lb  tier 0
+     AC 3
+     classes NIN  races ALL  flags 0x00
+
+#159 NINJA GARB (L)  [armor (lower); unidentified 'ROBES (L)']
+     price 80  weight 3.0 lb  tier 0
+     AC 3
+     classes NIN  races ALL  flags 0x00
+
+#160 NINJA COWL  [helm; unidentified 'HOOD']
+     price 50  weight 1.5 lb  tier 0
+     AC 3
+     classes NIN  races ALL  flags 0x00
+
+#161 TABI BOOTS  [boots; unidentified 'BOOTS']
+     price 85  weight 2.0 lb  tier 0
+     AC 3
+     classes NIN  races ALL  flags 0x00
+
+#162 WIZARD'S CONE  [helm; unidentified 'HAT']
+     price 475  weight 2.0 lb  tier 0
+     AC 2
+     resist MAGIC +10
+     classes MAG ALC PSI  races ALL  flags 0x00
+
+#163 MITRE  [helm; unidentified 'HAT']
+     price 200  weight 3.5 lb  tier 0
+     AC 2
+     classes PRI BIS  races ALL  flags 0x00
+
+#164 DEATH SHROUD  [amulet/ring; unidentified 'CLOAK']
+     price 1500  weight 3.0 lb  tier 7
+     AC 2
+     while equipped: HP -1 per 10 min
+     classes ALL  races ALL  flags 0x00
+     unknown 3d=01
+
+#165 ROBES (U) +1  [armor (upper); unidentified 'ROBES (U)']
+     price 500  weight 3.0 lb  tier 5
+     AC 3
+     classes all but NIN  races ALL  flags 0x00
+
+#166 ROBES (L) +1  [armor (lower); unidentified 'ROBES (L)']
+     price 500  weight 4.0 lb  tier 5
+     AC 3
+     classes all but NIN  races ALL  flags 0x00
+
+#167 DO-MARU (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 600  weight 16.0 lb  tier 5
+     AC 6
+     classes SAM  races all but FAE  flags 0x00
+
+#168 DO-MARU (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 500  weight 12.0 lb  tier 5
+     AC 6
+     classes SAM  races all but FAE  flags 0x00
+
+#169 BRACERS = DEFENSE  [amulet/ring; unidentified 'JEWELRY']
+     price 7000  weight 3.0 lb  tier 7
+     AC 2
+     resist MISSILES +10, DEATH +10
+     classes ALL  races ALL  flags 0x00
+
+#170 BRONZE CUIRASS  [armor (upper); unidentified 'ARMOR (U)']
+     price 1000  weight 21.0 lb  tier 5
+     AC 6
+     classes FIG THI RAN VAL BIS LOR  races all but FAE  flags 0x00
+
+#171 LEATHER GREAVES  [armor (lower); unidentified 'ARMOR (L)']
+     price 650  weight 8.5 lb  tier 3
+     AC 6
+     classes FIG THI RAN VAL LOR SAM  races all but FAE  flags 0x00
+
+#172 STUDDED HAUBERK  [armor (upper); unidentified 'ARMOR (U)']
+     price 950  weight 22.0 lb  tier 5
+     AC 8
+     classes FIG THI RAN BAR VAL LOR SAM  races all but FAE  flags 0x00
+
+#173 STUD CHAUSSES  [armor (lower); unidentified 'ARMOR (L)']
+     price 900  weight 17.0 lb  tier 5
+     AC 8
+     classes FIG THI RAN BAR VAL LOR SAM  races all but FAE  flags 0x00
+
+#174 OLIVESKIN LEGGINGS  [armor (lower); unidentified 'ARMOR (L)']
+     price 450  weight 19.0 lb  tier 7
+     AC -2
+     classes FIG THI RAN BAR VAL LOR SAM  races ALL  flags 0x00
+     unknown 3d=01
+
+#175 PHRYGIAN CAP  [helm; unidentified 'HAT']
+     price 875  weight 3.5 lb  tier 6
+     AC 4
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x00
+
+#176 HELM&COIF  [helm; unidentified 'HELMET']
+     price 750  weight 10.5 lb  tier 5
+     AC 7
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#177 KABUTO  [helm; unidentified 'HELMET']
+     price 700  weight 5.5 lb  tier 7
+     AC 6
+     classes SAM  races all but FAE  flags 0x00
+
+#178 SILKEN GLOVES  [gauntlets; unidentified 'GLOVES']
+     price 600  weight 2.5 lb  tier 8
+     AC -1
+     classes FIG PRI THI RAN BAR VAL BIS LOR  races all but FAE  flags 0x00
+     unknown 3d=01
+
+#179 CHAMOIS GLOVES  [gauntlets; unidentified 'GLOVES']
+     price 600  weight 2.0 lb  tier 5
+     AC 3
+     classes FIG PRI THI RAN BAR VAL BIS LOR  races all but FAE  flags 0x00
+
+#180 COPPER GLOVES  [gauntlets; unidentified 'GAUNTLETS']
+     price 1500  weight 8.5 lb  tier 3
+     AC 10
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#181 SHIELD = SOARING  [shield; unidentified 'SHIELD']
+     price 350  weight 4.5 lb  tier 9
+     AC -3
+     classes FIG THI RAN BAR VAL LOR  races ALL  flags 0x00
+     unknown 3d=01
+
+#182 CHAIN MAIL+1 (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 3000  weight 30.0 lb  tier 6
+     AC 10
+     resist FIRE +10, COLD +10
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#183 CHAIN MAIL+1 (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 3500  weight 21.5 lb  tier 6
+     AC 10
+     resist FIRE +10, COLD +10
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x00
+
+#184 JAZERAINT TUNIC  [armor (upper); unidentified 'ARMOR (U)']
+     price 2000  weight 20.0 lb  tier 7
+     AC 9
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  flags 0x00
+
+#185 JAZERAINT SKIRT  [armor (lower); unidentified 'ARMOR (L)']
+     price 1750  weight 18.5 lb  tier 7
+     AC 9
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  gender female  flags 0x00
+
+#186 BRONZE GREAVES  [armor (lower); unidentified 'ARMOR (L)']
+     price 1450  weight 12.5 lb  tier 5
+     AC 7
+     classes FIG THI RAN VAL LOR SAM  races all but FAE  flags 0x00
+
+#187 TOSEI-DO (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 3000  weight 24.0 lb  tier 7
+     AC 9
+     classes SAM  races all but FAE  flags 0x00
+
+#188 TOSEI-DO (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 3000  weight 20.0 lb  tier 7
+     AC 9
+     classes SAM  races all but FAE  flags 0x00
+
+#189 DEATHMAIL  [armor (upper); unidentified 'ARMOR (U)']
+     price 3500  weight 35.0 lb  tier 12
+     AC -8
+     while equipped: HP -1 per 10 min
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+     unknown 3d=01
+
+#190 PLATE MAIL+2 (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 5000  weight 40.0 lb  tier 8
+     AC 12
+     resist FIRE +20, COLD +20
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#191 PLATE MAIL+2 (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 6000  weight 32.0 lb  tier 8
+     AC 12
+     resist FIRE +20, COLD +20
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#192 BURGONET HELM  [helm; unidentified 'HELMET']
+     price 2250  weight 6.5 lb  tier 8
+     AC 8
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#193 BASCINET & CAMAIL  [helm; unidentified 'HELMET']
+     price 1875  weight 11.5 lb  tier 8
+     AC 9
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#194 CAP = WILES  [helm; unidentified 'HAT']
+     price 350  weight 0.5 lb  tier 5
+     AC -4
+     resist PSIONIC +10
+     classes MAG PRI ALC PSI BIS MON  races ALL  flags 0x00
+     unknown 3d=01
+
+#195 SILVER GLOVES  [gauntlets; unidentified 'GAUNTLETS']
+     price 5000  weight 9.5 lb  tier 8
+     AC 12
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#196 SILVER SOLLERET  [boots; unidentified 'BOOTS']
+     price 5000  weight 12.5 lb  tier 8
+     AC 12
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#197 MAGNETIC BOOTS  [boots; unidentified 'BOOTS']
+     price 825  weight 75.0 lb  tier 8
+     AC -5
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+     unknown 3d=01
+
+#198 DRAGON KITE  [shield; unidentified 'SHIELD']
+     price 9000  weight 16.5 lb  tier 8
+     AC 4
+     resist FIRE +40, COLD +20
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#199 ANOINTED CLOAK  [amulet/ring; unidentified 'CLOAK']
+     price 4000  weight 6.0 lb  tier 4
+     AC 1
+     classes FIG PRI VAL BIS LOR MON  races ALL  flags 0x00
+
+#200 PLATE MAIL+3 (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 9000  weight 44.0 lb  tier 11
+     AC 13
+     resist FIRE +30, COLD +30
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#201 PLATE MAIL+3 (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 9000  weight 36.0 lb  tier 11
+     AC 13
+     resist FIRE +30, COLD +30
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#202 CHAMAIL DOUBLET+2  [armor (upper); unidentified 'ARMOR (U)']
+     price 4500  weight 5.0 lb  tier 11
+     AC 8
+     resist PARALYSIS +20, POISON +20
+     classes FIG PRI THI RAN BAR VAL BIS LOR  races all but FAE  flags 0x00
+
+#203 CHAMAIL PANTS+2  [armor (lower); unidentified 'ARMOR (L)']
+     price 4500  weight 6.5 lb  tier 11
+     AC 8
+     resist PARALYSIS +20, POISON +20
+     classes FIG PRI THI RAN BAR VAL BIS LOR  races all but FAE  flags 0x00
+
+#204 FAERIE CAP  [helm; unidentified 'HAT']
+     price 25000  weight 0.2 lb  tier 11
+     AC 4
+     invoke (special power): +1 PER (max 20)  charges 1d1
+     while equipped: HP +1 per 10 min
+     classes ALL  races FAE  flags 0x00
+
+#205 MITRE DE SANCT  [helm; unidentified 'HAT']
+     price 4000  weight 3.5 lb  tier 11
+     AC 5
+     classes PRI BIS  races all but FAE  flags 0x00
+
+#206 CLOAK = FORTUNE  [amulet/ring; unidentified 'CLOAK']
+     price 15000  weight 5.0 lb  tier 12
+     AC 2
+     resist LIFEFORCE +10
+     invoke (special power): +1 KAR (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#207 STAFF = DOOM  [special weapon; unidentified 'STAFF']
+     price 8888  weight 12.0 lb  tier 14
+     damage 4d4+4  to-hit +4  range 1  modes BASH  initiative +2
+     on-hit paralyze 25%, stone 10%, critical 15%
+     casts DEATH CLOUD power 5  charges 1d3+2
+     while equipped: HP -1 per 10 min
+     classes ALL  races ALL  flags 0x04
+     unknown 3d=01
+
+#208 ROBES = ENCHANT(U)  [armor (upper); unidentified 'ROBES (U)']
+     price 10000  weight 3.0 lb  tier 12
+     AC 6
+     classes all but FIG THI RAN BAR NIN  races ALL  flags 0x00
+
+#209 ROBES = ENCHANT(L)  [armor (lower); unidentified 'ROBES (L)']
+     price 10000  weight 4.0 lb  tier 12
+     AC 6
+     classes all but FIG THI RAN BAR NIN  races ALL  flags 0x00
+
+#210 BLACK GOWN =DEATH(U)  [armor (upper); unidentified 'ROBES (U)']
+     price 8888  weight 3.0 lb  tier 14
+     AC 12
+     resist MAGIC +90
+     while equipped: HP -2 per 10 min
+     classes ALL  races ALL  flags 0x00
+     unknown 3d=01
+
+#211 BLACK GOWN =DEATH(L)  [armor (lower); unidentified 'ROBES (L)']
+     price 8888  weight 3.0 lb  tier 14
+     AC 12
+     resist MAGIC +90
+     while equipped: HP -2 per 10 min
+     classes ALL  races ALL  flags 0x00
+     unknown 3d=01
+
+#212 ARMET  [helm; unidentified 'HELMET']
+     price 7000  weight 7.5 lb  tier 10
+     AC 10
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#213 MANTIS GLOVES  [gauntlets; unidentified 'GAUNTLETS']
+     price 20000  weight 6.0 lb  tier 16
+     AC 14
+     invoke (special power): +1 DEX (max 20)  charges 2d1
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#214 MANTIS BOOTS  [boots; unidentified 'BOOTS']
+     price 20000  weight 9.0 lb  tier 16
+     AC 14
+     invoke (special power): +1 SPD (max 20)  charges 2d1
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#215 FOREST CAPE  [amulet/ring; unidentified 'CLOAK']
+     price 15000  weight 6.5 lb  tier 9
+     AC 3
+     classes RAN  races ALL  flags 0x00
+
+#216 IUFSTFNEPS BADGE  [misc; unidentified 'CARD']
+     price 100  weight 0.1 lb  tier 6
+     classes ALL  races ALL  flags 0x03
+
+#217 IUFSTFTUFS BADGE  [misc; unidentified 'CARD']
+     price 2500  weight 0.1 lb  tier 6
+     classes ALL  races ALL  flags 0x03
+
+#218 HEAUME  [helm; unidentified 'HELMET']
+     price 12500  weight 14.0 lb  tier 7
+     AC 12
+     classes FIG VAL LOR  races ALL  flags 0x00
+
+#219 FLAK VEST  [armor (upper); unidentified 'ARMOR (U)']
+     price 1250  weight 12.0 lb  tier 6
+     AC 7
+     classes FIG RAN VAL LOR SAM  races all but FAE  flags 0x00
+
+#220 FLAK JACKET  [armor (upper); unidentified 'ARMOR (U)']
+     price 3250  weight 16.0 lb  tier 6
+     AC 9
+     classes FIG RAN VAL LOR SAM  races all but FAE  flags 0x00
+
+#221 STUD-CUIR SKIRT+2  [armor (lower); unidentified 'ARMOR (L)']
+     price 2500  weight 8.5 lb  tier 8
+     AC 6
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  gender female  flags 0x00
+
+#222 STUD-CUIR BRA+2  [armor (upper); unidentified 'ARMOR (U)']
+     price 2000  weight 5.5 lb  tier 8
+     AC 6
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  gender female  flags 0x00
+
+#223 EBONY PLATE (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 50000  weight 30.0 lb  tier 16
+     AC 14
+     resist FIRE +30, COLD +30
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#224 EBONY PLATE (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 50000  weight 30.0 lb  tier 16
+     AC 14
+     resist FIRE +30, COLD +30
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#225 HI-KANE-DO (U)  [armor (upper); unidentified 'ARMOR (U)']
+     price 20000  weight 35.0 lb  tier 16
+     AC 12
+     resist FIRE +30
+     classes SAM  races all but FAE  flags 0x00
+
+#226 HI-KANE-DO (L)  [armor (lower); unidentified 'ARMOR (L)']
+     price 20000  weight 35.0 lb  tier 16
+     AC 12
+     resist FIRE +30
+     classes SAM  races all but FAE  flags 0x00
+
+#227 ROCK CRYSTALS  [amulet/ring; unidentified 'REAGENT']
+     price 750  weight 0.7 lb  tier 4
+     resist PSIONIC +20
+     classes ALL  races ALL  flags 0x00
+
+#228 BRIMSTONE NUGGETS  [amulet/ring; unidentified 'REAGENT']
+     price 750  weight 0.7 lb  tier 4
+     resist FIRE +20
+     classes ALL  races ALL  flags 0x00
+
+#229 AROMATIC SALTS  [amulet/ring; unidentified 'REAGENT']
+     price 750  weight 0.7 lb  tier 4
+     resist PARALYSIS +20
+     classes ALL  races ALL  flags 0x00
+
+#230 MANTA ROOTS  [amulet/ring; unidentified 'REAGENT']
+     price 750  weight 0.7 lb  tier 4
+     resist AIR +20
+     classes ALL  races ALL  flags 0x00
+
+#231 LION'S CLAWS  [amulet/ring; unidentified 'REAGENT']
+     price 1250  weight 0.7 lb  tier 4
+     resist MISSILES +30
+     classes ALL  races ALL  flags 0x00
+
+#232 JU-JU STONES  [amulet/ring; unidentified 'REAGENT']
+     price 1250  weight 0.7 lb  tier 4
+     resist LIFEFORCE +30
+     classes ALL  races ALL  flags 0x00
+
+#233 DRAGON'S TEETH  [amulet/ring; unidentified 'REAGENT']
+     price 2500  weight 0.7 lb  tier 4
+     resist MAGIC +30
+     classes ALL  races ALL  flags 0x00
+
+#234 DISPLACER CLOAK  [amulet/ring; unidentified 'CLOAK']
+     price 25000  weight 4.0 lb  tier 14
+     AC 4
+     casts BLINK power 2  charges 5d2+2
+     classes ALL  races ALL  flags 0x00
+
+#235 CRUSADER HELM  [helm; unidentified 'HELMET']
+     price 1250  weight 10.0 lb  tier 8
+     AC 8
+     resist LIFEFORCE +10
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#236 EBONY HEAUME  [helm; unidentified 'HELMET']
+     price 50000  weight 10.0 lb  tier 16
+     AC 14
+     resist FIRE +30, COLD +30
+     classes FIG VAL LOR  races all but FAE  flags 0x00
+
+#237 COIF = DIVINEMAIL  [helm; unidentified 'HOOD']
+     price 10000  weight 8.0 lb  tier 8
+     AC 8
+     resist LIFEFORCE +10, DEATH +10
+     invoke (special power): youth: -1 year if older than 18, VIT +1 (max 18)  charges 1d1
+     while equipped: HP +1 per 10 min
+     classes FIG PRI RAN VAL BIS LOR SAM  races ALL  flags 0x01
+     unknown 3d=01
+
+#238 GOWN(U) = DIVINEMAIL  [armor (upper); unidentified 'ARMOR (U)']
+     price 10000  weight 24.0 lb  tier 8
+     AC 10
+     resist LIFEFORCE +20, DEATH +20
+     invoke (special power): youth: -1 year if older than 18, VIT +1 (max 18)  charges 1d1
+     while equipped: HP +1 per 10 min
+     classes FIG PRI RAN VAL BIS LOR SAM  races ALL  flags 0x01
+     unknown 3d=01
+
+#239 GOWN(L) = DIVINEMAIL  [armor (lower); unidentified 'ARMOR (L)']
+     price 10000  weight 18.0 lb  tier 8
+     AC 10
+     resist LIFEFORCE +10, DEATH +10
+     invoke (special power): youth: -1 year if older than 18, VIT +1 (max 18)  charges 1d1
+     while equipped: HP +1 per 10 min
+     classes FIG PRI RAN VAL BIS LOR SAM  races ALL  flags 0x01
+     unknown 3d=01
+
+#240 EMERALD TALISMAN  [amulet/ring; unidentified 'JEWELRY']
+     price 7000  weight 1.5 lb  tier 9
+     AC 2
+     resist DEATH +30
+     invoke (special power): +1 DEX (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#241 SHADOW CLOAK  [amulet/ring; unidentified 'CLOAK']
+     price 400  weight 4.5 lb  tier 4
+     AC 1
+     classes THI BAR NIN  races all but FAE  flags 0x00
+
+#242 RING = INVISIBLTY  [amulet/ring; unidentified 'RING']
+     price 20000  weight 0.2 lb  tier 8
+     AC 4
+     resist MISSILES +20, DEATH +10
+     casts INVISIBILITY power 6  charges 2d10+20
+     classes ALL  races ALL  flags 0x01
+     unknown 3d=01
+
+#243 AMULET = HEALING  [amulet/ring; unidentified 'AMULET']
+     price 20000  weight 2.5 lb  tier 8
+     AC 4
+     resist LIFEFORCE +50
+     casts HEALTHFULL power 6  charges 1d1+8
+     menu verb INVOKE
+     invoke (special power): full cure: all conditions cleared, HP and stamina to max
+     while equipped: HP +2 per 10 min
+     classes ALL  races ALL  flags 0x01
+     unknown 3d=01
+
+#244 RING = STARS  [amulet/ring; unidentified 'RING']
+     price 100000  weight 0.2 lb  tier 7
+     AC 4
+     resist HYPNOSIS +50, PSIONIC +50
+     classes ALL  races ALL  flags 0x03
+
+#245 SILVER CROSS  [amulet/ring; unidentified 'CROSS']
+     price 500  weight 1.0 lb  tier 0
+     AC 1
+     classes PRI BIS  races ALL  flags 0x01
+
+#246 VALENTINE NECKLACE  [amulet/ring; unidentified 'JEWELRY']
+     price 1400  weight 0.7 lb  tier 7
+     AC 1
+     resist DEATH +10
+     invoke (special power): +1 PER (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#247 JEWELED CUSHION  [misc; unidentified 'OBJECT']
+     price 13000  weight 2.0 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#248 RUBBER WHITE BEAR  [amulet/ring; unidentified 'OBJECT']
+     price 1250  weight 3.0 lb  tier 4
+     invoke (special power): SWIMMING skill +3..6 (cap 100)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#249 BLACKBELT= 5 FLOWERS  [amulet/ring; unidentified 'BOOTS']
+     price 8000  weight 1.0 lb  tier 0
+     AC 3
+     resist LIGHT +40, DEATH +40
+     classes NIN  races ALL  flags 0x01
+
+#250 HELAZOID PENDANT  [amulet/ring; unidentified 'JEWELRY']
+     price 14000  weight 1.5 lb  tier 0
+     resist LIGHT +50
+     invoke (special power): EAGLE EYE skill +3..6 (cap 100)  charges 1d1
+     classes ALL  races ALL  flags 0x01
+
+#251 VITRIOLIC WARDER  [amulet/ring; unidentified 'FIGURINE']
+     price 2600  weight 1.2 lb  tier 12
+     resist ACID +30
+     classes ALL  races ALL  flags 0x00
+
+#252 MIDNIGHT CLOAK  [amulet/ring; unidentified 'CLOAK']
+     price 2500  weight 5.0 lb  tier 7
+     AC 2
+     classes THI BAR NIN  races all but FAE  flags 0x00
+
+#253 MEDICINE BAG  [amulet/ring; unidentified 'POWDER']
+     price 12500  weight 0.3 lb  tier 11
+     casts HEAL WOUNDS power 6  charges 3d3+1
+     while equipped: HP +1 per 10 min
+     classes ALC  races ALL  flags 0x00
+
+#254 *LIGHT* *SHIELD*  [shield; unidentified 'SHIELD']
+     price 50000  weight 4.5 lb  tier 0
+     AC 10
+     resist FIRE +90, COLD +90
+     classes all but MAG ALC PSI NIN  races ALL  flags 0x01
+
+#255 SCARAB NECKLACE  [amulet/ring; unidentified 'JEWELRY']
+     price 7500  weight 1.5 lb  tier 9
+     AC 2
+     resist HYPNOSIS +20, PSIONIC +20
+     invoke (special power): +1 INT (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+     unknown 3d=01
+
+#256 *LIGHT* *SWORD*  [melee weapon; unidentified 'SWORD']
+     price 250000  weight 3.5 lb  tier 0
+     damage 5d8  to-hit +6  range 0  modes SWING THRUST MELEE  initiative +6
+     on-hit critical 10%
+     slays race 26
+     classes FIG RAN VAL LOR SAM MON NIN  races ALL  flags 0x01
+
+#257 FRONTIER PHASER  [launcher; unidentified 'WEAPON']
+     price 50000  weight 5.0 lb  tier 0
+     damage 3d10  to-hit +0  range 3  modes THRUST
+     on-hit critical 5%
+     classes FIG THI RAN VAL LOR SAM  races ALL  flags 0x29
+     unknown 26=0a
+
+#258 POWERPAK  [misc (15); unidentified 'DEVICE']
+     price 100  weight 0.1 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#259 COBALTINE POWERGLOVE  [launcher; unidentified 'GLOVE']
+     price 85000  weight 6.0 lb  tier 0
+     damage 4d7+4  to-hit +2  range 3  modes THRUST
+     on-hit paralyze 25%, critical 5%
+     slays race 26
+     classes ALL  races ALL  flags 0x29
+     unknown 26=14
+
+#260 GARLAND = ROSES  [amulet/ring; unidentified 'BOOTS']
+     price 20000  weight 1.5 lb  tier 0
+     AC 3
+     resist LIFEFORCE +50
+     invoke (special power): full cure: all conditions cleared, HP and stamina to max  charges 3d1
+     while equipped: HP +1 per 10 min
+     classes FIG VAL LOR  races ALL  flags 0x00
+
+#261 PK CRYSTAL  [amulet/ring; unidentified 'JEWELRY']
+     price 25000  weight 1.0 lb  tier 12
+     AC 4
+     resist PSIONIC +50
+     casts PSIONIC BLAST power 4  charges 7d1
+     while equipped: HP +1 per 10 min
+     classes PSI  races ALL  flags 0x00
+
+#262 CAMEO LOCKET  [amulet/ring; unidentified 'JEWELRY']
+     price 30000  weight 0.5 lb  tier 0
+     AC 4
+     resist DEATH +30
+     invoke (special power): max HP +2..6  charges 3d1
+     while equipped: HP +1 per 10 min
+     classes ALL  races ALL  gender male  flags 0x00
+
+#263 DIAMOND RING  [amulet/ring; unidentified 'RING']
+     price 50000  weight 0.2 lb  tier 0
+     AC 5
+     resist MAGIC +30
+     invoke (special power): max HP +2..6  charges 3d1
+     while equipped: HP +1 per 10 min
+     classes ALL  races ALL  gender female  flags 0x00
+
+#264 MUSKET  [launcher; unidentified 'WEAPON']
+     price 8000  weight 6.0 lb  tier 7
+     damage 1d24  to-hit +0  range 3  modes THRUST
+     on-hit critical 2%
+     classes FIG THI RAN VAL LOR SAM  races ALL  flags 0x28
+     unknown 26=01
+
+#265 BLUNDER BUSS  [launcher; unidentified 'WEAPON']
+     price 20000  weight 9.0 lb  tier 9
+     damage 2d24  to-hit +0  range 3  modes THRUST
+     on-hit critical 5%
+     classes FIG RAN VAL LOR  races all but FAE  flags 0x20
+     unknown 26=02
+
+#266 POWDER_& SHOT  [misc (15); unidentified 'HORN&BALLS']
+     price 20  weight 0.2 lb  tier 4
+     classes ALL  races ALL  flags 0x00
+
+#267 RING = TRUTH  [amulet/ring; unidentified 'RING']
+     price 5000  weight 0.1 lb  tier 7
+     resist PSIONIC +10
+     casts SANE MIND power 5  charges 1d4+3
+     classes MAG PRI ALC PSI BIS MON  races ALL  flags 0x00
+
+#268 RING = RESOUNDING  [amulet/ring; unidentified 'RING']
+     price 3000  weight 0.1 lb  tier 5
+     casts SHRILL SOUND power 3  charges 2d3+3
+     classes ALL  races ALL  flags 0x00
+
+#269 RING = SHIELDING  [amulet/ring; unidentified 'RING']
+     price 3000  weight 0.1 lb  tier 5
+     AC 1
+     resist MISSILES +20
+     casts ARMOR SHIELD power 3  charges 2d3+3
+     classes ALL  races ALL  flags 0x00
+
+#270 MYSTIC'S RING  [amulet/ring; unidentified 'RING']
+     price 5000  weight 0.1 lb  tier 7
+     resist PSIONIC +10
+     casts MINDREAD power 4  charges 1d4+2
+     classes MAG PRI ALC PSI BIS MON  races ALL  flags 0x00
+
+#271 RING PRO FROST  [amulet/ring; unidentified 'RING']
+     price 4000  weight 0.1 lb  tier 7
+     resist COLD +40
+     classes ALL  races ALL  flags 0x00
+
+#272 RING PRO MAGIC  [amulet/ring; unidentified 'RING']
+     price 5000  weight 0.2 lb  tier 7
+     resist MAGIC +40
+     classes ALL  races ALL  flags 0x00
+
+#273 BAT NECKLACE  [amulet/ring; unidentified 'JEWELRY']
+     price 4000  weight 0.3 lb  tier 7
+     resist LIGHT +50
+     classes ALL  races ALL  flags 0x00
+
+#274 AMULET = SPIDERS  [amulet/ring; unidentified 'AMULET']
+     price 4000  weight 1.0 lb  tier 6
+     resist PARALYSIS +10
+     casts WEB power 4  charges 2d3+3
+     classes ALL  races ALL  flags 0x00
+
+#275 AMULET = STILLNESS  [amulet/ring; unidentified 'AMULET']
+     price 5000  weight 1.0 lb  tier 6
+     resist PARALYSIS +10
+     casts PARALYZE power 5  charges 3d3
+     classes ALL  races ALL  flags 0x00
+
+#276 AMULET = AIRS  [amulet/ring; unidentified 'AMULET']
+     price 5000  weight 1.0 lb  tier 8
+     resist AIR +10
+     casts PURIFY AIR power 4  charges 2d2+1
+     classes ALL  races ALL  flags 0x00
+
+#277 AMULET = ILLUSIONS  [amulet/ring; unidentified 'AMULET']
+     price 5000  weight 1.0 lb  tier 8
+     casts ILLUSION power 4  charges 1d3+2
+     classes ALL  races ALL  flags 0x00
+
+#278 AMULET = LIFE  [amulet/ring; unidentified 'AMULET']
+     price 4000  weight 1.0 lb  tier 0
+     casts RESURRECTION power 6  charges 5d1
+     menu verb INVOKE
+     classes ALL  races ALL  flags 0x00
+
+#279 ANKH = MIGHT  [amulet/ring; unidentified 'ANKH']
+     price 4000  weight 1.5 lb  tier 7
+     AC 1
+     invoke (special power): +1 STR (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#280 ANKH = YOUTH  [amulet/ring; unidentified 'ANKH']
+     price 5000  weight 1.5 lb  tier 7
+     AC 1
+     invoke (special power): youth: -1 year if older than 18, VIT +1 (max 18)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#281 ANKH = SPEED  [amulet/ring; unidentified 'ANKH']
+     price 5000  weight 1.5 lb  tier 7
+     AC 1
+     invoke (special power): +1 SPD (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#282 ANKH = DEXTERITY  [amulet/ring; unidentified 'ANKH']
+     price 5000  weight 1.5 lb  tier 7
+     AC 1
+     invoke (special power): +1 DEX (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#283 ANKH = SANCTITY  [amulet/ring; unidentified 'ANKH']
+     price 5000  weight 1.5 lb  tier 7
+     AC 1
+     invoke (special power): +1 PIE (max 20)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#284 ANKH = LIFE  [amulet/ring; unidentified 'ANKH']
+     price 7500  weight 1.5 lb  tier 12
+     AC 1
+     resist LIFEFORCE +50
+     casts RESURRECTION power 6  charges 1d2+1
+     menu verb INVOKE
+     invoke (special power): full cure: all conditions cleared, HP and stamina to max
+     classes ALL  races ALL  flags 0x00
+
+#285 ANKH = DEATH  [amulet/ring; unidentified 'ANKH']
+     price 7500  weight 1.5 lb  tier 12
+     AC 1
+     casts DEATH power 6  charges 1d2+1
+     invoke (special power): Karma drain: -1 KAR repeatedly (2/3 chance to continue)
+     classes ALL  races ALL  flags 0x00
+     unknown 3d=01
+
+#286 ANKH = HEALING  [amulet/ring; unidentified 'ANKH']
+     price 10000  weight 1.5 lb  tier 12
+     AC 1
+     casts HEAL WOUNDS power 6  charges 3d3
+     menu verb INVOKE
+     while equipped: HP +1 per 10 min
+     classes ALL  races ALL  flags 0x00
+
+#287 CROSS = TURNING  [amulet/ring; unidentified 'CROSS']
+     price 2500  weight 2.5 lb  tier 5
+     resist LIFEFORCE +20
+     casts DISPEL UNDEAD power 3  charges 1d3+4
+     classes PRI VAL BIS LOR  races ALL  flags 0x00
+
+#288 CROSS = PROTECTION  [amulet/ring; unidentified 'CROSS']
+     price 400  weight 2.5 lb  tier 3
+     resist LIFEFORCE +20, PARALYSIS +10
+     classes all but NIN  races ALL  flags 0x00
+
+#289 BOOK = DEMONS  [misc; unidentified 'BOOK']
+     price 8000  weight 2.0 lb  tier 9
+     on-hit KO 5%
+     casts CONJURATION power 6  charges 1d1
+     menu verb USE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG PRI BIS  races ALL  flags 0x00
+
+#290 MANA STONE  [misc; unidentified 'STONE']
+     price 5000  weight 2.0 lb  tier 7
+     casts MAGICFOOD power 6  charges 1d2+1
+     menu verb INVOKE
+     classes ALL  races ALL  flags 0x00
+
+#291 STONE PRO AIRS  [amulet/ring; unidentified 'STONE']
+     price 5000  weight 2.0 lb  tier 7
+     resist AIR +50
+     classes ALL  races ALL  flags 0x00
+
+#292 STONE = NEW LIFE  [amulet/ring; unidentified 'STONE']
+     price 10000  weight 2.0 lb  tier 7
+     resist LIFEFORCE +50
+     invoke (special power): full cure + youth (-1 year, VIT +1)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#293 STAFF = CHARMING  [special weapon; unidentified 'STAFF']
+     price 2500  weight 9.0 lb  tier 4
+     damage 1d8  to-hit +1  range 1  modes BASH  initiative +1
+     on-hit KO 5%
+     casts CHARM power 4  charges 1d3+2
+     classes PRI PSI VAL BIS LOR MON  races ALL  flags 0x04
+
+#294 STAFF = BLESSING  [special weapon; unidentified 'STAFF']
+     price 1500  weight 9.0 lb  tier 3
+     damage 1d8  to-hit +1  range 1  modes BASH  initiative +1
+     on-hit KO 5%
+     casts BLESS power 3  charges 1d3+2
+     classes PRI VAL BIS LOR MON  races ALL  flags 0x04
+
+#295 STAVE = SILENCE  [melee weapon; unidentified 'STAFF']
+     price 5000  weight 4.0 lb  tier 6
+     damage 1d4+1  to-hit +0  range 0  modes BASH  initiative +1
+     casts SILENCE power 4  charges 2d2+2
+     classes MAG PRI PSI VAL BIS LOR MON  races ALL  flags 0x00
+
+#296 STAFF PRO PARALYSIS  [melee weapon; unidentified 'STAFF']
+     price 5000  weight 4.0 lb  tier 6
+     damage 1d4+1  to-hit +0  range 0  modes BASH  initiative +1
+     resist PARALYSIS +50
+     on-hit paralyze 10%
+     classes MAG PRI PSI VAL BIS LOR MON  races ALL  flags 0x00
+
+#297 HAUNTING STICK  [melee weapon; unidentified 'STAFF']
+     price 3000  weight 5.0 lb  tier 7
+     damage 2d3+1  to-hit +1  range 0  modes BASH  initiative +1
+     casts SPOOKS power 3  charges 2d3+1
+     classes MAG RAN BAR SAM MON  races ALL  flags 0x00
+
+#298 STAVE PRO UNDEAD  [melee weapon; unidentified 'STAFF']
+     price 4000  weight 4.0 lb  tier 7
+     damage 1d4+1  to-hit +1  range 0  modes BASH  initiative +1
+     slays race 20
+     casts DISPEL UNDEAD power 3  charges 1d3+2
+     classes MAG PRI VAL BIS LOR MON  races ALL  flags 0x00
+
+#299 WINTERWAND  [melee weapon; unidentified 'WAND']
+     price 8000  weight 0.8 lb  tier 9
+     damage 2d3+1  to-hit +1  range 0  modes THRUST THROW  initiative +1
+     on-hit paralyze 15%
+     casts ICEBALL power 4  charges 2d3+1
+     classes ALL  races ALL  flags 0x08
+
+#300 PANDORA'S WAND  [melee weapon; unidentified 'WAND']
+     price 8000  weight 0.8 lb  tier 9
+     damage 2d3+1  to-hit +1  range 0  modes THRUST THROW  initiative +1
+     on-hit sleep 15%, paralyze 15%, poison 15%, stone 3%, drain 10%, critical 1%  (poison str 2)
+     casts DAZZLING LIGHTS power 4  charges 2d3+1
+     classes MAG BAR PSI BIS SAM MON  races ALL  flags 0x08
+
+#301 CRYSTAL WAND  [melee weapon; unidentified 'WAND']
+     price 8000  weight 0.8 lb  tier 9
+     damage 1d2  to-hit +1  range 0  modes THRUST THROW  initiative +1
+     casts WIZARD EYE power 3  charges 1d3+2
+     classes ALL  races ALL  flags 0x08
+
+#302 WAND = WINDS  [melee weapon; unidentified 'WAND']
+     price 8000  weight 0.8 lb  tier 9
+     damage 2d3+1  to-hit +1  range 0  modes THRUST THROW  initiative +1
+     casts WHIRLWIND power 4  charges 2d3+1
+     classes ALL  races ALL  flags 0x08
+
+#303 BAG = DEATH  [amulet/ring; unidentified 'REAGENT']
+     price 8000  weight 0.8 lb  tier 8
+     casts DEATH CLOUD power 4  charges 1d2+1
+     while equipped: HP -2 per 10 min
+     classes ALL  races ALL  flags 0x00
+     unknown 3d=01
+
+#304 BAG = TRICKS  [amulet/ring; unidentified 'REAGENT']
+     price 5000  weight 0.8 lb  tier 5
+     casts DAZZLING LIGHTS power 3  charges 1d3+2
+     classes ALL  races ALL  flags 0x00
+
+#305 SPARKLE STIX  [thrown weapon; unidentified 'WAND']
+     price 15  weight 0.1 lb  tier 2
+     damage 1d8  to-hit +0  range 2  modes THROW
+     casts ENERGY BLAST power 1  charges 5d5
+     classes MAG THI ALC BAR PSI NIN  races ALL  flags 0x08
+
+#306 ICICLE STIX  [thrown weapon; unidentified 'WAND']
+     price 40  weight 0.1 lb  tier 2
+     damage 2d6  to-hit +0  range 2  modes THROW
+     casts CHILLING TOUCH power 2  charges 4d4
+     classes MAG THI ALC BAR PSI NIN  races ALL  flags 0x08
+
+#307 CRACKER STIX  [thrown weapon; unidentified 'WAND']
+     price 100  weight 0.1 lb  tier 4
+     damage 2d8  to-hit +0  range 2  modes THROW
+     casts ENERGY BLAST power 3  charges 3d3
+     classes MAG THI ALC BAR PSI NIN  races ALL  flags 0x08
+
+#308 FIRE STIX  [thrown weapon; unidentified 'WAND']
+     price 200  weight 0.3 lb  tier 6
+     damage 3d8  to-hit +0  range 2  modes THROW
+     casts MAGIC MISSILE power 2  charges 3d3
+     classes MAG THI ALC BAR PSI NIN  races ALL  flags 0x08
+
+#309 ROCKET STIX  [thrown weapon; unidentified 'WAND']
+     price 350  weight 0.5 lb  tier 7
+     damage 5d8  to-hit +0  range 2  modes THROW
+     casts MAGIC MISSILE power 4  charges 3d3
+     classes MAG THI ALC BAR PSI NIN  races ALL  flags 0x08
+
+#310 AMULET = ASPHIXIATE  [amulet/ring; unidentified 'JEWELRY']
+     price 10000  weight 1.0 lb  tier 9
+     resist AIR +30
+     casts ASPHYXIATION power 4  charges 1d4+3
+     classes ALL  races ALL  flags 0x00
+
+#311 AMULET PRO MAGIC  [amulet/ring; unidentified 'JEWELRY']
+     price 10000  weight 1.0 lb  tier 9
+     AC 1
+     resist MAGIC +30
+     casts MAGIC SCREEN power 4  charges 1d4+3
+     classes ALL  races ALL  flags 0x00
+
+#312 AMULET = RAINBOWS  [amulet/ring; unidentified 'JEWELRY']
+     price 10000  weight 1.0 lb  tier 9
+     resist LIGHT +30
+     casts PRISMIC MISSILE power 4  charges 1d4+3
+     classes ALL  races ALL  flags 0x00
+
+#313 ROD = SPRITES  [melee weapon; unidentified 'WAND']
+     price 25000  weight 1.5 lb  tier 9
+     damage 4d4  to-hit +2  range 0  modes THRUST THROW  initiative +2
+     on-hit stone 50%
+     classes ALL  races FAE  flags 0x08
+
+#314 RESURRECT  [potion/flask; unidentified 'POTION']
+     price 3500  weight 0.2 lb  tier 5
+     casts RESURRECTION power 6  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#315 CASK = ILL REPUTE  [potion/flask; unidentified 'POTION']
+     price 1000  weight 0.2 lb  tier 7
+     menu verb DRINK; special: Karma drain: -1 KAR repeatedly (2/3 chance to continue)
+     classes ALL  races ALL  flags 0x08
+
+#316 LT. HEAL  [potion/flask; unidentified 'POTION']
+     price 100  weight 0.2 lb  tier 1
+     casts HEAL WOUNDS power 1  charges 1d2+1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#317 MOD. HEAL  [potion/flask; unidentified 'POTION']
+     price 250  weight 0.2 lb  tier 2
+     casts HEAL WOUNDS power 3  charges 1d3
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#318 HV. HEAL  [potion/flask; unidentified 'POTION']
+     price 500  weight 0.2 lb  tier 3
+     casts HEAL WOUNDS power 6  charges 1d3
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#319 MOD. STAMINA  [potion/flask; unidentified 'POTION']
+     price 85  weight 0.2 lb  tier 2
+     casts STAMINA power 3  charges 1d2+1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#320 HV. STAMINA  [potion/flask; unidentified 'POTION']
+     price 150  weight 0.2 lb  tier 3
+     casts STAMINA power 6  charges 1d3
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#321 CURE LT. CND  [potion/flask; unidentified 'POTION']
+     price 200  weight 0.2 lb  tier 2
+     casts CURE LESSER CND power 6  charges 1d1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#322 CURE POISON  [potion/flask; unidentified 'POTION']
+     price 300  weight 0.2 lb  tier 2
+     casts CURE POISON power 6  charges 1d1+1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#323 CURE PARALYZ  [potion/flask; unidentified 'POTION']
+     price 400  weight 0.2 lb  tier 3
+     casts CURE PARALYSIS power 6  charges 1d1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#324 CURE STONE  [potion/flask; unidentified 'POTION']
+     price 2500  weight 0.2 lb  tier 5
+     casts CURE STONE power 6  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#325 CURE DISEASE  [potion/flask; unidentified 'POTION']
+     price 2500  weight 0.2 lb  tier 7
+     casts CURE DISEASE power 6  charges 1d1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#326 SUPERMAN  [potion/flask; unidentified 'POTION']
+     price 500  weight 0.2 lb  tier 6
+     casts SUPERMAN power 4  charges 1d1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x08
+
+#327 CHERRY BOMB  [potion/flask; unidentified 'POTION']
+     price 400  weight 0.2 lb  tier 3
+     casts PSIONIC FIRES power 3  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#328 FIRE BOMB  [potion/flask; unidentified 'POTION']
+     price 900  weight 0.2 lb  tier 5
+     casts FIRESTORM power 4  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#329 POISON BOMB  [potion/flask; unidentified 'POTION']
+     price 600  weight 0.2 lb  tier 4
+     casts POISON GAS power 4  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#330 ACID BOMB  [potion/flask; unidentified 'POTION']
+     price 750  weight 0.2 lb  tier 4
+     casts ACID BOMB power 4  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#331 STINK BOMB  [potion/flask; unidentified 'POTION']
+     price 350  weight 0.2 lb  tier 4
+     casts NOXIOUS FUMES power 3  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#332 HOLY WATER  [potion/flask; unidentified 'POTION']
+     price 200  weight 0.2 lb  tier 1
+     casts HOLY WATER power 3  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#333 INVISIBLE POTION  [potion/flask; unidentified 'POTION']
+     price 400  weight 0.2 lb  tier 5
+     damage 1d2  to-hit +0  range 2
+     casts INVISIBILITY power 3  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#334 MAGIC SCREEN  [scroll/powder; unidentified 'SCROLL']
+     price 900  weight 0.3 lb  tier 5
+     casts MAGIC SCREEN power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#335 MAGIC MISSILE  [scroll/powder; unidentified 'SCROLL']
+     price 250  weight 0.3 lb  tier 2
+     casts MAGIC MISSILE power 2  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#336 TERROR  [scroll/powder; unidentified 'SCROLL']
+     price 200  weight 0.3 lb  tier 2
+     casts TERROR power 2  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#337 DISPEL UNDEAD  [scroll/powder; unidentified 'SCROLL']
+     price 300  weight 0.3 lb  tier 2
+     casts DISPEL UNDEAD power 2  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#338 SLOW  [scroll/powder; unidentified 'SCROLL']
+     price 200  weight 0.3 lb  tier 2
+     casts SLOW power 2  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#339 KNOCK KNOCK  [scroll/powder; unidentified 'SCROLL']
+     price 500  weight 0.3 lb  tier 3
+     casts KNOCK-KNOCK power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#340 HOLD MONSTERS  [scroll/powder; unidentified 'SCROLL']
+     price 500  weight 0.3 lb  tier 3
+     casts HOLD MONSTERS power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#341 WHIPPING ROCKS  [scroll/powder; unidentified 'SCROLL']
+     price 400  weight 0.3 lb  tier 3
+     casts WHIPPING ROCKS power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#342 MISSILE PROTECT  [scroll/powder; unidentified 'SCROLL']
+     price 350  weight 0.3 lb  tier 3
+     casts MISSILE SHIELD power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#343 ARMORPLATE  [scroll/powder; unidentified 'SCROLL']
+     price 500  weight 0.3 lb  tier 3
+     casts ARMORPLATE power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#344 ENCHANTED BLADE  [scroll/powder; unidentified 'SCROLL']
+     price 500  weight 0.3 lb  tier 3
+     casts ENCHANTED BLADE power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#345 HASTE  [scroll/powder; unidentified 'SCROLL']
+     price 500  weight 0.3 lb  tier 3
+     casts HASTE power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#346 FIREBALL  [scroll/powder; unidentified 'SCROLL']
+     price 1000  weight 0.3 lb  tier 5
+     casts FIREBALL power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#347 BLINK  [scroll/powder; unidentified 'SCROLL']
+     price 750  weight 0.3 lb  tier 5
+     casts BLINK power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#348 ILLUSION  [scroll/powder; unidentified 'SCROLL']
+     price 1500  weight 0.3 lb  tier 7
+     casts ILLUSION power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#349 CONJURE  [scroll/powder; unidentified 'SCROLL']
+     price 1500  weight 0.3 lb  tier 7
+     casts CONJURATION power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#350 LEVITATE  [scroll/powder; unidentified 'SCROLL']
+     price 1500  weight 0.3 lb  tier 7
+     casts LEVITATE power 5  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#351 ZAP UNDEAD  [scroll/powder; unidentified 'SCROLL']
+     price 1500  weight 0.3 lb  tier 8
+     casts ZAP UNDEAD power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#352 RESURRECT  [scroll/powder; unidentified 'SCROLL']
+     price 2500  weight 0.3 lb  tier 1
+     casts RESURRECTION power 6  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#353 ARMORMELT  [scroll/powder; unidentified 'SCROLL']
+     price 1000  weight 0.3 lb  tier 5
+     casts ARMORMELT power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#354 CRUSH  [scroll/powder; unidentified 'SCROLL']
+     price 1500  weight 0.3 lb  tier 5
+     casts CRUSH power 5  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#355 CONFUSION  [scroll/powder; unidentified 'SCROLL']
+     price 600  weight 0.3 lb  tier 3
+     casts CONFUSION power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#356 WIZARD EYE  [scroll/powder; unidentified 'SCROLL']
+     price 1500  weight 0.3 lb  tier 5
+     casts WIZARD EYE power 3  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#357 REMOVE CURSE  [scroll/powder; unidentified 'SCROLL']
+     price 3000  weight 0.3 lb  tier 7
+     casts REMOVE CURSE power 6  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#358 RESTFULL  [scroll/powder; unidentified 'SCROLL']
+     price 500  weight 0.3 lb  tier 4
+     casts RESTFULL power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#359 HEALFULL  [scroll/powder; unidentified 'SCROLL']
+     price 1500  weight 0.3 lb  tier 6
+     casts HEALTHFULL power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#360 BLADES  [scroll/powder; unidentified 'SCROLL']
+     price 1000  weight 0.3 lb  tier 5
+     casts BLADES power 4  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#361 LOCATE OBJECT  [scroll/powder; unidentified 'SCROLL']
+     price 3000  weight 0.3 lb  tier 7
+     casts LOCATE OBJECT power 5  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#362 LOCATE PERSON  [scroll/powder; unidentified 'SCROLL']
+     price 3000  weight 0.3 lb  tier 7
+     casts LOCATE PERSON power 5  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#363 BOOK = SHIELDING  [misc; unidentified 'BOOK']
+     price 1000  weight 2.0 lb  tier 3
+     casts ARMOR SHIELD power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR BIS SAM  races ALL  flags 0x00
+
+#364 BOOK = AIRS  [misc (15); unidentified 'BOOK']
+     price 4000  weight 2.0 lb  tier 5
+     casts AIR POCKET power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG RAN ALC BAR BIS SAM NIN  races ALL  flags 0x00
+
+#365 BOOK = RESTING  [misc; unidentified 'BOOK']
+     price 2000  weight 2.0 lb  tier 3
+     casts STAMINA power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes all but FIG MAG THI BAR SAM  races ALL  flags 0x00
+
+#366 BOOK = BARRIERS  [misc; unidentified 'BOOK']
+     price 3000  weight 2.0 lb  tier 5
+     casts MISSILE SHIELD power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR BIS SAM  races ALL  flags 0x00
+
+#367 BOOK = KNOCKS  [misc; unidentified 'BOOK']
+     price 4000  weight 2.0 lb  tier 5
+     casts KNOCK-KNOCK power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR PSI BIS SAM MON  races ALL  flags 0x00
+
+#368 BOOK = DIRECTION  [misc; unidentified 'BOOK']
+     price 1000  weight 2.0 lb  tier 3
+     casts DIRECTION power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR BIS SAM  races ALL  flags 0x00
+
+#369 BOOK = DETECTION  [misc; unidentified 'BOOK']
+     price 2500  weight 2.0 lb  tier 3
+     casts DETECT SECRET power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR PSI BIS SAM MON  races ALL  flags 0x00
+
+#370 BOOK = HASTE  [misc; unidentified 'BOOK']
+     price 2500  weight 2.0 lb  tier 4
+     casts HASTE power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes PRI PSI VAL BIS LOR MON  races ALL  flags 0x00
+
+#371 BOOK = WATCHBELLS  [misc; unidentified 'BOOK']
+     price 3000  weight 2.0 lb  tier 4
+     casts WATCHBELLS power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR PSI BIS SAM MON  races ALL  flags 0x00
+
+#372 BOOK = BLESSINGS  [misc; unidentified 'BOOK']
+     price 2500  weight 2.0 lb  tier 3
+     casts BLESS power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes PRI PSI VAL BIS LOR MON  races ALL  flags 0x00
+
+#373 BOOK = CHARMING  [misc; unidentified 'BOOK']
+     price 2500  weight 2.0 lb  tier 3
+     casts CHARM power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes all but FIG MAG THI BAR SAM  races ALL  flags 0x00
+
+#374 BOOK = LEVITATION  [misc; unidentified 'BOOK']
+     price 7500  weight 2.0 lb  tier 7
+     casts LEVITATE power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR BIS SAM  races ALL  flags 0x00
+
+#375 BOOK = FIREWALLS  [misc; unidentified 'BOOK']
+     price 5000  weight 2.0 lb  tier 5
+     casts FIRE SHIELD power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR BIS SAM  races ALL  flags 0x00
+
+#376 BOOK = SEEING  [misc; unidentified 'BOOK']
+     price 10000  weight 2.0 lb  tier 10
+     casts WIZARD EYE power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR PSI BIS SAM MON  races ALL  flags 0x00
+
+#377 BOOK = UNHEXING  [misc; unidentified 'BOOK']
+     price 20000  weight 2.0 lb  tier 12
+     casts REMOVE CURSE power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes PRI VAL BIS LOR  races ALL  flags 0x00
+
+#378 BOOK = BANISHING  [scroll/powder; unidentified 'BOOK']
+     price 15000  weight 2.0 lb  tier 12
+     casts ASTRAL GATE power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG PRI BAR VAL BIS LOR SAM  races ALL  flags 0x00
+
+#379 BOOK = ANTI-MAGIC  [misc; unidentified 'BOOK']
+     price 15000  weight 2.0 lb  tier 12
+     casts ANTI-MAGIC power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR BIS SAM  races ALL  flags 0x00
+
+#380 BOOK = ICEWALLS  [misc; unidentified 'BOOK']
+     price 5000  weight 2.0 lb  tier 5
+     casts ICE SHIELD power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     classes MAG BAR BIS SAM  races ALL  flags 0x00
+
+#381 SKELETON POWDER  [#16; unidentified 'POWDER']
+     price 8000  weight 0.2 lb  tier 12
+     casts DEATH power 6  charges 1d2+1
+     classes ALL  races ALL  flags 0x08
+
+#382 TALC = TAMARIS  [#16; unidentified 'POWDER']
+     price 7000  weight 0.2 lb  tier 12
+     casts BLINK power 3  charges 1d3+2
+     classes ALL  races ALL  flags 0x08
+
+#383 POWDER = CREATION  [#16; unidentified 'POWDER']
+     price 5000  weight 0.2 lb  tier 8
+     casts CREATE LIFE power 4  charges 1d3+2
+     classes ALL  races ALL  flags 0x08
+
+#384 FAERIE DUST  [#16; unidentified 'POWDER']
+     price 100  weight 0.2 lb  tier 1
+     casts SLEEP power 3  charges 2d2+1
+     classes ALL  races ALL  flags 0x08
+
+#385 SNEEZE POWDER  [#16; unidentified 'POWDER']
+     price 50  weight 0.2 lb  tier 1
+     casts ITCHING SKIN power 3  charges 2d2+1
+     classes ALL  races ALL  flags 0x08
+
+#386 FLASH POWDER  [#16; unidentified 'POWDER']
+     price 150  weight 0.2 lb  tier 2
+     casts BLINDING FLASH power 3  charges 2d2+1
+     classes ALL  races ALL  flags 0x08
+
+#387 SNAKE DUST  [#16; unidentified 'POWDER']
+     price 85  weight 0.2 lb  tier 4
+     casts POISON GAS power 1  charges 2d2+1
+     classes ALL  races ALL  flags 0x08
+
+#388 BONE DUST  [#16; unidentified 'POWDER']
+     price 150  weight 0.2 lb  tier 5
+     casts WEAKEN power 3  charges 2d2+1
+     classes ALL  races ALL  flags 0x08
+
+#389 CRUSHED WIDOWS  [#16; unidentified 'POWDER']
+     price 1000  weight 0.2 lb  tier 7
+     casts DEADLY POISON power 4  charges 1d3
+     classes ALL  races ALL  flags 0x08
+
+#390 DUNGORE'S MALT ALE  [misc (15); unidentified 'POTION']
+     price 15  weight 1.0 lb  tier 1
+     casts HELPFOOD power 1  charges 1d1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x00
+
+#391 BREAD ROLLS  [misc (15); unidentified 'BAG']
+     price 15  weight 0.5 lb  tier 1
+     casts HELPFOOD power 2  charges 1d4+1
+     menu verb EAT
+     classes ALL  races ALL  flags 0x01
+
+#392 GOLDEN APPLES  [misc (15); unidentified 'BAG']
+     price 25  weight 0.5 lb  tier 1
+     casts MAGICFOOD power 1  charges 1d2+1
+     menu verb EAT
+     classes ALL  races ALL  flags 0x01
+
+#393 BUNCH = BANANAS  [misc; unidentified 'BAG']
+     price 20  weight 0.8 lb  tier 1
+     casts HELPFOOD power 3  charges 1d1
+     menu verb EAT
+     classes ALL  races ALL  flags 0x01
+
+#394 MOSER'S MOJO TEA  [misc (15); unidentified 'POTION']
+     price 80  weight 0.2 lb  tier 3
+     casts MAGICFOOD power 2  charges 1d3+2
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x00
+
+#395 BOTTLE = OLD JAKE'S  [misc; unidentified 'POTION']
+     price 350  weight 1.5 lb  tier 5
+     casts MAGICFOOD power 4  charges 1d3+1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x00
+
+#396 MILK = MAGMANASIA  [misc; unidentified 'POTION']
+     price 1200  weight 1.5 lb  tier 8
+     casts MAGICFOOD power 6  charges 1d2+1
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x00
+
+#397 FAERIE STICK  [melee weapon; unidentified 'WAND']
+     price 175  weight 1.5 lb  tier 3
+     damage 1d4  to-hit +0  range 0  modes THRUST THROW  initiative +1
+     on-hit sleep 50%
+     classes ALL  races FAE  flags 0x08
+
+#398 GOSSAMER GOWN (U)  [armor (upper); unidentified 'ROBES (U)']
+     price 125  weight 1.0 lb  tier 0
+     AC 1
+     resist HYPNOSIS +10, PSIONIC +10
+     classes ALL  races FAE  flags 0x00
+
+#399 GOSSAMER GOWN (L)  [armor (lower); unidentified 'ROBES (L)']
+     price 125  weight 1.0 lb  tier 0
+     AC 1
+     resist HYPNOSIS +10, PSIONIC +10
+     classes ALL  races FAE  flags 0x00
+
+#400 *TEMPLE*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14000
+     classes ALL  races ALL  flags 0x02
+
+#401 *BOAT*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14050
+     classes ALL  races ALL  flags 0x02
+
+#402 *SERPENT*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14100
+     classes ALL  races ALL  flags 0x02
+
+#403 *DRAGON*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14150
+     classes ALL  races ALL  flags 0x02
+
+#404 *SPHINX*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14200
+     classes ALL  races ALL  flags 0x02
+
+#405 *CRYPT*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14250
+     classes ALL  races ALL  flags 0x02
+
+#406 *LEGEND*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14300
+     classes ALL  races ALL  flags 0x02
+
+#407 *CRYSTAL*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14350
+     classes ALL  races ALL  flags 0x02
+
+#408 *STAR*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14400
+     classes ALL  races ALL  flags 0x02
+
+#409 *GLOBE*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14450
+     classes ALL  races ALL  flags 0x02
+
+#410 *FOOLS*  [misc; unidentified 'PARCHMENT']
+     price 10000  weight 1.5 lb  tier 0
+     menu verb READ; special: readable: shows message 14500
+     classes ALL  races ALL  flags 0x02
+
+#411 JOURNEY MAP KIT  [misc; unidentified 'PARCHMENT']
+     price 2500  weight 3.0 lb  tier 0
+     casts MAP  (unlimited)
+     menu verb READ
+     classes ALL  races ALL  flags 0x01
+
+#412 BOOK = RELICS  [misc; unidentified 'BOOK']
+     price 10000  weight 4.0 lb  tier 5
+     damage 1d2  to-hit +0  range 0
+     casts IDENTIFY power 6  charges 1d1+2
+     menu verb SCRIBE; special: spellbook: learn spell if class ok and level >= 2*spell level; +SP cost to realm max/cur
+     invoke (special power): ARTIFACTS skill +3..6 (cap 100)
+     classes ALL  races ALL  flags 0x08
+
+#413 FILCHER'S BAND  [amulet/ring; unidentified 'JEWELRY']
+     price 9000  weight 1.5 lb  tier 7
+     AC 1
+     invoke (special power): LEGERDEMAIN skill +3..6 (cap 100)  charges 1d1
+     classes THI RAN BAR NIN  races ALL  flags 0x00
+
+#414 FLYNN'S CAP  [helm; unidentified 'HAT']
+     price 5000  weight 2.5 lb  tier 7
+     to-hit +0  initiative -1
+     AC 4
+     resist MISSILES +30
+     invoke (special power): SCOUTING skill +3..6 (cap 100)  charges 1d1
+     classes THI RAN BAR  races ALL  flags 0x00
+
+#415 GOATFOOT BOOTS  [boots; unidentified 'BOOTS']
+     price 7000  weight 5.5 lb  tier 7
+     AC 7
+     invoke (special power): CLIMBING skill +3..6 (cap 100)  charges 1d1
+     classes FIG THI RAN BAR VAL LOR  races all but FAE  flags 0x00
+
+#416 KNOCK PICKS  [misc (15); unidentified 'WAND']
+     price 1000  weight 0.2 lb  tier 5
+     casts KNOCK-KNOCK power 6  charges 1d2+1
+     classes ALL  races ALL  flags 0x00
+
+#419 CANE = CORPUS  [melee weapon; unidentified 'STAFF']
+     price 80000  weight 4.0 lb  tier 16
+     damage 6d6+6  to-hit +4  range 0  modes SWING THRUST BASH
+     resist LIFEFORCE +50, DEATH +50
+     on-hit paralyze 50%, poison 100%, critical 15%  (poison str 10)
+     invoke (special power): DEX and SPD raised to at least 18, KIRIJUTSU +10..14  charges 1d1
+     classes NIN  races FAE  flags 0x01
+     unknown 3d=01
+
+#420 INN KEY  [misc; unidentified 'KEY']
+     price 50  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#421 PARCHMENT  [misc; unidentified 'SCROLL']
+     price 0  weight 0.5 lb  tier 0
+     menu verb READ; special: readable: shows message 15145
+     classes ALL  races ALL  flags 0x03
+
+#422 SKULL BONES  [amulet/ring; unidentified 'REAGENT']
+     price 150  weight 0.7 lb  tier 0
+     resist POISON +20
+     classes ALL  races ALL  flags 0x01
+
+#423 BLACK WAFER  [misc; unidentified 'CARD']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 15770
+     classes ALL  races ALL  flags 0x03
+
+#424 PRISON KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#425 LETTER = BOERIGARD  [misc; unidentified 'SCROLL']
+     price 0  weight 0.5 lb  tier 0
+     menu verb READ; special: readable: shows message 15880
+     classes ALL  races ALL  flags 0x03
+
+#426 IRON KEY  [misc (15); unidentified 'KEY']
+     price 50  weight 0.5 lb  tier 1
+     classes ALL  races ALL  flags 0x00
+
+#427 PEWTER KEY  [misc (15); unidentified 'KEY']
+     price 100  weight 0.5 lb  tier 2
+     to-hit +0  initiative +1
+     classes ALL  races ALL  flags 0x00
+
+#428 COPPER PENNY  [misc; unidentified 'COIN']
+     price 0  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#429 REBUS EGGE  [misc; unidentified 'STONE']
+     price 2000  weight 2.0 lb  tier 9
+     classes ALL  races ALL  flags 0x02
+
+#430 DEADMAN'S HAIR  [amulet/ring; unidentified 'REAGENT']
+     price 200  weight 0.5 lb  tier 0
+     resist HYPNOSIS +20
+     classes ALL  races ALL  flags 0x01
+
+#431 OLD CITY ACCESS KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#432 BOOK = FABLES  [misc; unidentified 'BOOK']
+     price 0  weight 2.0 lb  tier 8
+     menu verb READ; special: readable: shows message 21600
+     classes ALL  races ALL  flags 0x02
+
+#433 CONTROL CARD  [misc; unidentified 'CARD']
+     price 0  weight 0.1 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#435 KEY = THE GORN KING  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#436 ARMORY KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x02
+
+#437 CROWN KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x02
+
+#438 KEY = AZURE  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x02
+
+#439 RING = STEEL KEYS  [misc; unidentified 'KEY']
+     price 20  weight 3.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#440 MURKATOS' LAST WORDS  [misc; unidentified 'SCROLL']
+     price 0  weight 0.3 lb  tier 0
+     menu verb READ; special: readable: shows message 17120
+     classes ALL  races ALL  flags 0x02
+
+#441 BONSAI TREE  [misc; unidentified 'OBJECT']
+     price 0  weight 4.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#442 BONE COMBS & BRUSHES  [misc; unidentified 'OBJECT']
+     price 0  weight 5.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#443 POLISHED STEELPLATE  [misc; unidentified 'SHIELD']
+     price 0  weight 1.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#444 GEM = POWER  [amulet/ring; unidentified 'JEWELRY']
+     price 5000  weight 1.5 lb  tier 8
+     AC 2
+     invoke (special power): POWER STRIKE skill +3..6 (cap 100)  charges 1d1
+     classes ALL  races ALL  flags 0x00
+
+#445 SALTED MUNKMEAT  [misc (15); unidentified 'BAG']
+     price 50  weight 0.7 lb  tier 0
+     menu verb EAT; special: tainted food: poison str>=3, +200 poisoned, +200 nauseous
+     classes ALL  races ALL  flags 0x01
+
+#446 MUNK INNARDS  [misc (15); unidentified 'POTION']
+     price 0  weight 2.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#447 WELL COINS  [misc (15); unidentified 'COIN']
+     price 0  weight 0.1 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#448 BEAN = PENTACLES  [misc; unidentified 'STONE']
+     price 0  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#449 BEAN = WANDS  [misc; unidentified 'STONE']
+     price 0  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#450 BEAN = SWORDS  [misc; unidentified 'STONE']
+     price 0  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#451 BEAN = CUPS  [misc; unidentified 'STONE']
+     price 0  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#452 DIAMOND COIN  [misc; unidentified 'COIN']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#453 AMBER COIN  [misc; unidentified 'COIN']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#454 RUBY COIN  [misc; unidentified 'COIN']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#455 EMERALD COIN  [misc; unidentified 'COIN']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#456 MOONSTONE  [misc; unidentified 'STONE']
+     price 0  weight 0.8 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#457 SMOKING PIPE  [misc; unidentified 'OBJECT']
+     price 0  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#458 MYSTERIOUS PASTILLE  [misc; unidentified 'REAGENT']
+     price 0  weight 0.1 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#459 PIPE & ?PASTILLE  [misc; unidentified 'OBJECT']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#460 CABLE TROLLY  [misc; unidentified 'OBJECT']
+     price 500  weight 18.0 lb  tier 0
+     to-hit +0  initiative +1
+     classes ALL  races ALL  flags 0x03
+
+#461 NOTE = XEN XHENG  [misc; unidentified 'SCROLL']
+     price 0  weight 0.3 lb  tier 0
+     menu verb READ; special: readable: shows message 18910
+     classes ALL  races ALL  flags 0x02
+
+#462 FINGER ROD  [misc; unidentified 'WAND']
+     price 0  weight 0.3 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#463 LONGSTEM SPADE  [special weapon; unidentified 'POLE AXE']
+     price 150  weight 12.0 lb  tier 0
+     damage 1d4+3  to-hit +0  range 1  modes THRUST
+     classes FIG RAN VAL LOR NIN  races all but FAE  flags 0x07
+
+#464 TYDNAB EMYT  [amulet/ring; unidentified 'FIGURINE']
+     price 20000  weight 1.5 lb  tier 8
+     classes ALL  races ALL  flags 0x03
+
+#465 CRUX = CROSSING  [special weapon; unidentified 'STAFF']
+     price 3000  weight 9.0 lb  tier 7
+     damage 1d8  to-hit -4  range 1  modes BASH  initiative +1
+     on-hit KO 5%
+     classes ALL  races ALL  flags 0x07
+     unknown 3d=01
+
+#466 FINGER ROD  [misc; unidentified 'WAND']
+     price 0  weight 0.3 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#467 FINGER ROD  [misc; unidentified 'WAND']
+     price 0  weight 0.3 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#468 THERMAL PINEAPPLE  [misc; unidentified 'OBJECT']
+     price 20000  weight 3.5 lb  tier 9
+     casts NUCLEAR BLAST power 6  charges 1d1
+     classes ALL  races ALL  flags 0x08
+
+#469 MYSTERY RAY  [launcher; unidentified 'WEAPON']
+     price 4500  weight 4.0 lb  tier 8
+     slays race 22
+     classes ALL  races ALL  flags 0x2a
+
+#470 YMMU'S PAW  [melee weapon; unidentified 'GLOVES']
+     price 3500  weight 0.5 lb  tier 6
+     damage 1d4+4  to-hit +1  range 0  modes THRUST
+     resist PARALYSIS +30
+     on-hit stone 15%
+     classes ALL  races ALL  flags 0x09
+     unknown 3d=01
+
+#471 T'RANG PORTBOOK  [misc; unidentified 'BOOK']
+     price 100  weight 2.0 lb  tier 5
+     menu verb READ; special: readable: shows message 19475
+     classes ALL  races ALL  flags 0x03
+
+#472 TX-CODER  [misc; unidentified 'DEVICE']
+     price 0  weight 2.0 lb  tier 6
+     menu verb USE; special: decoder: use on item #471 -> msg 19480
+     classes ALL  races ALL  flags 0x03
+
+#473 RED RUBBER BALL  [misc; unidentified 'COIN']
+     price 1000  weight 0.5 lb  tier 4
+     classes ALL  races ALL  flags 0x03
+
+#474 BRASS KEY  [misc (15); unidentified 'KEY']
+     price 250  weight 0.5 lb  tier 4
+     classes ALL  races ALL  flags 0x00
+
+#475 SILVER KEY  [misc (15); unidentified 'KEY']
+     price 500  weight 0.5 lb  tier 4
+     classes ALL  races ALL  flags 0x00
+
+#476 SIGNET RING  [amulet/ring; unidentified 'RING']
+     price 5000  weight 0.4 lb  tier 5
+     classes ALL  races ALL  flags 0x02
+
+#477 FEATHER WEIGHT  [potion/flask; unidentified 'POTION']
+     price 2000  weight 0.1 lb  tier 5
+     menu verb USE; special: map switch: on map 29 clear flag 0, set flag 93
+     classes ALL  races ALL  flags 0x01
+
+#478 RING = REFLEXTION  [amulet/ring; unidentified 'RING']
+     price 12000  weight 0.4 lb  tier 9
+     AC 3
+     invoke (special power): REFLEXTION skill +3..6 (cap 100)  charges 1d1
+     classes ALL  races ALL  flags 0x01
+
+#479 WOODEN DOWEL  [melee weapon; unidentified 'BO']
+     price 0  weight 6.0 lb  tier 1
+     damage 1d3  to-hit +0  range 0  modes THRUST BASH
+     classes ALL  races ALL  flags 0x0a
+
+#480 BLACK PYRAMID  [misc; unidentified 'PYRAMID']
+     price 0  weight 200.0 lb  tier 1
+     classes ALL  races ALL  flags 0x03
+
+#481 LODESTONE  [misc; unidentified 'STONE']
+     price 250  weight 45.0 lb  tier 5
+     classes ALL  races ALL  flags 0x02
+
+#482 RUBBER BAND  [misc; unidentified 'OBJECT']
+     price 0  weight 7.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#483 TARNISHED KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 3
+     classes ALL  races ALL  flags 0x02
+
+#484 SPOOL HANDLE  [misc; unidentified 'OBJECT']
+     price 0  weight 2.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#485 PAINTED BALL  [misc; unidentified 'COIN']
+     price 0  weight 1.2 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#486 BLACK BALL  [misc; unidentified 'OBJECT']
+     price 0  weight 25.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#487 BAR_&_ROPE  [misc; unidentified 'WHIP']
+     price 0  weight 22.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#488 VINE 250 FT.  [misc; unidentified 'BOOTS']
+     price 0  weight 45.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#489 VINE 500 FT.  [misc; unidentified 'BOOTS']
+     price 0  weight 90.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#490 VINE 750 FT.  [misc; unidentified 'BOOTS']
+     price 0  weight 135.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#491 VINE 1000 FT.  [misc; unidentified 'BOOTS']
+     price 0  weight 180.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#492 NECROMATIC HELM  [helm; unidentified 'HELMET']
+     price 9000  weight 12.0 lb  tier 8
+     AC 7
+     resist LIGHT +50, HYPNOSIS +50
+     classes ALL  races ALL  flags 0x02
+     unknown 3d=01
+
+#493 GOLDEN TEETH  [misc; unidentified 'OBJECT']
+     price 0  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#494 GOLDEN EARS  [misc; unidentified 'OBJECT']
+     price 0  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#495 GOLDEN NOSE  [misc; unidentified 'OBJECT']
+     price 0  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#496 GOLDEN EYES  [misc; unidentified 'OBJECT']
+     price 0  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#497 ELYSIAD = DIVINITY  [misc; unidentified 'PYRAMID']
+     price 500000  weight 2.0 lb  tier 0
+     menu verb USE; special: endgame: used in combat at location 0xE1
+     classes ALL  races ALL  flags 0x03
+
+#498 MAJESTIK WAND  [misc; unidentified 'WAND']
+     price 0  weight 0.3 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#499 RED ROSIS  [misc; unidentified 'BOOTS']
+     price 1000  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#500 PURPLE PLUMAC  [misc; unidentified 'BOOTS']
+     price 1500  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#501 WHITE DAHLIA  [misc; unidentified 'BOOTS']
+     price 2000  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#502 YELLOW LIONE  [misc; unidentified 'BOOTS']
+     price 3000  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#503 BLUE MYTHIA  [misc; unidentified 'BOOTS']
+     price 4000  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#504 NOTCHED SHAFT  [melee weapon; unidentified 'BO']
+     price 0  weight 6.0 lb  tier 3
+     damage 1d3  to-hit +0  range 0  modes THRUST BASH
+     classes ALL  races ALL  flags 0x0a
+
+#505 RUSTED KEYS  [misc; unidentified 'KEY']
+     price 0  weight 2.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#506 MUNK'S KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 3
+     classes ALL  races ALL  flags 0x02
+
+#507 KEY = GOOD KEEP  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 5
+     classes ALL  races ALL  flags 0x02
+
+#508 ONYX KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 5
+     classes ALL  races ALL  flags 0x02
+
+#509 KEY = THE TEMPLE  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#510 HOLY COVENANT  [misc; unidentified 'BOOK']
+     price 0  weight 2.0 lb  tier 0
+     menu verb READ; special: readable: shows message 29880
+     classes ALL  races ALL  flags 0x03
+
+#511 WIKUM'S POWERGLOBE  [misc; unidentified 'GLOBE']
+     price 0  weight 4.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#512 PRACTICE TARGET  [misc (15); unidentified 'SCROLL']
+     price 0  weight 0.1 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#513 HUMPA CARD  [misc; unidentified 'CARD']
+     price 0  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#514 I.U.F. #1 ORDERS  [misc; unidentified 'SCROLL']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 29820
+     classes ALL  races ALL  flags 0x03
+
+#515 I.U.F. #2 ORDERS  [misc; unidentified 'SCROLL']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 29830
+     classes ALL  races ALL  flags 0x03
+
+#516 I.U.F. #3 ORDERS  [misc; unidentified 'SCROLL']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 29840
+     classes ALL  races ALL  flags 0x03
+
+#517 I.U.F. #4 ORDERS  [misc; unidentified 'SCROLL']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 29850
+     classes ALL  races ALL  flags 0x03
+
+#518 I.U.F. #5 ORDERS  [misc; unidentified 'SCROLL']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 29860
+     classes ALL  races ALL  flags 0x03
+
+#519 I.U.F. #6 ORDERS  [misc; unidentified 'SCROLL']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 29870
+     classes ALL  races ALL  flags 0x03
+
+#520 YAMO'S DISPATCH  [misc; unidentified 'SCROLL']
+     price 0  weight 0.2 lb  tier 0
+     menu verb READ; special: readable: shows message 23720
+     classes ALL  races ALL  flags 0x03
+
+#521 JONGA POWDER  [#16; unidentified 'POWDER']
+     price 500  weight 0.2 lb  tier 5
+     casts DISPEL UNDEAD power 2  charges 1d2+1
+     classes ALL  races ALL  flags 0x08
+
+#522 GOLDEN IDOL  [misc; unidentified 'FIGURINE']
+     price 2500  weight 2.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#523 KEY = THE BEAST  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#524 KEY = THE STONE  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 7
+     classes ALL  races ALL  flags 0x02
+
+#525 COFFER KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 3
+     classes ALL  races ALL  flags 0x02
+
+#526 COFFER KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 3
+     classes ALL  races ALL  flags 0x02
+
+#527 COFFER KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 3
+     classes ALL  races ALL  flags 0x02
+
+#528 COFFER KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 3
+     classes ALL  races ALL  flags 0x02
+
+#529 COFFER KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 3
+     classes ALL  races ALL  flags 0x02
+
+#530 KEY = ASCENSION  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#531 CHROME KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 10
+     classes ALL  races ALL  flags 0x02
+
+#532 CORNU = DEMONSPAWN  [misc; unidentified 'HORN']
+     price 0  weight 7.0 lb  tier 0
+     casts ASTRAL GATE (power from MUSIC skill, combat only)  (unlimited)
+     classes ALL  races ALL  flags 0x03
+
+#533 RING = DEMONS  [amulet/ring; unidentified 'RING']
+     price 25000  weight 0.1 lb  tier 8
+     AC 4
+     casts CONJURATION power 3  charges 3d5+5
+     invoke (special power): Karma drain: -1 KAR repeatedly (2/3 chance to continue)
+     while equipped: HP -1 per 10 min
+     classes ALL  races ALL  flags 0x02
+     unknown 3d=01
+
+#534 ASHES = DIAM  [misc; unidentified 'POWDER']
+     price 2000  weight 0.2 lb  tier 9
+     classes ALL  races ALL  flags 0x02
+
+#535 STONE = GATES  [misc; unidentified 'STONE']
+     price 10000  weight 2.0 lb  tier 12
+     classes ALL  races ALL  flags 0x02
+
+#536 BOOK = IMMORTALS  [misc; unidentified 'BOOK']
+     price 0  weight 4.0 lb  tier 14
+     casts ANTI-MAGIC power 6  charges 1d1+3
+     menu verb READ; special: readable: shows message 29885
+     classes ALL  races ALL  flags 0x02
+
+#537 JEWEL = THE SUN  [misc; unidentified 'OBJECT']
+     price 0  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#538 COIL = THE SERPENT  [melee weapon; unidentified 'STAFF']
+     price 50000  weight 6.0 lb  tier 8
+     damage 3d7+3  to-hit +3  range 0  modes BASH  initiative +1
+     resist POISON +60
+     on-hit poison 100%  (poison str 7)
+     while equipped: HP -1 per 10 min
+     classes ALL  races ALL  flags 0x03
+     unknown 3d=01
+
+#539 CREDIT CARD  [misc; unidentified 'CARD']
+     price 100  weight 0.2 lb  tier 12
+     classes ALL  races ALL  flags 0x00
+
+#540 STORAGE KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 9
+     classes ALL  races ALL  flags 0x02
+
+#541 KEY = LIGHT  [misc; unidentified 'KEY']
+     price 25000  weight 0.5 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#542 HELAZOID'S BANNER  [misc; unidentified 'OBJECT']
+     price 7000  weight 6.0 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#543 RING = THE GLOBE  [amulet/ring; unidentified 'RING']
+     price 50000  weight 0.1 lb  tier 8
+     classes ALL  races ALL  flags 0x03
+
+#544 LOCKET = THE TOMB  [amulet/ring; unidentified 'AMULET']
+     price 50000  weight 0.1 lb  tier 8
+     classes ALL  races ALL  flags 0x03
+
+#545 KEY = THE DRAGON  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 9
+     classes ALL  races ALL  flags 0x02
+
+#546 KEY = TOMBS  [misc (15); unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 7
+     classes ALL  races ALL  flags 0x02
+
+#547 KEY = CRYPTS  [misc (15); unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 7
+     classes ALL  races ALL  flags 0x02
+
+#548 KEY = SKULLS  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 7
+     classes ALL  races ALL  flags 0x03
+
+#549 KEY = GORRORS  [misc (15); unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 7
+     classes ALL  races ALL  flags 0x02
+
+#550 KEY = THE GATE  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 7
+     classes ALL  races ALL  flags 0x02
+
+#551 KEY = WATERS  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 7
+     classes ALL  races ALL  flags 0x02
+
+#552 VITALIA'S DEVICE  [misc; unidentified 'DEVICE']
+     price 0  weight 2.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#553 *ASTRAL* *DOMINAE*  [misc; unidentified 'GLOBE']
+     price 0  weight 7.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#554 COMM-LINK DEVICE  [misc; unidentified 'DEVICE']
+     price 0  weight 2.0 lb  tier 0
+     classes ALL  races ALL  flags 0x03
+
+#555 OLD CITY KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 4
+     classes ALL  races ALL  flags 0x02
+
+#556 ROSIS & MYTHIA  [misc; unidentified 'BOOTS']
+     price 5000  weight 0.3 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#557 PLUMAC & LIONE  [misc; unidentified 'BOOTS']
+     price 4500  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#558 ORCHID AMBROSIA  [misc; unidentified 'BOOTS']
+     price 9500  weight 0.4 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#559 DAHLIA WATER  [potion/flask; unidentified 'POTION']
+     price 2000  weight 0.3 lb  tier 0
+     menu verb DRINK
+     classes ALL  races ALL  flags 0x09
+
+#560 SNAKESPEED  [potion/flask; unidentified 'POTION']
+     price 12000  weight 0.4 lb  tier 10
+     menu verb DRINK; special: raises SNAKE SPEED skill by 3..6 (cap 100)
+     classes ALL  races ALL  flags 0x08
+
+#561 GOLDEN MEDALLION  [amulet/ring; unidentified 'JEWELRY']
+     price 7500  weight 1.5 lb  tier 0
+     AC 3
+     resist FIRE +40
+     classes ALL  races ALL  flags 0x01
+
+#562 OLD GATE KEY  [misc; unidentified 'KEY']
+     price 0  weight 0.5 lb  tier 1
+     classes ALL  races ALL  flags 0x02
+
+#563 SEA SHELLS  [amulet/ring; unidentified 'REAGENT']
+     price 100  weight 0.7 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#564 FRECKLED WHITE BALL  [misc; unidentified 'OBJECT']
+     price 50  weight 0.2 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#565 BEANIE  [helm; unidentified 'HAT']
+     price 200  weight 0.3 lb  tier 0
+     AC 0
+     classes ALL  races ALL  flags 0x01
+
+#566 GNARLED WHEEL  [misc; unidentified 'OBJECT']
+     price 249  weight 25.0 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#567 UMBRELLA  [amulet/ring; unidentified 'OBJECT']
+     price 85  weight 4.0 lb  tier 0
+     classes ALL  races ALL  flags 0x01
+
+#568 RUBBER SHOE (1)  [boots; unidentified 'BOOTS']
+     price 65  weight 0.8 lb  tier 0
+     AC 0
+     classes ALL  races ALL  flags 0x01
+
+#569 PARCHMENT  [misc; unidentified 'SCROLL']
+     price 0  weight 0.5 lb  tier 0
+     menu verb READ; special: readable: shows message 29800
+     classes ALL  races ALL  flags 0x03
+
+#570 PARCHMENT  [misc; unidentified 'SCROLL']
+     price 0  weight 0.5 lb  tier 0
+     menu verb READ; special: readable: shows message 29810
+     classes ALL  races ALL  flags 0x03
+

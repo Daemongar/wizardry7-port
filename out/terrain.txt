@@ -1,0 +1,204 @@
+SWIMMING, DROWNING, CLIMBING, FALLS, HAZARDS AND SCOUTING
+
+TERRAIN (checked after every step, VMAZE 6672 -> 654b). Per-square bits in the map record (0x8B0/0x930/0x9B0)
+mean different things on different maps; the classes are:
+  WATER: '...SWIMMING...'. Each step, per character (643e):
+     unconscious/asleep/paralyzed (or worse): DROWNS at once.
+     else stamina -= maxSTA / (SWIMMING / (7 + random(4)) + 1) + random(maxSTA / 10);
+     stamina < 1 -> '^ DROWNED' = dead (HP and stamina 0). Otherwise SWIMMING practice (level x 3).
+     SWIMMING 0: about a full stamina bar per step, so an unskilled swimmer drowns in 1-2 steps;
+     SWIMMING 100: maxSTA/15..maxSTA/11 + up to 10% per step.
+     WIKUM BOAT: standing on the boat's square puts the party aboard ('(ABOARD WIKUM-BOAT)'); while aboard
+     nobody swims and the boat moves with the party. Levitation does NOT stop swimming here.
+  FATAL FALL (map 27 and part of map 23): 'YOU FELL TO YOUR DEATH!' - the whole party dies, no save,
+     no levitation check in this code.
+  SOLID ROCK: 'YOU ARE IN ROCK!' - whole party dies (only reachable by teleport/scripts).
+  WILD ORCHIDS (map 0): each awake character with no MIND CONTROL skill and random(100) >= HYPNOSIS resist
+     falls asleep for 5..9 more.
+
+HAZARD SQUARES (feature type 9, VTREA c934). Parameters: w1 = save element, w2 bits 0-3 die sides,
+  4-7 'a' (dice count and difficulty), 8-11 effect, 12 levitation-proof, 13-14 one-shot, 15 no damage.
+  Who is hit: everyone, except that for a resistance element each character first dodges if
+    random(54) <= DEX - a. Effect 12 hits only the first living member.
+  Save s: element 3 = SWIMMING - a, element 13 = CLIMBING - a (falls/climbs), else resistance - 3a.
+    For resistance elements: hit only if random(100) > s.
+  Damage a d(sides); before rolling, while random(100) < s one side comes off the die and (another roll)
+    one die is dropped, so skill shrinks the damage. Swimming hazards also take that much stamina (min 1).
+  Practice: SWIMMING (level x 2) / CLIMBING (level x 1) whenever hurt by such a hazard.
+  Levitation (bit 12 and LEVITATE active): 'PROTECTED BY LEVITATION!', no damage - but the status/condition
+    part still applies.
+  Effects 1-5 status (save with the element's RESISTANCE: element 3/13 use COLD/DEATH resist here),
+    6-15 condition (a d10 + a ticks; poison strength a; 12 = permanent disease on the lead).
+
+STAT/SKILL CHECKS (feature type 22, VMAZE d095): random(D) < value -> one map flag, else another.
+  Parameter 0: player picks a character, one stat is rolled. 0xFF: party-average CLIMBING (all practise).
+  0xFE: DEX/2 + FIREARMS/3 (Gromo's range; FIREARMS practice).
+
+SCOUTING (VMAZE c589) - only a hint, never required:
+  Run when you step on a hidden button side (type 7 side code 2) or a hidden-object spot (type 8 with
+  no message and its 'scout' bit). If DETECT SECRET is active: strength % chance (silently noted);
+  then each conscious character in order: random(200) < SCOUTING -> '^ DETECTS SOMETHING!' (first only).
+  No Scouting practice happens here.
+  SEARCH (VMAZE dc8e) has NO skill roll: facing the right way it always finds the hidden button or
+  facing-gated hidden object on the square ('...SEARCHING...' / '...NOTHING...').
+
+TERRAIN SQUARES PER MAP
+  map  0: wild orchids 185
+  map  8: water 187
+  map  9: water 931
+  map 10: water 530
+  map 11: water 568
+  map 12: water 546
+  map 14: water 278
+  map 15: water 75
+  map 17: water 3
+  map 19: water 47
+  map 22: water 88
+  map 23: water 88, fatal fall 1
+  map 24: water 96
+  map 25: water 75
+  map 26: water 15
+  map 27: fatal fall 24
+  map 29: water 18
+  map 30: water 8
+  map 31: water 214
+
+HAZARD SQUARES (type 9) AND STAT/SKILL CHECKS (type 22)
+  map 7
+    [152] block  4 (6,2) HAZARD [CLIMBING] each member; damage 6d6, each die/side shaved off while random(100) < CLIMBING-6; one-shot (permanent)   "!You slipped and fell!"
+    [154] block  4 (6,2) CHECK  [] success if random(15) < party average CLIMBING (everyone practises CLIMBING): success enables flag 4, failure enables flag 3
+    [157] block  4 (6,2) HAZARD [CLIMBING] each member; damage 4d4, each die/side shaved off while random(100) < CLIMBING-4; LEVITATE stops the damage; one-shot (permanent)   "!You slipped and fell!"
+    [166] block 10 (3,6) HAZARD [no save] WHOLE PARTY DIES (no save)
+    [170] block 10 (3,6) CHECK  [] success if random(70) < party average CLIMBING (everyone practises CLIMBING): success enables flag 4, failure enables flag 3
+    [173] block 10 (3,6) HAZARD [CLIMBING] each member; damage 15d15, each die/side shaved off while random(100) < CLIMBING-15; one-shot (permanent)   "!You slipped and fell!"
+    [230] block 13 (6,6) CHECK  [] success if random(90) < party average CLIMBING (everyone practises CLIMBING): success enables flag 52, failure enables flag 53
+    [233] block 13 (6,6) HAZARD [CLIMBING] each member; damage 5d10, each die/side shaved off while random(100) < CLIMBING-5; one-shot (permanent)   "You slipped and fell!"
+  map 10
+    [227] block 14 (0,5) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+    [231] block 14 (2,5) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+    [235] block 14 (4,6) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+  map 14
+    [ 91] block  6 (3,6) CHECK  [] success if random(24) < chosen character's DEX: success enables flag 58, failure enables flag 56
+    [198] block 10 (6,6) HAZARD [no save] first living member; diseased, permanent   "Feeling around inside the invisible vat of slugs, your fingers"
+  map 15
+    [ 14] block  0 (6,2) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-5; damage 5d5 if random(100) > AIR resist - 15, shaved by the same chance; nauseous for 5d10+5 unless resist AIR   "A spray of choking gas jets from the ceiling, engulfing everyone..."
+    [101] block  3 (3,2) HAZARD [resist MAGIC] each member, dodged if random(54) <= DEX-15; silenced for 15d10+15 unless resist MAGIC   "A radiant bubble of light descends from within the adjoining chamber,"
+    [125] block  4 (2,2) HAZARD [resist HYPNOSIS (Mind Control practice)] each member; asleep for 5d10+5 unless resist HYPNOSIS; one-shot (permanent)   "Sitting alone in the peaceful chamber, the word floats inside your"
+    [130] block  4 (6,5) HAZARD [resist PSIONIC] each member, dodged if random(54) <= DEX-7; damage 7d7 if random(100) > PSIONIC resist - 21, shaved by the same chance; veggified for 7d10+7 unless resist PSIONIC   "A strange purple haze bathes the party with light tingling"
+    [206] block  9 (0,4) HAZARD [resist PSIONIC] each member, dodged if random(54) <= DEX-8; damage 8d8 if random(100) > PSIONIC resist - 24, shaved by the same chance; veggified for 8d10+8 unless resist PSIONIC   "A strange purple haze bathes the party with light tingling"
+  map 17
+    [102] block  4 (2,0) HAZARD [resist MAGIC] each member, dodged if random(54) <= DEX-10; silenced for 10d10+10 unless resist MAGIC   "A momentary tingle passes through you as you step inside the"
+    [184] block  7 (4,3) HAZARD [CLIMBING] each member; damage 6d4, each die/side shaved off while random(100) < CLIMBING-6; LEVITATE stops the damage; one-shot (permanent)
+  map 18
+    [144] block  3 (3,3) HAZARD [CLIMBING] each member; damage 4d4, each die/side shaved off while random(100) < CLIMBING-4; LEVITATE stops the damage; one-shot (permanent)
+  map 19
+    [ 71] block  4 (0,7) CHECK  [] success if random(100) < fixed 50: success enables flag 4, failure enables flag 5
+    [ 72] block  4 (0,7) CHECK  [] success if random(100) < fixed 50: success enables flag 6, failure enables flag 7
+    [ 73] block  4 (0,7) CHECK  [] success if random(100) < fixed 50: success enables flag 8, failure enables flag 9
+    [141] block  4 (5,0) HAZARD [SWIMMING] each member; damage 4d4, each die/side shaved off while random(100) < SWIMMING-4; also loses the same in stamina   "Trying to move rapidly to build up body heat, you flail and kick"
+  map 21
+    [ 53] block  1 (6,2) CHECK  [] success if random(21) < active character DEX/2 + FIREARMS/3 (FIREARMS practice): success enables flag 40, failure enables flag 0
+    [ 54] block  1 (6,2) CHECK  [] success if random(20) < active character DEX/2 + FIREARMS/3: success enables flag 41, failure enables flag 0
+    [ 55] block  1 (6,2) CHECK  [] success if random(20) < active character DEX/2 + FIREARMS/3: success enables flag 42, failure enables flag 0
+    [ 56] block  1 (6,2) CHECK  [] success if random(50) < active character DEX/2 + FIREARMS/3: success enables flag 43, failure enables flag 0
+    [ 57] block  1 (6,2) CHECK  [] success if random(50) < active character DEX/2 + FIREARMS/3: success enables flag 44, failure enables flag 0
+    [ 58] block  1 (6,2) CHECK  [] success if random(50) < active character DEX/2 + FIREARMS/3: success enables flag 45, failure enables flag 0
+  map 22
+    [ 97] block  3 (5,3) HAZARD [resist MAGIC] each member, dodged if random(54) <= DEX-10; silenced for 10d10+10 unless resist MAGIC; one-shot (permanent)
+    [ 98] block  3 (5,3) HAZARD [resist MAGIC] each member, dodged if random(54) <= DEX-10; silenced for 10d10+10 unless resist MAGIC; one-shot (permanent)   "A cold shiver suddenly passes through you... %]"
+    [142] block  7 (5,6) HAZARD [CLIMBING] each member; damage 7d7, each die/side shaved off while random(100) < CLIMBING-7; one-shot (permanent)   "!You slipped and fell!"
+    [144] block  7 (5,6) CHECK  [] success if random(25) < party average CLIMBING (everyone practises CLIMBING): success enables flag 4, failure enables flag 3
+    [147] block  7 (5,6) HAZARD [CLIMBING] each member; damage 5d5, each die/side shaved off while random(100) < CLIMBING-5; LEVITATE stops the damage; one-shot (permanent)   "!You slipped and fell!"
+    [204] block 13 (6,7) HAZARD [no save] WHOLE PARTY DIES (no save)
+    [206] block 13 (7,7) HAZARD [no save] WHOLE PARTY DIES (no save)
+    [225] block 14 (6,0) HAZARD [no save] WHOLE PARTY DIES (no save)
+    [226] block 14 (6,1) HAZARD [no save] WHOLE PARTY DIES (no save)
+    [228] block 14 (7,0) HAZARD [no save] WHOLE PARTY DIES (no save)
+    [229] block 14 (7,1) HAZARD [no save] WHOLE PARTY DIES (no save)
+  map 23
+    [ 46] block  0 (2,2) HAZARD [CLIMBING] each member; damage 6d6, each die/side shaved off while random(100) < CLIMBING-6; LEVITATE stops the damage
+    [112] block 10 (7,7) HAZARD [CLIMBING] each member; damage 5d5, each die/side shaved off while random(100) < CLIMBING-5; LEVITATE stops the damage; one-shot (permanent)
+    [155] block 13 (3,4) HAZARD [resist PARALYSIS] each member, dodged if random(54) <= DEX-2; paralyzed for 2d10+2 unless resist PARALYSIS   "Just as the stone-faced statues begin to awaken from their deep"
+    [177] block 13 (7,0) HAZARD [no save] WHOLE PARTY DIES (no save)
+  map 24
+    [ 39] block  0 (5,1) HAZARD [no save] each member; damage 6d6; paralyzed for 6d10+6; one-shot (permanent)   "Suddenly you become racked with pain, as if a diabolical beast were"
+    [ 40] block  0 (5,3) HAZARD [no save] each member; damage 6d6; cursed for 6d10+6; one-shot (permanent)   "I AM EVILSPEAK! &~!"
+    [ 48] block  1 (0,5) HAZARD [no save] each member; damage 6d6; paralyzed for 6d10+6; one-shot (permanent)   "Suddenly you become racked with pain, as if a diabolical beast were"
+    [ 60] block  1 (4,1) HAZARD [no save] each member; damage 5d5; frightened for 5d10+5; one-shot (permanent)   "I AM EVILSPEAK! &~!"
+    [ 64] block  1 (6,5) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-8; damage 8d8 if random(100) > FIRE resist - 24, shaved by the same chance; one-shot (permanent)   "From out of nowhere a blinding ball of flame envelops the party..."
+    [ 69] block  2 (2,1) HAZARD [no save] each member; damage 6d6; paralyzed for 6d10+6; one-shot (permanent)   "Suddenly you become racked with pain, as if a diabolical beast were"
+    [ 73] block  2 (5,0) HAZARD [resist LIGHT] each member, dodged if random(54) <= DEX-10; silenced for 10d10+10 unless resist LIGHT; one-shot (permanent)   "A shimmering light bleeds from the atmosphere surrounding you,"
+    [ 78] block  3 (3,1) HAZARD [no save] each member; damage 8d8; cursed for 8d10+8; one-shot (permanent)   "I AM EVILSPEAK! &~!"
+    [ 83] block  3 (5,4) HAZARD [no save] each member; damage 6d6; paralyzed for 6d10+6; one-shot (permanent)   "Suddenly you become racked with pain, as if a diabolical beast were"
+    [ 97] block  4 (4,7) HAZARD [resist LIGHT] each member, dodged if random(54) <= DEX-10; blinded for 10d10+10 unless resist LIGHT; one-shot (permanent)   "A shimmering light bleeds from the atmosphere surrounding you,"
+    [104] block  5 (2,4) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-10; damage 10d10 if random(100) > FIRE resist - 30, shaved by the same chance; one-shot (permanent)   "From out of nowhere a blinding ball of flame envelops the party..."
+    [107] block  5 (3,3) HAZARD [resist LIFEFORCE] each member, dodged if random(54) <= DEX-8; damage 8d5 if random(100) > LIFEFORCE resist - 24, shaved by the same chance; turns to stone unless resist LIFEFORCE; one-shot (permanent)   "I AM EVILSPEAK! &~!"
+    [108] block  5 (3,7) HAZARD [no save] each member; damage 7d7; veggified for 7d10+7; one-shot (permanent)   "I AM EVILSPEAK! &~!"
+    [125] block  6 (4,4) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-10; damage 10d10 if random(100) > FIRE resist - 30, shaved by the same chance; one-shot (permanent)   "From out of nowhere a blinding ball of flame envelops the party..."
+    [138] block  6 (7,4) HAZARD [resist LIGHT] each member, dodged if random(54) <= DEX-10; nauseous for 10d10+10 unless resist LIGHT; one-shot (permanent)   "A shimmering light bleeds from the atmosphere surrounding you,"
+    [162] block  8 (2,4) HAZARD [no save] each member; damage 8d8; veggified for 8d10+8; one-shot (permanent)   "I AM EVILSPEAK! &~!"
+    [166] block  8 (4,4) HAZARD [resist POISON] each member, dodged if random(54) <= DEX-12; damage 12d4 if random(100) > POISON resist - 36, shaved by the same chance; poisoned for 12d10+12 unless resist POISON (poison strength 12); one-shot (permanent)   "Everyone starts feeling kind of dizzy..."
+    [167] block  8 (4,7) HAZARD [no save] each member; damage 7d7; paralyzed for 7d10+7; one-shot (permanent)   "Suddenly you become racked with pain, as if a diabolical beast were"
+    [172] block  8 (6,3) HAZARD [resist POISON] each member, dodged if random(54) <= DEX-12; damage 12d4 if random(100) > POISON resist - 36, shaved by the same chance; poisoned for 12d10+12 unless resist POISON (poison strength 12); one-shot (permanent)   "Everyone starts feeling kind of dizzy..."
+    [173] block  8 (6,5) HAZARD [resist POISON] each member, dodged if random(54) <= DEX-12; damage 12d4 if random(100) > POISON resist - 36, shaved by the same chance; poisoned for 12d10+12 unless resist POISON (poison strength 12); one-shot (permanent)   "Everyone starts feeling kind of dizzy..."
+  map 25
+    [160] block  0 (0,5) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+    [163] block  0 (2,5) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+    [176] block  0 (3,5) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+    [182] block  0 (4,6) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+    [190] block  0 (6,6) HAZARD [no save] each member; damage 5d5   "The ship glances off a shallow reef, heaving everyone to the deck!"
+    [192] block  3 (3,2) HAZARD [no save] each member; damage 8d8   "~!CAVE-IN!!!"
+    [199] block  6 (2,1) HAZARD [no save] each member; damage 8d8   "~!CAVE-IN!!!"
+    [201] block  6 (6,0) HAZARD [no save] each member; damage 8d8   "~!CAVE-IN!!!"
+  map 27
+    [127] block  0 (1,3) CHECK  [] success if random(15) < party average CLIMBING (everyone practises CLIMBING): success enables flag 4, failure enables flag 3
+    [140] block  0 (7,1) HAZARD [CLIMBING] each member; damage 6d6, each die/side shaved off while random(100) < CLIMBING-6; one-shot (permanent)   "!You slipped and fell!"
+    [142] block  0 (7,1) CHECK  [] success if random(20) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [144] block  0 (7,1) HAZARD [CLIMBING] each member; damage 5d5, each die/side shaved off while random(100) < CLIMBING-5; LEVITATE stops the damage; one-shot (permanent)   "!You slipped and fell!"
+    [147] block  1 (1,1) CHECK  [] success if random(20) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [150] block  1 (1,7) HAZARD [CLIMBING] each member; damage 7d7, each die/side shaved off while random(100) < CLIMBING-7; one-shot (permanent)   "!You slipped and fell!"
+    [152] block  1 (1,7) CHECK  [] success if random(25) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [154] block  1 (1,7) HAZARD [CLIMBING] each member; damage 5d5, each die/side shaved off while random(100) < CLIMBING-5; LEVITATE stops the damage; one-shot (permanent)   "!You slipped and fell!"
+    [159] block  1 (7,1) HAZARD [CLIMBING] each member; damage 7d7, each die/side shaved off while random(100) < CLIMBING-7; one-shot (permanent)   "!You slipped and fell!"
+    [161] block  1 (7,1) CHECK  [] success if random(25) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [163] block  1 (7,1) HAZARD [CLIMBING] each member; damage 5d5, each die/side shaved off while random(100) < CLIMBING-5; LEVITATE stops the damage; one-shot (permanent)   "!You slipped and fell!"
+    [165] block  1 (7,6) HAZARD [CLIMBING] each member; damage 8d8, each die/side shaved off while random(100) < CLIMBING-8; one-shot (permanent)   "!You slipped and fell!"
+    [167] block  1 (7,6) CHECK  [] success if random(35) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [169] block  1 (7,6) HAZARD [CLIMBING] each member; damage 6d6, each die/side shaved off while random(100) < CLIMBING-6; LEVITATE stops the damage; one-shot (permanent)   "!You slipped and fell!"
+    [183] block  2 (1,1) CHECK  [] success if random(70) < party average CLIMBING (everyone practises CLIMBING): success enables flag 4, failure enables flag 3
+    [191] block  2 (1,4) CHECK  [] success if random(25) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [202] block  3 (4,1) CHECK  [] success if random(25) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [210] block  4 (1,3) CHECK  [] success if random(35) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [220] block  4 (6,7) HAZARD [CLIMBING] each member; damage 10d10, each die/side shaved off while random(100) < CLIMBING-10; one-shot (permanent)   "!You slipped and fell!"
+    [222] block  4 (6,7) CHECK  [] success if random(50) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [224] block  4 (6,7) HAZARD [CLIMBING] each member; damage 7d7, each die/side shaved off while random(100) < CLIMBING-7; LEVITATE stops the damage; one-shot (permanent)   "!You slipped and fell!"
+    [229] block  5 (6,2) CHECK  [] success if random(50) < party average CLIMBING (everyone practises CLIMBING): success enables flag 5, failure enables flag 3
+    [234] block  6 (6,1) CHECK  [] success if random(25) < party average CLIMBING (everyone practises CLIMBING): success enables flag 4, failure enables flag 3
+  map 28
+    [184] block  0 (2,0) HAZARD [resist PARALYSIS] each member, dodged if random(54) <= DEX-5; paralyzed for 5d10+5 unless resist PARALYSIS   "Trying to navigate the volume of strange sticky pones, you become"
+    [197] block  0 (3,0) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-7; damage 7d7 if random(100) > FIRE resist - 21, shaved by the same chance; blinded for 7d10+7 unless resist FIRE; one-shot (permanent)   "A seering envelop of flames engulfs you!"
+    [220] block  1 (7,3) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-6; nauseous for 6d10+6 unless resist AIR; one-shot (permanent)   "Prying open a vat, you immediately succumb to the horrible wafting"
+    [223] block  3 (0,5) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "Stepping into the area, your foot suddenly plunges into a soft spot"
+    [224] block  3 (0,6) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "!Gas Pocket!"
+    [225] block  3 (1,7) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "!Gas Pocket!"
+    [226] block  3 (2,6) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "!Gas Pocket!"
+    [228] block  4 (3,1) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "Stepping into the area, your foot suddenly plunges into a soft spot"
+    [229] block  4 (3,2) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "!Gas Pocket!"
+    [230] block  4 (4,1) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "!Gas Pocket!"
+    [231] block  4 (4,3) HAZARD [resist AIR] each member, dodged if random(54) <= DEX-2; poisoned for 2d10+2 unless resist AIR (poison strength 2); one-shot (permanent)   "!Gas Pocket!"
+    [238] block  7 (3,1) HAZARD [CLIMBING] each member; damage 6d6, each die/side shaved off while random(100) < CLIMBING-6; LEVITATE stops the damage   "You land with a hard thud, tumbling along the ground..."
+  map 29
+    [ 72] block  4 (7,2) HAZARD [CLIMBING] each member; damage 3d4, each die/side shaved off while random(100) < CLIMBING-3   "The cascading troughs spin you around and downward, slamming"
+    [167] block  9 (3,3) HAZARD [CLIMBING] each member; damage 6d6, each die/side shaved off while random(100) < CLIMBING-6; LEVITATE stops the damage; one-shot (permanent)   "Everyone is sent sprawling in all directions, falling to the ground"
+    [179] block  9 (3,3) HAZARD [CLIMBING] each member; damage 3d3, each die/side shaved off while random(100) < CLIMBING-3; LEVITATE stops the damage; one-shot (permanent)   "Having achieved the remarkable elevation of almost four feet,"
+    [182] block  9 (7,0) HAZARD [CLIMBING] each member; damage 4d4, each die/side shaved off while random(100) < CLIMBING-4; LEVITATE stops the damage; one-shot (permanent)
+    [186] block 10 (0,1) HAZARD [CLIMBING] each member; damage 4d4, each die/side shaved off while random(100) < CLIMBING-4; LEVITATE stops the damage; one-shot (permanent)
+    [188] block 10 (0,3) HAZARD [CLIMBING] each member; damage 4d4, each die/side shaved off while random(100) < CLIMBING-4; LEVITATE stops the damage; one-shot (permanent)
+    [230] block 12 (4,2) HAZARD [CLIMBING] each member; damage 4d4, each die/side shaved off while random(100) < CLIMBING-4; LEVITATE stops the damage; one-shot (permanent)   "You fall back through the shaft and land with a crash upon the"
+  map 30
+    [100] block  7 (2,5) HAZARD [CLIMBING] each member; damage 6d6, each die/side shaved off while random(100) < CLIMBING-6; LEVITATE stops the damage; one-shot (permanent)
+    [103] block  7 (3,2) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-10; damage 10d10 if random(100) > FIRE resist - 30, shaved by the same chance   "A huge gust of white hot fire blasts through the gate, consuming"
+    [108] block  7 (3,3) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-9; damage 9d9 if random(100) > FIRE resist - 27, shaved by the same chance   "Another round of streaming fires come pouring through the gate! &"
+    [110] block  7 (3,4) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-8; damage 8d8 if random(100) > FIRE resist - 24, shaved by the same chance   "Trudging onward despite the flames, you advance as another flock of"
+    [112] block  7 (3,5) HAZARD [resist FIRE] each member, dodged if random(54) <= DEX-7; damage 7d7 if random(100) > FIRE resist - 21, shaved by the same chance   "Through the gate swarms a torrent of blazing fire! &~c~~"
+    [179] block  9 (6,4) HAZARD [CLIMBING] each member; damage 7d7, each die/side shaved off while random(100) < CLIMBING-7; LEVITATE stops the damage; one-shot (permanent)

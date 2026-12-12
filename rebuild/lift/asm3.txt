@@ -1,0 +1,747 @@
+--- 3c00:41a0
+3c00 push ax
+3c01 call DW cs:2d83
+3c06 pop ax
+3c07 mov ah,7
+3c09 int 21
+3c0b mov ah,0
+3c0d cmp W [bp+4],0
+3c11 je 3be4
+3c13 mov bx,W [si]
+3c15 mov B [bx+si+2],al
+3c18 inc W [si]
+3c1a cmp al,0
+3c1c je 3c2d
+3c1e cmp al,61
+3c20 jb 3bdb
+3c22 cmp al,7b
+3c24 jae 3bdb
+3c26 and W [bx+si+2],df
+3c2b jmp 3bdb
+3c2d mov ah,7
+3c2f int 21
+3c31 mov bx,W [si]
+3c33 mov B [bx+si+1],8
+3c37 cmp al,4b
+3c39 je 3c5b
+3c3b mov B [bx+si+1],9
+3c3f cmp al,48
+3c41 je 3c5b
+3c43 mov B [bx+si+1],a
+3c47 cmp al,4d
+3c49 je 3c5b
+3c4b mov B [bx+si+1],b
+3c4f cmp al,50
+3c51 je 3c5b
+3c53 mov B [bx+si+1],0
+3c57 dec W [si]
+3c59 jmp 3bfe
+3c5b jmp 3b8b
+3c5e push bp
+3c5f mov bp,sp
+3c61 cld
+3c62 push di
+3c63 push si
+3c64 push es
+3c65 mov ax,ds
+3c67 mov es,ax
+3c69 mov ax,0
+3c6c mov cs:3a7f,ax
+3c70 mov ah,1
+3c72 int 16
+3c74 je 3c7c
+3c76 mov ah,0
+3c78 int 16
+3c7a jmp 3c70
+3c7c call DW cs:2daf
+3c81 pop es
+3c82 pop si
+3c83 pop di
+3c84 mov sp,bp
+3c86 pop bp
+3c87 ret
+3c88 push bp
+3c89 mov bp,sp
+3c8b cld
+3c8c push es
+3c8d push si
+3c8e mov ax,ds
+3c90 mov es,ax
+3c92 mov si,W [bp+4]
+3c95 mov bx,W [bp+6]
+3c98 mov dx,bx
+3c9a mov cl,3
+3c9c shr bx,cl
+3c9e mov cx,7
+3ca1 and cx,dx
+3ca3 mov al,1
+3ca5 shl al,cl
+3ca7 mov ah,al
+3ca9 not ah
+3cab and B [bx+si],ah
+3cad cmp W [bp+8],0
+3cb1 je 3cb5
+3cb3 or B [bx+si],al
+3cb5 pop si
+3cb6 pop es
+3cb7 mov sp,bp
+3cb9 pop bp
+3cba ret
+3cbb push bp
+3cbc mov bp,sp
+3cbe cld
+3cbf push es
+3cc0 push si
+3cc1 mov ax,ds
+3cc3 mov es,ax
+3cc5 mov si,W [bp+4]
+3cc8 mov bx,W [bp+6]
+3ccb mov dx,bx
+3ccd mov cl,3
+3ccf shr bx,cl
+3cd1 mov cx,7
+3cd4 and cx,dx
+3cd6 mov al,1
+3cd8 shl al,cl
+3cda test B [bx+si],al
+3cdc je 3ce3
+3cde mov ax,1
+3ce1 jmp 3ce5
+3ce3 xor ax,ax
+3ce5 pop si
+3ce6 pop es
+3ce7 mov sp,bp
+3ce9 pop bp
+3cea ret
+3ceb push bp
+3cec mov bp,sp
+3cee cld
+3cef sub sp,2
+3cf2 push ds
+3cf3 push si
+3cf4 push es
+3cf5 mov ax,ds
+3cf7 mov es,ax
+3cf9 mov ax,ffff
+3cfc mov cx,W [bp+8]
+3cff mov ch,cl
+3d01 mov cl,10
+3d03 sub cl,ch
+3d05 shr ax,cl
+3d07 mov W [bp-2],ax
+3d0a and W [bp+a],ax
+3d0d mov si,W [bp+4]
+3d10 mov bx,W [bp+6]
+3d13 mov ax,W [bp+8]
+3d16 mul bx
+3d18 mov dx,ax
+3d1a mov bx,ax
+3d1c mov cl,3
+3d1e shr bx,cl
+3d20 mov cx,7
+3d23 and cx,dx
+3d25 mov ax,W [bp-2]
+3d28 shl ax,cl
+3d2a shl W [bp+a],cl
+3d2d mov dx,W [bp+a]
+3d30 not ax
+3d32 and W [bx+si],ax
+3d34 or W [bx+si],dx
+3d36 pop es
+3d37 pop si
+3d38 pop ds
+3d39 mov sp,bp
+3d3b pop bp
+3d3c ret
+3d3d push bp
+3d3e mov bp,sp
+3d40 cld
+3d41 push ds
+3d42 push di
+3d43 push si
+3d44 push es
+3d45 mov ax,ds
+3d47 mov es,ax
+3d49 mov ax,ffff
+3d4c mov cx,W [bp+8]
+3d4f mov ch,cl
+3d51 mov cl,10
+3d53 sub cl,ch
+3d55 shr ax,cl
+3d57 mov di,ax
+3d59 mov si,W [bp+4]
+3d5c mov bx,W [bp+6]
+3d5f mov ax,W [bp+8]
+3d62 mul bx
+3d64 mov dx,ax
+3d66 mov bx,ax
+3d68 mov cl,3
+3d6a shr bx,cl
+3d6c mov cx,7
+3d6f and cx,dx
+3d71 mov ax,di
+3d73 mov dx,W [bx+si]
+3d75 shr dx,cl
+3d77 and ax,dx
+3d79 pop es
+3d7a pop si
+3d7b pop di
+3d7c pop ds
+3d7d mov sp,bp
+3d7f pop bp
+3d80 ret
+3d81 push bp
+3d82 mov bp,sp
+3d84 cld
+3d85 push es
+3d86 push si
+3d87 mov ax,ds
+3d89 mov es,ax
+3d8b mov bx,W [bp+4]
+3d8e mov cx,W [bp+6]
+3d91 shr bx,cl
+3d93 mov cx,W [bp+8]
+3d96 mov ch,cl
+3d98 mov cl,10
+3d9a sub cl,ch
+3d9c mov ax,ffff
+3d9f shr ax,cl
+3da1 and ax,bx
+3da3 pop si
+3da4 pop es
+3da5 mov sp,bp
+3da7 pop bp
+3da8 ret
+3da9 push bp
+3daa mov bp,sp
+3dac cld
+3dad push ds
+3dae push es
+3daf mov ax,ds
+3db1 mov es,ax
+3db3 mov cx,400
+3db6 mov bx,W cs:2d4e
+3dbb mov ds,bx
+3dbd xor dx,dx
+3dbf mov bx,W [bp+4]
+3dc2 mov ah,3f
+3dc4 int 21
+3dc6 jb 3dce
+3dc8 pop es
+3dc9 pop ds
+3dca mov sp,bp
+3dcc pop bp
+3dcd ret
+3dce mov ax,cs
+3dd0 mov ds,ax
+3dd2 mov dx,3dde
+3dd5 mov ah,9
+3dd7 int 21
+3dd9 mov ax,4c01
+3ddc int 21
+3dde pop es
+3ddf or ax,490a
+3de2 das
+3de3 dec di
+3de4 and B [di+72],ah
+3de7 jb 3e58
+3de9 jb 3e0b
+3deb ins B es:[di],dx
+3dec outs dx,W ds:[si]
+3ded popa
+3dee imul bp,W fs:[bp+67],4d20
+3df4 imul si,W [bp+di+63],202e
+3df9 je 3e5c
+3dfb bound bp,DW [si+65]
+3dfe cs or ax,240a
+3e02 push bp
+3e03 mov bp,sp
+3e05 cld
+3e06 sub sp,4
+3e09 push ds
+3e0a push es
+3e0b push si
+3e0c push di
+3e0d mov ax,ds
+3e0f mov es,ax
+3e11 mov si,W [bp+4]
+3e14 mov di,W [bp+6]
+3e17 mov ax,cs:2d4e
+3e1b mov es,ax
+3e1d lods al,B ds:[si]
+3e1e xor ah,ah
+3e20 mov W [bp-4],ax
+3e23 mov W [bp-2],8
+3e28 lods al,B ds:[si]
+3e29 cmp W [bp-4],0
+3e2d je 3e3a
+3e2f call 3e46
+3e32 mov B [di],bl
+3e34 inc di
+3e35 dec W [bp-4]
+3e38 jmp 3e29
+3e3a mov W [di],0
+3e3e pop di
+3e3f pop si
+3e40 pop es
+3e41 pop ds
+3e42 mov sp,bp
+3e44 pop bp
+3e45 ret
+3e46 mov cx,W [bp-2]
+3e49 xor bx,bx
+3e4b shl al,1
+3e4d jb 3e6c
+3e4f test W es:[bx],8000
+3e54 jne 3e5b
+3e56 mov bx,W es:[bx]
+3e59 jmp 3e86
+3e5b mov bx,W es:[bx]
+3e5e neg bx
+3e60 shl bx,1
+3e62 shl bx,1
+3e64 loop 3e4b
+3e66 mov cx,8
+3e69 lods al,B ds:[si]
+3e6a jmp 3e4b
+3e6c test W es:[bx+2],8000
+3e72 jne 3e7a
+3e74 mov bx,W es:[bx+2]
+3e78 jmp 3e86
+3e7a mov bx,W es:[bx+2]
+3e7e neg bx
+3e80 shl bx,1
+3e82 shl bx,1
+3e84 jmp 3e64
+3e86 dec cx
+3e87 jne 3e8d
+3e89 mov cx,8
+3e8c lods al,B ds:[si]
+3e8d mov W [bp-2],cx
+3e90 ret
+3e91 push bp
+3e92 mov bp,sp
+3e94 cld
+3e95 push es
+3e96 push di
+3e97 mov ax,ds
+3e99 mov es,ax
+3e9b cld
+3e9c mov di,W [bp+4]
+3e9f mov bx,di
+3ea1 mov al,0
+3ea3 mov cx,ffff
+3ea6 repnz scas al,B es:[di]
+3ea8 mov cx,di
+3eaa sub cx,bx
+3eac dec cx
+3ead mov di,bx
+3eaf mov al,B [bp+6]
+3eb2 repnz scas al,B es:[di]
+3eb4 dec di
+3eb5 cmp al,B es:[di]
+3eb8 jne 3ec1
+3eba mov ax,di
+3ebc sub ax,bx
+3ebe jmp 3ec4
+3ec1 mov ax,ffff
+3ec4 pop di
+3ec5 pop es
+3ec6 mov sp,bp
+3ec8 pop bp
+3ec9 ret
+3eca push bp
+3ecb mov bp,sp
+3ecd cld
+3ece sub sp,6
+3ed1 push ds
+3ed2 push es
+3ed3 push si
+3ed4 push di
+3ed5 mov ax,ds
+3ed7 mov es,ax
+3ed9 cld
+3eda mov di,W [bp+4]
+3edd mov si,W [bp+6]
+3ee0 mov bx,di
+3ee2 mov al,0
+3ee4 mov cx,ffff
+3ee7 repnz scas al,B es:[di]
+3ee9 mov cx,di
+3eeb sub cx,bx
+3eed dec cx
+3eee mov W [bp-2],cx
+3ef1 mov di,bx
+3ef3 mov al,B [si]
+3ef5 repnz scas al,B es:[di]
+3ef7 dec di
+3ef8 cmp al,B es:[di]
+3efb jne 3f29
+3efd mov dx,di
+3eff sub dx,bx
+3f01 push si
+3f02 push di
+3f03 inc si
+3f04 inc di
+3f05 mov al,B [si]
+3f07 cmp al,0
+3f09 je 3f23
+3f0b cmp B es:[di],0
+3f0f je 3f16
+3f11 cmp al,B es:[di]
+3f14 je 3f03
+3f16 pop di
+3f17 pop si
+3f18 inc di
+3f19 mov cx,W [bp-2]
+3f1c sub cx,dx
+3f1e dec cx
+3f1f je 3f29
+3f21 jmp 3ef3
+3f23 pop si
+3f24 pop di
+3f25 mov ax,dx
+3f27 jmp 3f2c
+3f29 mov ax,ffff
+3f2c pop di
+3f2d pop si
+3f2e pop es
+3f2f pop ds
+3f30 mov sp,bp
+3f32 pop bp
+3f33 ret
+3f34 push bp
+3f35 mov bp,sp
+3f37 cld
+3f38 call DW cs:2e3b
+3f3d mov sp,bp
+3f3f pop bp
+3f40 ret
+3f41 push bp
+3f42 mov bp,sp
+3f44 cld
+3f45 call DW cs:2e37
+3f4a mov sp,bp
+3f4c pop bp
+3f4d ret
+3f4e push bp
+3f4f mov bp,sp
+3f51 cld
+3f52 call DW cs:2e3f
+3f57 mov sp,bp
+3f59 pop bp
+3f5a ret
+3f5b push bp
+3f5c mov bp,sp
+3f5e cld
+3f5f call DW cs:2e43
+3f64 mov sp,bp
+3f66 pop bp
+3f67 ret
+3f68 push bp
+3f69 mov bp,sp
+3f6b cld
+3f6c call DW cs:2e47
+3f71 mov sp,bp
+3f73 pop bp
+3f74 ret
+3f75 push bp
+3f76 mov bp,sp
+3f78 cld
+3f79 push ds
+3f7a push es
+3f7b push si
+3f7c push di
+3f7d mov ax,ds
+3f7f mov es,ax
+3f81 mov ax,W [bp+6]
+3f84 mov ah,al
+3f86 mov al,ff
+3f88 push ax
+3f89 push W [bp+4]
+3f8c xor ax,ax
+3f8e push ax
+3f8f push ax
+3f90 push ax
+3f91 push ax
+3f92 push ax
+3f93 call DW cs:2d7b
+3f98 add sp,e
+3f9b pop di
+3f9c pop si
+3f9d pop es
+3f9e pop ds
+3f9f mov sp,bp
+3fa1 pop bp
+3fa2 ret
+3fa3 push bp
+3fa4 mov bp,sp
+3fa6 cld
+3fa7 call DW cs:2e4b
+3fac mov sp,bp
+3fae pop bp
+3faf ret
+3fb0 push bp
+3fb1 mov bp,sp
+3fb3 cld
+3fb4 call DW cs:2e4f
+3fb9 mov sp,bp
+3fbb pop bp
+3fbc ret
+3fbd push bp
+3fbe mov bp,sp
+3fc0 cld
+3fc1 call DW cs:2e53
+3fc6 mov sp,bp
+3fc8 pop bp
+3fc9 ret
+3fca push bp
+3fcb mov bp,sp
+3fcd cld
+3fce call DW cs:2e57
+3fd3 mov sp,bp
+3fd5 pop bp
+3fd6 ret
+3fd7 push bp
+3fd8 mov bp,sp
+3fda cld
+3fdb call DW cs:2e5b
+3fe0 mov sp,bp
+3fe2 pop bp
+3fe3 ret
+3fe4 push bp
+3fe5 mov bp,sp
+3fe7 cld
+3fe8 call DW cs:2e5f
+3fed mov sp,bp
+3fef pop bp
+3ff0 ret
+3ff1 push bp
+3ff2 mov bp,sp
+3ff4 cld
+3ff5 call DW cs:2d9b
+3ffa mov sp,bp
+3ffc pop bp
+3ffd ret
+3ffe push bp
+3fff mov bp,sp
+4001 cld
+4002 call DW cs:2ddf
+4007 mov sp,bp
+4009 pop bp
+400a ret
+400b push bp
+400c mov bp,sp
+400e cld
+400f call DW cs:2e13
+4014 mov sp,bp
+4016 pop bp
+4017 ret
+4018 push bp
+4019 mov bp,sp
+401b cld
+401c call DW cs:2d9f
+4021 mov sp,bp
+4023 pop bp
+4024 ret
+4025 push bp
+4026 mov bp,sp
+4028 cld
+4029 call DW cs:2da3
+402e mov sp,bp
+4030 pop bp
+4031 ret
+4032 push bp
+4033 mov bp,sp
+4035 cld
+4036 call DW cs:2e17
+403b mov sp,bp
+403d pop bp
+403e ret
+403f push bp
+4040 mov bp,sp
+4042 cld
+4043 call DW cs:2def
+4048 mov sp,bp
+404a pop bp
+404b ret
+404c push bp
+404d mov bp,sp
+404f cld
+4050 call DW cs:2df3
+4055 mov sp,bp
+4057 pop bp
+4058 ret
+4059 push bp
+405a mov bp,sp
+405c cld
+405d call DW cs:2da7
+4062 mov sp,bp
+4064 pop bp
+4065 ret
+4066 push bp
+4067 mov bp,sp
+4069 cld
+406a call DW cs:2dab
+406f mov sp,bp
+4071 pop bp
+4072 ret
+4073 push bp
+4074 mov bp,sp
+4076 cld
+4077 call DW cs:2d87
+407c mov sp,bp
+407e pop bp
+407f ret
+4080 push bp
+4081 mov bp,sp
+4083 cld
+4084 call DW cs:2d8b
+4089 mov sp,bp
+408b pop bp
+408c ret
+408d push bp
+408e mov bp,sp
+4090 cld
+4091 call DW cs:2d8f
+4096 mov sp,bp
+4098 pop bp
+4099 ret
+409a push bp
+409b mov bp,sp
+409d cld
+409e call DW cs:2de3
+40a3 mov sp,bp
+40a5 pop bp
+40a6 ret
+40a7 push bp
+40a8 mov bp,sp
+40aa cld
+40ab call DW cs:2de7
+40b0 mov sp,bp
+40b2 pop bp
+40b3 ret
+40b4 push bp
+40b5 mov bp,sp
+40b7 cld
+40b8 push ds
+40b9 push es
+40ba push si
+40bb push di
+40bc mov ax,ds
+40be mov es,ax
+40c0 cmp B cs:2d66,0
+40c6 je 40d5
+40c8 mov cx,W [bp+4]
+40cb shl cx,1
+40cd mov dx,W [bp+6]
+40d0 mov ax,4
+40d3 int 33
+40d5 pop di
+40d6 pop si
+40d7 pop es
+40d8 pop ds
+40d9 mov sp,bp
+40db pop bp
+40dc ret
+40dd push bp
+40de mov bp,sp
+40e0 cld
+40e1 call DW cs:2deb
+40e6 mov sp,bp
+40e8 pop bp
+40e9 ret
+40ea push bp
+40eb mov bp,sp
+40ed cld
+40ee call DW cs:2df7
+40f3 mov sp,bp
+40f5 pop bp
+40f6 ret
+40f7 push bp
+40f8 mov bp,sp
+40fa cld
+40fb call DW cs:2dfb
+4100 mov sp,bp
+4102 pop bp
+4103 ret
+4104 push bp
+4105 mov bp,sp
+4107 cld
+4108 call DW cs:2dff
+410d mov sp,bp
+410f pop bp
+4110 ret
+4111 push bp
+4112 mov bp,sp
+4114 cld
+4115 call DW cs:2e03
+411a mov sp,bp
+411c pop bp
+411d ret
+411e push bp
+411f mov bp,sp
+4121 cld
+4122 call DW cs:2e07
+4127 mov sp,bp
+4129 pop bp
+412a ret
+412b push bp
+412c mov bp,sp
+412e cld
+412f call DW cs:2e0b
+4134 mov sp,bp
+4136 pop bp
+4137 ret
+4138 push bp
+4139 mov bp,sp
+413b cld
+413c call DW cs:2e0f
+4141 mov sp,bp
+4143 pop bp
+4144 ret
+4145 push bp
+4146 mov bp,sp
+4148 cld
+4149 call DW cs:2e1b
+414e mov sp,bp
+4150 pop bp
+4151 ret
+4152 push bp
+4153 mov bp,sp
+4155 cld
+4156 call DW cs:2e1f
+415b mov sp,bp
+415d pop bp
+415e ret
+415f push bp
+4160 mov bp,sp
+4162 cld
+4163 call DW cs:2e2f
+4168 mov sp,bp
+416a pop bp
+416b ret
+416c push bp
+416d mov bp,sp
+416f cld
+4170 call DW cs:2e33
+4175 mov sp,bp
+4177 pop bp
+4178 ret
+4179 mov bx,sp
+417b mov ax,W [bx+2]
+417e mov ds:cfa,ax
+4181 call 4186
+4184 jmp ax
+4186 push bp
+4187 mov bp,sp
+4189 add sp,ffae
+418c push di
+418d push si
+418e push W ds:cfa
+4192 lea ax,[bp-52]
+4195 push ax
+4196 call 43ab
+4199 add sp,4
+419c mov ax,c48
+419f push ax

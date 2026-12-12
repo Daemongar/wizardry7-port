@@ -1,0 +1,673 @@
+--- 2d29:3300
+2d29 mov ax,0
+2d2c push ax
+2d2d call 3f5b
+2d30 pop cx
+2d31 jmp 2be1
+2d34 ret
+...
+2d3d add B [bx+si],al
+2d3f add B [bx+si+41],al
+2d43 add B [bx+si],al
+2d45 adc B [bx+si],al
+2d47 add B [bx+si+1],al
+2d4a add B [bx+si],al
+2d4c inc ax
+2d4d add B [bx+si],al
+2d4f add B [bx+si],dh
+2d51 add ax,0
+2d54 rol B [bx+di],1
+2d56 add B [bx+si],al
+2d58 add B [bx+si],al
+2d5a add B [bx+si],al
+2d5c ds das
+2d5e mov sp,34
+2d61 add B [bx+si],al
+2d63 add B [bx+si],al
+2d65 add B [bx+si],al
+2d67 add ax,W [bx+di]
+2d69 add B [bx+si],al
+2d6b pop es
+2d6c add W [bx+si],ax
+2d6e add B [bp+di],cl
+2d70 add W [bx+si],ax
+2d72 add B [bx],cl
+2d74 add W [bx+si],ax
+2d76 add B [bp+di],dl
+2d78 add W [bx+si],ax
+2d7a add B [bx],dl
+2d7c add W [bx+si],ax
+2d7e add B [bp+di],bl
+2d80 add W [bx+si],ax
+2d82 add B [bx],bl
+2d84 add W [bx+si],ax
+2d86 add B [bp+di],al
+2d88 add W [bx+si],ax
+2d8a add B [bx],al
+2d8c add W [bx+si],ax
+2d8e add B [bp+di],cl
+2d90 add W [bx+si],ax
+2d92 add B [bx],cl
+2d94 add W [bx+si],ax
+2d96 add B [bp+di],dl
+2d98 add W [bx+si],ax
+2d9a add B [bx],dl
+2d9c add W [bx+si],ax
+2d9e add B [bp+di],bl
+2da0 add W [bx+si],ax
+2da2 add B [bx],bl
+2da4 add W [bx+si],ax
+2da6 add B [bp+di],ah
+2da8 add W [bx+si],ax
+2daa add B [bx],ah
+2dac add W [bx+si],ax
+2dae add B [bp+di],ch
+2db0 add W [bx+si],ax
+2db2 add B [bx],ch
+2db4 add W [bx+si],ax
+2db6 add B [bp+di],dh
+2db8 add W [bx+si],ax
+2dba add B [bx],dh
+2dbc add W [bx+si],ax
+2dbe add B [bp+di],bh
+2dc0 add W [bx+si],ax
+2dc2 add B [bx],bh
+2dc4 add W [bx+si],ax
+2dc6 add B [bp+di+1],al
+2dc9 add B [bx+si],al
+2dcb inc di
+2dcc add W [bx+si],ax
+2dce add B [bp+di+1],cl
+2dd1 add B [bx+si],al
+2dd3 dec di
+2dd4 add W [bx+si],ax
+2dd6 add B [bp+di+1],dl
+2dd9 add B [bx+si],al
+2ddb push di
+2ddc add W [bx+si],ax
+2dde add B [bp+di+1],bl
+2de1 add B [bx+si],al
+2de3 pop di
+2de4 add W [bx+si],ax
+2de6 add B [bp+di+1],ah
+2de9 add B [bx+si],al
+2deb add W [eax],ax
+2dee add B [bp+di+1],ch
+2df1 add B [bx+si],al
+2df3 outs dx,W ds:[si]
+2df4 add W [bx+si],ax
+2df6 add B [bp+di+1],dh
+2df9 add B [bx+si],al
+2dfb ja 2dfe
+2dfd add B [bx+si],al
+2dff jnp 2e02
+2e01 add B [bx+si],al
+2e03 jg 2e06
+2e05 add B [bx+si],al
+2e07 add W [bx+di],0
+2e0a add B [bx+1],al
+2e0e add B [bp+di+1],cl
+2e12 add B [bx+1],cl
+2e16 add B [bp+di+1],dl
+2e1a add B [bx+1],dl
+2e1e add B [bp+di+1],bl
+2e22 add B [bx+1],bl
+2e26 add B [bp+di+1],ah
+2e2a add B [bx+1],ah
+2e2e add B [bp+di+1],ch
+2e32 add B [bx+1],ch
+2e36 add B [bp+di+1],dh
+2e3a add B [bx+1],dh
+2e3e add B [bp+di+1],bh
+2e42 add B [bx+1],bh
+2e46 add bl,al
+2e48 add W [bx+si],ax
+2e4a add bh,al
+2e4c add W [bx+si],ax
+2e4e add bl,cl
+2e50 add W [bx+si],ax
+2e52 add bh,cl
+2e54 add W [bx+si],ax
+2e56 add bl,dl
+2e58 add W [bx+si],ax
+2e5a add bh,dl
+2e5c add W [bx+si],ax
+2e5e add bl,bl
+2e60 add W [bx+si],ax
+2e62 add bh,bl
+2e64 add W [bx+si],ax
+2e66 add B [di-75],dl
+2e69 in al,dx
+2e6a cld
+2e6b sub sp,4
+2e6e push ds
+2e6f push es
+2e70 push si
+2e71 push di
+2e72 mov ax,ds
+2e74 mov es,ax
+2e76 call 2ee2
+2e79 call 3474
+2e7c call 2ef7
+2e7f call 34f5
+2e82 call 35a5
+2e85 call 35d9
+2e88 call 33f5
+2e8b call 3334
+2e8e mov ax,0
+2e91 push ax
+2e92 call 392e
+2e95 add sp,2
+2e98 mov ax,W [bp-2]
+2e9b pop di
+2e9c pop si
+2e9d pop es
+2e9e pop ds
+2e9f mov sp,bp
+2ea1 pop bp
+2ea2 ret
+2ea3 push bp
+2ea4 mov bp,sp
+2ea6 cld
+2ea7 sub sp,2
+2eaa push ds
+2eab push es
+2eac push si
+2ead push di
+2eae mov ax,ds
+2eb0 mov es,ax
+2eb2 call 2ec3
+2eb5 call 3596
+2eb8 call 362c
+2ebb pop di
+2ebc pop si
+2ebd pop es
+2ebe pop ds
+2ebf mov sp,bp
+2ec1 pop bp
+2ec2 ret
+2ec3 push es
+2ec4 sub ax,ax
+2ec6 mov es,ax
+2ec8 mov dl,B cs:2d37
+2ecd mov B es:410,dl
+2ed2 pop es
+2ed3 mov al,cs:2d36
+2ed7 xor ah,ah
+2ed9 int 10
+2edb ret
+2edc mov ax,10b
+2edf add B [bx],ch
+2ee1 jne 2ee9
+2ee3 mov ax,0
+2ee6 mov es,ax
+2ee8 mov bx,46c
+2eeb mov ax,W es:[bx]
+2eee pop es
+2eef add ax,2
+2ef2 mov cs:2ede,ax
+2ef6 ret
+2ef7 mov ah,f
+2ef9 int 10
+2efb mov cs:2d36,al
+2eff mov ax,W [bp+4]
+2f02 and ax,1
+2f05 jne 2f0a
+2f07 jmp 3290
+2f0a mov ax,0
+2f0d push ds
+2f0e mov ds,ax
+2f10 mov bx,487
+2f13 mov al,B [bx]
+2f15 pop ds
+2f16 or al,al
+2f18 je 2f38
+2f1a xor bx,bx
+2f1c mov ax,1a00
+2f1f int 10
+2f21 cmp bl,7
+2f24 je 2f35
+2f26 cmp bh,7
+2f29 je 2f35
+2f2b cmp bl,8
+2f2e je 2f35
+2f30 cmp bh,8
+2f33 jne 2f38
+2f35 jmp 323e
+2f38 mov W [bp-2],0
+2f3d ret
+2f3e add B [bx+si],al
+2f40 add B [bx],bh
+2f42 aas
+2f43 aas
+2f44 cmp B [bx+si],bh
+2f46 cmp B [bp+di],dh
+2f48 xor si,W [bp+di]
+2f4a cs cs sub W cs:[bx+di],bp
+2f4f sub W [si],sp
+2f51 and al,24
+2f53 and B [bx+si],ah
+2f55 and B [si],bl
+2f57 sbb al,1c
+2f59 sbb B [bx+si],bl
+2f5b sbb B [si],dl
+2f5d adc al,14
+2f5f adc B [bx+si],dl
+2f61 adc B [di],cl
+2f63 or ax,a0d
+2f66 or cl,B [bp+si]
+2f68 pop es
+2f69 pop es
+2f6a pop es
+2f6b add al,4
+2f6d add al,3f
+2f6f cmp bh,B [bp+si]
+2f71 cmp ax,3434
+2f74 aas
+2f75 cs cs aas
+2f78 and ah,B [bp+si]
+2f7a aas
+2f7b push ss
+2f7c push ss
+2f7d aas
+2f7e adc B [bx+si],dl
+2f80 aas
+2f81 add B [bx+si],al
+2f83 cmp al,B [bx+si]
+2f85 add B [di],dh
+2f87 add B [bx+si],al
+2f89 xor B [bx+si],al
+2f8b add B [bp+di],ch
+2f8d add B [bx+si],al
+2f8f add B es:[bx+si],al
+2f92 and W [bx+si],ax
+2f94 add B [si],bl
+2f96 add B [bx+si],al
+2f98 pop ss
+2f99 add B [bx+si],al
+2f9b adc al,B [bx+si]
+2f9d add B ds:0,cl
+2fa1 or al,B [bx+si]
+2fa3 add B ds:0,al
+2fa7 add al,B [bx+si]
+2fa9 add B [bx],bh
+2fab xor B [bp+si],ah
+2fad aas
+2fae sub dl,B [bx]
+2fb0 aas
+2fb1 and ax,3f0c
+2fb4 push ds
+2fb5 add B ds:19,dh
+2fb9 cs adc ax,2500
+2fbd adc W [bx+si],ax
+2fbf sbb ax,e
+2fc2 aas
+2fc3 sub ax,3b0b
+2fc6 sub W [bx+di],cx
+2fc8 aaa
+2fc9 and ax,3307
+2fcc and al,B ds:3f28
+2fd0 sub B [si],bl
+2fd2 aas
+2fd3 sbb al,0
+2fd5 aas
+2fd6 add B [bx+si],al
+2fd8 cmp B [bx+si],al
+2fda add B [bx+si],dh
+2fdc add B [bx+si],al
+2fde sub B [bx+si],al
+2fe0 add B [bx+si],ah
+2fe2 add B [bx+si],al
+2fe4 sbb B [bx+si],al
+2fe6 add B [bp+si],dl
+2fe8 add B [bx+si],al
+2fea or al,0
+2fec add B [bx+si],cl
+2fee add B [bx],ch
+2ff0 pop ds
+2ff1 add ax,1b29
+2ff4 pop es
+2ff5 and bx,W [bx+si]
+2ff7 or W ds:915,bx
+2ffb sbb B [bx+di],dl
+2ffd or W [di],si
+2fff cmp bx,W [bx+si]
+3001 sub bh,B [bx+si]
+3003 add B [si],ah
+3005 xor B [bx+si],al
+3007 push ds
+3008 sub B [bx+si],al
+300a sbb B [bx+si],ah
+300c add B [bp+si],dl
+300e sbb B [bx+si],al
+3010 or ax,12
+3013 or W [si],cx
+3015 add B ds:8,al
+3019 add al,5
+301b add B [bp+si],al
+301d add al,B [bx+si]
+301f or al,34
+3021 xor al,B [di]
+3023 sub ah,B [bx]
+3025 add B [bx+si],ah
+3027 push ds
+3028 add B [bx+di],bl
+302a sbb B [bx+si],al
+302c adc dl,B [bp+si]
+302e aas
+302f cmp ax,3f34
+3032 cmp ax,3f2e
+3035 cmp ax,3f28
+3038 cmp ax,3f1c
+303b cmp ax,3f15
+303e cmp ax,3800
+3041 add B ss:[bx+si],dh
+3044 add B cs:[bx+si],ch
+3047 add B es:[bx+si],ah
+304a push ds
+304b add B [bx+si],bl
+304d push ss
+304e add B [bp+si],dl
+3050 adc B [bx+si],al
+3052 or al,a
+3054 add B [bx+si],cl
+3056 push es
+3057 add B [bx+si],al
+3059 and B [bx],bh
+305b add B [bx+si],bl
+305d xor B ds:3a36,dh
+3061 xor al,34
+3063 aaa
+3064 xor W [bx+di],si
+3066 xor ax,2f2f
+3069 xor ch,B [di]
+306b sub ax,2b30
+306e sub bp,W [di]
+3070 sub W [bx+di],bp
+3072 sub sp,W ds:2826
+3076 and al,24
+3078 and ah,B es:[bp+si]
+307b and sp,W [bx+si]
+307d and B [bx+di],ah
+307f sbb ax,1f1e
+3082 sbb bx,W [bp+di]
+3084 sbb al,19
+3086 sbb W [bp+si],bx
+3088 push ss
+3089 push ss
+308a pop ss
+308b adc al,14
+308d adc ax,1111
+3090 adc cl,B ds:100e
+3094 or cx,W [bp+di]
+3096 push cs
+3097 or B [bx+si],cl
+3099 or al,B [di]
+309b push es
+309c or B [si],al
+309e add al,6
+30a0 add al,B [bp+si]
+30a2 add al,1
+30a4 add W [bp+si],ax
+30a6 pop ss
+30a7 sbb bl,B ds:1614
+30ab sbb dx,W [bx+di]
+30ad adc bx,W [bx+si]
+30af movups xmm2,XMMW [di]
+30b2 or al,e
+30b4 adc cl,B [bp+si]
+30b6 or dx,W [bx+si]
+30b8 or B [bx+si],cl
+30ba or ax,606
+30bd or ch,B ds:3f3a
+30c1 sub B [bx],dh
+30c3 aas
+30c4 and dh,B [si]
+30c6 aas
+30c7 sbb al,31
+30c9 aas
+30ca adc ax,3f2e
+30cd movntps XMMW [bx],xmm7
+30d0 add B [bx+si],ch
+30d2 aas
+30d3 add B [bp+di],ah
+30d5 cmp B [bx+si],al
+30d7 push ds
+30d8 xor B [bx+si],al
+30da sbb W [bx+si],bp
+30dc add B [si],dl
+30de and B [bx+si],al
+30e0 adc B [bx+si],ah
+30e2 add B [bx],cl
+30e4 sbb B [bx+si],al
+30e6 or dx,W [bp+si]
+30e8 add B [bx+si],cl
+30ea or al,0
+30ec add ax,3a08
+30ef and al,1c
+30f1 xor al,1e
+30f3 sbb ch,B ds:1418
+30f7 sub B [si],dl
+30f9 adc B [bx],bh
+30fb sub B [si],dh
+30fd aas
+30fe and dh,B [bx+si]
+3100 aas
+3101 adc ax,1c28
+3104 sbb al,3f
+3106 adc dl,B [bp+si]
+3108 aas
+3109 add B [bx+si],al
+310b aas
+310c add B [bx+si],al
+310e xor B [bx+si],al
+3110 add B [bx+si],ah
+3112 add B [bx+si],al
+3114 sbb B [bx+si],al
+3116 add B [bp+si],dl
+3118 add B [bx+si],al
+311a or al,0
+311c add B [bx+si],cl
+311e and dl,B [bx+si]
+3120 push cs
+3121 push ds
+3122 push cs
+3123 or ax,a18
+3126 or dl,B [si]
+3128 or B [bx+si],cl
+312a aas
+312b add B [bx+si],ah
+312d xor al,B [bx+si]
+312f sbb W ds:1300,sp
+3133 aas
+3134 sub B [bx],bh
+3136 aas
+3137 sbb W [bx],di
+3139 aas
+313a add B [bx],bh
+313c add B ss:[bx],dh
+313f sub ax,2e00
+3142 and al,0
+3144 and ax,1b
+3147 sbb al,12
+3149 add B [bp+di],dl
+314b or al,B [bx+si]
+314d or di,W [bx]
+314f cmp al,18
+3151 cmp W ds:[si],dx
+3154 cmp ax,1137
+3157 cmp al,35
+3159 push cs
+315a cmp si,W [bp+di]
+315c or di,W [bp+si]
+315e xor W [bx+si],cx
+3160 cmp B [bx],ch
+3162 pop es
+3163 xor ax,62c
+3166 sub bp,W [di]
+3168 cmp B [bx],ah
+316a sub B [di],dh
+316c and ah,B [si]
+316e xor bx,W [bx]
+3170 and B [bx+di],dh
+3172 sbb W [bp+si],bx
+3174 sub ax,1514
+3177 sub W [bx],cx
+3179 adc B [di],ah
+317b or cx,W [si]
+317d and dh,B [bp+si]
+317f sub W [di],ax
+3181 das
+3182 es add al,2c
+3185 and ax,W [bp+di]
+3187 sub W [bx+si],sp
+3189 add ah,B ds:21d
+318d and bx,W [bx+di]
+318f add W [bx+si],sp
+3191 adc al,0
+3193 sbb ax,10
+3196 sbb cl,B [si]
+3198 add B ds:9,dl
+319c adc cx,W [bx+si]
+319e add B [bx+si],dl
+31a0 push es
+31a1 add B [di],cl
+31a3 add al,0
+31a5 or al,B [bp+si]
+31a7 add B [bx],al
+31a9 add al,B [bx+si]
+31ab push es
+31ac add W [bx+si],ax
+31ae xor al,2d
+31b0 sbb B [si],dh
+31b2 sub dl,B [si]
+31b4 xor B ds:2c12,ah
+31b8 and dl,B [bx+di]
+31ba sub B ds:220e,bl
+31be sbb cl,B ds:161c
+31c2 or ax,363f
+31c5 sub W ds:2633,di
+31c9 cmp ax,2330
+31cc cmp al,2e
+31ce and W [bp+di],di
+31d0 sub al,1f
+31d2 cmp ch,B [bp+si]
+31d4 sbb ax,2739
+31d7 sbb bh,B [bx+si]
+31d9 and al,18
+31db xor sp,W [bx+si]
+31dd push ss
+31de sbb B [bp+di],dl
+31e0 push cs
+31e1 adc al,10
+31e3 or dx,W [bx+si]
+31e5 or al,9
+31e7 cmp dh,B [bx+di]
+31e9 xor ch,B es:[bx+di]
+31ec push ds
+31ed sub ah,B [bx+di]
+31ef pop ss
+31f0 and bx,W [bx+di]
+31f2 adc W ds:131e,bp
+31f6 sub W [bp+si],bx
+31f8 adc W [si],sp
+31fa pop ss
+31fb mov esp,cr2
+31fe or ax,111b
+3201 or dx,W ds:90e
+3205 adc B [bp+si],cl
+3207 push es
+3208 or al,B ds:403
+320c add al,B [bx+di]
+320e ss sbb al,1c
+3211 xor B [di],dl
+3213 adc ax,102a
+3216 adc B [si],ah
+3218 or cx,W [bp+di]
+321a push ds
+321b pop es
+321c pop es
+321d sbb B [si],al
+321f add al,30
+3221 sub W [bx],di
+3223 sub W [bx+di],bx
+3225 aas
+3226 and B [bx+si],al
+3228 aas
+3229 sbb al,0
+322b cmp B [bx+si],bl
+322d add B [bx+si],dh
+322f adc al,0
+3231 sub B [bx+si],dl
+3233 add B [bx+si],ah
+3235 or al,0
+3237 sbb B [bx+si],cl
+3239 add B [bx+si],dl
+323b sbb B [bx+si],bl
+323d and B ds:6c6,ch
+3241 cmp ch,B [di]
+3243 add B ds:6c6,ch
+3247 cmp bp,W [di]
+3249 add B ds:6c6,ch
+324d cmp B [di],ch
+324f add B ds:6c6,ch
+3253 cmp W [di],bp
+3255 add W ds:c02b,ax
+3259 mov es,ax
+325b mov dl,B es:410
+3260 mov B cs:2d37,dl
+3265 and dl,cf
+3268 mov B es:410,dl
+326d pop es
+326e mov ax,13
+3271 int 10
+3273 mov ax,cs
+3275 mov es,ax
+3277 mov dx,2f3e
+327a xor bx,bx
+327c mov cx,100
+327f mov ax,1012
+3282 int 10
+3284 mov W [bp-2],1
+3289 mov bx,3307
+328c mov W [bp-4],bx
+328f ret
+3290 mov ax,0
+3293 push ds
+3294 mov ds,ax
+3296 mov bx,487
+3299 mov al,B [bx]
+329b pop ds
+329c or al,al
+329e je 32a3
+32a0 jmp 32a9
+32a3 mov W [bp-2],0
+32a8 ret
+32a9 mov B cs:2d3a,0
+32af mov B cs:2d3b,0
+32b5 mov B cs:2d38,1
+32bb mov B cs:2d39,0
+32c1 push es
+32c2 sub ax,ax
+32c4 mov es,ax
+32c6 mov dl,B es:410
+32cb mov B cs:2d37,dl
+32d0 and dl,cf
+32d3 mov B es:410,dl
+32d8 pop es
+32d9 mov ax,e
+32dc int 10
+32de mov ax,cs
+32e0 mov es,ax
+32e2 mov dx,32f6
+32e5 mov ax,1002
+32e8 int 10
+32ea mov W [bp-2],2
+32ef mov bx,330f
+32f2 mov W [bp-4],bx
+32f5 ret
+32f6 add B [bx],dl
+32f8 adc W [di],dx
+32fa adc al,16
+32fc adc dl,B [bp+di]
+32fe adc B [bx],al

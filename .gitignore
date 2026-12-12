@@ -1,0 +1,18 @@
+# this computer's folders
+paths.cfg
+# game files and everything made from them: never in the repository
+*.OVR
+*.EXE
+*.O
+*.RSM
+*.DBS
+*.HDR
+images/
+ghidra_proj/
+# build output
+rebuild/work/
+rebuild/keep/
+rebuild/mods/fix/
+rebuild/b.txt
+__pycache__/
+*.bak

@@ -1,0 +1,1977 @@
+#  0 DANDIPHOOT (PHOOT)  L2 HP 2d4+4 STA 7d8+56 group 1d3+1 XP 790
+     AC 10 loc [10, 0, 0, 8, 0, 0, 8, 8]  STR/INT/DEX/SPD 8/6/6/8  init 10 actions 1 swings 1  race 17 flags 0x00
+     spell 0% breath 10% BURNING POLLEN  flee cap 15%
+     atk lashes   1d4      tohit  90 range 0  {'KO': 5}
+     atk throw    1d4      tohit 100 range 2   special 1
+     atk bites    1d2+2    tohit 110 range 0  
+     resist: FIRE 10, LIGHT 15, PARALYSIS 25, AIR 25, POISON 25, MISSILES 10, ACID 15, HYPNOSIS 20, PSIONIC 20, LIFEFORCE 5, MAGIC 5
+     companions: [(0, 25)]
+#  1 ALLIPHOOT (PHOOT)  L4 HP 4d4+16 STA 9d8+72 group 1d2+1 XP 4216
+     AC 10 loc [10, 0, 0, 7, 0, 0, 7, 7]  STR/INT/DEX/SPD 10/7/9/9  init 13 actions 1 swings 1  race 17 flags 0x00
+     spell 0% breath 15% BURNING POLLEN  flee cap 10%
+     atk lashes   1d4      tohit  80 range 0  {'KO': 5}
+     atk throw    1d4      tohit  90 range 2  {'poison': 35} special 2
+     atk bites    1d4+1    tohit 105 range 0  
+     resist: FIRE 14, LIGHT 19, PARALYSIS 33, AIR 33, POISON 33, MISSILES 14, ACID 19, HYPNOSIS 28, PSIONIC 28, LIFEFORCE 9, MAGIC 9
+     companions: [(0, 35), (1, 15)]
+#  2 GUMBIPHOOT (PHOOT)  L7 HP 7d4+28 STA 12d8+96 group 1d2 XP 2940
+     AC 8 loc [8, 0, 0, 6, 0, 0, 6, 6]  STR/INT/DEX/SPD 12/8/10/10  init 17 actions 1 swings 2  race 17 flags 0x00
+     spell 0% breath 15% BURNING POLLEN  flee cap 5%
+     atk lashes   1d6+1    tohit  81 range 0  {'KO': 5}
+     atk throw    1d4      tohit  75 range 2  {'poison': 100} special 2
+     atk shoot    1d1+1    tohit  80 range 3  {'paralyze': 100} special 23
+     resist: FIRE 17, LIGHT 22, PARALYSIS 39, AIR 39, POISON 39, MISSILES 17, ACID 22, HYPNOSIS 34, PSIONIC 34, LIFEFORCE 12, MAGIC 12
+     companions: [(1, 25), (0, 50)]
+#  3 MANTRAPHOOT (PHOOT)  L12 HP 12d4+48 STA 17d8+136 group 1d1 XP 20377
+     AC 4 loc [4, 0, 0, 2, 0, 0, 2, 2]  STR/INT/DEX/SPD 14/10/12/12  init 24 actions 2 swings 2  race 17 flags 0x00
+     spell 0% breath 20% POISON  flee cap 0%
+     atk lashes   1d6      tohit  40 range 0  {'KO': 10}
+     atk throw    1d4+2    tohit  50 range 2  {'stone': 60} special 1
+     atk shoot    1d1+1    tohit  55 range 3  {'paralyze': 29} special 23
+     resist: FIRE 22, LIGHT 27, PARALYSIS 49, AIR 49, POISON 49, MISSILES 22, ACID 27, HYPNOSIS 44, PSIONIC 44, LIFEFORCE 17, MAGIC 17
+     companions: [(2, 25), (1, 75)]
+#  4 GLOW MOTH (EERIE MOTH)  L2 HP 2d3+3 STA 7d7+49 group 1d3+1 XP 1605
+     AC 6 loc [6, 10, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 6/5/12/14  init 16 actions 1 swings 1  race 18 flags 0x08
+     spell 0% breath 10% GLOWING AURA (sleep)  flee cap 15%
+     atk weapon   1d3      tohit  90 range 1 THRUST/LASH {'sleep': 20} special 24
+     resist: COLD 15, PARALYSIS 5, AIR 20, POISON 10, MISSILES 25, ACID 25, PSIONIC 15, LIFEFORCE 5, MAGIC 5
+     companions: [(4, 25)]
+#  5 SPECTRAL MOTH (EERIE MOTH)  L3 HP 3d4+8 STA 9d7+63 group 1d3 XP 2428
+     AC 2 loc [2, 10, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 6/5/12/14  init 16 actions 1 swings 1  race 20 flags 0x0a
+     spell 0% breath 15% CRY (fear)  flee cap 0%
+     atk weapon   1d5      tohit  80 range 1 THRUST/LASH {'sleep': 30, 'drain': 40} special 24
+     resist: COLD 19, PARALYSIS 9, AIR 28, POISON 14, MISSILES 33, ACID 33, PSIONIC 19, LIFEFORCE 9, MAGIC 9
+     companions: [(5, 25)]
+#  6 GLOW MOTHRA (EERIE MOTH)  L6 HP 6d4+24 STA 11d7+77 group 1d3+3 XP 3301
+     AC 4 loc [4, 4, 0, 4, 4, 0, 0, 0]  STR/INT/DEX/SPD 9/8/14/12  init 18 actions 1 swings 2  race 18 flags 0x08
+     spell 0% breath 20% GLOWING AURA (sleep)  flee cap 5%
+     atk weapon   1d5      tohit  70 range 1 THRUST/LASH {'sleep': 40, 'poison': 20} special 24
+     atk shoot    1d1+1    tohit  80 range 3  {'paralyze': 25} special 23
+     resist: COLD 21, PARALYSIS 11, AIR 32, POISON 16, MISSILES 37, ACID 37, PSIONIC 21, LIFEFORCE 11, MAGIC 11
+     companions: [(6, 25), (6, 25)]
+#  7 LUNA MOTHRA (EERIE MOTH)  L12 HP 12d4+38 STA 16d7+112 group 1d2 XP 7586
+     AC 2 loc [2, 2, 0, 2, 2, 0, 0, 0]  STR/INT/DEX/SPD 11/9/14/14  init 25 actions 2 swings 2  race 18 flags 0x08
+     spell 0% breath 25% ACID SPRAY  flee cap 0%
+     atk weapon   1d5      tohit  45 range 1 THRUST/LASH {'sleep': 20, 'paralyze': 20, 'poison': 40} special 24
+     atk shoot    1d1+1    tohit  55 range 3  {'paralyze': 100} special 23
+     resist: COLD 26, PARALYSIS 16, AIR 42, POISON 21, MISSILES 47, ACID 47, PSIONIC 26, LIFEFORCE 16, MAGIC 16
+     companions: [(7, 35), (6, 85)]
+#  8 STAG WEEVIL (BUG)  L2 HP 2d4+4 STA 7d8+56 group 1d4 XP 380
+     AC 9 loc [9, 0, 0, 7, 5, 8, 0, 0]  STR/INT/DEX/SPD 8/4/10/12  init 14 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d5+1    tohit  90 range 0  
+     atk bites    2d3+2    tohit  95 range 0  
+     atk stings   2d4      tohit 100 range 0  
+     resist: FIRE 15, LIGHT 25, COLD 5, PARALYSIS 15, AIR 25, POISON 15, MISSILES 25, ACID 15, HYPNOSIS 5, PSIONIC 10, LIFEFORCE 5, MAGIC 5, DEATH 5
+     companions: [(8, 25)]
+#  9 VENOM WEEVIL (BUG)  L5 HP 5d4+20 STA 12d8+96 group 1d3 XP 4068
+     AC 7 loc [7, 0, 0, 4, 2, 6, 0, 0]  STR/INT/DEX/SPD 9/6/12/14  init 19 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d5+2    tohit  75 range 0  
+     atk bites    1d4+2    tohit  80 range 0  
+     atk stings   1d4+2    tohit  85 range 0  {'poison': 10}
+     resist: FIRE 20, LIGHT 35, COLD 10, PARALYSIS 20, AIR 35, POISON 20, MISSILES 35, ACID 20, HYPNOSIS 10, PSIONIC 15, LIFEFORCE 10, MAGIC 10, DEATH 10
+     companions: [(8, 35)]
+# 10 BOAR WEEVIL (BUG)  L10 HP 10d4+40 STA 7d8+56 group 1d3 XP 6349
+     AC 6 loc [6, 0, 0, 2, 0, 4, 0, 0]  STR/INT/DEX/SPD 12/7/12/14  init 23 actions 2 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d5+4    tohit  55 range 0  
+     atk bites    2d5+4    tohit  60 range 0  
+     atk stings   2d4+4    tohit  65 range 0  {'paralyze': 40, 'poison': 75}
+     resist: FIRE 24, LIGHT 43, COLD 14, PARALYSIS 24, AIR 43, POISON 24, MISSILES 43, ACID 24, HYPNOSIS 14, PSIONIC 19, LIFEFORCE 14, MAGIC 14, DEATH 14
+     companions: [(9, 25), (8, 75)]
+# 11 BEAR WEEVIL (BUG)  L16 HP 16d4+64 STA 19d8+156 group 1d2 XP 21850
+     AC 4 loc [4, 0, 0, 0, -2, 2, 0, 0]  STR/INT/DEX/SPD 15/8/14/16  init 30 actions 3 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    2d5+4    tohit  30 range 0  
+     atk bites    2d5+8    tohit  35 range 0  
+     atk stings   2d4+8    tohit  40 range 0  {'paralyze': 50, 'poison': 90, 'critical': 15}
+     resist: FIRE 29, LIGHT 53, COLD 19, PARALYSIS 29, AIR 53, POISON 29, MISSILES 53, ACID 29, HYPNOSIS 19, PSIONIC 24, LIFEFORCE 19, MAGIC 19, DEATH 19
+     companions: [(10, 25), (9, 75)]
+# 12 NIGHT ROOK (BLACK BIRD)  L2 HP 2d3+4 STA 7d7+49 group 2d2+1 XP 344
+     AC 7 loc [7, 10, 10, 10, 10, 10, 0, 10]  STR/INT/DEX/SPD 8/8/12/12  init 14 actions 1 swings 1  race 16 flags 0x08
+     spell 0% breath 0%   flee cap 15%
+     atk claws    1d4      tohit  90 range 1  
+     atk bites    1d4+2    tohit  95 range 1  {'paralyze': 10}
+     resist: FIRE 10, LIGHT 10, COLD 10, PARALYSIS 10, AIR 15, POISON 25, MISSILES 25, ACID 15, HYPNOSIS 10, PSIONIC 15, LIFEFORCE 5, MAGIC 5, DEATH 5
+     companions: [(12, 25)]
+# 13 VAMPIRE ROOK (BLACK BIRD)  L5 HP 5d4+15 STA 10d7+70 group 1d4+1 XP 1937
+     AC 6 loc [6, 10, 10, 10, 10, 10, 0, 10]  STR/INT/DEX/SPD 8/8/14/14  init 19 actions 1 swings 1  race 16 flags 0x08
+     spell 0% breath 0%   flee cap 5%
+     atk claws    1d4+2    tohit  75 range 1  
+     atk bites    1d4+4    tohit  80 range 1  {'paralyze': 35, 'drain': 15}
+     resist: FIRE 15, LIGHT 15, COLD 15, PARALYSIS 15, AIR 20, POISON 35, MISSILES 35, ACID 20, HYPNOSIS 15, PSIONIC 20, LIFEFORCE 10, MAGIC 10, DEATH 10
+     companions: [(12, 35)]
+# 14 SPECTRAL RAVEN (BLACK BIRD)  L7 HP 7d4+21 STA 12d7+84 group 1d3+1 XP 4761
+     AC -1 loc [-1, -1, -1, -1, -1, -1, 0, -1]  STR/INT/DEX/SPD 8/8/14/14  init 21 actions 1 swings 2  race 20 flags 0x0a
+     spell 0% breath 20% CRY (fear)  flee cap 0%
+     atk claws    1d6+2    tohit  65 range 1  
+     atk bites    1d5+5    tohit  70 range 1  {'paralyze': 50, 'drain': 100}
+     resist: FIRE 17, LIGHT 17, COLD 17, PARALYSIS 17, AIR 22, POISON 39, MISSILES 39, ACID 22, HYPNOSIS 17, PSIONIC 22, LIFEFORCE 12, MAGIC 12, DEATH 12
+     companions: [(14, 15), (13, 25)]
+# 15 VAMPIRE VULTURE (BLACK BIRD)  L18 HP 18d4+80 STA 18d4+125 group 1d3 XP 24205
+     AC 3 loc [3, 3, 3, 3, 3, 3, 0, 3]  STR/INT/DEX/SPD 12/10/14/12  init 24 actions 2 swings 1  race 16 flags 0x08
+     spell 0% breath 0%   flee cap 5%
+     atk claws    2d6+4    tohit  40 range 1  {'critical': 5}
+     atk bites    2d7+7    tohit  45 range 1  {'paralyze': 75, 'drain': 20, 'critical': 10}
+     resist: FIRE 33, LIGHT 33, COLD 33, PARALYSIS 33, AIR 56, POISON 89, MISSILES 89, ACID 56, HYPNOSIS 33, PSIONIC 56, LIFEFORCE 28, MAGIC 28, DEATH 28
+     companions: [(15, 25)]
+# 16 CACHRE SLUDGE (CREEPING CRUD)  L2 HP 2d3+4 STA 7d6+42 group 2d3 XP 447
+     AC 9 loc [9, 0, 0, 9, 9, 0, 0, 0]  STR/INT/DEX/SPD 6/4/8/8  init 10 actions 1 swings 1  race 19 flags 0x00
+     spell 0% breath 15% ACID SPRAY  flee cap 0%
+     atk stings   1d3+1    tohit  90 range 0  {'poison': 10}
+     atk bites    2d3      tohit  95 range 0  {'poison': 10}
+     resist: FIRE 20, LIGHT 100, COLD 20, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 50, HYPNOSIS 100, PSIONIC 20, LIFEFORCE 5, MAGIC 5, DEATH 25
+     companions: [(16, 25)]
+# 17 CRAWLING WASTE (CREEPING CRUD)  L3 HP 3d3+8 STA 8d6+48 group 3d3 XP 868
+     AC 9 loc [9, 0, 0, 8, 8, 0, 0, 0]  STR/INT/DEX/SPD 7/5/9/8  init 11 actions 1 swings 1  race 19 flags 0x00
+     spell 0% breath 5% HORRID BILE (nausea)  flee cap 0%
+     atk stings   1d4+2    tohit  85 range 0  {'poison': 20}
+     atk bites    2d3+1    tohit  90 range 0  {'poison': 20}
+     resist: FIRE 26, LIGHT 100, COLD 26, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 62, HYPNOSIS 100, PSIONIC 26, LIFEFORCE 8, MAGIC 8, DEATH 31
+     companions: [(17, 25)]
+# 18 FUNGUS OOZE (CREEPING CRUD)  L1 HP 1d3+15 STA 10d6+60 group 3d3 XP 1689
+     AC 8 loc [8, 0, 0, 8, 8, 0, 0, 0]  STR/INT/DEX/SPD 8/6/10/9  init 14 actions 1 swings 1  race 19 flags 0x00
+     spell 0% breath 5% HORRID BILE (nausea)  flee cap 0%
+     atk stings   1d5+2    tohit  75 range 0  {'poison': 10}
+     atk bites    1d4+1    tohit  80 range 0  {'poison': 10}
+     resist: FIRE 30, LIGHT 100, COLD 30, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 70, HYPNOSIS 100, PSIONIC 30, LIFEFORCE 10, MAGIC 10, DEATH 35
+     companions: [(18, 15), (17, 65)]
+# 19 PUXIC OOZE (CREEPING CRUD)  L1 HP 1d2+15 STA 13d6+78 group 2d3+1 XP 4535
+     AC 8 loc [8, 0, 0, 7, 7, 0, 0, 0]  STR/INT/DEX/SPD 9/8/11/12  init 20 actions 1 swings 2  race 19 flags 0x00
+     spell 0% breath 5% POISON  flee cap 0%
+     atk stings   1d5+5    tohit  60 range 0  {'poison': 10}
+     atk bites    1d4+4    tohit  65 range 0  {'poison': 10}
+     resist: FIRE 36, LIGHT 100, COLD 36, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 82, HYPNOSIS 100, PSIONIC 36, LIFEFORCE 13, MAGIC 13, DEATH 41
+     companions: [(18, 25), (17, 75)]
+# 20 SHADOW CRUST (CREEPING CRUD)  L13 HP 13d3+48 STA 18d6+108 group 1d3 XP 18257
+     AC 5 loc [5, 0, 0, 2, 2, 0, 0, 0]  STR/INT/DEX/SPD 12/7/12/14  init 27 actions 1 swings 3  race 19 flags 0x00
+     spell 0% breath 15% PUTRID BILE (disease)  flee cap 0%
+     atk stings   4d4+10   tohit  35 range 0  {'poison': 100, 'disease': 100}
+     atk bites    2d6+6    tohit  40 range 0  {'poison': 100, 'disease': 100, 'drain': 50}
+     resist: FIRE 46, LIGHT 100, COLD 46, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 100, HYPNOSIS 100, PSIONIC 46, LIFEFORCE 18, MAGIC 18, DEATH 51
+     companions: [(19, 15), (18, 75)]
+# 21 IGUANADON (GIANT LIZARD)  L5 HP 5d6+30 STA 10d12+120 group 1d3 XP 3580
+     AC 8 loc [8, 0, 4, 3, 4, 4, 0, 2]  STR/INT/DEX/SPD 14/3/12/12  init 17 actions 1 swings 1  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk bites    2d8+8    tohit  75 range 1  
+     atk lashes   2d6      tohit  80 range 1  {'KO': 10}
+     atk stomps   2d10+10  tohit 110 range 1  {'KO': 35}
+     resist: FIRE 50, LIGHT 50, PARALYSIS 100, AIR 50, POISON 25, MISSILES 100, ACID 25, HYPNOSIS 50, PSIONIC 10, LIFEFORCE 75, MAGIC 5, DEATH 50
+     companions: [(21, 20)]
+# 22 KOMODO DRAGON (GIANT LIZARD)  L10 HP 10d6+60 STA 14d12+168 group 1d3+1 XP 14029
+     AC 6 loc [6, 0, 5, 4, 5, 5, 0, 4]  STR/INT/DEX/SPD 12/6/12/14  init 23 actions 1 swings 2  race 16 flags 0x00
+     spell 0% breath 40% ACID SPRAY  flee cap 10%
+     atk bites    2d6+2    tohit  40 range 1  {'critical': 4}
+     atk lashes   2d5      tohit  50 range 1  {'KO': 10}
+     resist: FIRE 35, LIGHT 35, PARALYSIS 100, AIR 86, POISON 43, MISSILES 100, ACID 86, HYPNOSIS 86, PSIONIC 19, LIFEFORCE 100, MAGIC 14, DEATH 86
+     companions: [(22, 20)]
+# 23 CARNOSAURUS (GIGANTIC LIZARD)  L18 HP 18d6+180 STA 10d12+120 group 1d2 XP 36289
+     AC 10 loc [10, 0, -1, -2, -1, -1, 0, -2]  STR/INT/DEX/SPD 24/3/10/10  init 16 actions 1 swings 1  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 5%
+     atk bites    2d12+24  tohit  40 range 1  {'critical': 10}
+     atk lashes   2d8+8    tohit  45 range 1  {'KO': 20}
+     atk stomps   4d10+20  tohit 110 range 1  {'critical': 10, 'KO': 45}
+     resist: FIRE 98, LIGHT 98, PARALYSIS 100, AIR 98, POISON 49, MISSILES 100, ACID 49, HYPNOSIS 98, PSIONIC 22, LIFEFORCE 100, MAGIC 17, DEATH 98
+     companions: [(23, 10), (21, 15)]
+# 24 REXX (GIGANTIC LIZARD)  L90 HP 90d16+2000 STA 90d12+2000 group 1d1 XP 677425
+     AC 10 loc [10, 0, -3, -5, -4, -4, 0, -5]  STR/INT/DEX/SPD 24/3/12/14  init 18 actions 1 swings 1  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk bites    2d12+48  tohit  10 range 1  {'critical': 25}
+     atk lashes   2d12+24  tohit  15 range 1  {'KO': 50}
+     atk stomps   4d20+40  tohit  25 range 1  {'critical': 50, 'KO': 100}
+     resist: FIRE 100, LIGHT 100, COLD 25, PARALYSIS 100, AIR 100, POISON 73, MISSILES 100, ACID 73, HYPNOSIS 100, PSIONIC 80, LIFEFORCE 100, MAGIC 50, DEATH 125
+     companions: [(23, 5)]
+# 25 RAVEN (BLACKBIRD)  L1 HP 1d3+2 STA 6d6+36 group 1d3+1 XP 110
+     AC 8 loc [8, 10, 10, 10, 10, 10, 0, 10]  STR/INT/DEX/SPD 8/8/12/12  init 13 actions 1 swings 1  race 16 flags 0x08
+     spell 0% breath 0%   flee cap 15%
+     atk claws    1d3      tohit  95 range 1  
+     atk bites    1d3+1    tohit 100 range 1  
+     resist: FIRE 10, LIGHT 10, COLD 10, PARALYSIS 10, AIR 15, POISON 25, MISSILES 25, ACID 15, HYPNOSIS 10, PSIONIC 15, LIFEFORCE 5, MAGIC 5, DEATH 5
+     companions: [(25, 25)]
+# 26 BAMBIPHOOT (PHOOT)  L1 HP 1d4+3 STA 6d8+48 group 1d2+1 XP 106
+     AC 10 loc [10, 0, 0, 9, 0, 0, 9, 9]  STR/INT/DEX/SPD 8/6/6/8  init 9 actions 1 swings 1  race 17 flags 0x00
+     spell 0% breath 0%   flee cap 15%
+     atk lashes   1d3+1    tohit  95 range 0  
+     atk throw    1d4      tohit 105 range 2   special 1
+     atk bites    2d2      tohit 110 range 0  
+     resist: FIRE 10, LIGHT 15, PARALYSIS 25, AIR 25, POISON 25, MISSILES 10, ACID 15, HYPNOSIS 20, PSIONIC 20, LIFEFORCE 5, MAGIC 5
+     companions: [(26, 25)]
+# 27 CAVE SLIME (CREEPING CRUD)  L8 HP 8d3+24 STA 13d6+78 group 2d4 XP 5835
+     AC 8 loc [8, 0, 0, 3, 3, 0, 0, 0]  STR/INT/DEX/SPD 10/8/11/12  init 20 actions 1 swings 2  race 19 flags 0x00
+     spell 0% breath 25% POISON  flee cap 0%
+     atk stings   2d5+5    tohit  60 range 0  {'poison': 100}
+     atk bites    2d4+4    tohit  65 range 0  {'poison': 100}
+     resist: FIRE 36, LIGHT 100, COLD 36, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 82, HYPNOSIS 100, PSIONIC 36, LIFEFORCE 13, MAGIC 13, DEATH 41
+     companions: [(27, 25)]
+# 28 ROCK LIZARD (GIANT LIZARD)  L9 HP 9d6+54 STA 14d12+168 group 1d3 XP 11119
+     AC 8 loc [8, 0, 3, 0, 1, 1, 0, 0]  STR/INT/DEX/SPD 12/6/12/14  init 23 actions 1 swings 2  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk bites    2d6+2    tohit  55 range 1  {'stone': 15}
+     atk lashes   2d5+4    tohit  60 range 1  {'KO': 20}
+     resist: FIRE 65, LIGHT 65, COLD 25, PARALYSIS 100, AIR 86, POISON 43, MISSILES 75, ACID 43, HYPNOSIS 86, PSIONIC 19, LIFEFORCE 75, MAGIC 14, DEATH 86
+# 29 DRAGON ROOK (BLACK BIRD)  L9 HP 9d3+24 STA 14d8+120 group 1d2+1 XP 5610
+     AC 5 loc [5, 5, 5, 4, 2, 5, 0, 5]  STR/INT/DEX/SPD 10/9/12/12  init 21 actions 1 swings 2  race 24 flags 0x08
+     spell 0% breath 35% ACID SPRAY  flee cap 0%
+     atk claws    2d6+4    tohit  50 range 1  
+     atk bites    2d4+2    tohit  55 range 1  
+     resist: FIRE 45, LIGHT 25, COLD 65, PARALYSIS 85, AIR 45, POISON 50, MISSILES 25, ACID 45, HYPNOSIS 75, PSIONIC 25, LIFEFORCE 35, MAGIC 20, DEATH 10
+     companions: [(29, 20), (176, 35)]
+# 30 MAN O' GROVE (MAN O' GROVE)  L9 HP 9d6+54 STA 17d12+204 group 2d2+1 XP 10592
+     AC 12 loc [12, 6, 3, 0, 0, -1, 0, 3]  STR/INT/DEX/SPD 20/8/12/10  init 16 actions 1 swings 2  race 17 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk lashes   2d7      tohit  20 range 1  
+     atk grabs    5d5+5    tohit  45 range 1  {'KO': 20}
+     atk lashes   2d7      tohit  20 range 1  
+     resist: FIRE 10, LIGHT 100, COLD 80, PARALYSIS 125, AIR 125, POISON 50, MISSILES 25, ACID 25, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 50, MAGIC 20, DEATH 85
+     treasure table: 103 (random) / 103 (set encounter)
+# 31 HALLOWEECH (MAN O' GROVE)  L8 HP 8d6+48 STA 17d12+204 group 1d2+1 XP 11997
+     AC 12 loc [12, 6, 3, 0, 0, -1, 0, 3]  STR/INT/DEX/SPD 20/8/12/10  init 16 actions 1 swings 2  race 17 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk lashes   2d7      tohit  20 range 1  
+     atk grabs    5d5+5    tohit  45 range 1  {'KO': 20}
+     atk lashes   2d7      tohit  20 range 1  
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, ANTI-MAGIC 5%, POISON GAS 10%, POISON GAS 10%, WEAKEN 10%, WEAKEN 10%, TERROR 15%, TERROR 15%, TERROR 15%
+     resist: FIRE 10, LIGHT 100, COLD 80, PARALYSIS 100, AIR 100, POISON 50, MISSILES 25, ACID 25, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 50, MAGIC 50, DEATH 85
+     companions: [(30, 100)]
+     treasure table: 103 (random) / 103 (set encounter)
+# 32 TOBAGAN (MAN O' GROVE)  L16 HP 16d10+160 STA 21d20+400 group 1d1 XP 38203
+     AC 12 loc [12, 6, 3, 0, 0, -1, 0, 3]  STR/INT/DEX/SPD 20/8/12/10  init 16 actions 1 swings 2  race 17 flags 0x00
+     spell 0% breath 15% ICY FROST  flee cap 0%
+     atk lashes   2d7      tohit  20 range 1  
+     atk grabs    5d5+5    tohit  45 range 1  {'KO': 20}
+     resist: FIRE 20, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 50, MISSILES 25, ACID 25, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 50, MAGIC 50, DEATH 125
+     companions: [(30, 5), (31, 100)]
+     treasure table: 103 (random) / 103 (set encounter)
+# 33 JELLY STINGER (FLOATER)  L7 HP 7d3+21 STA 12d6+72 group 3d3 XP 3484
+     AC 8 loc [8, 0, 0, 15, 0, 0, 15, 0]  STR/INT/DEX/SPD 4/11/6/6  init 10 actions 1 swings 3  race 17 flags 0x08
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    2d4      tohit  10 range 1  {'poison': 50} special 44
+     atk stings   4d4+4    tohit  25 range 1  {'paralyze': 50, 'poison': 100}
+     atk shoot    2d4      tohit  10 range 1   special 44
+     resist: FIRE 10, LIGHT 125, COLD 10, PARALYSIS 125, AIR 125, POISON 85, MISSILES 25, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 15, MAGIC 125, DEATH 5
+     companions: [(33, 50)]
+# 34 GELIMAGA (FLOATER)  L8 HP 8d3+28 STA 12d6+72 group 1d3+1 XP 7458
+     AC 6 loc [6, 0, 0, 15, 0, 0, 15, 0]  STR/INT/DEX/SPD 4/11/6/6  init 10 actions 1 swings 3  race 17 flags 0x08
+     spell 50% breath 25% DEMON POWER (paralyze)  flee cap 25%
+     atk shoot    2d4      tohit   0 range 1  {'poison': 50} special 44
+     atk stings   4d4+4    tohit  15 range 1  {'paralyze': 50, 'poison': 100}
+     atk shoot    2d4      tohit   0 range 1   special 44
+     spells: PSIONIC FIRES 5%, PSIONIC FIRES 5%, PSIONIC BLAST 5%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, MENTAL ATTACK 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 25, LIGHT 125, COLD 25, PARALYSIS 125, AIR 125, POISON 125, MISSILES 25, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 45, MAGIC 125, DEATH 35
+     companions: [(34, 20), (33, 75)]
+# 35 FLOWER O'YE SEA (FLOATER)  L10 HP 10d4+42 STA 14d6+120 group 1d2 XP 14119
+     AC -2 loc [-2, 0, 0, 15, 0, 0, 15, 0]  STR/INT/DEX/SPD 6/10/8/8  init 16 actions 1 swings 2  race 17 flags 0x08
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    2d6+2    tohit  10 range 1  {'poison': 50} special 44
+     atk stings   6d6+6    tohit  15 range 1  {'paralyze': 50, 'poison': 100, 'drain': 25}
+     atk shoot    2d6+2    tohit  10 range 1   special 44
+     resist: FIRE 50, LIGHT 125, COLD 25, PARALYSIS 125, AIR 125, POISON 85, MISSILES 35, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 35, MAGIC 125, DEATH 25
+     companions: [(33, 50)]
+# 36 BANTARI (2-HEADED LION)  L7 HP 7d8+68 STA 12d8+100 group 1d3 XP 25501
+     AC 3 loc [3, 0, 9, 8, 8, 8, 0, 8]  STR/INT/DEX/SPD 12/9/17/18  init 25 actions 2 swings 2  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk claws    4d4+4    tohit  55 range 0  {'critical': 5}
+     atk bites    6d4+4    tohit  60 range 0  {'critical': 10}
+     atk claws    4d4+4    tohit  55 range 0  {'critical': 5}
+     resist: FIRE 20, LIGHT 25, COLD 45, PARALYSIS 30, AIR 30, POISON 30, MISSILES 75, ACID 65, HYPNOSIS 75, PSIONIC 50, LIFEFORCE 50, MAGIC 35, DEATH 75
+     companions: [(13, 25), (29, 15)]
+# 37 Q'UA-TARI (2-HEADED LION)  L10 HP 10d8+98 STA 15d8+200 group 1d2 XP 95996
+     AC -1 loc [-1, 0, 9, 8, 8, 8, 0, 8]  STR/INT/DEX/SPD 14/12/20/20  init 28 actions 3 swings 3  race 16 flags 0x00
+     spell 0% breath 20% ICY FROST  flee cap 10%
+     atk claws    5d5+5    tohit  40 range 0  {'critical': 10}
+     atk bites    8d5+5    tohit  50 range 0  {'critical': 20}
+     atk claws    5d5+5    tohit  40 range 0  {'critical': 10}
+     resist: FIRE 65, LIGHT 85, COLD 75, PARALYSIS 50, AIR 50, POISON 50, MISSILES 100, ACID 100, HYPNOSIS 100, PSIONIC 90, LIFEFORCE 90, MAGIC 75, DEATH 95
+     companions: [(13, 25), (29, 15)]
+     treasure table: 76 (random) / 76 (set encounter)
+# 38 FOREST GIANT (GIANT)  L8 HP 8d12+120 STA 14d12+200 group 1d2+1 XP 21059
+     AC 4 loc [4, 0, 0, 6, 5, 4, 6, 2]  STR/INT/DEX/SPD 20/6/8/8  init 16 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   8d4+4    tohit  65 range 1 SWING/BASH {'KO': 30} special 42
+     atk weapon   8d4+4    tohit  65 range 1 SWING/BASH {'KO': 30} special 42
+     atk stomps   8d8+24   tohit  80 range 0  {'critical': 10, 'KO': 50}
+     resist: FIRE 20, LIGHT 45, COLD 65, PARALYSIS 100, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 90, PSIONIC 80, LIFEFORCE 80, MAGIC 25, DEATH 85
+     companions: [(12, 10), (107, 10)]
+     treasure table: 76 (random) / 76 (set encounter)
+# 39 BOULDER GIANT (GIANT)  L12 HP 12d12+200 STA 18d12+400 group 1d2 XP 59333
+     AC 2 loc [2, 0, 0, 5, 4, 3, 5, 1]  STR/INT/DEX/SPD 24/7/9/8  init 18 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   8d8+20   tohit  45 range 1 SWING/BASH {'KO': 30} special 42
+     atk throw    10d10+40 tohit  65 range 2  {'critical': 10, 'KO': 40} special 48
+     atk stomps   8d8+36   tohit  80 range 0  {'critical': 10, 'KO': 50}
+     resist: FIRE 45, LIGHT 75, COLD 65, PARALYSIS 125, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 95, PSIONIC 85, LIFEFORCE 85, MAGIC 25, DEATH 85
+     companions: [(38, 10), (107, 10)]
+     treasure table: 76 (random) / 76 (set encounter)
+# 40 WATER NYMPH (NYMPH)  L6 HP 6d4+24 STA 11d8+168 group 1d4+1 XP 6859
+     AC 2 loc [2, 0, 0, 9, 9, 9, 9, 9]  STR/INT/DEX/SPD 8/14/15/16  init 22 actions 1 swings 1  race 1 flags 0x00
+     spell 95% breath 0%   flee cap 0%
+     atk throw    1d4      tohit  75 range 2  {'poison': 100} special 31
+     atk claws    1d4+1    tohit  70 range 0  
+     atk throw    1d4      tohit  75 range 2  {'poison': 100} special 31
+     spells: ICE SHIELD 5%, RESTFULL 5%, HASTE 5%, SLOW 10%, PARALYZE 10%, WEAKEN 10%, ICEBALL 10%, ICEBALL 15%, CHILLING TOUCH 15%, CHILLING TOUCH 15%
+     resist: FIRE 10, LIGHT 15, COLD 95, PARALYSIS 95, AIR 50, POISON 50, MISSILES 35, ACID 35, HYPNOSIS 85, PSIONIC 15, LIFEFORCE 50, MAGIC 40, DEATH 15
+     companions: [(6, 20), (214, 25)]
+     treasure table: 22 (random) / 22 (set encounter)
+# 41 WOOD DRYAD (NYMPH)  L9 HP 9d4+40 STA 14d8+168 group 1d2 XP 21006
+     AC 1 loc [1, 0, 0, 9, 9, 9, 9, 9]  STR/INT/DEX/SPD 8/17/15/16  init 24 actions 1 swings 1  race 1 flags 0x00
+     spell 95% breath 0%   flee cap 0%
+     atk throw    1d4      tohit  75 range 2  {'poison': 100} special 31
+     atk claws    1d4+3    tohit  70 range 0  
+     atk throw    1d4      tohit  75 range 2  {'poison': 100} special 31
+     spells: ANTI-MAGIC 5%, CREATE LIFE 5%, CRUSH 5%, LIFESTEAL 10%, SILENCE 10%, DAZZLING LIGHTS 10%, FIREBALL 10%, BLINDING FLASH 15%, SHRILL SOUND 15%, DEADLY POISON 15%
+     resist: FIRE 35, LIGHT 50, COLD 50, PARALYSIS 50, AIR 50, POISON 50, MISSILES 50, ACID 50, HYPNOSIS 85, PSIONIC 15, LIFEFORCE 50, MAGIC 50, DEATH 15
+     companions: [(30, 20), (36, 20)]
+     treasure table: 22 (random) / 22 (set encounter)
+# 42 GODZYLLI (GODZYLLI)  L100 HP 100d20+4000 STA 100d30+5000 group 1d1 XP 2592350
+     AC 4 loc [4, 0, 0, -14, 0, 0, -14, -14]  STR/INT/DEX/SPD 24/6/6/6  init 4 actions 1 swings 1  race 25 flags 0x00
+     spell 0% breath 20% FIRE  flee cap 0%
+     atk lashes   10d10+100 tohit   0 range 2  {'critical': 25, 'KO': 50}
+     atk stomps   20d20+200 tohit   0 range 2  {'critical': 90, 'KO': 100}
+     atk grabs    15d15+150 tohit   0 range 1  {'paralyze': 100}
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 125
+# 43 MYXLMYNX (MYXLMYNX)  L28 HP 28d12+900 STA 32d15+2000 group 1d1 XP 549399
+     AC -10 loc [-10, 7, 7, 7, 7, 7, 0, 7]  STR/INT/DEX/SPD 17/23/22/23  init 54 actions 4 swings 3  race 25 flags 0x0e
+     spell 50% breath 50% SCREAM (insanity)  flee cap 0%
+     atk stings   1d4+4    tohit   5 range 1  {'poison': 100}
+     atk claws    3d3+3    tohit   5 range 1  {'stone': 100}
+     atk claws    3d3+3    tohit   5 range 1  {'stone': 100}
+     spells: PRISMIC MISSILE 5%, PRISMIC MISSILE 5%, PRISMIC MISSILE 5%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, CONFUSION 15%, CONFUSION 15%, CONFUSION 15%
+     resist: FIRE 100, LIGHT 100, COLD 100, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 100, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 100, MAGIC 100, DEATH 100
+     companions: [(41, 15)]
+     treasure table: 76 (random) / 76 (set encounter)
+# 44 MOTTLE CRUD (CREEPING CRUD)  L1 HP 1d3+1 STA 6d8+42 group 1d3+1 XP 1159
+     AC 10 loc [10, 0, 0, 15, 15, 0, 0, 0]  STR/INT/DEX/SPD 4/2/5/5  init 6 actions 1 swings 1  race 19 flags 0x00
+     spell 0% breath 10% ACID SPRAY  flee cap 0%
+     atk stings   1d3      tohit 100 range 0  
+     atk bites    1d3      tohit 100 range 0  
+     resist: LIGHT 100, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 50, HYPNOSIS 100, PSIONIC 20
+     companions: [(44, 25)]
+# 45 BITTERBUG (BUG)  L1 HP 1d4+2 STA 6d8+56 group 1d3 XP 1162
+     AC 10 loc [10, 0, 0, 8, 6, 7, 0, 0]  STR/INT/DEX/SPD 6/3/8/10  init 11 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d2+1    tohit 100 range 0  
+     atk bites    1d3+1    tohit 100 range 0  
+     atk stings   1d3+2    tohit 100 range 0  
+     resist: FIRE 5, LIGHT 25, PARALYSIS 5, AIR 10, MISSILES 5, ACID 15, HYPNOSIS 5, PSIONIC 10
+     companions: [(45, 35)]
+# 46 SKELETON (SKELETON)  L4 HP 4d5+16 STA 9d10+90 group 1d3+2 XP 1048
+     AC 9 loc [9, 0, 0, 8, 8, 8, 8, 8]  STR/INT/DEX/SPD 9/8/9/9  init 13 actions 1 swings 1  race 20 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk touches  1d3+3    tohit  85 range 0  {'paralyze': 15}
+     resist: FIRE 35, LIGHT 50, COLD 75, PARALYSIS 20, AIR 120, POISON 120, MISSILES 10, ACID 15, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 20, MAGIC 10, DEATH 5
+     companions: [(46, 25), (13, 35)]
+# 47 KOLIDRA (LESSER DEMON)  L10 HP 10d6+86 STA 12d12+200 group 1d5 XP 43860
+     AC 0 loc [0, 0, 0, 2, 2, 2, 2, 2]  STR/INT/DEX/SPD 14/12/14/14  init 24 actions 2 swings 2  race 21 flags 0x00
+     spell 75% breath 5% ICY FROST  flee cap 0%
+     atk claws    2d12+12  tohit  50 range 0  {'paralyze': 20, 'poison': 25, 'stone': 5, 'drain': 35}
+     spells: CHILLING TOUCH 5%, DRAINING CLOUD 5%, TERROR 5%, WEAKEN 10%, SLOW 10%, DEEP FREEZE 10%, DEEP FREEZE 10%, ICEBALL 15%, ICEBALL 15%, ICEBALL 15%
+     resist: FIRE 65, LIGHT 85, COLD 125, PARALYSIS 125, AIR 100, POISON 100, MISSILES 65, ACID 65, HYPNOSIS 125, PSIONIC 50, LIFEFORCE 70, MAGIC 50, DEATH 50
+     companions: [(47, 20)]
+     treasure table: 19 (random) / 19 (set encounter)
+# 48 YREGUOTH (LESSER DEMON)  L12 HP 12d6+120 STA 16d12+300 group 1d3 XP 100453
+     AC 0 loc [0, 0, 0, 2, 2, 2, 2, 2]  STR/INT/DEX/SPD 17/11/13/13  init 25 actions 1 swings 2  race 21 flags 0x00
+     spell 75% breath 20% FIRE  flee cap 0%
+     atk claws    2d12+48  tohit  35 range 0  {'KO': 40}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, MAGIC SCREEN 5%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, FIRESTORM 10%, FIRESTORM 10%, FIREBALL 15%, FIREBALL 15%, FIREBALL 15%
+     resist: FIRE 125, LIGHT 125, COLD 75, PARALYSIS 90, AIR 100, POISON 100, MISSILES 80, ACID 80, HYPNOSIS 125, PSIONIC 60, LIFEFORCE 75, MAGIC 60, DEATH 60
+     companions: [(47, 25)]
+     treasure table: 19 (random) / 19 (set encounter)
+# 49 NECROMANIS (GREATER DEMON)  L16 HP 16d6+96 STA 22d12+400 group 1d2 XP 251495
+     AC -2 loc [-2, 0, 0, 0, 0, 0, 0, 0]  STR/INT/DEX/SPD 21/17/16/16  init 32 actions 3 swings 2  race 21 flags 0x00
+     spell 75% breath 20% PUTRID BILE (disease)  flee cap 0%
+     atk claws    2d12+32  tohit  25 range 0  {'paralyze': 40, 'stone': 10, 'disease': 25, 'critical': 5}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, BLINK 5%, MAGIC MISSILE 10%, LIFESTEAL 10%, WORD OF DEATH 10%, DEATH CLOUD 10%, DEATH WISH 15%, DEATH WISH 15%, DEATH WISH 15%
+     resist: FIRE 100, LIGHT 100, COLD 100, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 100, HYPNOSIS 125, PSIONIC 80, LIFEFORCE 85, MAGIC 80, DEATH 80
+     companions: [(47, 35), (48, 25)]
+     treasure table: 19 (random) / 19 (set encounter)
+# 50 DEMON O'YE DEEP (DEMON O'YE DEEP)  L18 HP 18d12+320 STA 30d20+600 group 1d1 XP 267259
+     AC -2 loc [-2, 0, 0, 7, -4, 0, -8, 0]  STR/INT/DEX/SPD 24/14/10/12  init 30 actions 3 swings 2  race 23 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk grabs    6d6+50   tohit  50 range 1  {'paralyze': 40}
+     atk stings   8d8+40   tohit  60 range 1  {'poison': 100}
+     atk shoot    0d0      tohit   0 range 3   special 60
+     resist: FIRE 50, LIGHT 95, COLD 85, PARALYSIS 125, AIR 85, POISON 75, MISSILES 95, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 50, DEATH 125
+# 51 RED PIRANNHA (RED FISH)  L5 HP 5d3+15 STA 15d10+100 group 3d3 XP 5076
+     AC -6 loc [-6, 0, 0, 6, 6, 0, 0, 0]  STR/INT/DEX/SPD 7/5/16/16  init 21 actions 1 swings 1  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk bites    2d4+8    tohit  75 range 1  
+     resist: FIRE 50, LIGHT 125, COLD 50, PARALYSIS 75, AIR 75, POISON 50, MISSILES 25, ACID 75, HYPNOSIS 85, PSIONIC 85, LIFEFORCE 25, MAGIC 25, DEATH 35
+     companions: [(51, 50)]
+# 52 PIRANNHA SHARK (RED FISH)  L9 HP 9d5+32 STA 20d10+150 group 2d3 XP 15736
+     AC -4 loc [-4, 0, 0, 2, 2, 0, 0, 0]  STR/INT/DEX/SPD 9/7/15/10  init 19 actions 1 swings 1  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk bites    2d8+16   tohit  55 range 1  {'critical': 5}
+     resist: FIRE 50, LIGHT 125, COLD 50, PARALYSIS 75, AIR 75, POISON 50, MISSILES 25, ACID 75, HYPNOSIS 85, PSIONIC 125, LIFEFORCE 25, MAGIC 25, DEATH 35
+     companions: [(51, 35), (52, 25)]
+# 53 BATTLE DROID (DEATH MACHINE)  L16 HP 16d1+300 STA 16d1+9000 group 1d2 XP 197244
+     AC 4 loc [4, 0, 0, -2, -8, -8, -8, -8]  STR/INT/DEX/SPD 24/10/16/14  init 28 actions 2 swings 3  race 26 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk shoot    0d0      tohit  20 range 3   special 50
+     atk shoot    5d5+20   tohit   0 range 3  {'critical': 5} special 15
+     atk grabs    3d10+10  tohit  10 range 1  {'paralyze': 75}
+     resist: FIRE 80, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 80, ACID 15, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 100
+     companions: [(53, 20)]
+# 54 MEGA-BOT (DEATH MACHINE)  L24 HP 24d1+800 STA 24d1+9000 group 1d1 XP 762765
+     AC 2 loc [2, 0, 0, -4, -12, -12, -12, -12]  STR/INT/DEX/SPD 24/12/16/12  init 36 actions 3 swings 3  race 26 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk shoot    0d0      tohit  15 range 3   special 49
+     atk shoot    5d5+35   tohit   0 range 3  {'critical': 5} special 43
+     atk grabs    3d10+10  tohit  10 range 1  {'paralyze': 85}
+     resist: FIRE 80, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 80, ACID 15, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 100
+     companions: [(53, 50)]
+# 55 CONQUILADO (GIGANTIC WORM)  L18 HP 18d5+280 STA 30d10+400 group 1d4+4 XP 72374
+     AC 10 loc [10, 0, 2, -1, -3, 4, 0, 0]  STR/INT/DEX/SPD 20/12/12/16  init 28 actions 1 swings 2  race 18 flags 0x00
+     spell 0% breath 10% ACID SPRAY  flee cap 5%
+     atk bites    8d4+12   tohit  20 range 1  {'critical': 5} special 24
+     atk stings   6d4+18   tohit  30 range 1  {'poison': 100}
+     atk shoot    2d2+2    tohit  25 range 3  {'paralyze': 100} special 23
+     resist: FIRE 50, LIGHT 95, COLD 45, PARALYSIS 125, AIR 90, POISON 90, MISSILES 95, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 90, MAGIC 65, DEATH 95
+     companions: [(55, 50)]
+# 56 DRAGON PUP (GREEN DRAGON)  L6 HP 6d6+36 STA 13d16+208 group 1d4+1 XP 11914
+     AC 6 loc [6, 8, 6, 4, 4, 5, 8, 7]  STR/INT/DEX/SPD 18/10/12/12  init 20 actions 1 swings 2  race 24 flags 0x00
+     spell 0% breath 25% FIRE  flee cap 0%
+     atk claws    4d4+4    tohit  60 range 0  
+     atk bites    7d7+7    tohit  65 range 0  {'critical': 4}
+     atk lashes   5d5+5    tohit  65 range 1  {'KO': 25}
+     resist: FIRE 65, LIGHT 50, COLD 75, PARALYSIS 75, AIR 65, POISON 25, MISSILES 50, ACID 65, HYPNOSIS 85, PSIONIC 85, LIFEFORCE 40, MAGIC 50, DEATH 25
+     companions: [(56, 20)]
+# 57 LIME DRAGON (GREEN DRAGON)  L12 HP 12d8+96 STA 17d16+272 group 1d2 XP 49665
+     AC 4 loc [4, 6, 4, 2, 2, 4, 6, 5]  STR/INT/DEX/SPD 20/12/14/14  init 26 actions 1 swings 2  race 24 flags 0x00
+     spell 0% breath 65% FIRE  flee cap 0%
+     atk claws    6d6+6    tohit  40 range 0  
+     atk bites    9d9+9    tohit  45 range 0  {'critical': 10}
+     atk lashes   5d5+5    tohit  40 range 1  {'KO': 40}
+     resist: FIRE 85, LIGHT 60, COLD 85, PARALYSIS 85, AIR 75, POISON 50, MISSILES 65, ACID 75, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 75, MAGIC 65, DEATH 50
+     companions: [(56, 15)]
+# 58 CAVE THRAXE (GIANT INSECT)  L8 HP 8d10+80 STA 13d10+130 group 1d2+1 XP 13429
+     AC 10 loc [10, 0, 3, 1, -1, 5, 0, 0]  STR/INT/DEX/SPD 18/10/10/14  init 22 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 5%
+     atk bites    4d4      tohit  60 range 1   special 24
+     atk stings   3d4+4    tohit  70 range 1  {'poison': 75}
+     resist: FIRE 35, LIGHT 75, COLD 25, PARALYSIS 75, AIR 75, POISON 50, MISSILES 85, ACID 75, HYPNOSIS 120, PSIONIC 100, LIFEFORCE 75, MAGIC 50, DEATH 85
+     companions: [(58, 35)]
+# 59 CRUST THRAXE (GIANT INSECT)  L14 HP 14d5+210 STA 22d10+220 group 1d1 XP 52059
+     AC 10 loc [10, 0, 2, -1, -3, 4, 0, 0]  STR/INT/DEX/SPD 20/12/12/16  init 22 actions 2 swings 2  race 18 flags 0x00
+     spell 0% breath 20% ACID SPRAY  flee cap 5%
+     atk bites    6d4      tohit  30 range 1   special 24
+     atk stings   3d4+4    tohit  45 range 1  {'poison': 75}
+     atk shoot    2d5+2    tohit  30 range 3  {'paralyze': 50, 'poison': 50} special 23
+     resist: FIRE 50, LIGHT 95, COLD 45, PARALYSIS 100, AIR 90, POISON 90, MISSILES 95, ACID 95, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 90, MAGIC 65, DEATH 95
+     companions: [(58, 100)]
+# 60 T'RANG YOUNGER (T'RANG)  L2 HP 2d4+8 STA 7d8+56 group 1d4+1 XP 620
+     AC 10 loc [10, 0, 0, 9, 6, 6, 9, 0]  STR/INT/DEX/SPD 10/11/12/12  init 14 actions 1 swings 1  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 20%
+     atk weapon   1d6+1    tohit  90 range 1 SWING/THRUST {'drain': 20} special 3
+     resist: FIRE 5, LIGHT 20, COLD 35, PARALYSIS 100, AIR 50, POISON 50, MISSILES 35, ACID 25, HYPNOSIS 35, PSIONIC 10, LIFEFORCE 20, MAGIC 15, DEATH 5
+     companions: [(60, 35)]
+     treasure table: 20 (random) / 20 (set encounter)
+# 61 T'RANG WILDER (T'RANG)  L4 HP 4d4+16 STA 9d8+72 group 2d3+1 XP 1504
+     AC 8 loc [8, 0, 0, 7, 6, 6, 7, 0]  STR/INT/DEX/SPD 11/12/13/14  init 18 actions 1 swings 1  race 11 flags 0x00
+     spell 15% breath 0%   flee cap 20%
+     atk weapon   1d6+1    tohit  75 range 1 SWING/THRUST {'drain': 20} special 3
+     atk stings   1d5      tohit  90 range 0  {'poison': 50}
+     atk weapon   1d6+1    tohit  75 range 1 SWING/THRUST {'drain': 20} special 3
+     spells: ARMOR SHIELD 5%, SLEEP 5%, MAGIC MISSILE 5%, TERROR 10%, WEAKEN 10%, SLOW 10%, SLOW 10%
+     resist: FIRE 9, LIGHT 28, COLD 47, PARALYSIS 100, AIR 66, POISON 66, MISSILES 47, ACID 33, HYPNOSIS 47, PSIONIC 25, LIFEFORCE 28, MAGIC 19, DEATH 9
+     companions: [(60, 25)]
+     treasure table: 20 (random) / 20 (set encounter)
+# 62 T'RANG WATCHER (T'RANG WATCHER)  L7 HP 7d4+32 STA 12d8+96 group 1d2+2 XP 6650
+     AC 7 loc [7, 0, 0, 5, 4, 4, 6, 0]  STR/INT/DEX/SPD 12/13/14/14  init 21 actions 1 swings 2  race 0 flags 0x00
+     spell 75% breath 0%   flee cap 10%
+     atk weapon   1d8+4    tohit  65 range 1 SWING/THRUST {'paralyze': 50, 'drain': 25} special 4
+     atk stings   1d5+2    tohit  75 range 0  {'poison': 50}
+     atk weapon   1d8+4    tohit  65 range 1 SWING/THRUST {'paralyze': 50, 'drain': 25} special 4
+     spells: ILLUSION 5%, PSIONIC BLAST 5%, HOLD MONSTERS 5%, HOLD MONSTERS 10%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, MENTAL ATTACK 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 12, LIGHT 125, COLD 56, PARALYSIS 100, AIR 78, POISON 78, MISSILES 56, ACID 39, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 45, MAGIC 35, DEATH 12
+     companions: [(61, 25), (198, 75)]
+     treasure table: 20 (random) / 20 (set encounter)
+# 63 T'RANG WISER (T'RANG WISER)  L9 HP 9d4+36 STA 14d8+112 group 1d2+1 XP 9516
+     AC 9 loc [9, 0, 0, 8, 6, 6, 8, 0]  STR/INT/DEX/SPD 10/17/10/12  init 21 actions 1 swings 1  race 1 flags 0x00
+     spell 95% breath 0%   flee cap 20%
+     atk stings   1d5+2    tohit  55 range 0  {'poison': 50}
+     atk shoot    1d1+1    tohit  75 range 3  {'paralyze': 85} special 23
+     atk weapon   1d6+1    tohit  65 range 1 SWING/THRUST {'drain': 20} special 3
+     spells: PSIONIC BLAST 5%, PSIONIC BLAST 5%, DEATH 5%, DEATH 10%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, DAZZLING LIGHTS 10%, PSIONIC FIRES 15%, PSIONIC FIRES 15%, PSIONIC FIRES 15%
+     resist: FIRE 14, LIGHT 38, COLD 62, PARALYSIS 100, AIR 86, POISON 86, MISSILES 62, ACID 43, HYPNOSIS 90, PSIONIC 75, LIFEFORCE 38, MAGIC 24, DEATH 14
+     companions: [(198, 25), (199, 100)]
+     treasure table: 20 (random) / 20 (set encounter)
+# 64 T'RANG ELDER (T'RANG)  L12 HP 12d4+64 STA 17d8+136 group 1d3+1 XP 30404
+     AC 5 loc [5, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 13/14/14/14  init 26 actions 2 swings 2  race 0 flags 0x00
+     spell 25% breath 0%   flee cap 5%
+     atk weapon   1d8+6    tohit  40 range 1 SWING/THRUST {'paralyze': 65, 'drain': 35} special 4
+     atk stings   2d3+4    tohit  45 range 0  {'poison': 90}
+     atk weapon   1d8+6    tohit  40 range 1 SWING/THRUST {'paralyze': 65, 'drain': 35} special 4
+     spells: ILLUSION 5%, ILLUSION 5%, DEATH 5%, DEATH 10%, DEATH 10%, DEATH 10%, DEATH 10%, DEATH 15%, DEATH 15%, DEATH 15%
+     resist: FIRE 17, LIGHT 44, COLD 71, PARALYSIS 100, AIR 98, POISON 98, MISSILES 71, ACID 49, HYPNOSIS 95, PSIONIC 75, LIFEFORCE 65, MAGIC 45, DEATH 45
+     companions: [(63, 25), (62, 100)]
+     treasure table: 71 (random) / 71 (set encounter)
+# 65 T'RANG ASSASSIN (T'RANG)  L14 HP 14d4+86 STA 19d8+152 group 1d2+1 XP 50560
+     AC 3 loc [3, 0, 0, 1, -1, -1, 2, 0]  STR/INT/DEX/SPD 14/15/15/15  init 29 actions 3 swings 2  race 13 flags 0x00
+     spell 15% breath 0%   flee cap 0%
+     atk weapon   2d8+8    tohit  15 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     atk stings   2d3+4    tohit  35 range 0  {'poison': 90}
+     atk weapon   2d8+8    tohit  15 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     spells: DEADLY POISON 5%, DEADLY POISON 5%, DEADLY POISON 5%, DEADLY POISON 10%, DEADLY POISON 10%, DEADLY POISON 10%, DEADLY POISON 10%, DEADLY POISON 15%, DEADLY POISON 15%, DEADLY POISON 15%
+     resist: FIRE 19, LIGHT 90, COLD 77, PARALYSIS 100, AIR 100, POISON 100, MISSILES 77, ACID 53, HYPNOSIS 120, PSIONIC 95, LIFEFORCE 75, MAGIC 65, DEATH 50
+     companions: [(65, 25), (61, 100)]
+     treasure table: 71 (random) / 71 (set encounter)
+# 66 UMPANI RUFFIAN (UMPANI)  L3 HP 3d8+30 STA 7d12+84 group 1d4+1 XP 1299
+     AC 10 loc [10, 0, 0, 8, 7, 7, 8, 6]  STR/INT/DEX/SPD 14/9/9/9  init 11 actions 1 swings 1  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   1d7      tohit  90 range 0 SWING/THRUST  special 6
+     atk weapon   1d7      tohit  90 range 0 SWING/THRUST  special 6
+     atk shoot    1d24     tohit 110 range 3   special 7
+     resist: FIRE 20, LIGHT 15, COLD 10, PARALYSIS 50, AIR 25, POISON 25, MISSILES 10, ACID 30, HYPNOSIS 75, PSIONIC 15, LIFEFORCE 25, MAGIC 5, DEATH 50
+     companions: [(66, 25)]
+     treasure table: 21 (random) / 21 (set encounter)
+# 67 UMPANI RENEGADE (UMPANI)  L5 HP 5d8+50 STA 10d12+120 group 1d4+2 XP 3140
+     AC 9 loc [9, 0, 0, 7, 5, 6, 8, 5]  STR/INT/DEX/SPD 15/10/10/10  init 15 actions 1 swings 1  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 5%
+     atk weapon   1d7+1    tohit  75 range 0 SWING/THRUST  special 6
+     atk weapon   1d7+1    tohit  75 range 0 SWING/THRUST  special 6
+     atk shoot    1d24     tohit 100 range 3   special 7
+     resist: FIRE 30, LIGHT 20, COLD 15, PARALYSIS 70, AIR 35, POISON 35, MISSILES 15, ACID 40, HYPNOSIS 95, PSIONIC 20, LIFEFORCE 35, MAGIC 10, DEATH 70
+     companions: [(67, 25), (66, 35)]
+     treasure table: 21 (random) / 21 (set encounter)
+# 68 UMPANI SCOUT (UMPANI)  L8 HP 8d8+80 STA 13d12+156 group 1d3 XP 11156
+     AC 8 loc [8, 0, 0, 7, 6, 6, 7, 5]  STR/INT/DEX/SPD 15/12/12/12  init 20 actions 1 swings 2  race 4 flags 0x00
+     spell 0% breath 0%   flee cap 5%
+     atk weapon   1d7+2    tohit  60 range 0 SWING/THRUST  special 6
+     atk shoot    1d24     tohit  65 range 3  {'critical': 3} special 7
+     atk shoot    1d24     tohit  65 range 3  {'critical': 3} special 7
+     resist: FIRE 36, LIGHT 23, COLD 18, PARALYSIS 82, AIR 41, POISON 41, MISSILES 18, ACID 46, HYPNOSIS 95, PSIONIC 23, LIFEFORCE 41, MAGIC 13, DEATH 82
+     companions: [(67, 35), (66, 25)]
+     treasure table: 21 (random) / 21 (set encounter)
+# 69 UMPANI TRACKER (UMPANI)  L10 HP 10d8+100 STA 15d12+180 group 1d2 XP 28522
+     AC 5 loc [5, 0, 0, 4, 2, 3, 4, 0]  STR/INT/DEX/SPD 16/14/13/13  init 23 actions 2 swings 2  race 4 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d7+5    tohit  50 range 0 SWING/THRUST  special 6
+     atk weapon   1d7+5    tohit  50 range 0 SWING/THRUST  special 6
+     atk shoot    2d24     tohit  55 range 3  {'critical': 5} special 25
+     resist: FIRE 40, LIGHT 25, COLD 20, PARALYSIS 90, AIR 45, POISON 45, MISSILES 20, ACID 50, HYPNOSIS 95, PSIONIC 25, LIFEFORCE 45, MAGIC 15, DEATH 90
+     companions: [(68, 20), (67, 75)]
+     treasure table: 72 (random) / 72 (set encounter)
+# 70 UMPANI COMMANDO (UMPANI)  L12 HP 12d8+120 STA 17d12+204 group 1d2 XP 48932
+     AC 6 loc [6, 0, 0, 2, -2, -1, 4, -4]  STR/INT/DEX/SPD 18/15/12/12  init 24 actions 2 swings 2  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d7+6    tohit  20 range 0 SWING/THRUST  special 26
+     atk weapon   2d7+6    tohit  20 range 0 SWING/THRUST  special 26
+     atk shoot    2d24     tohit  25 range 3   special 25
+     resist: FIRE 44, LIGHT 27, COLD 22, PARALYSIS 98, AIR 49, POISON 49, MISSILES 22, ACID 54, HYPNOSIS 98, PSIONIC 27, LIFEFORCE 49, MAGIC 17, DEATH 98
+     companions: [(150, 35), (68, 100)]
+     treasure table: 72 (random) / 72 (set encounter)
+# 71 I.U.F.GRENADIER (I.U.F.GRENADIER)  L15 HP 15d8+150 STA 20d12+240 group 1d1 XP 170623
+     AC 2 loc [2, 0, 0, -2, -4, -4, -2, -6]  STR/INT/DEX/SPD 20/16/14/14  init 29 actions 3 swings 3  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   3d7+6    tohit  10 range 0 SWING/THRUST {'critical': 5} special 26
+     atk shoot    2d24     tohit  15 range 3  {'critical': 10} special 25
+     atk shoot    2d24     tohit  15 range 3  {'critical': 10} special 25
+     resist: FIRE 50, LIGHT 30, COLD 25, PARALYSIS 100, AIR 55, POISON 55, MISSILES 25, ACID 60, HYPNOSIS 100, PSIONIC 30, LIFEFORCE 55, MAGIC 20, DEATH 100
+     companions: [(152, 35), (70, 100)]
+     treasure table: 72 (random) / 72 (set encounter)
+# 72 DEMENTED MUNK (MUNK)  L3 HP 3d4+12 STA 8d8+64 group 2d2+2 XP 2062
+     AC 8 loc [8, 0, 0, 7, 6, 6, 8, 8]  STR/INT/DEX/SPD 14/12/14/14  init 17 actions 1 swings 1  race 12 flags 0x00
+     spell 0% breath 0%   flee cap 15%
+     atk kicks    1d3+2    tohit  85 range 0  
+     atk weapon   1d5      tohit  90 range 1 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d3      tohit  95 range 0  
+     resist: FIRE 20, LIGHT 35, COLD 20, PARALYSIS 35, AIR 25, POISON 35, MISSILES 50, ACID 20, HYPNOSIS 50, PSIONIC 50, LIFEFORCE 35, MAGIC 25, DEATH 35
+     companions: [(72, 25)]
+     treasure table: 22 (random) / 22 (set encounter)
+# 73 DK.FOREST MUNK (MUNK)  L6 HP 6d4+24 STA 11d8+88 group 1d3+2 XP 6380
+     AC 6 loc [6, 0, 0, 5, 4, 4, 6, 6]  STR/INT/DEX/SPD 15/13/15/14  init 20 actions 1 swings 2  race 12 flags 0x00
+     spell 5% breath 0%   flee cap 10%
+     atk kicks    1d4+2    tohit  70 range 0  
+     atk weapon   1d6      tohit  75 range 1 SWING/THRUST/BASH {'KO': 5} special 8
+     atk punches  1d4      tohit  80 range 0  
+     spells: HEAL WOUNDS 5%, POISON 5%, ACID SPLASH 5%, CONFUSION 10%, CHARM 10%, SLEEP 10%, ITCHING SKIN 10%, ITCHING SKIN 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 32, LIGHT 53, COLD 32, PARALYSIS 53, AIR 37, POISON 53, MISSILES 74, ACID 32, HYPNOSIS 74, PSIONIC 74, LIFEFORCE 53, MAGIC 37, DEATH 53
+     companions: [(72, 35), (73, 25)]
+     treasure table: 22 (random) / 22 (set encounter)
+# 74 MUNK NINJA (MUNK)  L8 HP 8d4+32 STA 13d8+104 group 1d3 XP 22698
+     AC 4 loc [4, 0, 0, 3, 2, 2, 3, 3]  STR/INT/DEX/SPD 15/14/17/17  init 25 actions 2 swings 2  race 12 flags 0x00
+     spell 5% breath 0%   flee cap 0%
+     atk kicks    1d3+3    tohit  75 range 0  {'critical': 5}
+     atk weapon   1d8      tohit  75 range 0 SWING/THRUST/BASH {'KO': 5} special 8
+     atk punches  1d3+2    tohit  75 range 0  {'critical': 5}
+     spells: DEADLY POISON 5%, SLEEP 5%, SLEEP 5%, DRAINING CLOUD 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, BLINDING FLASH 10%, BLINDING FLASH 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 36, LIGHT 59, COLD 36, PARALYSIS 59, AIR 41, POISON 59, MISSILES 82, ACID 36, HYPNOSIS 82, PSIONIC 82, LIFEFORCE 59, MAGIC 41, DEATH 59
+     companions: [(73, 25), (73, 75)]
+     treasure table: 22 (random) / 22 (set encounter)
+# 75 MAD WARDER (MUNK)  L9 HP 9d4+36 STA 14d8+112 group 1d2 XP 22199
+     AC 5 loc [5, 0, 0, 4, 3, 3, 5, 5]  STR/INT/DEX/SPD 16/14/16/16  init 25 actions 2 swings 2  race 12 flags 0x00
+     spell 50% breath 0%   flee cap 5%
+     atk kicks    1d4+4    tohit  55 range 0  
+     atk weapon   1d7      tohit  60 range 1 SWING/THRUST/BASH {'KO': 15} special 8
+     atk punches  1d4+2    tohit  65 range 0  
+     spells: HEALTHFULL 5%, POISON GAS 5%, CREATE LIFE 5%, CONFUSION 10%, SLEEP 10%, DRAINING CLOUD 10%, STINK BOMB 10%, ITCHING SKIN 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 38, LIGHT 62, COLD 38, PARALYSIS 62, AIR 43, POISON 62, MISSILES 86, ACID 38, HYPNOSIS 86, PSIONIC 86, LIFEFORCE 62, MAGIC 43, DEATH 62
+     companions: [(74, 35), (74, 75)]
+     treasure table: 22 (random) / 22 (set encounter)
+# 76 PSIMUNK (MUNK)  L14 HP 14d4+56 STA 19d8+152 group 1d1 XP 110495
+     AC 2 loc [2, 0, 0, -2, -4, -4, 0, 0]  STR/INT/DEX/SPD 17/17/18/18  init 32 actions 3 swings 3  race 12 flags 0x00
+     spell 75% breath 0%   flee cap 5%
+     atk kicks    1d4+3    tohit  71 range 0  {'critical': 10}
+     atk weapon   1d6      tohit  80 range 1 SWING/THRUST/BASH {'critical': 5, 'KO': 50} special 8
+     atk punches  1d3+2    tohit  88 range 0  {'critical': 10}
+     spells: HEALTHFULL 5%, LIFESTEAL 5%, DEATH 5%, ILLUSION 10%, PSIONIC BLAST 10%, HOLD MONSTERS 10%, CONFUSION 10%, SILENCE 15%, DAZZLING LIGHTS 15%, PSIONIC FIRES 15%
+     resist: FIRE 48, LIGHT 77, COLD 48, PARALYSIS 77, AIR 53, POISON 77, MISSILES 100, ACID 48, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 77, MAGIC 53, DEATH 77
+     companions: [(75, 45), (74, 100)]
+     treasure table: 1 (random) / 1 (set encounter)
+# 77 DANE INITIATE (DANE)  L2 HP 2d4+6 STA 7d7+49 group 2d3+1 XP 415
+     AC 10 loc [10, 0, 0, 10, 9, 9, 10, 8]  STR/INT/DEX/SPD 8/13/10/9  init 11 actions 1 swings 1  race 2 flags 0x00
+     spell 95% breath 0%   flee cap 20%
+     atk punches  2d2      tohit 100 range 0  
+     atk throw    1d5      tohit 115 range 2   special 27
+     spells: SILENCE 5%, CHARM 5%, HEAL WOUNDS 5%, SLOW 10%, SLOW 10%, BLESS 10%, MAKE WOUNDS 10%, MAKE WOUNDS 15%, MAKE WOUNDS 15%, MAKE WOUNDS 15%
+     resist: FIRE 5, LIGHT 5, COLD 5, PARALYSIS 5, AIR 5, POISON 5, MISSILES 5, ACID 5, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 25, MAGIC 25, DEATH 5
+     companions: [(77, 25)]
+     treasure table: 23 (random) / 23 (set encounter)
+# 78 DANE CANON (DANE)  L6 HP 6d4+22 STA 11d7+77 group 2d2+1 XP 2425
+     AC 10 loc [10, 0, 0, 9, 8, 8, 10, 8]  STR/INT/DEX/SPD 8/15/10/10  init 16 actions 1 swings 1  race 1 flags 0x00
+     spell 95% breath 0%   flee cap 20%
+     atk punches  2d2      tohit  75 range 0  
+     atk throw    1d5      tohit  95 range 2   special 27
+     spells: ARMOR SHIELD 5%, WEB 5%, WHIPPING ROCKS 5%, CHILLING TOUCH 10%, FIREBALL 10%, SHRILL SOUND 10%, TERROR 15%, SLEEP 15%, MAGIC MISSILE 15%
+     resist: FIRE 11, LIGHT 11, COLD 11, PARALYSIS 11, AIR 11, POISON 11, MISSILES 11, ACID 11, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 37, MAGIC 37, DEATH 11
+     companions: [(224, 35), (77, 50)]
+     treasure table: 23 (random) / 23 (set encounter)
+# 79 DANE PRIEST (DANE)  L8 HP 8d4+30 STA 13d7+91 group 1d4+2 XP 4508
+     AC 9 loc [9, 0, 0, 7, 5, 5, 8, 6]  STR/INT/DEX/SPD 10/15/11/11  init 19 actions 1 swings 1  race 2 flags 0x00
+     spell 95% breath 0%   flee cap 15%
+     atk touches  1d1+1    tohit  75 range 0  {'sleep': 100}
+     spells: RESTFULL 5%, WHIRLWIND 5%, CONJURATION 5%, HEAL WOUNDS 10%, SLOW 10%, BLESS 10%, HOLD MONSTERS 10%, BLADES 15%, MAKE WOUNDS 15%, SILENCE 15%
+     resist: FIRE 13, LIGHT 13, COLD 13, PARALYSIS 13, AIR 13, POISON 13, MISSILES 13, ACID 13, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 41, MAGIC 41, DEATH 13
+     companions: [(78, 25), (224, 100)]
+     treasure table: 23 (random) / 23 (set encounter)
+# 80 DANE APOSTLE (DANE)  L9 HP 9d4+36 STA 15d7+105 group 1d3+1 XP 18758
+     AC 8 loc [8, 0, 0, 6, 4, 4, 6, 5]  STR/INT/DEX/SPD 10/17/12/11  init 21 actions 1 swings 1  race 9 flags 0x00
+     spell 95% breath 0%   flee cap 5%
+     atk touches  1d1+2    tohit  65 range 0  {'sleep': 100}
+     spells: BLINK 5%, CONJURATION 5%, ARMORMELT 5%, SLOW 10%, HOLD MONSTERS 10%, SILENCE 10%, LIGHTNING 10%, BLADES 15%, WHIRLWIND 15%, ICEBALL 15%
+     resist: FIRE 15, LIGHT 15, COLD 15, PARALYSIS 15, AIR 15, POISON 15, MISSILES 15, ACID 15, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 45, MAGIC 45, DEATH 15
+     companions: [(79, 35), (78, 100)]
+     treasure table: 1 (random) / 1 (set encounter)
+# 81 HIGH FATHER (DANE)  L12 HP 12d4+56 STA 19d7+133 group 1d1 XP 117308
+     AC 6 loc [6, 0, 0, 4, 1, 1, 5, 0]  STR/INT/DEX/SPD 10/17/12/11  init 25 actions 2 swings 2  race 9 flags 0x00
+     spell 90% breath 0%   flee cap 0%
+     atk touches  1d1+99   tohit  35 range 0  {'paralyze': 100, 'drain': 100}
+     spells: CONJURATION 5%, ANTI-MAGIC 5%, HEALTHFULL 5%, CRUSH 10%, FIRESTORM 10%, DEEP FREEZE 10%, PRISMIC MISSILE 10%, LIFESTEAL 15%, DEATH 15%, LIGHTNING 15%
+     resist: FIRE 19, LIGHT 19, COLD 19, PARALYSIS 19, AIR 19, POISON 19, MISSILES 19, ACID 19, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 53, MAGIC 53, DEATH 19
+     companions: [(80, 50), (79, 100)]
+     treasure table: 1 (random) / 1 (set encounter)
+# 82 GORN SPEARMAN (GORN)  L2 HP 2d4+6 STA 7d9+63 group 2d4+1 XP 544
+     AC 10 loc [10, 0, 0, 6, 4, 5, 7, 4]  STR/INT/DEX/SPD 12/8/13/10  init 12 actions 1 swings 1  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 15%
+     atk weapon   1d5+1    tohit  90 range 1 THRUST  special 10
+     resist: FIRE 35, LIGHT 5, COLD 40, PARALYSIS 35, AIR 25, POISON 5, MISSILES 5, ACID 5, HYPNOSIS 25, PSIONIC 10, LIFEFORCE 25, MAGIC 15, DEATH 10
+     companions: [(82, 35)]
+     treasure table: 24 (random) / 24 (set encounter)
+# 83 GORN RANGER (GORN)  L5 HP 5d4+16 STA 10d9+90 group 2d2+2 XP 1876
+     AC 9 loc [9, 0, 0, 7, 5, 6, 9, 6]  STR/INT/DEX/SPD 12/10/14/12  init 17 actions 1 swings 1  race 4 flags 0x00
+     spell 12% breath 0%   flee cap 15%
+     atk shoot    1d5+2    tohit  80 range 3  {'critical': 1} special 9
+     atk weapon   1d6+2    tohit  75 range 1 THRUST  special 39
+     spells: HEAL WOUNDS 5%, SLEEP 5%, SLEEP 5%, ITCHING SKIN 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, BLINDING FLASH 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 50, LIGHT 15, COLD 55, PARALYSIS 50, AIR 35, POISON 10, MISSILES 10, ACID 10, HYPNOSIS 35, PSIONIC 15, LIFEFORCE 35, MAGIC 20, DEATH 15
+     companions: [(83, 20), (82, 40)]
+     treasure table: 24 (random) / 24 (set encounter)
+# 84 GORN SHAMAN (GORN)  L5 HP 5d4+20 STA 12d9+160 group 1d3+1 XP 4052
+     AC 9 loc [9, 0, 0, 8, 5, 5, 9, 4]  STR/INT/DEX/SPD 11/14/12/10  init 17 actions 1 swings 1  race 9 flags 0x00
+     spell 95% breath 0%   flee cap 10%
+     atk weapon   1d5      tohit  75 range 1 THRUST/BASH  special 28
+     spells: CONJURATION 5%, HEAL WOUNDS 5%, BLESS 5%, HOLD MONSTERS 10%, BLADES 10%, SLOW 10%, WHIPPING ROCKS 10%, FIREBALL 15%, MAGIC MISSILE 15%, SILENCE 15%
+     resist: FIRE 56, COLD 61, PARALYSIS 56, AIR 39, POISON 12, MISSILES 12, ACID 12, HYPNOSIS 39, PSIONIC 17, LIFEFORCE 39, MAGIC 22, DEATH 17
+     companions: [(85, 10), (83, 50)]
+     treasure table: 24 (random) / 24 (set encounter)
+# 85 GORN LEADER (GORN)  L9 HP 9d5+50 STA 14d9+126 group 1d1 XP 11535
+     AC 8 loc [8, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 14/12/16/13  init 22 actions 2 swings 2  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   2d6+2    tohit  45 range 1 THRUST  special 12
+     resist: FIRE 62, LIGHT 45, COLD 67, PARALYSIS 62, AIR 43, POISON 25, MISSILES 14, ACID 14, HYPNOSIS 65, PSIONIC 19, LIFEFORCE 43, MAGIC 41, DEATH 51
+     companions: [(83, 50), (102, 100)]
+     treasure table: 69 (random) / 69 (set encounter)
+# 86 GORN ASHIGARU (GORN ASHIGARU)  L8 HP 8d5+32 STA 13d9+121 group 1d2 XP 10702
+     AC 6 loc [6, 0, 0, 2, 0, 1, 3, 1]  STR/INT/DEX/SPD 14/11/17/13  init 22 actions 2 swings 2  race 11 flags 0x00
+     spell 20% breath 0%   flee cap 10%
+     atk weapon   1d12     tohit  55 range 1 SWING/THRUST {'critical': 2} special 11
+     spells: ARMOR SHIELD 5%, MAGIC SCREEN 5%, TERROR 5%, FIREBALL 10%, MAGIC MISSILE 10%, ARMOR SHIELD 10%, TERROR 10%, MAGIC MISSILE 15%, SLEEP 15%, FIREBALL 15%
+     resist: FIRE 71, LIGHT 35, COLD 76, PARALYSIS 71, AIR 49, POISON 17, MISSILES 17, ACID 17, HYPNOSIS 49, PSIONIC 22, LIFEFORCE 49, MAGIC 27, DEATH 22
+     companions: [(83, 30), (102, 30)]
+     treasure table: 70 (random) / 70 (set encounter)
+# 87 GORN LORD (GORN LORD)  L10 HP 10d5+40 STA 15d9+135 group 1d1 XP 29280
+     AC 8 loc [8, 0, 0, -2, -6, -6, -1, -4]  STR/INT/DEX/SPD 19/14/16/13  init 25 actions 2 swings 1  race 10 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk weapon   2d7+4    tohit  35 range 1 THRUST {'critical': 5} special 29
+     spells: HEAL WOUNDS 5%, SLOW 5%, SUPERMAN 5%, SILENCE 10%, HOLD MONSTERS 10%, DEATH 10%, LIGHTNING 10%, WHIRLWIND 15%, WHIRLWIND 15%, LIGHTNING 15%
+     resist: FIRE 83, LIGHT 51, COLD 88, PARALYSIS 83, AIR 57, POISON 21, MISSILES 21, ACID 21, HYPNOSIS 85, PSIONIC 26, LIFEFORCE 57, MAGIC 51, DEATH 75
+     companions: [(184, 35), (84, 100)]
+     treasure table: 69 (random) / 69 (set encounter)
+# 88 RATTKIN ROGUE (RATTKIN)  L1 HP 1d2+3 STA 7d5+35 group 2d3+3 XP 1295
+     AC 8 loc [8, 0, 8, 8, 7, 6, 8, 8]  STR/INT/DEX/SPD 6/11/16/14  init 16 actions 1 swings 1  race 3 flags 0x00
+     spell 0% breath 0%   flee cap 25%
+     atk weapon   1d3      tohit  85 range 0 THRUST  special 17
+     atk weapon   1d3      tohit  85 range 0 THRUST  special 17
+     atk shoot    1d3+1    tohit  90 range 3  {'KO': 5} special 30
+     resist: FIRE 5, COLD 20, PARALYSIS 25, POISON 25, MISSILES 50, ACID 15, HYPNOSIS 10, PSIONIC 10, LIFEFORCE 10, MAGIC 10, DEATH 25
+     companions: [(88, 65)]
+     treasure table: 25 (random) / 25 (set encounter)
+# 89 RATTKIN BANDIT (RATTKIN)  L1 HP 1d3+6 STA 7d5+35 group 2d4+1 XP 1605
+     AC 7 loc [7, 0, 7, 7, 6, 5, 7, 7]  STR/INT/DEX/SPD 7/12/17/14  init 17 actions 1 swings 1  race 3 flags 0x00
+     spell 0% breath 0%   flee cap 25%
+     atk weapon   1d6      tohit  80 range 0 THRUST  special 17
+     atk throw    1d1+2    tohit  90 range 2   special 16
+     atk shoot    1d3+1    tohit  85 range 3  {'KO': 5} special 30
+     resist: FIRE 8, COLD 26, PARALYSIS 31, POISON 31, MISSILES 62, ACID 18, HYPNOSIS 13, PSIONIC 13, LIFEFORCE 13, MAGIC 13, DEATH 31
+     companions: [(89, 35), (88, 65)]
+     treasure table: 25 (random) / 25 (set encounter)
+# 90 RATTKIN THIEF (RATTKIN)  L5 HP 5d3+14 STA 10d5+50 group 2d3+1 XP 3767
+     AC 5 loc [5, 0, 5, 5, 4, 3, 5, 5]  STR/INT/DEX/SPD 8/13/18/15  init 20 actions 1 swings 2  race 3 flags 0x00
+     spell 0% breath 0%   flee cap 25%
+     atk weapon   1d6      tohit  78 range 0 THRUST  special 17
+     atk throw    1d4      tohit  76 range 2  {'poison': 26} special 31
+     atk shoot    1d3+2    tohit  65 range 3   special 9
+     resist: FIRE 10, COLD 30, PARALYSIS 35, POISON 35, MISSILES 70, ACID 20, HYPNOSIS 15, PSIONIC 15, LIFEFORCE 15, MAGIC 15, DEATH 35
+     companions: [(90, 50), (89, 85)]
+     treasure table: 25 (random) / 25 (set encounter)
+# 91 RATTKIN HUNTER (RATTKIN)  L7 HP 7d3+24 STA 12d5+60 group 2d3+1 XP 5530
+     AC 3 loc [3, 0, 3, 3, 1, 1, 3, 2]  STR/INT/DEX/SPD 9/14/20/17  init 24 actions 2 swings 2  race 4 flags 0x00
+     spell 20% breath 0%   flee cap 20%
+     atk weapon   1d6+2    tohit  55 range 0 THRUST  special 17
+     atk throw    1d4      tohit  60 range 2  {'poison': 100} special 31
+     atk shoot    2d4+4    tohit  45 range 3  {'paralyze': 25} special 32
+     spells: HEAL WOUNDS 5%, STINK BOMB 5%, SLEEP 5%, ACID SPLASH 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, BLINDING FLASH 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 12, COLD 34, PARALYSIS 39, POISON 39, MISSILES 78, ACID 22, HYPNOSIS 17, PSIONIC 17, LIFEFORCE 17, MAGIC 17, DEATH 39
+     companions: [(92, 25), (90, 85)]
+     treasure table: 25 (random) / 25 (set encounter)
+# 92 RATTKIN LEADER (RATTKIN)  L10 HP 10d3+42 STA 15d5+75 group 1d3 XP 15155
+     AC 2 loc [2, 0, 2, 0, -1, -2, 0, -1]  STR/INT/DEX/SPD 11/15/22/19  init 29 actions 2 swings 3  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 15%
+     atk weapon   2d6+2    tohit  35 range 0 THRUST {'poison': 35} special 18
+     atk throw    2d5      tohit  35 range 2  {'poison': 100, 'critical': 5} special 34
+     atk weapon   2d6+2    tohit  35 range 0 THRUST {'poison': 35} special 18
+     resist: FIRE 15, COLD 40, PARALYSIS 45, POISON 45, MISSILES 90, ACID 25, HYPNOSIS 20, PSIONIC 20, LIFEFORCE 20, MAGIC 20, DEATH 45
+     companions: [(91, 35), (90, 100)]
+     treasure table: 105 (random) / 105 (set encounter)
+# 93 RATTKIN RAZUKA (RATTKIN)  L15 HP 15d3+56 STA 20d5+100 group 1d2 XP 59457
+     AC 0 loc [0, 0, 0, 0, -3, -3, 0, -2]  STR/INT/DEX/SPD 12/15/24/23  init 38 actions 3 swings 3  race 13 flags 0x00
+     spell 10% breath 0%   flee cap 10%
+     atk weapon   3d6+4    tohit  10 range 0 THRUST  special 35
+     atk throw    2d5+5    tohit  15 range 2  {'poison': 100, 'critical': 10} special 36
+     atk shoot    4d4+16   tohit  20 range 3  {'critical': 15} special 37
+     spells: DEADLY POISON 5%, DEADLY POISON 5%, DEADLY POISON 5%, DEADLY POISON 10%, DEADLY POISON 10%, DEADLY POISON 10%, DEADLY POISON 10%, DEADLY POISON 15%, DEADLY POISON 15%, DEADLY POISON 15%
+     resist: FIRE 35, LIGHT 75, COLD 50, PARALYSIS 75, AIR 25, POISON 55, MISSILES 100, ACID 45, HYPNOSIS 85, PSIONIC 70, LIFEFORCE 75, MAGIC 50, DEATH 95
+     companions: [(105, 40), (92, 100)]
+     treasure table: 105 (random) / 105 (set encounter)
+# 94 SAVANT GUARD (SAVANT GUARD)  L4 HP 4d4+16 STA 9d8+72 group 1d3+1 XP 1568
+     AC 9 loc [9, 0, 0, 7, 2, 6, 7, 0]  STR/INT/DEX/SPD 10/10/10/10  init 14 actions 1 swings 1  race 22 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d7+2    tohit  80 range 1 SWING/THRUST  special 19
+     resist: FIRE 35, LIGHT 50, COLD 35, PARALYSIS 75, AIR 50, POISON 50, MISSILES 35, HYPNOSIS 100, PSIONIC 50, LIFEFORCE 50, MAGIC 25, DEATH 25
+     companions: [(94, 35)]
+# 95 SAVANT TROOPER (SAVANT TROOPER)  L7 HP 7d4+28 STA 12d8+96 group 1d3+2 XP 5634
+     AC 7 loc [7, 0, 0, 5, 0, 4, 5, 0]  STR/INT/DEX/SPD 12/12/12/12  init 19 actions 1 swings 1  race 22 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d7+5    tohit  65 range 1 SWING/THRUST {'paralyze': 85, 'drain': 50} special 20
+     resist: FIRE 56, LIGHT 78, COLD 56, PARALYSIS 100, AIR 78, POISON 78, MISSILES 56, HYPNOSIS 100, PSIONIC 78, LIFEFORCE 78, MAGIC 39, DEATH 39
+     companions: [(95, 25), (94, 50)]
+# 96 SV. CONTROLLER (SV. CONTROLLER)  L10 HP 10d4+40 STA 15d8+120 group 1d2+2 XP 23582
+     AC 5 loc [5, 0, 0, 3, -2, 2, 3, 0]  STR/INT/DEX/SPD 14/14/14/14  init 24 actions 2 swings 1  race 22 flags 0x00
+     spell 65% breath 0%   flee cap 0%
+     atk weapon   2d7+7    tohit  50 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 21
+     spells: BLINK 5%, BLINK 5%, DAZZLING LIGHTS 5%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, HOLD MONSTERS 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 65, LIGHT 90, COLD 65, PARALYSIS 100, AIR 90, POISON 90, MISSILES 65, HYPNOSIS 100, PSIONIC 90, LIFEFORCE 90, MAGIC 45, DEATH 45
+     companions: [(95, 35), (95, 100)]
+# 97 SV. KUI'SA-KA (SV. KUI'SA-KA)  L15 HP 15d4+88 STA 20d8+160 group 1d2 XP 66592
+     AC 2 loc [2, 0, 0, -4, -8, -8, -4, 0]  STR/INT/DEX/SPD 14/14/14/14  init 29 actions 3 swings 1  race 22 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk weapon   3d7+7    tohit  25 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 15} special 22
+     spells: BLINK 5%, BLINK 5%, MIND FLAY 5%, MIND FLAY 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 80, LIGHT 100, COLD 80, PARALYSIS 100, AIR 100, POISON 100, MISSILES 80, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 100, MAGIC 55, DEATH 55
+     companions: [(96, 35), (95, 100)]
+# 98 XENOZOID RUNNER (?ZOID?)  L6 HP 6d4+30 STA 20d20+200 group 2d2+1 XP 5144
+     AC 0 loc [0, 0, 0, 8, 6, 8, 8, 6]  STR/INT/DEX/SPD 20/13/20/20  init 23 actions 1 swings 2  race 8 flags 0x08
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    2d4+4    tohit  85 range 3   special 13
+     resist: FIRE 35, LIGHT 75, COLD 35, PARALYSIS 35, AIR 100, MISSILES 75, HYPNOSIS 100, PSIONIC 10, LIFEFORCE 20, MAGIC 10, DEATH 40
+     treasure table: 26 (random) / 26 (set encounter)
+# 99 XENOZOID FLYER (?ZOID?)  L8 HP 8d4+40 STA 20d20+200 group 2d2+1 XP 15624
+     AC -2 loc [-2, 0, 0, 7, 5, 7, 7, 5]  STR/INT/DEX/SPD 20/14/22/22  init 28 actions 1 swings 3  race 8 flags 0x08
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    3d4+4    tohit  70 range 3  {'critical': 5} special 14
+     resist: FIRE 53, LIGHT 99, COLD 53, PARALYSIS 53, AIR 100, MISSILES 99, HYPNOSIS 100, PSIONIC 16, LIFEFORCE 32, MAGIC 16, DEATH 58
+     companions: [(98, 25)]
+     treasure table: 26 (random) / 26 (set encounter)
+#100 XENO ROCKETEER (?ZOID?)  L10 HP 10d4+50 STA 20d20+200 group 1d3+1 XP 29990
+     AC -5 loc [-5, 0, 0, 6, 4, 5, 5, 4]  STR/INT/DEX/SPD 20/15/23/23  init 32 actions 1 swings 4  race 8 flags 0x08
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    4d4+4    tohit  55 range 3  {'critical': 10} special 15
+     resist: FIRE 62, LIGHT 100, COLD 62, PARALYSIS 62, AIR 100, MISSILES 100, HYPNOSIS 100, PSIONIC 19, LIFEFORCE 38, MAGIC 19, DEATH 67
+     companions: [(99, 35)]
+     treasure table: 26 (random) / 26 (set encounter)
+#101 HELAZOID ACE (?ZOID?)  L16 HP 16d4+64 STA 20d20+200 group 1d3 XP 88274
+     AC -8 loc [-8, 0, 0, 5, 4, 4, 4, 4]  STR/INT/DEX/SPD 20/16/24/24  init 40 actions 2 swings 3  race 8 flags 0x08
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    6d4+20   tohit  35 range 3  {'critical': 20} special 33
+     resist: FIRE 83, LIGHT 100, COLD 83, PARALYSIS 83, AIR 100, MISSILES 100, HYPNOSIS 100, PSIONIC 26, LIFEFORCE 52, MAGIC 26, DEATH 88
+     companions: [(101, 100)]
+     treasure table: 26 (random) / 26 (set encounter)
+#102 GORN LANCER (GORN)  L4 HP 4d5+16 STA 10d9+90 group 2d2+3 XP 1736
+     AC 9 loc [9, 0, 0, 6, 3, 4, 7, 4]  STR/INT/DEX/SPD 12/10/14/12  init 17 actions 1 swings 1  race 4 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   1d12     tohit  75 range 1 THRUST  special 38
+     resist: FIRE 50, LIGHT 25, COLD 55, PARALYSIS 50, AIR 35, POISON 10, MISSILES 10, ACID 10, HYPNOSIS 35, PSIONIC 15, LIFEFORCE 35, MAGIC 20, DEATH 15
+     companions: [(83, 25), (82, 40)]
+     treasure table: 24 (random) / 24 (set encounter)
+#103 GORN SAMURAI (GORN)  L12 HP 12d5+48 STA 17d9+162 group 1d3+3 XP 18719
+     AC 4 loc [4, 0, 0, -1, -3, -1, 2, 0]  STR/INT/DEX/SPD 14/11/17/13  init 22 actions 2 swings 2  race 11 flags 0x00
+     spell 20% breath 0%   flee cap 0%
+     atk weapon   2d7      tohit  40 range 1 SWING/THRUST/MELEE {'critical': 4} special 40
+     spells: ARMOR SHIELD 5%, MAGIC SCREEN 5%, TERROR 5%, FIREBALL 10%, MAGIC MISSILE 10%, ARMOR SHIELD 10%, TERROR 10%, MAGIC MISSILE 15%, SLEEP 15%, FIREBALL 15%
+     resist: FIRE 71, LIGHT 35, COLD 76, PARALYSIS 71, AIR 49, POISON 17, MISSILES 17, ACID 17, HYPNOSIS 49, PSIONIC 22, LIFEFORCE 49, MAGIC 27, DEATH 22
+     companions: [(84, 35), (184, 100)]
+     treasure table: 70 (random) / 70 (set encounter)
+#104 T'RANG TECNIK (T'RANG TECNIK)  L9 HP 9d4+36 STA 14d8+112 group 1d2+2 XP 5840
+     AC 8 loc [8, 0, 0, 7, 5, 5, 7, 0]  STR/INT/DEX/SPD 10/17/10/12  init 21 actions 1 swings 2  race 13 flags 0x00
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    1d8+8    tohit  55 range 3  {'KO': 35} special 43
+     atk shoot    1d8+8    tohit  65 range 3  {'KO': 35} special 43
+     resist: FIRE 14, LIGHT 38, COLD 62, PARALYSIS 100, AIR 86, POISON 86, MISSILES 62, ACID 43, HYPNOSIS 65, PSIONIC 65, LIFEFORCE 38, MAGIC 24, DEATH 14
+     companions: [(199, 100), (198, 100)]
+     treasure table: 20 (random) / 20 (set encounter)
+#105 RATTKIN RONIN (RATTKIN)  L12 HP 12d3+24 STA 17d5+85 group 1d3+2 XP 15869
+     AC 2 loc [2, 0, 9, 4, 1, 1, 6, 3]  STR/INT/DEX/SPD 11/13/22/22  init 34 actions 2 swings 2  race 11 flags 0x00
+     spell 30% breath 0%   flee cap 10%
+     atk weapon   2d6+2    tohit  25 range 0 THRUST {'poison': 35, 'critical': 3} special 18
+     atk shoot    1d6+6    tohit  30 range 3  {'critical': 4} special 45
+     atk weapon   2d6+2    tohit  25 range 0 THRUST {'poison': 35, 'critical': 3} special 18
+     spells: FIREBALL 5%, WHIPPING ROCKS 5%, SHRILL SOUND 5%, MAGIC MISSILE 10%, MAGIC SCREEN 10%, WEAKEN 10%, SLEEP 10%, CHILLING TOUCH 15%
+     resist: FIRE 20, COLD 50, PARALYSIS 55, POISON 55, MISSILES 100, ACID 30, HYPNOSIS 25, PSIONIC 25, LIFEFORCE 25, MAGIC 25, DEATH 55
+     companions: [(105, 50)]
+     treasure table: 105 (random) / 105 (set encounter)
+#106 ZOMBIE SKELL (WALKING UNDEAD)  L8 HP 8d5+32 STA 13d10+130 group 1d3+2 XP 4200
+     AC 8 loc [8, 0, 0, 7, 7, 7, 7, 7]  STR/INT/DEX/SPD 10/10/10/10  init 16 actions 1 swings 1  race 20 flags 0x00
+     spell 0% breath 30% HORRID BILE (nausea)  flee cap 0%
+     atk touches  1d5+3    tohit  65 range 0  {'paralyze': 35}
+     atk grabs    2d4+2    tohit  75 range 0  {'drain': 50, 'KO': 50}
+     atk touches  1d3+3    tohit  65 range 0  {'sleep': 50}
+     resist: FIRE 65, LIGHT 75, COLD 85, PARALYSIS 40, AIR 120, POISON 120, MISSILES 25, ACID 45, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 40, MAGIC 40, DEATH 25
+     companions: [(106, 35)]
+#107 FIRE CROW (BLACK BIRD)  L12 HP 12d4+36 STA 14d8+120 group 1d2+1 XP 8295
+     AC 5 loc [5, 5, 5, 4, 2, 5, 0, 5]  STR/INT/DEX/SPD 10/9/12/12  init 21 actions 1 swings 2  race 24 flags 0x08
+     spell 0% breath 35% FIRE  flee cap 0%
+     atk claws    2d6+4    tohit  50 range 1  
+     atk bites    2d4+2    tohit  55 range 1  
+     resist: FIRE 45, LIGHT 25, COLD 65, PARALYSIS 85, AIR 45, POISON 50, MISSILES 25, ACID 45, HYPNOSIS 75, PSIONIC 25, LIFEFORCE 35, MAGIC 20, DEATH 10
+     companions: [(107, 25)]
+#108 GRIMAL (GRIMAL)  L15 HP 15d3+30 STA 20d5+100 group 1d1 XP 44803
+     AC 0 loc [0, 0, 0, 0, -3, -3, 0, -2]  STR/INT/DEX/SPD 12/15/24/23  init 38 actions 3 swings 3  race 13 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   3d6+4    tohit  10 range 0 THRUST  special 35
+     atk throw    2d5+5    tohit  15 range 2  {'poison': 100, 'critical': 10} special 36
+     atk shoot    4d4+16   tohit  20 range 3  {'critical': 15} special 37
+     resist: FIRE 35, LIGHT 75, COLD 50, PARALYSIS 75, AIR 25, POISON 55, MISSILES 100, ACID 45, HYPNOSIS 85, PSIONIC 70, LIFEFORCE 75, MAGIC 50, DEATH 95
+     companions: [(105, 100)]
+     treasure table: 105 (random) / 105 (set encounter)
+#109 BLIENMEIS (BLIENMEIS)  L36 HP 36d3+72 STA 41d5+205 group 1d1 XP 250760
+     AC -12 loc [-12, 0, 0, 0, -3, -3, 0, -2]  STR/INT/DEX/SPD 12/20/24/24  init 60 actions 4 swings 4  race 13 flags 0x01
+     spell 0% breath 0%   flee cap 75%
+     atk weapon   7d7+7    tohit   5 range 0 SWING/THRUST {'paralyze': 75, 'poison': 100, 'critical': 35} special 47
+     atk throw    2d5+5    tohit  15 range 2  {'poison': 100, 'critical': 10} special 36
+     atk weapon   7d7+7    tohit   5 range 0 SWING/THRUST {'paralyze': 75, 'poison': 100, 'critical': 35} special 47
+     resist: FIRE 90, LIGHT 125, COLD 90, PARALYSIS 125, AIR 90, POISON 90, MISSILES 125, ACID 90, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 100, DEATH 125
+     companions: [(93, 100)]
+     treasure table: 102 (random) / 102 (set encounter)
+#110 SAVANT TROOPER (SAVANT TROOPER)  L7 HP 7d4+28 STA 12d8+96 group 1d1 XP 10634
+     AC 7 loc [7, 0, 0, 5, 0, 4, 5, 0]  STR/INT/DEX/SPD 12/12/12/12  init 19 actions 1 swings 1  race 22 flags 0x01
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d6+2    tohit  80 range 1 SWING/THRUST {'paralyze': 15, 'drain': 5} special 20
+     resist: FIRE 56, LIGHT 78, COLD 56, PARALYSIS 100, AIR 78, POISON 78, MISSILES 56, HYPNOSIS 100, PSIONIC 78, LIFEFORCE 78, MAGIC 39, DEATH 39
+     companions: [(94, 100)]
+#111 DUNGORE (DUNGORE)  L6 HP 6d4+24 STA 11d8+88 group 1d1 XP 2660
+     AC 8 loc [8, 0, 0, 7, 6, 6, 8, 7]  STR/INT/DEX/SPD 15/13/15/14  init 20 actions 1 swings 2  race 12 flags 0x01
+     spell 0% breath 0%   flee cap 50%
+     atk kicks    2d4+2    tohit  70 range 0  
+     atk weapon   1d6      tohit  75 range 1 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d4      tohit  80 range 0  
+     resist: FIRE 32, LIGHT 53, COLD 32, PARALYSIS 53, AIR 37, POISON 53, MISSILES 74, ACID 32, HYPNOSIS 74, PSIONIC 74, LIFEFORCE 53, MAGIC 37, DEATH 53
+     companions: [(73, 100)]
+     treasure table: 3 (random) / 3 (set encounter)
+#112 PALUKE (PALUKE)  L9 HP 9d5+45 STA 14d9+126 group 1d1 XP 9895
+     AC 8 loc [8, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 14/12/16/13  init 22 actions 2 swings 2  race 0 flags 0x01
+     spell 0% breath 0%   flee cap 50%
+     atk weapon   2d5+2    tohit  45 range 1 THRUST  special 12
+     resist: FIRE 62, COLD 67, PARALYSIS 62, AIR 43, POISON 14, MISSILES 14, ACID 14, HYPNOSIS 43, PSIONIC 19, LIFEFORCE 43, MAGIC 24, DEATH 19
+     companions: [(86, 100)]
+     treasure table: 4 (random) / 4 (set encounter)
+#113 ROSSARIAN (ROSSARIAN)  L10 HP 10d8+80 STA 15d12+180 group 1d1 XP 24994
+     AC 5 loc [5, 0, 0, 4, 2, 3, 4, 0]  STR/INT/DEX/SPD 16/14/13/13  init 23 actions 2 swings 2  race 4 flags 0x01
+     spell 0% breath 0%   flee cap 50%
+     atk weapon   1d7+3    tohit  50 range 0 SWING/THRUST  special 6
+     atk weapon   1d7+3    tohit  50 range 0 SWING/THRUST  special 6
+     atk shoot    2d24     tohit  55 range 3  {'critical': 5} special 25
+     resist: FIRE 40, LIGHT 25, COLD 20, PARALYSIS 90, AIR 45, POISON 45, MISSILES 20, ACID 50, HYPNOSIS 90, PSIONIC 25, LIFEFORCE 45, MAGIC 15, DEATH 90
+     companions: [(69, 100)]
+     treasure table: 5 (random) / 5 (set encounter)
+#114 CAPT. BOERIGARD (CAPT. BOERIGARD)  L9 HP 9d5+45 STA 14d9+126 group 1d1 XP 9895
+     AC 8 loc [8, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 14/12/16/13  init 22 actions 2 swings 2  race 0 flags 0x01
+     spell 0% breath 0%   flee cap 35%
+     atk weapon   2d5+2    tohit  45 range 1 THRUST  special 12
+     resist: FIRE 62, COLD 67, PARALYSIS 62, AIR 43, POISON 14, MISSILES 14, ACID 14, HYPNOSIS 43, PSIONIC 19, LIFEFORCE 43, MAGIC 24, DEATH 19
+     treasure table: 11 (random) / 11 (set encounter)
+#115 SAVANT TROOPER (SAVANT TROOPER)  L7 HP 7d4+28 STA 12d8+96 group 1d1+1 XP 10634
+     AC 7 loc [7, 0, 0, 5, 0, 4, 5, 0]  STR/INT/DEX/SPD 12/12/12/12  init 19 actions 1 swings 1  race 22 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d4+2    tohit  80 range 1 SWING/THRUST {'paralyze': 15, 'drain': 10} special 20
+     resist: FIRE 56, LIGHT 78, COLD 56, PARALYSIS 100, AIR 78, POISON 78, MISSILES 56, HYPNOSIS 100, PSIONIC 78, LIFEFORCE 78, MAGIC 39, DEATH 39
+     companions: [(116, 100)]
+#116 SAVANT GUARD (SAVANT GUARD)  L4 HP 4d4+16 STA 9d8+72 group 1d2+5 XP 4568
+     AC 9 loc [9, 0, 0, 7, 2, 6, 7, 0]  STR/INT/DEX/SPD 10/10/10/10  init 14 actions 1 swings 1  race 22 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d8+2    tohit  80 range 1 SWING/THRUST  special 19
+     resist: FIRE 35, LIGHT 50, COLD 35, PARALYSIS 75, AIR 50, POISON 50, MISSILES 35, HYPNOSIS 100, PSIONIC 50, LIFEFORCE 50, MAGIC 25, DEATH 25
+     companions: [(94, 40)]
+#117 BELCANZOR (BELCANZOR)  L10 HP 10d4+30 STA 15d7+105 group 1d1 XP 21419
+     AC 8 loc [8, 0, 0, 6, 4, 4, 6, 5]  STR/INT/DEX/SPD 10/17/12/11  init 21 actions 1 swings 1  race 9 flags 0x01
+     spell 95% breath 0%   flee cap 50%
+     atk touches  1d1+2    tohit  65 range 0  {'sleep': 100}
+     spells: BLINK 5%, SUPERMAN 5%, ARMORMELT 5%, HEALTHFULL 10%, HOLD MONSTERS 10%, SILENCE 10%, FIREBALL 10%, BLADES 15%, WHIRLWIND 15%, ICEBALL 15%
+     resist: FIRE 15, LIGHT 15, COLD 15, PARALYSIS 15, AIR 15, POISON 15, MISSILES 15, ACID 15, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 45, MAGIC 45, DEATH 15
+     companions: [(79, 100)]
+     treasure table: 6 (random) / 6 (set encounter)
+#118 FATHER RULAE (FATHER RULAE)  L14 HP 14d4+56 STA 19d8+152 group 1d1 XP 55495
+     AC 2 loc [2, 0, 0, -2, -4, -4, 0, 0]  STR/INT/DEX/SPD 17/17/18/18  init 32 actions 3 swings 3  race 12 flags 0x01
+     spell 75% breath 0%   flee cap 50%
+     atk kicks    2d6+6    tohit  25 range 0  {'critical': 10}
+     atk weapon   1d10     tohit  30 range 1 SWING/THRUST/BASH {'critical': 5, 'KO': 50} special 8
+     atk punches  2d6+4    tohit  35 range 0  {'critical': 10}
+     spells: HEALTHFULL 5%, LIFESTEAL 5%, DEATH 5%, ILLUSION 10%, PSIONIC BLAST 10%, HOLD MONSTERS 10%, CONFUSION 10%, SILENCE 15%, DAZZLING LIGHTS 15%, PSIONIC FIRES 15%
+     resist: FIRE 48, LIGHT 77, COLD 48, PARALYSIS 77, AIR 53, POISON 77, MISSILES 100, ACID 48, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 77, MAGIC 53, DEATH 77
+     companions: [(75, 100)]
+     treasure table: 15 (random) / 15 (set encounter)
+#119 PROF.WUNDERLAND (PROF.WUNDERLAND)  L15 HP 15d3+30 STA 20d5+100 group 1d1 XP 35611
+     AC 0 loc [0, 0, 0, 0, -3, -3, 0, -2]  STR/INT/DEX/SPD 12/15/24/23  init 30 actions 2 swings 3  race 13 flags 0x01
+     spell 0% breath 0%   flee cap 50%
+     atk throw    2d5+5    tohit  15 range 2  {'poison': 100, 'critical': 10} special 36
+     atk throw    2d5+5    tohit  15 range 2  {'poison': 100, 'critical': 10} special 36
+     atk shoot    4d4+16   tohit  20 range 3  {'critical': 15} special 37
+     resist: FIRE 20, COLD 50, PARALYSIS 55, POISON 55, MISSILES 100, ACID 30, HYPNOSIS 25, PSIONIC 25, LIFEFORCE 25, MAGIC 25, DEATH 55
+     companions: [(92, 100)]
+     treasure table: 18 (random) / 18 (set encounter)
+#120 SOGHEIM (SOGHEIM)  L6 HP 6d4+24 STA 11d8+88 group 1d1 XP 3380
+     AC 6 loc [6, 0, 0, 5, 4, 4, 6, 6]  STR/INT/DEX/SPD 15/13/15/14  init 20 actions 1 swings 2  race 12 flags 0x01
+     spell 35% breath 0%   flee cap 50%
+     atk kicks    2d4+2    tohit  70 range 0  
+     atk weapon   1d6      tohit  75 range 1 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d4      tohit  80 range 0  
+     spells: HEAL WOUNDS 5%, POISON 5%, ACID SPLASH 5%, CONFUSION 10%, CHARM 10%, SLEEP 10%, ITCHING SKIN 10%, ITCHING SKIN 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 32, LIGHT 53, COLD 32, PARALYSIS 53, AIR 37, POISON 53, MISSILES 74, ACID 32, HYPNOSIS 74, PSIONIC 74, LIFEFORCE 53, MAGIC 37, DEATH 53
+     companions: [(73, 100)]
+     treasure table: 22 (random) / 22 (set encounter)
+#121 KING ULGAR (KING ULGAR)  L16 HP 16d5+124 STA 21d9+189 group 1d1 XP 74878
+     AC 8 loc [8, 0, 0, -4, -8, -8, -3, -6]  STR/INT/DEX/SPD 19/14/16/13  init 29 actions 3 swings 1  race 10 flags 0x01
+     spell 50% breath 0%   flee cap 0%
+     atk weapon   2d7+7    tohit  20 range 1 THRUST {'critical': 5} special 29
+     spells: HEALTHFULL 5%, RESTFULL 5%, SUPERMAN 5%, CONJURATION 10%, LIFESTEAL 10%, DEATH 10%, LIGHTNING 10%, WHIRLWIND 15%, HEALTHFULL 15%, LIGHTNING 15%
+     resist: FIRE 83, LIGHT 85, COLD 88, PARALYSIS 83, AIR 57, POISON 21, MISSILES 21, ACID 21, HYPNOSIS 100, PSIONIC 26, LIFEFORCE 57, MAGIC 71, DEATH 100
+     companions: [(87, 50), (103, 100)]
+     treasure table: 52 (random) / 52 (set encounter)
+#122 BROTHER MOSER (BROTHER MOSER)  L8 HP 8d4+32 STA 13d8+104 group 1d1 XP 12117
+     AC 5 loc [5, 0, 0, 4, 3, 3, 4, 4]  STR/INT/DEX/SPD 15/14/17/17  init 20 actions 1 swings 2  race 12 flags 0x01
+     spell 95% breath 0%   flee cap 50%
+     atk kicks    2d5+2    tohit  65 range 0  {'critical': 2}
+     atk weapon   1d8      tohit  70 range 0 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d4+2    tohit  60 range 0  {'critical': 2}
+     spells: DEADLY POISON 5%, SLEEP 5%, HEAL WOUNDS 5%, BLINDING FLASH 10%, CONFUSION 10%, STINK BOMB 10%, POISON GAS 10%, STINK BOMB 15%, ACID BOMB 15%, FIRE BOMB 15%
+     resist: FIRE 36, LIGHT 59, COLD 36, PARALYSIS 59, AIR 41, POISON 59, MISSILES 82, ACID 36, HYPNOSIS 82, PSIONIC 82, LIFEFORCE 59, MAGIC 41, DEATH 59
+     companions: [(75, 35), (74, 100)]
+     treasure table: 57 (random) / 57 (set encounter)
+#123 BROTHER TSHOBER (BROTHER TSHOBER)  L6 HP 6d4+24 STA 11d8+88 group 1d1 XP 3470
+     AC 6 loc [6, 0, 0, 5, 4, 4, 6, 6]  STR/INT/DEX/SPD 15/13/15/14  init 20 actions 1 swings 2  race 12 flags 0x01
+     spell 50% breath 0%   flee cap 75%
+     atk kicks    2d4+2    tohit  70 range 0  
+     atk weapon   1d6      tohit  75 range 1 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d4      tohit  80 range 0  
+     spells: HEAL WOUNDS 5%, POISON 5%, ACID SPLASH 5%, CONFUSION 10%, CHARM 10%, SLEEP 10%, ITCHING SKIN 10%, ITCHING SKIN 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 32, LIGHT 53, COLD 32, PARALYSIS 53, AIR 37, POISON 53, MISSILES 74, ACID 32, HYPNOSIS 74, PSIONIC 74, LIFEFORCE 53, MAGIC 37, DEATH 53
+     treasure table: 63 (random) / 63 (set encounter)
+#124 XEN XHENG (XEN XHENG)  L14 HP 14d4+248 STA 19d8+152 group 1d1 XP 102935
+     AC 2 loc [2, 0, 0, -2, -4, -4, 0, 0]  STR/INT/DEX/SPD 17/17/18/18  init 32 actions 3 swings 3  race 12 flags 0x01
+     spell 75% breath 0%   flee cap 5%
+     atk kicks    2d6+6    tohit  25 range 0  {'critical': 10}
+     atk weapon   1d10     tohit  30 range 1 SWING/THRUST/BASH {'critical': 5, 'KO': 50} special 8
+     atk punches  2d6+4    tohit  35 range 0  {'critical': 10}
+     spells: CREATE LIFE 5%, LIFESTEAL 5%, DEATH 5%, ILLUSION 10%, PSIONIC BLAST 10%, HOLD MONSTERS 10%, CONFUSION 10%, SILENCE 15%, DAZZLING LIGHTS 15%, PSIONIC FIRES 15%
+     resist: FIRE 48, LIGHT 125, COLD 48, PARALYSIS 125, AIR 53, POISON 77, MISSILES 100, ACID 48, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 110, MAGIC 85, DEATH 125
+     companions: [(76, 100)]
+     treasure table: 141 (random) / 141 (set encounter)
+#125 MAD WARDER (MUNK)  L9 HP 9d4+36 STA 14d8+112 group 1d1+2 XP 11199
+     AC 5 loc [5, 0, 0, 4, 3, 3, 5, 5]  STR/INT/DEX/SPD 16/14/16/16  init 25 actions 2 swings 2  race 12 flags 0x00
+     spell 50% breath 0%   flee cap 5%
+     atk kicks    2d4+4    tohit  55 range 0  
+     atk weapon   1d7      tohit  60 range 1 SWING/THRUST/BASH {'KO': 15} special 8
+     atk punches  2d4+2    tohit  65 range 0  
+     spells: CREATE LIFE 5%, POISON GAS 5%, CONFUSION 5%, CONFUSION 10%, SLEEP 10%, DRAINING CLOUD 10%, STINK BOMB 10%, ITCHING SKIN 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 38, LIGHT 62, COLD 38, PARALYSIS 62, AIR 43, POISON 62, MISSILES 86, ACID 38, HYPNOSIS 86, PSIONIC 86, LIFEFORCE 62, MAGIC 43, DEATH 62
+     companions: [(74, 25), (73, 100)]
+     treasure table: 1 (random) / 1 (set encounter)
+#126 LORD GALIERE (LORD GALIERE)  L14 HP 14d5+108 STA 19d9+180 group 1d1 XP 67282
+     AC 8 loc [8, 0, 0, -4, -8, -8, -3, -6]  STR/INT/DEX/SPD 19/14/16/13  init 29 actions 3 swings 1  race 10 flags 0x01
+     spell 50% breath 0%   flee cap 35%
+     atk weapon   2d7+7    tohit  35 range 1 THRUST {'critical': 5} special 29
+     spells: HEALTHFULL 5%, RESTFULL 5%, SUPERMAN 5%, CONJURATION 10%, LIFESTEAL 10%, DEATH 10%, LIGHTNING 10%, WHIRLWIND 15%, HEALTHFULL 15%, LIGHTNING 15%
+     resist: FIRE 83, LIGHT 75, COLD 88, PARALYSIS 83, AIR 57, POISON 21, MISSILES 21, ACID 21, HYPNOSIS 95, PSIONIC 26, LIFEFORCE 57, MAGIC 51, DEATH 85
+     companions: [(103, 75), (184, 100)]
+     treasure table: 69 (random) / 69 (set encounter)
+#127 MAN O' GROVE (MAN O' GROVE)  L9 HP 9d6+54 STA 17d12+204 group 1d1+2 XP 10592
+     AC 12 loc [12, 6, 3, 0, 0, -1, 0, 3]  STR/INT/DEX/SPD 20/8/12/10  init 16 actions 1 swings 2  race 17 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk lashes   2d7      tohit  20 range 1  
+     atk grabs    5d5+5    tohit  45 range 1  {'KO': 20}
+     atk lashes   2d7      tohit  20 range 1  
+     resist: FIRE 10, LIGHT 100, COLD 80, PARALYSIS 125, AIR 125, POISON 50, MISSILES 25, ACID 25, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 50, MAGIC 20, DEATH 85
+     treasure table: 103 (random) / 103 (set encounter)
+#128 BERTIE (BERTIE)  L14 HP 14d3+28 STA 19d5+95 group 1d1 XP 56027
+     AC -1 loc [-1, 0, 3, 3, 1, 1, 3, 2]  STR/INT/DEX/SPD 9/17/21/21  init 35 actions 3 swings 2  race 4 flags 0x01
+     spell 50% breath 0%   flee cap 75%
+     atk shoot    4d4+4    tohit  20 range 3  {'paralyze': 35, 'critical': 5} special 46
+     atk throw    2d5+5    tohit  60 range 2  {'poison': 100, 'critical': 10} special 36
+     atk shoot    4d4+4    tohit  20 range 3  {'paralyze': 35, 'critical': 5} special 46
+     spells: FIRE BOMB 5%, FIRE BOMB 5%, FIRE BOMB 5%, POISON GAS 10%, POISON GAS 10%, NOXIOUS FUMES 10%, ASPHYXIATION 10%, ACID BOMB 15%, ACID BOMB 15%, TOXIC VAPORS 15%
+     resist: FIRE 20, LIGHT 10, COLD 45, PARALYSIS 40, AIR 25, POISON 45, MISSILES 75, ACID 35, HYPNOSIS 75, PSIONIC 50, LIFEFORCE 85, MAGIC 25, DEATH 75
+     companions: [(92, 35), (91, 100)]
+     treasure table: 99 (random) / 99 (set encounter)
+#129 BLIENMEIS (BLIENMEIS)  L36 HP 36d3+72 STA 41d5+205 group 1d1 XP 250760
+     AC -12 loc [-12, 0, 0, 0, -3, -3, 0, -2]  STR/INT/DEX/SPD 12/20/24/24  init 60 actions 4 swings 4  race 13 flags 0x01
+     spell 0% breath 0%   flee cap 75%
+     atk weapon   7d7+7    tohit   5 range 0 SWING/THRUST {'paralyze': 75, 'poison': 100, 'critical': 35} special 47
+     atk throw    2d5+5    tohit  15 range 2  {'poison': 100, 'critical': 10} special 36
+     atk weapon   7d7+7    tohit   5 range 0 SWING/THRUST {'paralyze': 75, 'poison': 100, 'critical': 35} special 47
+     resist: FIRE 90, LIGHT 125, COLD 90, PARALYSIS 125, AIR 90, POISON 90, MISSILES 125, ACID 90, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 100, DEATH 125
+     companions: [(93, 100)]
+     treasure table: 102 (random) / 102 (set encounter)
+#130 H'JENN-RA (H'JENN-RA)  L18 HP 18d6+650 STA 25d8+250 group 1d1 XP 141265
+     AC 5 loc [5, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 13/14/14/14  init 26 actions 2 swings 2  race 18 flags 0x01
+     spell 0% breath 25% POISON  flee cap 0%
+     atk weapon   2d8+8    tohit  20 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     atk stings   2d3+4    tohit  40 range 0  {'poison': 90}
+     atk weapon   2d8+8    tohit  20 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     resist: FIRE 50, LIGHT 85, COLD 75, PARALYSIS 110, AIR 98, POISON 98, MISSILES 71, ACID 49, HYPNOSIS 120, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 120
+     companions: [(65, 50), (64, 100)]
+#131 SHRITIS T'RANG (SHRITIS T'RANG)  L14 HP 14d8+900 STA 19d8+300 group 1d1 XP 216309
+     AC 3 loc [3, 0, 0, 1, -1, -1, 2, 0]  STR/INT/DEX/SPD 14/15/15/15  init 29 actions 3 swings 2  race 13 flags 0x01
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d8+8    tohit  30 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     atk stings   2d3+4    tohit  55 range 0  {'poison': 90}
+     atk weapon   2d8+8    tohit  30 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     resist: FIRE 65, LIGHT 95, COLD 85, PARALYSIS 100, AIR 100, POISON 100, MISSILES 77, ACID 53, HYPNOSIS 120, PSIONIC 90, LIFEFORCE 115, MAGIC 80, DEATH 125
+     companions: [(65, 50), (63, 100)]
+     treasure table: 71 (random) / 71 (set encounter)
+#132 K'BORRA T'RANG (K'BORRA T'RANG)  L6 HP 6d4+64 STA 9d8+72 group 1d1 XP 3059
+     AC 8 loc [8, 0, 0, 7, 6, 6, 7, 0]  STR/INT/DEX/SPD 11/12/13/14  init 18 actions 1 swings 1  race 11 flags 0x01
+     spell 15% breath 0%   flee cap 0%
+     atk weapon   1d6+1    tohit  75 range 1 SWING/THRUST {'drain': 20} special 3
+     atk stings   1d5      tohit  90 range 0  {'poison': 50}
+     atk weapon   1d6+1    tohit  75 range 1 SWING/THRUST {'drain': 20} special 3
+     spells: ARMOR SHIELD 5%, SLEEP 5%, MAGIC MISSILE 5%, TERROR 10%, WEAKEN 10%, SLOW 10%, SLOW 10%
+     resist: FIRE 9, LIGHT 28, COLD 47, PARALYSIS 100, AIR 66, POISON 66, MISSILES 47, ACID 33, HYPNOSIS 47, PSIONIC 35, LIFEFORCE 28, MAGIC 19, DEATH 50
+     companions: [(61, 100), (61, 100)]
+     treasure table: 20 (random) / 20 (set encounter)
+#133 D'RANG T'RANG (D'RANG T'RANG)  L12 HP 12d4+128 STA 17d8+136 group 1d1 XP 21253
+     AC 5 loc [5, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 13/14/14/14  init 26 actions 2 swings 2  race 0 flags 0x01
+     spell 0% breath 0%   flee cap 25%
+     atk weapon   1d8+4    tohit  40 range 1 SWING/THRUST {'paralyze': 65, 'drain': 35} special 4
+     atk stings   2d3+4    tohit  55 range 0  {'poison': 90}
+     atk weapon   1d8+4    tohit  40 range 1 SWING/THRUST {'paralyze': 65, 'drain': 35} special 4
+     resist: FIRE 17, LIGHT 44, COLD 71, PARALYSIS 100, AIR 98, POISON 98, MISSILES 71, ACID 49, HYPNOSIS 95, PSIONIC 75, LIFEFORCE 44, MAGIC 27, DEATH 75
+     companions: [(64, 100), (63, 100)]
+     treasure table: 71 (random) / 71 (set encounter)
+#134 GENERAL YAMO (GENERAL YAMO)  L15 HP 15d8+650 STA 20d12+240 group 1d1 XP 304668
+     AC 2 loc [2, 0, 0, -2, -4, -4, -2, -6]  STR/INT/DEX/SPD 20/16/14/14  init 29 actions 2 swings 3  race 10 flags 0x01
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d7+4    tohit  20 range 0 SWING/THRUST {'critical': 5} special 26
+     atk shoot    2d24     tohit  25 range 3  {'critical': 10} special 25
+     atk shoot    2d24     tohit  25 range 3  {'critical': 10} special 25
+     resist: FIRE 50, LIGHT 85, COLD 65, PARALYSIS 125, AIR 65, POISON 75, MISSILES 75, ACID 60, HYPNOSIS 125, PSIONIC 95, LIFEFORCE 125, MAGIC 65, DEATH 125
+     companions: [(71, 100)]
+#135 RODAN LEWARX (RODAN LEWARX)  L15 HP 15d8+800 STA 20d12+240 group 1d1 XP 366198
+     AC 2 loc [2, 0, 0, -2, -4, -4, -2, -6]  STR/INT/DEX/SPD 20/16/14/14  init 29 actions 2 swings 3  race 4 flags 0x01
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d7+4    tohit  20 range 0 SWING/THRUST {'critical': 5} special 26
+     atk shoot    2d24     tohit  25 range 3  {'critical': 10} special 25
+     atk shoot    2d24     tohit  25 range 3  {'critical': 10} special 25
+     resist: FIRE 75, LIGHT 115, COLD 95, PARALYSIS 125, AIR 85, POISON 75, MISSILES 85, ACID 60, HYPNOSIS 125, PSIONIC 95, LIFEFORCE 125, MAGIC 65, DEATH 125
+     companions: [(70, 100)]
+     treasure table: 29 (random) / 29 (set encounter)
+#136 TRK. RHALLICK (TRK. RHALLICK)  L12 HP 12d8+168 STA 17d12+204 group 1d1 XP 49402
+     AC 6 loc [6, 0, 0, 2, -2, -1, 4, -4]  STR/INT/DEX/SPD 18/15/12/12  init 24 actions 2 swings 2  race 4 flags 0x01
+     spell 0% breath 0%   flee cap 15%
+     atk weapon   2d7+4    tohit  35 range 0 SWING/THRUST  special 26
+     atk weapon   2d7+4    tohit  35 range 0 SWING/THRUST  special 26
+     atk shoot    2d24     tohit  50 range 3   special 25
+     resist: FIRE 44, LIGHT 27, COLD 22, PARALYSIS 98, AIR 49, POISON 49, MISSILES 22, ACID 54, HYPNOSIS 98, PSIONIC 27, LIFEFORCE 49, MAGIC 17, DEATH 98
+     companions: [(69, 100)]
+     treasure table: 72 (random) / 72 (set encounter)
+#137 LT.GRUNTWRAPPER (LT.GRUNTWRAPPER)  L10 HP 10d8+100 STA 15d12+180 group 1d1 XP 27455
+     AC 5 loc [5, 0, 0, 4, 2, 3, 4, 0]  STR/INT/DEX/SPD 16/14/13/13  init 23 actions 2 swings 2  race 4 flags 0x01
+     spell 0% breath 0%   flee cap 15%
+     atk weapon   1d7+3    tohit  50 range 0 SWING/THRUST  special 6
+     atk weapon   1d7+3    tohit  50 range 0 SWING/THRUST  special 6
+     atk shoot    2d24     tohit  55 range 3  {'critical': 5} special 25
+     resist: FIRE 40, LIGHT 25, COLD 20, PARALYSIS 90, AIR 45, POISON 45, MISSILES 20, ACID 50, HYPNOSIS 90, PSIONIC 25, LIFEFORCE 45, MAGIC 15, DEATH 90
+     companions: [(150, 100)]
+     treasure table: 21 (random) / 21 (set encounter)
+#138 KING ULGAR (KING ULGAR)  L16 HP 16d5+124 STA 21d9+189 group 1d1 XP 74878
+     AC 8 loc [8, 0, 0, -4, -8, -8, -3, -6]  STR/INT/DEX/SPD 19/14/16/13  init 29 actions 3 swings 1  race 10 flags 0x01
+     spell 50% breath 0%   flee cap 5%
+     atk weapon   2d7+7    tohit  20 range 1 THRUST {'critical': 5} special 29
+     spells: HEALTHFULL 5%, RESTFULL 5%, SUPERMAN 5%, CONJURATION 10%, LIFESTEAL 10%, DEATH 10%, LIGHTNING 10%, WHIRLWIND 15%, HEALTHFULL 15%, LIGHTNING 15%
+     resist: FIRE 83, LIGHT 85, COLD 88, PARALYSIS 83, AIR 57, POISON 21, MISSILES 21, ACID 21, HYPNOSIS 100, PSIONIC 26, LIFEFORCE 57, MAGIC 71, DEATH 100
+     companions: [(87, 50), (103, 100)]
+     treasure table: 69 (random) / 69 (set encounter)
+#139 LORD GALIERE (LORD GALIERE)  L14 HP 14d5+108 STA 19d9+180 group 1d1 XP 67282
+     AC 8 loc [8, 0, 0, -4, -8, -8, -3, -6]  STR/INT/DEX/SPD 19/14/16/13  init 29 actions 3 swings 1  race 10 flags 0x01
+     spell 50% breath 0%   flee cap 25%
+     atk weapon   2d7+7    tohit  35 range 1 THRUST {'critical': 5} special 29
+     spells: HEALTHFULL 5%, RESTFULL 5%, SUPERMAN 5%, CONJURATION 10%, LIFESTEAL 10%, DEATH 10%, LIGHTNING 10%, WHIRLWIND 15%, HEALTHFULL 15%, LIGHTNING 15%
+     resist: FIRE 83, LIGHT 75, COLD 88, PARALYSIS 83, AIR 57, POISON 21, MISSILES 21, ACID 21, HYPNOSIS 95, PSIONIC 26, LIFEFORCE 57, MAGIC 51, DEATH 85
+     companions: [(103, 75), (184, 100)]
+     treasure table: 69 (random) / 69 (set encounter)
+#140 CAPT. BOERIGARD (CAPT. BOERIGARD)  L9 HP 9d5+45 STA 14d9+126 group 1d1 XP 9985
+     AC 8 loc [8, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 14/12/16/13  init 22 actions 2 swings 2  race 0 flags 0x01
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   2d5+2    tohit  45 range 1 THRUST  special 12
+     resist: FIRE 62, LIGHT 25, COLD 67, PARALYSIS 62, AIR 43, POISON 14, MISSILES 14, ACID 14, HYPNOSIS 43, PSIONIC 19, LIFEFORCE 43, MAGIC 24, DEATH 19
+     companions: [(84, 100)]
+     treasure table: 11 (random) / 11 (set encounter)
+#141 BARLONE' (BARLONE')  L15 HP 15d3+268 STA 20d5+100 group 1d1 XP 131117
+     AC 0 loc [0, 0, 0, 0, -3, -3, 0, -2]  STR/INT/DEX/SPD 12/15/24/23  init 38 actions 3 swings 3  race 13 flags 0x01
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   3d6+4    tohit  10 range 0 THRUST  special 35
+     atk throw    2d5+5    tohit  15 range 2  {'poison': 100, 'critical': 10} special 36
+     atk shoot    4d4+16   tohit  20 range 3  {'critical': 15} special 37
+     resist: FIRE 45, LIGHT 75, COLD 95, PARALYSIS 125, AIR 75, POISON 95, MISSILES 100, ACID 50, HYPNOSIS 125, PSIONIC 100, LIFEFORCE 110, MAGIC 90, DEATH 125
+     companions: [(93, 100), (93, 100)]
+     treasure table: 105 (random) / 105 (set encounter)
+#142 RATSPUTIN (RATSPUTIN)  L10 HP 10d3+64 STA 15d5+75 group 1d1 XP 22900
+     AC 2 loc [2, 0, 2, 0, -1, -2, 0, -1]  STR/INT/DEX/SPD 11/15/22/19  init 29 actions 2 swings 3  race 13 flags 0x01
+     spell 50% breath 0%   flee cap 15%
+     atk weapon   2d6+2    tohit  35 range 0 THRUST  special 18
+     atk throw    2d5      tohit  35 range 2  {'poison': 100, 'critical': 5} special 34
+     atk weapon   2d6+2    tohit  35 range 0 THRUST  special 18
+     spells: ACID BOMB 5%, POISON GAS 5%, STINK BOMB 5%, SLEEP 10%, BLINDING FLASH 10%, FIRE BOMB 10%, SLEEP 10%, BLINDING FLASH 15%, DEADLY POISON 15%, DEADLY POISON 15%
+     resist: FIRE 35, LIGHT 65, COLD 50, PARALYSIS 85, AIR 25, POISON 125, MISSILES 90, ACID 35, HYPNOSIS 90, PSIONIC 85, LIFEFORCE 60, MAGIC 50, DEATH 80
+     companions: [(91, 100)]
+     treasure table: 105 (random) / 105 (set encounter)
+#143 MICK THE PICK (MICK THE PICK)  L7 HP 7d3+32 STA 12d5+60 group 1d1 XP 6121
+     AC 3 loc [3, 0, 3, 3, 1, 1, 3, 2]  STR/INT/DEX/SPD 9/14/20/17  init 24 actions 2 swings 2  race 4 flags 0x01
+     spell 20% breath 0%   flee cap 40%
+     atk weapon   1d6+2    tohit  55 range 0 THRUST  special 17
+     atk throw    1d4      tohit  60 range 2  {'poison': 100} special 31
+     atk shoot    2d4+4    tohit  45 range 3  {'paralyze': 25} special 32
+     spells: HEAL WOUNDS 5%, STINK BOMB 5%, SLEEP 5%, ACID SPLASH 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, BLINDING FLASH 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 12, LIGHT 10, COLD 34, PARALYSIS 39, POISON 39, MISSILES 78, ACID 22, HYPNOSIS 17, PSIONIC 17, LIFEFORCE 17, MAGIC 17, DEATH 39
+     companions: [(90, 100)]
+     treasure table: 73 (random) / 73 (set encounter)
+#144 DAME KE-LI (DAME KE-LI)  L20 HP 20d5+350 STA 20d20+200 group 1d1 XP 234107
+     AC 2 loc [2, 0, 0, 2, -4, -4, 10, -1]  STR/INT/DEX/SPD 20/16/24/24  init 40 actions 2 swings 3  race 8 flags 0x01
+     spell 85% breath 0%   flee cap 0%
+     atk weapon   3d7+8    tohit   5 range 1 THRUST {'critical': 15} special 51
+     spells: WORD OF DEATH 5%, LIFESTEAL 5%, WORD OF DEATH 5%, HEALTHFULL 10%, DEATH 10%, DEATH 10%, HOLD MONSTERS 10%, HOLD MONSTERS 15%, ARMORMELT 15%, LIGHTNING 15%
+     resist: FIRE 83, LIGHT 125, COLD 83, PARALYSIS 125, AIR 100, POISON 83, MISSILES 100, ACID 78, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 95, DEATH 125
+     companions: [(101, 100), (101, 100)]
+     treasure table: 179 (random) / 179 (set encounter)
+#145 JAN-ETTE (JAN-ETTE)  L16 HP 16d4+165 STA 20d20+200 group 1d1 XP 155425
+     AC -8 loc [-8, 0, 0, 5, -4, -2, 10, -2]  STR/INT/DEX/SPD 20/16/24/24  init 40 actions 2 swings 3  race 8 flags 0x09
+     spell 0% breath 0%   flee cap 10%
+     atk shoot    6d4+20   tohit   0 range 3  {'critical': 20} special 33
+     resist: FIRE 83, LIGHT 100, COLD 83, PARALYSIS 83, AIR 100, POISON 30, MISSILES 100, ACID 40, HYPNOSIS 100, PSIONIC 45, LIFEFORCE 75, MAGIC 40, DEATH 95
+     companions: [(101, 100)]
+     treasure table: 74 (random) / 74 (set encounter)
+#146 MAGNA DANE (MAGNA DANE)  L18 HP 18d4+210 STA 25d7+400 group 1d1 XP 228802
+     AC 2 loc [2, 0, 0, 0, -1, -1, 6, 0]  STR/INT/DEX/SPD 16/21/12/11  init 29 actions 2 swings 2  race 9 flags 0x01
+     spell 85% breath 0%   flee cap 0%
+     atk touches  1d1+99   tohit  35 range 0  {'sleep': 85, 'paralyze': 75, 'stone': 15, 'drain': 50, 'critical': 5}
+     spells: CONJURATION 5%, ANTI-MAGIC 5%, DEATH WISH 5%, SILENCE 10%, FIRESTORM 10%, ICEBALL 10%, PRISMIC MISSILE 10%, DEATH 15%, LIGHTNING 15%, LIFESTEAL 15%
+     resist: FIRE 70, LIGHT 100, COLD 70, PARALYSIS 100, AIR 70, POISON 65, MISSILES 35, ACID 65, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 100, MAGIC 90, DEATH 125
+     companions: [(81, 100), (80, 100)]
+     treasure table: 27 (random) / 27 (set encounter)
+#147 KYMAS TURAN (KYMAS TURAN)  L10 HP 10d4+128 STA 15d7+200 group 1d1 XP 32302
+     AC 8 loc [8, 0, 0, 6, 4, 4, 6, 5]  STR/INT/DEX/SPD 10/20/12/11  init 21 actions 1 swings 1  race 9 flags 0x01
+     spell 90% breath 0%   flee cap 5%
+     atk touches  1d1+23   tohit  50 range 0  {'sleep': 100, 'paralyze': 15, 'drain': 50, 'critical': 2}
+     spells: BLINK 5%, CONJURATION 5%, ARMORMELT 5%, DEATH 10%, HOLD MONSTERS 10%, SILENCE 10%, FIREBALL 10%, BLADES 15%, WHIRLWIND 15%, ICEBALL 15%
+     resist: FIRE 25, LIGHT 95, COLD 25, PARALYSIS 85, AIR 25, POISON 25, MISSILES 25, ACID 25, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 95, MAGIC 95, DEATH 100
+     companions: [(80, 100)]
+     treasure table: 75 (random) / 75 (set encounter)
+#148 XEN XHENG (XEN XHENG)  L14 HP 14d4+248 STA 19d8+152 group 1d1 XP 98210
+     AC 2 loc [2, 0, 0, -2, -4, -4, 0, 0]  STR/INT/DEX/SPD 17/17/18/18  init 32 actions 3 swings 3  race 12 flags 0x01
+     spell 50% breath 0%   flee cap 5%
+     atk kicks    2d6+6    tohit  25 range 0  {'critical': 10}
+     atk weapon   1d10     tohit  30 range 1 SWING/THRUST/BASH {'critical': 5, 'KO': 50} special 8
+     atk punches  2d6+4    tohit  35 range 0  {'critical': 10}
+     spells: HEALTHFULL 5%, LIFESTEAL 5%, DEATH 5%, ILLUSION 10%, PSIONIC BLAST 10%, HOLD MONSTERS 10%, CONFUSION 10%, SILENCE 15%, DAZZLING LIGHTS 15%, PSIONIC FIRES 15%
+     resist: FIRE 48, LIGHT 125, COLD 48, PARALYSIS 125, AIR 53, POISON 77, MISSILES 100, ACID 48, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 110, MAGIC 85, DEATH 125
+     companions: [(76, 100)]
+     treasure table: 141 (random) / 141 (set encounter)
+#149 BROTHER TSHOBER (BROTHER TSHOBER)  L6 HP 6d4+24 STA 11d8+88 group 1d1 XP 3470
+     AC 6 loc [6, 0, 0, 5, 4, 4, 6, 6]  STR/INT/DEX/SPD 15/13/15/14  init 20 actions 1 swings 2  race 12 flags 0x01
+     spell 50% breath 0%   flee cap 75%
+     atk kicks    2d4+2    tohit  70 range 0  
+     atk weapon   1d6      tohit  75 range 1 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d4      tohit  80 range 0  
+     spells: HEAL WOUNDS 5%, POISON 5%, ACID SPLASH 5%, CONFUSION 10%, CHARM 10%, SLEEP 10%, ITCHING SKIN 10%, ITCHING SKIN 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 32, LIGHT 53, COLD 32, PARALYSIS 53, AIR 37, POISON 53, MISSILES 74, ACID 32, HYPNOSIS 74, PSIONIC 74, LIFEFORCE 53, MAGIC 37, DEATH 53
+     treasure table: 22 (random) / 22 (set encounter)
+#150 UMPANI ARMSMAN (UMPANI ARMSMAN)  L8 HP 8d8+80 STA 13d12+156 group 1d3+1 XP 11156
+     AC 8 loc [8, 0, 0, 7, 6, 6, 7, 5]  STR/INT/DEX/SPD 15/12/12/12  init 20 actions 1 swings 2  race 4 flags 0x00
+     spell 0% breath 0%   flee cap 5%
+     atk weapon   1d7+2    tohit  60 range 0 SWING/THRUST  special 6
+     atk shoot    1d24     tohit  65 range 3  {'critical': 3} special 7
+     atk shoot    1d24     tohit  65 range 3  {'critical': 3} special 7
+     resist: FIRE 36, LIGHT 23, COLD 18, PARALYSIS 82, AIR 41, POISON 41, MISSILES 18, ACID 46, HYPNOSIS 95, PSIONIC 23, LIFEFORCE 41, MAGIC 13, DEATH 82
+     companions: [(150, 35)]
+     treasure table: 21 (random) / 21 (set encounter)
+#151 K'BORRA T'RANG (K'BORRA T'RANG)  L6 HP 6d4+64 STA 9d8+72 group 1d1 XP 3059
+     AC 8 loc [8, 0, 0, 7, 6, 6, 7, 0]  STR/INT/DEX/SPD 11/12/13/14  init 18 actions 1 swings 1  race 11 flags 0x01
+     spell 15% breath 0%   flee cap 0%
+     atk weapon   1d6+1    tohit  75 range 1 SWING/THRUST {'drain': 20} special 3
+     atk stings   1d5      tohit  90 range 0  {'poison': 50}
+     atk weapon   1d6+1    tohit  75 range 1 SWING/THRUST {'drain': 20} special 3
+     spells: ARMOR SHIELD 5%, SLEEP 5%, MAGIC MISSILE 5%, TERROR 10%, WEAKEN 10%, SLOW 10%, SLOW 10%
+     resist: FIRE 9, LIGHT 28, COLD 47, PARALYSIS 100, AIR 66, POISON 66, MISSILES 47, ACID 33, HYPNOSIS 47, PSIONIC 35, LIFEFORCE 28, MAGIC 19, DEATH 50
+     companions: [(61, 100), (61, 100)]
+     treasure table: 20 (random) / 20 (set encounter)
+#152 UMPANI TROOPER (UMPANI TROOPER)  L12 HP 12d8+120 STA 17d12+204 group 1d3+2 XP 41300
+     AC 6 loc [6, 0, 0, 2, -2, -1, 4, -4]  STR/INT/DEX/SPD 18/15/12/12  init 24 actions 2 swings 2  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d7+4    tohit  35 range 0 SWING/THRUST  special 26
+     atk weapon   2d7+4    tohit  35 range 0 SWING/THRUST  special 26
+     atk shoot    2d24     tohit  50 range 3   special 25
+     resist: FIRE 44, LIGHT 27, COLD 22, PARALYSIS 98, AIR 49, POISON 49, MISSILES 22, ACID 54, HYPNOSIS 98, PSIONIC 27, LIFEFORCE 49, MAGIC 17, DEATH 98
+     companions: [(152, 35), (100, 100)]
+     treasure table: 21 (random) / 21 (set encounter)
+#153 SGT. BALBRAK (SGT. BALBRAK)  L10 HP 10d8+100 STA 15d12+180 group 1d1 XP 27455
+     AC 5 loc [5, 0, 0, 4, 2, 3, 4, 0]  STR/INT/DEX/SPD 16/14/13/13  init 23 actions 2 swings 2  race 4 flags 0x01
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d7+3    tohit  50 range 0 SWING/THRUST  special 6
+     atk weapon   1d7+3    tohit  50 range 0 SWING/THRUST  special 6
+     atk shoot    2d24     tohit  55 range 3  {'critical': 5} special 25
+     resist: FIRE 40, LIGHT 25, COLD 20, PARALYSIS 90, AIR 45, POISON 45, MISSILES 20, ACID 50, HYPNOSIS 95, PSIONIC 25, LIFEFORCE 45, MAGIC 15, DEATH 90
+     companions: [(150, 100)]
+     treasure table: 104 (random) / 104 (set encounter)
+#154 LT. GROMO (LT. GROMO)  L15 HP 15d8+185 STA 20d12+240 group 1d1 XP 136861
+     AC 2 loc [2, 0, 0, -2, -4, -4, -2, -6]  STR/INT/DEX/SPD 20/16/14/14  init 29 actions 2 swings 3  race 0 flags 0x01
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d7+4    tohit  20 range 0 SWING/THRUST {'critical': 5} special 26
+     atk shoot    2d24     tohit   5 range 3  {'critical': 10} special 25
+     atk shoot    2d24     tohit   5 range 3  {'critical': 10} special 25
+     resist: FIRE 50, LIGHT 30, COLD 25, PARALYSIS 100, AIR 55, POISON 55, MISSILES 25, ACID 60, HYPNOSIS 100, PSIONIC 30, LIFEFORCE 55, MAGIC 20, DEATH 100
+     companions: [(150, 100)]
+     treasure table: 72 (random) / 72 (set encounter)
+#155 SPIRIT = DANE (SPIRIT = DANE)  L6 HP 6d4+24 STA 12d8+96 group 1d1 XP 4731
+     AC 4 loc [4, 0, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 16 actions 1 swings 1  race 20 flags 0x0e
+     spell 50% breath 20% CRY (fear)  flee cap 0%
+     atk touches  1d1+4    tohit  75 range 0  {'sleep': 50, 'paralyze': 20}
+     spells: WEAKEN 5%, TERROR 10%, TERROR 10%, SLOW 10%, DEATH 10%, CONFUSION 15%, MAGIC MISSILE 15%, MAGIC MISSILE 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+     treasure table: 28 (random) / 28 (set encounter)
+#156 SKELETON LORD (SKELETON LORD)  L12 HP 12d5+65 STA 15d10+180 group 1d2 XP 14621
+     AC 5 loc [5, 0, 0, 6, 6, 6, 6, 6]  STR/INT/DEX/SPD 12/14/12/12  init 22 actions 2 swings 2  race 20 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk touches  1d5+4    tohit  65 range 0  {'paralyze': 50, 'drain': 50}
+     atk touches  4d4+4    tohit  65 range 0  {'disease': 50, 'drain': 50}
+     atk touches  1d3+3    tohit  65 range 0  {'sleep': 50, 'drain': 50}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, BLINK 5%, TERROR 10%, WEAKEN 10%, SILENCE 10%, MAGIC MISSILE 10%, FIREBALL 15%, DEATH 15%, DEATH 15%
+     resist: FIRE 65, LIGHT 75, COLD 85, PARALYSIS 40, AIR 120, POISON 120, MISSILES 25, ACID 45, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 50, MAGIC 50, DEATH 50
+     companions: [(156, 100), (156, 100)]
+     treasure table: 180 (random) / 180 (set encounter)
+#157 LORD=DK.FOREST (LORD=DK.FOREST)  L14 HP 14d4+128 STA 19d8+152 group 1d1 XP 72587
+     AC 2 loc [2, 0, 0, -2, -4, -4, 0, 0]  STR/INT/DEX/SPD 17/17/18/18  init 32 actions 3 swings 3  race 12 flags 0x00
+     spell 75% breath 0%   flee cap 0%
+     atk kicks    2d6+6    tohit  25 range 0  {'critical': 10}
+     atk weapon   1d10     tohit  30 range 1 SWING/THRUST/BASH {'critical': 5, 'KO': 50} special 8
+     atk punches  2d6+4    tohit  35 range 0  {'critical': 10}
+     spells: DRAINING CLOUD 5%, LIFESTEAL 5%, DEATH 5%, CREATE LIFE 10%, PSIONIC BLAST 10%, HOLD MONSTERS 10%, CONFUSION 10%, SILENCE 15%, DAZZLING LIGHTS 15%, PSIONIC FIRES 15%
+     resist: FIRE 48, LIGHT 77, COLD 48, PARALYSIS 90, AIR 53, POISON 77, MISSILES 100, ACID 48, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 85, MAGIC 75, DEATH 95
+     companions: [(75, 50), (73, 100)]
+     treasure table: 1 (random) / 1 (set encounter)
+#158 FROTHING MUNK (FROTHING MUNK)  L3 HP 3d4+12 STA 8d8+64 group 3d3 XP 2033
+     AC 8 loc [8, 0, 0, 7, 6, 6, 8, 8]  STR/INT/DEX/SPD 14/12/14/14  init 17 actions 1 swings 1  race 12 flags 0x00
+     spell 0% breath 20% PUTRID BILE (disease)  flee cap 0%
+     atk kicks    2d3+6    tohit  70 range 0  {'disease': 100}
+     atk weapon   1d5+4    tohit  75 range 1 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d3+4    tohit  70 range 0  {'disease': 100}
+     resist: FIRE 20, LIGHT 35, COLD 20, PARALYSIS 35, AIR 25, POISON 35, MISSILES 50, ACID 20, HYPNOSIS 50, PSIONIC 50, LIFEFORCE 35, MAGIC 25, DEATH 35
+     companions: [(158, 85), (159, 100)]
+#159 LEPER GIANT (LEPER GIANT)  L12 HP 12d12+200 STA 18d12+400 group 1d1 XP 48097
+     AC 2 loc [2, 0, 0, 5, 4, 3, 5, 1]  STR/INT/DEX/SPD 24/7/9/8  init 18 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 0%   flee cap 10%
+     atk weapon   8d8+20   tohit  45 range 1 SWING/BASH {'KO': 30} special 42
+     atk grabs    6d6+36   tohit  65 range 1  {'paralyze': 35, 'disease': 50, 'critical': 5}
+     atk stomps   8d8+36   tohit  80 range 0  {'disease': 50, 'critical': 10, 'KO': 50}
+     resist: FIRE 20, LIGHT 30, COLD 65, PARALYSIS 95, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 50, PSIONIC 50, LIFEFORCE 75, MAGIC 25, DEATH 85
+#160 FROTHING MUNK (FROTHING MUNK)  L3 HP 3d4+12 STA 8d8+64 group 1d1 XP 20330
+     AC 8 loc [8, 0, 0, 7, 6, 6, 8, 8]  STR/INT/DEX/SPD 14/12/14/14  init 17 actions 1 swings 1  race 12 flags 0x00
+     spell 0% breath 20% PUTRID BILE (disease)  flee cap 0%
+     atk kicks    2d3+6    tohit  70 range 0  {'disease': 100}
+     atk weapon   1d5+4    tohit  75 range 1 SWING/THRUST/BASH {'KO': 10} special 8
+     atk punches  2d3+4    tohit  70 range 0  {'disease': 100}
+     resist: FIRE 20, LIGHT 35, COLD 20, PARALYSIS 35, AIR 25, POISON 35, MISSILES 50, ACID 20, HYPNOSIS 50, PSIONIC 50, LIFEFORCE 35, MAGIC 25, DEATH 35
+#161 MTN. THRAXE (MTN. THRAXE)  L10 HP 10d5+225 STA 13d10+130 group 1d1 XP 27386
+     AC 10 loc [10, 0, 3, 1, -1, 5, 0, 0]  STR/INT/DEX/SPD 18/10/10/14  init 22 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 35% ACID SPRAY  flee cap 5%
+     atk bites    4d4      tohit  60 range 1   special 24
+     atk stings   3d4+4    tohit  70 range 1  {'poison': 75}
+     resist: FIRE 35, LIGHT 75, COLD 25, PARALYSIS 75, AIR 75, POISON 50, MISSILES 85, ACID 75, HYPNOSIS 120, PSIONIC 100, LIFEFORCE 75, MAGIC 50, DEATH 85
+#162 BONEHEAD (BONEHEAD)  L16 HP 16d12+220 STA 18d12+900 group 1d1 XP 89913
+     AC 2 loc [2, 0, 0, -6, 4, 3, 5, 1]  STR/INT/DEX/SPD 24/7/9/8  init 18 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 25% HORRID BILE (nausea)  flee cap 0%
+     atk throw    10d10+40 tohit  50 range 2  {'critical': 10, 'KO': 40} special 48
+     atk throw    10d10+40 tohit  50 range 2  {'critical': 10, 'KO': 40} special 48
+     atk stomps   8d8+36   tohit  80 range 0  {'critical': 10, 'KO': 50}
+     resist: FIRE 40, LIGHT 85, COLD 65, PARALYSIS 115, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 95, PSIONIC 85, LIFEFORCE 85, MAGIC 25, DEATH 85
+     treasure table: 76 (random) / 76 (set encounter)
+#163 BRUNATZ (BRUNATZ)  L12 HP 12d12+200 STA 18d12+400 group 1d1 XP 51728
+     AC 2 loc [2, 0, 0, 5, 4, 3, 5, 1]  STR/INT/DEX/SPD 24/7/9/8  init 18 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   8d8+20   tohit  45 range 1 SWING/BASH {'KO': 30} special 42
+     atk weapon   8d8+20   tohit  45 range 1 SWING/BASH {'KO': 30} special 42
+     atk stomps   8d8+36   tohit  80 range 0  {'critical': 10, 'KO': 50}
+     resist: FIRE 25, LIGHT 85, COLD 65, PARALYSIS 115, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 95, PSIONIC 85, LIFEFORCE 85, MAGIC 25, DEATH 85
+     treasure table: 76 (random) / 76 (set encounter)
+#164 L'IL OGO (L'IL OGO)  L24 HP 24d12+400 STA 18d12+600 group 1d1 XP 118344
+     AC 1 loc [1, 0, 0, 3, 1, 2, 4, -1]  STR/INT/DEX/SPD 24/7/9/8  init 18 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk stomps   8d8+36   tohit  50 range 0  {'critical': 10, 'KO': 50}
+     atk stomps   8d8+36   tohit  60 range 0  {'critical': 10, 'KO': 50}
+     atk stomps   8d8+36   tohit  55 range 0  {'critical': 10, 'KO': 50}
+     resist: FIRE 90, LIGHT 85, COLD 65, PARALYSIS 115, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 95, PSIONIC 85, LIFEFORCE 85, MAGIC 25, DEATH 85
+     treasure table: 76 (random) / 76 (set encounter)
+#165 MUNSTACHIO (MUNSTACHIO)  L10 HP 10d12+150 STA 18d12+400 group 1d1 XP 43620
+     AC 2 loc [2, 0, 0, 5, 4, 3, 5, 1]  STR/INT/DEX/SPD 24/7/9/8  init 18 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk grabs    8d8+28   tohit  45 range 1  {'paralyze': 50, 'KO': 50}
+     resist: FIRE 20, LIGHT 85, COLD 65, PARALYSIS 115, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 95, PSIONIC 85, LIFEFORCE 85, MAGIC 25, DEATH 85
+     treasure table: 76 (random) / 76 (set encounter)
+#166 GRUENGARD (GRUENGARD)  L9 HP 9d12+124 STA 18d12+400 group 1d1 XP 41743
+     AC 2 loc [2, 0, 0, 5, 4, 3, 5, 1]  STR/INT/DEX/SPD 24/12/9/8  init 18 actions 1 swings 1  race 14 flags 0x00
+     spell 25% breath 0%   flee cap 0%
+     atk weapon   8d8+20   tohit  45 range 1 SWING/BASH {'critical': 5, 'KO': 35} special 42
+     spells: BLINDING FLASH 5%, BLINDING FLASH 5%, BLINDING FLASH 5%, BLINDING FLASH 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, ITCHING SKIN 10%, SLEEP 15%, SLEEP 15%, SLEEP 15%
+     resist: FIRE 20, LIGHT 85, COLD 65, PARALYSIS 115, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 95, PSIONIC 85, LIFEFORCE 85, MAGIC 25, DEATH 85
+     treasure table: 76 (random) / 76 (set encounter)
+#167 * S P O T * (* S P O T *)  L45 HP 45d16+1000 STA 45d12+1000 group 1d1 XP 223874
+     AC 10 loc [10, 0, -1, -3, -2, -2, 0, -3]  STR/INT/DEX/SPD 24/3/12/14  init 18 actions 1 swings 1  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk bites    2d12+24  tohit  25 range 1  {'critical': 15}
+     atk lashes   2d12+12  tohit  30 range 1  {'KO': 50}
+     atk stomps   4d15+20  tohit  85 range 1  {'critical': 10, 'KO': 75}
+     resist: FIRE 100, LIGHT 100, COLD 25, PARALYSIS 100, AIR 100, POISON 73, MISSILES 100, ACID 73, HYPNOSIS 100, PSIONIC 80, LIFEFORCE 100, MAGIC 50, DEATH 100
+#168 ?DARK SAVANT? (?DARK SAVANT?)  L18 HP 18d1+420 STA 40d12+400 group 1d1 XP 60000
+     AC 2 loc [2, 0, 0, -2, -2, -2, -2, -2]  STR/INT/DEX/SPD 21/21/18/18  init 24 actions 1 swings 2  race 20 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk shoot    4d4+4    tohit  50 range 3  {'drain': 50} special 52
+     atk shoot    4d4+4    tohit  50 range 3  {'drain': 50, 'critical': 5} special 59
+     atk shoot    4d4+4    tohit  50 range 3  {'drain': 50, 'critical': 5} special 59
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 125, MAGIC 125, DEATH 125
+#169 ?VI DOMINA? (?VI DOMINA?)  L18 HP 18d1+240 STA 24d10+240 group 1d1 XP 60000
+     AC 2 loc [2, 0, 0, -2, -2, -2, -2, -2]  STR/INT/DEX/SPD 14/19/20/20  init 28 actions 2 swings 3  race 20 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk shoot    4d4+4    tohit  50 range 3  {'drain': 25} special 54
+     atk shoot    4d4+4    tohit  50 range 3  {'critical': 5} special 53
+     atk weapon   4d4+4    tohit  10 range 0 SWING/MELEE {'critical': 10} special 55
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 125, MAGIC 125, DEATH 125
+#170 ?ALETHEIDES? (?ALETHEIDES?)  L18 HP 18d1+320 STA 32d12+300 group 1d1 XP 60000
+     AC 2 loc [2, 0, 0, -2, -2, -2, -2, -2]  STR/INT/DEX/SPD 20/20/20/20  init 16 actions 1 swings 1  race 20 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk touches  4d4+4    tohit  50 range 0  {'paralyze': 100, 'drain': 100}
+     spells: PSIONIC BLAST 5%, PSIONIC BLAST 5%, PSIONIC BLAST 5%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 15%, PSIONIC BLAST 15%, PSIONIC BLAST 15%
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 125, MAGIC 125, DEATH 125
+#171 ?STATUE? (?STATUE?)  L18 HP 18d1+180 STA 18d10+180 group 1d1 XP 6000
+     AC 2 loc [2, 0, 0, -2, -2, -2, -2, -2]  STR/INT/DEX/SPD 18/18/18/18  init 4 actions 1 swings 1  race 20 flags 0x00
+     spell 100% breath 0%   flee cap 0%
+     atk shoot    4d4+4    tohit  50 range 3   special 14
+     spells: DISPEL UNDEAD 5%, DISPEL UNDEAD 5%, DISPEL UNDEAD 5%, DISPEL UNDEAD 10%, DISPEL UNDEAD 10%, DISPEL UNDEAD 10%, DISPEL UNDEAD 10%, DISPEL UNDEAD 15%, DISPEL UNDEAD 15%, DISPEL UNDEAD 15%
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 125, MAGIC 125, DEATH 125
+#172 WITCH'S LIGHTS (WITCH'S LIGHTS)  L10 HP 10d3+34 STA 15d6+96 group 1d3+1 XP 16073
+     AC -8 loc [-8, 0, 0, 15, 0, 0, 15, 0]  STR/INT/DEX/SPD 4/11/6/6  init 10 actions 1 swings 3  race 17 flags 0x08
+     spell 50% breath 25% DEMON POWER (paralyze)  flee cap 25%
+     atk shoot    2d4      tohit   0 range 1  {'poison': 50} special 44
+     atk stings   4d4+4    tohit  15 range 1  {'paralyze': 50, 'poison': 100}
+     atk shoot    2d4      tohit   0 range 1   special 44
+     spells: PSIONIC FIRES 5%, PSIONIC FIRES 5%, PSIONIC BLAST 5%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, MENTAL ATTACK 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 25, LIGHT 125, COLD 25, PARALYSIS 125, AIR 125, POISON 125, MISSILES 25, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 45, MAGIC 125, DEATH 35
+#173 * B E L A * (* B E L A *)  L21 HP 21d1+850 STA 26d12+1200 group 1d1 XP 784065
+     AC -4 loc [-4, 2, 2, 2, 2, 2, 2, 2]  STR/INT/DEX/SPD 24/17/15/15  init 20 actions 3 swings 3  race 24 flags 0x01
+     spell 50% breath 50% ACID SPRAY  flee cap 0%
+     atk bites    2d12+24  tohit  15 range 0  {'critical': 25}
+     atk claws    2d24+24  tohit   0 range 0  {'critical': 20}
+     atk lashes   4d4+20   tohit  20 range 1  {'KO': 25}
+     spells: DEATH WISH 5%, DEATH WISH 5%, WORD OF DEATH 5%, WORD OF DEATH 10%, MIND FLAY 10%, DEADLY AIR 10%, NUCLEAR BLAST 10%, NUCLEAR BLAST 15%, CONJURATION 15%, CONJURATION 15%
+     resist: FIRE 65, LIGHT 75, COLD 40, PARALYSIS 125, AIR 85, POISON 75, MISSILES 65, ACID 125, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 100, MAGIC 85, DEATH 100
+     treasure table: 77 (random) / 77 (set encounter)
+#174 FETID CORPSE (WALKING UNDEAD)  L10 HP 10d5+50 STA 15d10+150 group 1d2 XP 14096
+     AC 5 loc [5, 0, 0, 6, 6, 6, 6, 6]  STR/INT/DEX/SPD 12/14/12/12  init 22 actions 2 swings 2  race 20 flags 0x00
+     spell 50% breath 25% POISON  flee cap 0%
+     atk touches  1d5+4    tohit  65 range 0  {'paralyze': 50}
+     atk touches  4d4+4    tohit  65 range 0  {'disease': 50}
+     atk touches  1d3+3    tohit  65 range 0  {'sleep': 50}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, MAGIC SCREEN 5%, TERROR 10%, SILENCE 10%, SLEEP 10%, MAGIC MISSILE 10%, MAGIC MISSILE 15%, FIREBALL 15%, FIREBALL 15%
+     resist: FIRE 65, LIGHT 75, COLD 85, PARALYSIS 40, AIR 120, POISON 120, MISSILES 25, ACID 45, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 50, MAGIC 50, DEATH 50
+     companions: [(107, 20), (106, 100)]
+#175 SV. CONTROLLER (SV. CONTROLLER)  L10 HP 10d4+40 STA 15d8+120 group 1d1 XP 23582
+     AC 5 loc [5, 0, 0, 3, -2, 2, 3, 0]  STR/INT/DEX/SPD 14/14/14/14  init 24 actions 2 swings 1  race 22 flags 0x00
+     spell 65% breath 0%   flee cap 0%
+     atk weapon   2d7+7    tohit  50 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 21
+     spells: BLINK 5%, BLINK 5%, DAZZLING LIGHTS 5%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, HOLD MONSTERS 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 65, LIGHT 90, COLD 65, PARALYSIS 100, AIR 90, POISON 90, MISSILES 65, HYPNOSIS 100, PSIONIC 90, LIFEFORCE 90, MAGIC 45, DEATH 45
+     companions: [(94, 35), (95, 100)]
+#176 HOG BEETLE (HOG BEETLE)  L7 HP 7d4+28 STA 7d8+56 group 2d3 XP 2676
+     AC 7 loc [7, 0, 0, 4, 2, 6, 0, 0]  STR/INT/DEX/SPD 10/6/11/12  init 19 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d5+3    tohit  70 range 0  
+     atk bites    2d4+2    tohit  75 range 0  
+     atk stings   1d4+2    tohit  75 range 0  {'poison': 35}
+     resist: FIRE 24, LIGHT 43, COLD 14, PARALYSIS 24, AIR 43, POISON 24, MISSILES 43, ACID 24, HYPNOSIS 14, PSIONIC 19, LIFEFORCE 14, MAGIC 14, DEATH 14
+#177 MINOSKELL (MINOSKELL)  L6 HP 6d5+24 STA 11d10+110 group 1d3+2 XP 2217
+     AC 8 loc [8, 0, 0, 7, 7, 7, 7, 7]  STR/INT/DEX/SPD 10/10/10/10  init 16 actions 1 swings 1  race 20 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk touches  1d5+3    tohit  75 range 0  {'paralyze': 20}
+     resist: FIRE 65, LIGHT 75, COLD 85, PARALYSIS 40, AIR 120, POISON 120, MISSILES 25, ACID 45, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 50, MAGIC 40, DEATH 25
+     companions: [(177, 35), (178, 50)]
+#178 GHOST (GHOST)  L6 HP 6d4+24 STA 12d8+96 group 1d2+1 XP 4731
+     AC 4 loc [4, 0, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 16 actions 1 swings 1  race 20 flags 0x0e
+     spell 50% breath 20% CRY (fear)  flee cap 0%
+     atk touches  1d1+4    tohit  75 range 0  {'sleep': 50, 'paralyze': 20}
+     spells: WEAKEN 5%, TERROR 10%, TERROR 10%, SLOW 10%, ARMORMELT 10%, CONFUSION 15%, MAGIC MISSILE 15%, MAGIC MISSILE 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+     companions: [(178, 35)]
+#179 SV. BERSERKER (SV. BERSERKER)  L10 HP 10d4+40 STA 15d4+240 group 1d1 XP 14480
+     AC 5 loc [5, 0, 0, 4, 0, 4, 5, 0]  STR/INT/DEX/SPD 18/10/18/18  init 19 actions 2 swings 3  race 22 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d7      tohit  45 range 1 MELEE {'paralyze': 50, 'drain': 35} special 20
+     resist: FIRE 56, LIGHT 78, COLD 56, PARALYSIS 100, AIR 78, POISON 78, MISSILES 56, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 78, MAGIC 75, DEATH 50
+#180 ALLIPHOOT (PHOOT)  L4 HP 4d4+16 STA 9d8+72 group 1d1+2 XP 1216
+     AC 9 loc [9, 0, 0, 7, 0, 0, 7, 7]  STR/INT/DEX/SPD 10/7/9/9  init 13 actions 1 swings 1  race 17 flags 0x00
+     spell 0% breath 15% BURNING POLLEN  flee cap 0%
+     atk lashes   1d6+1    tohit  80 range 0  {'KO': 5}
+     atk throw    2d4      tohit  90 range 2  {'poison': 100} special 2
+     atk bites    2d5+2    tohit 105 range 0  
+     resist: FIRE 14, LIGHT 19, PARALYSIS 33, AIR 33, POISON 33, MISSILES 14, ACID 19, HYPNOSIS 28, PSIONIC 28, LIFEFORCE 9, MAGIC 9
+     companions: [(0, 100)]
+#181 SV. CONTROLLER (SV. CONTROLLER)  L10 HP 10d4+40 STA 15d8+120 group 1d1 XP 20537
+     AC 5 loc [5, 0, 0, 3, -2, 2, 3, 0]  STR/INT/DEX/SPD 14/14/14/14  init 24 actions 2 swings 1  race 22 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk weapon   2d7+7    tohit  50 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 21
+     spells: BLINK 5%, BLINK 5%, BLINK 5%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, MENTAL ATTACK 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 65, LIGHT 90, COLD 65, PARALYSIS 100, AIR 90, POISON 90, MISSILES 65, HYPNOSIS 100, PSIONIC 90, LIFEFORCE 90, MAGIC 45, DEATH 45
+#182 PUXIC OOZE (CREEPING CRUD)  L8 HP 8d3+24 STA 13d6+78 group 1d1+1 XP 4535
+     AC 8 loc [8, 0, 0, 7, 7, 0, 0, 0]  STR/INT/DEX/SPD 9/8/11/12  init 20 actions 1 swings 2  race 19 flags 0x00
+     spell 0% breath 25% POISON  flee cap 0%
+     atk stings   2d5+5    tohit  60 range 0  {'poison': 100}
+     atk bites    2d4+4    tohit  65 range 0  {'poison': 100}
+     resist: FIRE 36, LIGHT 100, COLD 36, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 82, HYPNOSIS 100, PSIONIC 36, LIFEFORCE 13, MAGIC 13, DEATH 41
+     companions: [(18, 100)]
+#183 DRAGONLIZARD (DRAGONLIZARD)  L8 HP 8d6+48 STA 12d12+154 group 1d1+1 XP 9030
+     AC 6 loc [6, 0, 5, 4, 5, 5, 0, 4]  STR/INT/DEX/SPD 12/6/12/14  init 21 actions 1 swings 2  race 16 flags 0x00
+     spell 0% breath 35% ACID SPRAY  flee cap 10%
+     atk bites    2d6+2    tohit  55 range 1  
+     atk lashes   2d5      tohit  60 range 1  {'KO': 5}
+     resist: FIRE 86, LIGHT 86, PARALYSIS 100, AIR 86, POISON 43, MISSILES 100, ACID 43, HYPNOSIS 86, PSIONIC 19, LIFEFORCE 100, MAGIC 14, DEATH 86
+#184 GORN ASHIGARU (GORN ASHIGARU)  L8 HP 8d5+32 STA 13d9+121 group 1d2+2 XP 10662
+     AC 6 loc [6, 0, 0, 2, -1, 0, 3, 1]  STR/INT/DEX/SPD 14/11/17/13  init 22 actions 2 swings 2  race 11 flags 0x00
+     spell 20% breath 0%   flee cap 0%
+     atk weapon   1d12     tohit  55 range 1 SWING/THRUST {'critical': 2} special 11
+     spells: ARMOR SHIELD 5%, MAGIC SCREEN 5%, TERROR 5%, FIREBALL 10%, MAGIC MISSILE 10%, ARMOR SHIELD 10%, TERROR 10%, MAGIC MISSILE 15%, SLEEP 15%, FIREBALL 15%
+     resist: FIRE 71, LIGHT 25, COLD 76, PARALYSIS 71, AIR 49, POISON 17, MISSILES 17, ACID 17, HYPNOSIS 49, PSIONIC 22, LIFEFORCE 49, MAGIC 27, DEATH 22
+     companions: [(83, 100)]
+     treasure table: 49 (random) / 49 (set encounter)
+#185 GORN LANCER (GORN LANCER)  L4 HP 4d5+16 STA 10d9+90 group 2d2+2 XP 1736
+     AC 9 loc [9, 0, 0, 6, 3, 4, 7, 4]  STR/INT/DEX/SPD 12/10/14/12  init 17 actions 1 swings 1  race 4 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d12     tohit  75 range 1 THRUST  special 38
+     resist: FIRE 50, LIGHT 25, COLD 55, PARALYSIS 50, AIR 35, POISON 10, MISSILES 10, ACID 10, HYPNOSIS 35, PSIONIC 15, LIFEFORCE 35, MAGIC 20, DEATH 15
+     companions: [(185, 25), (83, 100)]
+     treasure table: 50 (random) / 50 (set encounter)
+#186 SHADOW GUARDIAN (SHADOW GUARDIAN)  L12 HP 12d4+48 STA 17d8+96 group 1d1 XP 45528
+     AC -2 loc [-2, 0, 0, -2, -2, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 22 actions 2 swings 1  race 20 flags 0x0a
+     spell 50% breath 15% CRY (fear)  flee cap 0%
+     atk touches  1d1+7    tohit  40 range 0  {'paralyze': 50, 'stone': 10, 'drain': 75}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, WEAKEN 5%, WEAKEN 10%, ASPHYXIATION 10%, ASPHYXIATION 10%, POISON GAS 10%, POISON GAS 15%, LIFESTEAL 15%, LIFESTEAL 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+#187 SPECTRAL RAVEN (SPECTRAL RAVEN)  L7 HP 7d4+21 STA 12d7+84 group 1d3+3 XP 4761
+     AC -1 loc [-1, -1, -1, -1, -1, -1, 0, -1]  STR/INT/DEX/SPD 8/8/14/14  init 21 actions 1 swings 2  race 20 flags 0x0a
+     spell 0% breath 20% CRY (fear)  flee cap 0%
+     atk claws    1d6+2    tohit  65 range 1  
+     atk bites    1d5+5    tohit  70 range 1  {'paralyze': 50, 'drain': 100}
+     resist: FIRE 17, LIGHT 17, COLD 17, PARALYSIS 17, AIR 22, POISON 39, MISSILES 39, ACID 22, HYPNOSIS 17, PSIONIC 22, LIFEFORCE 12, MAGIC 12, DEATH 12
+     companions: [(187, 100), (187, 100)]
+#188 BOAR WEEVIL (BUG)  L9 HP 9d4+36 STA 7d8+56 group 1d2 XP 5808
+     AC 6 loc [6, 0, 0, 2, 0, 4, 0, 0]  STR/INT/DEX/SPD 12/7/12/14  init 23 actions 2 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d5+4    tohit  55 range 0  
+     atk bites    2d5+4    tohit  60 range 0  
+     atk stings   2d4+4    tohit  65 range 0  {'paralyze': 40, 'poison': 75}
+     resist: FIRE 24, LIGHT 43, COLD 14, PARALYSIS 24, AIR 43, POISON 24, MISSILES 43, ACID 24, HYPNOSIS 14, PSIONIC 19, LIFEFORCE 14, MAGIC 14, DEATH 14
+     companions: [(9, 100)]
+#189 DREAM WEAVER (DREAM WEAVER)  L7 HP 7d4+28 STA 12d8+96 group 1d1 XP 6628
+     AC 2 loc [2, 0, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 22 actions 2 swings 1  race 20 flags 0x0e
+     spell 50% breath 0%   flee cap 0%
+     atk touches  1d1+6    tohit  65 range 0  {'sleep': 100}
+     spells: DAZZLING LIGHTS 5%, DAZZLING LIGHTS 5%, WEAKEN 5%, TERROR 10%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, CONFUSION 10%, CONFUSION 15%, MAGIC MISSILE 15%, MAGIC MISSILE 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+     companions: [(189, 35)]
+#190 NIGHTMARE (NIGHTMARE)  L8 HP 8d4+32 STA 13d8+104 group 1d1 XP 14729
+     AC 0 loc [0, 0, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 20 actions 1 swings 1  race 20 flags 0x0e
+     spell 50% breath 0%   flee cap 0%
+     atk touches  1d1+9    tohit  60 range 0  {'stone': 25}
+     spells: DAZZLING LIGHTS 5%, DAZZLING LIGHTS 5%, PSIONIC FIRES 5%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, SPOOKS 15%, DEATH 15%, DEATH 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+     companions: [(190, 25)]
+#191 FURY (FURY)  L7 HP 7d4+21 STA 12d7+84 group 1d1 XP 15799
+     AC -2 loc [-2, 0, 0, 10, 10, 10, 10, 10]  STR/INT/DEX/SPD 10/14/14/12  init 19 actions 1 swings 1  race 2 flags 0x00
+     spell 90% breath 0%   flee cap 0%
+     atk touches  1d1+1    tohit  65 range 0  {'paralyze': 80}
+     spells: LIGHTNING 5%, LIGHTNING 5%, LIGHTNING 5%, LIGHTNING 10%, WHIPPING ROCKS 10%, WHIPPING ROCKS 10%, WHIRLWIND 10%, WHIRLWIND 15%, WHIRLWIND 15%, WHIRLWIND 15%
+     resist: FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 50, LIFEFORCE 50, MAGIC 50, DEATH 95
+     companions: [(191, 100)]
+#192 HOG BEETLE (HOG BEETLE)  L7 HP 7d4+28 STA 7d8+56 group 1d1+8 XP 2676
+     AC 7 loc [7, 0, 0, 4, 2, 6, 0, 0]  STR/INT/DEX/SPD 10/6/11/12  init 19 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d5+3    tohit  70 range 0  
+     atk bites    2d4+2    tohit  75 range 0  
+     atk stings   1d4+2    tohit  75 range 0  {'poison': 35}
+     resist: FIRE 24, LIGHT 43, COLD 14, PARALYSIS 24, AIR 43, POISON 24, MISSILES 43, ACID 24, HYPNOSIS 14, PSIONIC 19, LIFEFORCE 14, MAGIC 14, DEATH 14
+     companions: [(192, 100)]
+#193 YMMU (YMMU)  L12 HP 12d5+120 STA 17d10+170 group 1d1 XP 27388
+     AC 8 loc [8, 0, 0, 6, 7, 7, 7, 7]  STR/INT/DEX/SPD 11/11/11/11  init 23 actions 2 swings 1  race 20 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk touches  2d5+12   tohit  40 range 0  {'paralyze': 60, 'stone': 50}
+     resist: FIRE 85, LIGHT 95, COLD 95, PARALYSIS 50, AIR 120, POISON 120, MISSILES 35, ACID 65, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 85, MAGIC 85, DEATH 85
+     companions: [(178, 100)]
+     treasure table: 89 (random) / 89 (set encounter)
+#194 VILET KANEBE (VILET KANEBE)  L14 HP 14d5+140 STA 19d10+190 group 1d1 XP 42967
+     AC 7 loc [7, 0, 0, 5, 6, 6, 6, 6]  STR/INT/DEX/SPD 12/14/12/12  init 23 actions 2 swings 1  race 20 flags 0x00
+     spell 85% breath 0%   flee cap 0%
+     atk touches  2d7+14   tohit  40 range 0  {'paralyze': 75, 'stone': 65}
+     spells: CONJURATION 5%, FIREBALL 5%, FIREBALL 5%, DAZZLING LIGHTS 10%, ANTI-MAGIC 10%, ILLUSION 10%, LIFESTEAL 10%, MAGIC MISSILE 15%, MAGIC MISSILE 15%, MAGIC MISSILE 15%
+     resist: FIRE 85, LIGHT 95, COLD 95, PARALYSIS 50, AIR 120, POISON 120, MISSILES 35, ACID 65, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 85, MAGIC 85, DEATH 85
+     companions: [(177, 100), (178, 100)]
+     treasure table: 90 (random) / 90 (set encounter)
+#195 T'RANG WISER (T'RANG WISER)  L9 HP 9d4+36 STA 14d8+112 group 1d3+2 XP 9516
+     AC 9 loc [9, 0, 0, 8, 6, 6, 8, 0]  STR/INT/DEX/SPD 10/17/10/12  init 21 actions 1 swings 1  race 1 flags 0x00
+     spell 95% breath 0%   flee cap 20%
+     atk stings   1d5+2    tohit  55 range 0  {'poison': 50}
+     atk shoot    1d1+1    tohit  75 range 3  {'paralyze': 85} special 23
+     atk weapon   1d6+1    tohit  65 range 1 SWING/THRUST {'drain': 20} special 3
+     spells: PSIONIC BLAST 5%, PSIONIC BLAST 5%, DEATH 5%, DEATH 10%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, DAZZLING LIGHTS 10%, PSIONIC FIRES 15%, PSIONIC FIRES 15%, PSIONIC FIRES 15%
+     resist: FIRE 14, LIGHT 38, COLD 62, PARALYSIS 100, AIR 86, POISON 86, MISSILES 62, ACID 43, HYPNOSIS 90, PSIONIC 75, LIFEFORCE 38, MAGIC 24, DEATH 14
+     companions: [(199, 100), (64, 100)]
+     treasure table: 20 (random) / 20 (set encounter)
+#196 T'RANG WATCHER (T'RANG WATCHER)  L7 HP 7d4+28 STA 12d8+96 group 1d3+2 XP 5986
+     AC 7 loc [7, 0, 0, 5, 4, 4, 6, 0]  STR/INT/DEX/SPD 12/13/14/14  init 21 actions 1 swings 2  race 0 flags 0x00
+     spell 75% breath 0%   flee cap 10%
+     atk weapon   1d8+4    tohit  65 range 1 SWING/THRUST {'paralyze': 50, 'drain': 25} special 4
+     atk stings   1d5+2    tohit  75 range 0  {'poison': 50}
+     atk weapon   1d8+4    tohit  65 range 1 SWING/THRUST {'paralyze': 50, 'drain': 25} special 4
+     spells: ILLUSION 5%, PSIONIC BLAST 5%, HOLD MONSTERS 5%, HOLD MONSTERS 10%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, PSIONIC FIRES 10%, MENTAL ATTACK 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 12, LIGHT 34, COLD 56, PARALYSIS 100, AIR 78, POISON 78, MISSILES 56, ACID 39, HYPNOSIS 85, PSIONIC 75, LIFEFORCE 34, MAGIC 22, DEATH 12
+     companions: [(198, 100)]
+     treasure table: 91 (random) / 91 (set encounter)
+#197 T'RANG TECNIK (T'RANG TECNIK)  L9 HP 9d4+36 STA 14d8+112 group 1d2+2 XP 5840
+     AC 8 loc [8, 0, 0, 7, 5, 5, 7, 0]  STR/INT/DEX/SPD 10/17/10/12  init 21 actions 1 swings 2  race 13 flags 0x00
+     spell 0% breath 0%   flee cap 20%
+     atk shoot    1d8+8    tohit  55 range 3  {'KO': 35} special 43
+     atk shoot    1d8+8    tohit  65 range 3  {'KO': 35} special 43
+     resist: FIRE 14, LIGHT 38, COLD 62, PARALYSIS 100, AIR 86, POISON 86, MISSILES 62, ACID 43, HYPNOSIS 65, PSIONIC 65, LIFEFORCE 38, MAGIC 24, DEATH 14
+     companions: [(199, 100), (198, 100)]
+     treasure table: 92 (random) / 92 (set encounter)
+#198 T'RANG GUARDER (T'RANG GUARDER)  L6 HP 6d5+30 STA 11d8+88 group 2d3+2 XP 2319
+     AC 8 loc [8, 0, 0, 7, 5, 5, 7, 0]  STR/INT/DEX/SPD 10/11/12/12  init 14 actions 1 swings 1  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 20%
+     atk weapon   1d6+1    tohit  75 range 1 SWING/THRUST {'drain': 20} special 3
+     resist: FIRE 5, LIGHT 20, COLD 35, PARALYSIS 100, AIR 50, POISON 50, MISSILES 35, ACID 25, HYPNOSIS 65, PSIONIC 40, LIFEFORCE 20, MAGIC 15, DEATH 5
+     companions: [(198, 50)]
+     treasure table: 20 (random) / 20 (set encounter)
+#199 T'RANG KEEPER (T'RANG KEEPER)  L8 HP 8d5+40 STA 11d8+88 group 2d2+2 XP 5578
+     AC 7 loc [7, 0, 0, 5, 3, 3, 6, 0]  STR/INT/DEX/SPD 10/11/12/12  init 14 actions 1 swings 2  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 20%
+     atk weapon   1d8+4    tohit  65 range 1 SWING/THRUST {'paralyze': 50, 'drain': 25} special 4
+     resist: FIRE 5, LIGHT 20, COLD 35, PARALYSIS 100, AIR 50, POISON 50, MISSILES 35, ACID 25, HYPNOSIS 75, PSIONIC 50, LIFEFORCE 20, MAGIC 15, DEATH 5
+     companions: [(199, 50), (198, 100)]
+     treasure table: 20 (random) / 20 (set encounter)
+#200 VULTURE (BLACK BIRD)  L2 HP 2d4+6 STA 7d7+49 group 1d3+2 XP 667
+     AC 3 loc [3, 10, 10, 10, 10, 10, 0, 10]  STR/INT/DEX/SPD 8/8/12/14  init 16 actions 1 swings 1  race 16 flags 0x08
+     spell 0% breath 0%   flee cap 15%
+     atk claws    1d4+1    tohit  85 range 1  
+     atk bites    1d4+3    tohit  90 range 1  {'poison': 35}
+     resist: FIRE 10, LIGHT 10, COLD 10, PARALYSIS 10, AIR 15, POISON 25, MISSILES 25, ACID 15, HYPNOSIS 10, PSIONIC 15, LIFEFORCE 5, MAGIC 5, DEATH 5
+     companions: [(200, 35)]
+#201 EARTH GOLEM (GOLEM)  L4 HP 4d6+28 STA 17d12+204 group 1d2 XP 2160
+     AC 12 loc [12, 7, 6, 0, 0, 5, 0, 4]  STR/INT/DEX/SPD 18/6/10/8  init 12 actions 1 swings 1  race 17 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk lashes   2d5      tohit  80 range 1  
+     atk grabs    3d4+2    tohit  90 range 1  {'KO': 10}
+     atk lashes   2d5      tohit  80 range 1  
+     resist: FIRE 5, LIGHT 100, COLD 70, PARALYSIS 85, AIR 125, POISON 50, MISSILES 50, ACID 15, HYPNOSIS 75, PSIONIC 40, LIFEFORCE 30, MAGIC 10, DEATH 25
+#202 FAERIE WITCH (WITCH)  L6 HP 6d4+24 STA 11d8+168 group 1d3+1 XP 2796
+     AC 7 loc [7, 0, 0, 9, 9, 9, 9, 9]  STR/INT/DEX/SPD 8/12/13/13  init 18 actions 1 swings 1  race 1 flags 0x00
+     spell 90% breath 0%   flee cap 0%
+     atk weapon   1d5      tohit  85 range 0 SWING/THRUST {'sleep': 25} special 58
+     spells: PSIONIC FIRES 5%, SILENCE 5%, SLOW 5%, WEAKEN 10%, BLINDING FLASH 10%, CONJURATION 10%, TERROR 10%, ITCHING SKIN 15%, SLEEP 15%, MAKE WOUNDS 15%
+     resist: FIRE 10, LIGHT 15, COLD 35, PARALYSIS 35, AIR 50, POISON 50, MISSILES 10, ACID 35, HYPNOSIS 85, PSIONIC 15, LIFEFORCE 30, MAGIC 35, DEATH 15
+     companions: [(200, 35), (202, 20)]
+#203 FROST GIANT (GIANT)  L8 HP 8d12+120 STA 14d12+200 group 1d2 XP 18466
+     AC 8 loc [8, 0, 0, 7, 6, 5, 7, 5]  STR/INT/DEX/SPD 20/6/8/6  init 14 actions 1 swings 1  race 14 flags 0x00
+     spell 0% breath 20% ICY FROST  flee cap 10%
+     atk weapon   6d4+2    tohit  70 range 1 SWING/BASH {'KO': 25} special 42
+     atk weapon   6d4+2    tohit  70 range 1 SWING/BASH {'KO': 25} special 42
+     atk stomps   6d6+18   tohit  85 range 0  {'critical': 5, 'KO': 40}
+     resist: FIRE 5, LIGHT 75, COLD 125, PARALYSIS 100, AIR 80, POISON 20, MISSILES 80, ACID 30, HYPNOSIS 125, PSIONIC 80, LIFEFORCE 40, MAGIC 25, DEATH 85
+     companions: [(202, 40)]
+#204 BLACK DRAGON (BLACK DRAGON)  L12 HP 12d5+125 STA 18d10+480 group 1d1 XP 41135
+     AC 0 loc [0, 2, 2, 2, 2, 2, 2, 2]  STR/INT/DEX/SPD 19/16/13/13  init 25 actions 1 swings 2  race 24 flags 0x00
+     spell 20% breath 60% ACID SPRAY  flee cap 0%
+     atk bites    2d12+12  tohit  25 range 0  {'critical': 5}
+     atk claws    2d8+8    tohit  10 range 0  
+     atk lashes   4d4+4    tohit  30 range 1  {'KO': 20}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, ANTI-MAGIC 5%, BLINK 10%, ARMORMELT 10%, ARMORMELT 10%, WEAKEN 10%, WEAKEN 15%, SPOOKS 15%, SPOOKS 15%
+     resist: FIRE 35, LIGHT 50, COLD 25, PARALYSIS 100, AIR 75, POISON 50, MISSILES 50, ACID 100, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 85, MAGIC 85, DEATH 85
+#205 FIERO (DEMON)  L16 HP 16d6+96 STA 16d12+300 group 1d1 XP 87457
+     AC -2 loc [-2, 0, 0, 2, 2, 2, 2, 2]  STR/INT/DEX/SPD 17/11/13/13  init 28 actions 1 swings 2  race 21 flags 0x00
+     spell 75% breath 20% FIRE  flee cap 0%
+     atk claws    2d12+18  tohit  35 range 0  {'KO': 40}
+     spells: NUCLEAR BLAST 5%, FIRESTORM 5%, FIRESTORM 5%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, LIGHTNING 10%, LIGHTNING 10%, FIREBALL 15%, FIREBALL 15%, FIREBALL 15%
+     resist: FIRE 125, LIGHT 125, PARALYSIS 90, AIR 100, POISON 100, MISSILES 80, ACID 80, HYPNOSIS 125, PSIONIC 50, LIFEFORCE 50, MAGIC 35, DEATH 50
+     companions: [(205, 10), (47, 25)]
+#206 SPECTRAL MOTH (EERIE MOTH)  L3 HP 3d4+8 STA 9d7+63 group 1d2+1 XP 1428
+     AC 2 loc [2, 10, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 6/5/12/14  init 16 actions 1 swings 1  race 20 flags 0x0a
+     spell 0% breath 15% CRY (fear)  flee cap 0%
+     atk weapon   1d5      tohit  80 range 1 THRUST/LASH {'sleep': 30, 'drain': 40} special 24
+     resist: COLD 19, PARALYSIS 9, AIR 28, POISON 14, MISSILES 33, ACID 33, PSIONIC 19, LIFEFORCE 9, MAGIC 9
+     companions: [(206, 15)]
+#207 SKELETON (SKELETON)  L4 HP 4d5+16 STA 9d10+90 group 1d4+2 XP 1168
+     AC 9 loc [9, 0, 0, 8, 8, 8, 8, 8]  STR/INT/DEX/SPD 9/8/9/9  init 13 actions 1 swings 1  race 20 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk touches  1d3+3    tohit  85 range 0  {'paralyze': 25}
+     resist: FIRE 35, LIGHT 50, COLD 75, PARALYSIS 20, AIR 120, POISON 120, MISSILES 10, ACID 15, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 20, MAGIC 10, DEATH 5
+     companions: [(207, 25), (13, 35)]
+#208 SPIRIT (SPIRIT)  L6 HP 6d4+24 STA 12d8+96 group 1d3 XP 6105
+     AC 4 loc [4, 0, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 16 actions 1 swings 1  race 20 flags 0x0e
+     spell 50% breath 20% CRY (fear)  flee cap 0%
+     atk touches  1d5+3    tohit  75 range 0  {'paralyze': 35, 'stone': 5, 'drain': 50}
+     spells: SILENCE 5%, SILENCE 5%, WEAKEN 5%, TERROR 10%, TERROR 10%, SLOW 10%, SLEEP 10%, CONFUSION 15%, MAGIC MISSILE 15%, MAGIC MISSILE 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+     companions: [(208, 25)]
+     treasure table: 180 (random) / 180 (set encounter)
+#209 SKELETON LORD (SKELETON LORD)  L10 HP 10d5+50 STA 15d10+180 group 1d2 XP 12685
+     AC 5 loc [5, 0, 0, 6, 6, 6, 6, 6]  STR/INT/DEX/SPD 12/14/12/12  init 22 actions 2 swings 2  race 20 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk touches  1d5+4    tohit  65 range 0  {'paralyze': 50, 'drain': 50}
+     atk touches  4d4+4    tohit  65 range 0  {'drain': 50}
+     atk touches  1d3+3    tohit  65 range 0  {'sleep': 50, 'drain': 50}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, BLINK 5%, TERROR 10%, WEAKEN 10%, SILENCE 10%, MAGIC MISSILE 10%, FIREBALL 15%, DEATH 15%, DEATH 15%
+     resist: FIRE 65, LIGHT 75, COLD 85, PARALYSIS 40, AIR 120, POISON 120, MISSILES 25, ACID 45, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 50, MAGIC 50, DEATH 50
+     companions: [(207, 35), (14, 25)]
+     treasure table: 180 (random) / 180 (set encounter)
+#210 POISON DRAGON (GREEN DRAGON)  L12 HP 12d8+96 STA 17d16+272 group 1d1 XP 33124
+     AC 4 loc [4, 6, 4, 2, 2, 4, 6, 5]  STR/INT/DEX/SPD 20/12/14/14  init 26 actions 1 swings 2  race 24 flags 0x00
+     spell 0% breath 75% POISON  flee cap 0%
+     atk claws    5d5+5    tohit  60 range 0  
+     atk bites    7d7+7    tohit  65 range 0  {'critical': 5}
+     atk lashes   4d4+4    tohit  70 range 1  {'KO': 30}
+     resist: FIRE 50, LIGHT 75, COLD 50, PARALYSIS 75, AIR 100, POISON 125, MISSILES 15, ACID 95, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 50, MAGIC 50, DEATH 50
+#211 MYXLMYNX (MYXLMYNX)  L18 HP 18d12+210 STA 24d12+1000 group 1d1 XP 131960
+     AC -6 loc [-6, 7, 7, 7, 7, 7, 0, 7]  STR/INT/DEX/SPD 17/23/22/23  init 41 actions 2 swings 2  race 25 flags 0x0e
+     spell 50% breath 50% SCREAM (insanity)  flee cap 0%
+     atk stings   1d4+4    tohit   5 range 1  {'poison': 100}
+     atk claws    3d3+3    tohit   5 range 1  {'stone': 50}
+     atk claws    3d3+3    tohit   5 range 1  {'stone': 50}
+     spells: PRISMIC MISSILE 5%, PRISMIC MISSILE 5%, PRISMIC MISSILE 5%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, PRISMIC MISSILE 10%, CONFUSION 15%, CONFUSION 15%, CONFUSION 15%
+     resist: FIRE 100, LIGHT 100, COLD 100, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 100, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 100, MAGIC 100, DEATH 100
+#212 BORING BEETLE (BUG)  L2 HP 2d4+4 STA 7d8+56 group 1d3+1 XP 550
+     AC 7 loc [7, 0, 0, 3, 1, 9, 0, 0]  STR/INT/DEX/SPD 8/4/10/12  init 14 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk claws    1d5+1    tohit  85 range 0  
+     atk bites    2d3+2    tohit  90 range 0  
+     atk stings   3d4      tohit  95 range 0  
+     resist: FIRE 15, LIGHT 25, COLD 5, PARALYSIS 15, AIR 25, POISON 15, MISSILES 25, ACID 15, HYPNOSIS 5, PSIONIC 10, LIFEFORCE 5, MAGIC 5, DEATH 5
+     companions: [(212, 15)]
+#213 GASEOUS SLIME (CREEPING CRUD)  L3 HP 3d3+8 STA 8d6+68 group 1d4+2 XP 952
+     AC 9 loc [9, 0, 0, 8, 8, 0, 0, 0]  STR/INT/DEX/SPD 7/5/9/8  init 11 actions 1 swings 1  race 19 flags 0x00
+     spell 0% breath 35% HORRID BILE (nausea)  flee cap 0%
+     atk stings   1d4+2    tohit  85 range 0  {'poison': 20}
+     atk bites    2d3+1    tohit  90 range 0  {'poison': 20}
+     resist: FIRE 26, LIGHT 100, COLD 26, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 62, HYPNOSIS 100, PSIONIC 26, LIFEFORCE 8, MAGIC 8, DEATH 31
+     companions: [(213, 15), (16, 15)]
+#214 DINKLE WISP (FLOATER)  L6 HP 6d3+18 STA 12d6+72 group 1d3+1 XP 6150
+     AC 2 loc [2, 0, 0, 15, 0, 0, 15, 0]  STR/INT/DEX/SPD 4/11/6/6  init 10 actions 1 swings 2  race 17 flags 0x08
+     spell 0% breath 25% GLOWING AURA (sleep)  flee cap 20%
+     atk shoot    2d4      tohit  10 range 1   special 44
+     atk stings   4d4+4    tohit  25 range 1  {'critical': 5}
+     atk shoot    2d4      tohit  10 range 1   special 44
+     resist: FIRE 10, LIGHT 125, COLD 10, PARALYSIS 125, AIR 125, POISON 85, MISSILES 25, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 15, MAGIC 125, DEATH 5
+     companions: [(214, 35)]
+#215 BANTARI (2-HEADED LION)  L7 HP 7d4+28 STA 12d8+100 group 1d2 XP 12242
+     AC 4 loc [4, 0, 9, 8, 8, 8, 0, 8]  STR/INT/DEX/SPD 12/9/17/18  init 25 actions 2 swings 2  race 16 flags 0x00
+     spell 0% breath 0%   flee cap 20%
+     atk claws    4d4+2    tohit  55 range 0  {'critical': 2}
+     atk bites    6d4+2    tohit  60 range 0  {'critical': 5}
+     atk claws    4d4+2    tohit  55 range 0  {'critical': 2}
+     resist: FIRE 20, LIGHT 25, COLD 45, PARALYSIS 30, AIR 30, POISON 30, MISSILES 75, ACID 65, HYPNOSIS 75, PSIONIC 50, LIFEFORCE 50, MAGIC 35, DEATH 45
+#216 BLOODWYRM (GIANT INSECT)  L8 HP 8d10+80 STA 13d10+130 group 1d1 XP 22979
+     AC 10 loc [10, 0, 3, 1, -1, 5, 0, 0]  STR/INT/DEX/SPD 18/10/10/14  init 22 actions 1 swings 1  race 18 flags 0x00
+     spell 0% breath 20% ACID SPRAY  flee cap 5%
+     atk bites    4d4      tohit  60 range 1  {'paralyze': 50, 'drain': 100, 'critical': 5} special 24
+     atk stings   3d4+4    tohit  70 range 1  {'paralyze': 100, 'drain': 100, 'critical': 5}
+     resist: FIRE 35, LIGHT 75, COLD 25, PARALYSIS 75, AIR 75, POISON 50, MISSILES 85, ACID 75, HYPNOSIS 120, PSIONIC 100, LIFEFORCE 75, MAGIC 50, DEATH 85
+     companions: [(216, 50)]
+#217 GODZYLLI (GODZYLLI)  L24 HP 24d20+1000 STA 24d20+4000 group 1d1 XP 328572
+     AC 4 loc [4, 0, 0, -8, 0, 0, -8, -8]  STR/INT/DEX/SPD 24/6/6/6  init 4 actions 1 swings 1  race 25 flags 0x00
+     spell 0% breath 20% FIRE  flee cap 0%
+     atk lashes   8d8+40   tohit   0 range 2  {'critical': 5, 'KO': 50}
+     atk stomps   12d12+80 tohit   0 range 2  {'critical': 20, 'KO': 75}
+     atk grabs    10d10+50 tohit   0 range 1  {'paralyze': 75}
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 125
+#218 SPECTRAL MOTH (EERIE MOTH)  L3 HP 3d4+8 STA 9d7+63 group 1d2+1 XP 1428
+     AC 2 loc [2, 10, 0, 10, 10, 0, 0, 0]  STR/INT/DEX/SPD 6/5/12/14  init 16 actions 1 swings 1  race 20 flags 0x0a
+     spell 0% breath 15% CRY (fear)  flee cap 0%
+     atk weapon   1d5      tohit  80 range 1 THRUST/LASH {'sleep': 30, 'drain': 40} special 24
+     resist: COLD 19, PARALYSIS 9, AIR 28, POISON 14, MISSILES 33, ACID 33, PSIONIC 19, LIFEFORCE 9, MAGIC 9
+     companions: [(218, 15)]
+#219 SKELETON (SKELETON)  L4 HP 4d5+16 STA 9d10+90 group 1d4+2 XP 1168
+     AC 9 loc [9, 0, 0, 8, 8, 8, 8, 8]  STR/INT/DEX/SPD 9/8/9/9  init 13 actions 1 swings 1  race 20 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk touches  1d3+3    tohit  85 range 0  {'paralyze': 25}
+     resist: FIRE 35, LIGHT 50, COLD 75, PARALYSIS 20, AIR 120, POISON 120, MISSILES 10, ACID 15, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 20, MAGIC 10, DEATH 5
+     companions: [(219, 25)]
+#220 FAERIE WITCH (WITCH)  L6 HP 6d4+24 STA 11d8+168 group 1d3+1 XP 2796
+     AC 7 loc [7, 0, 0, 9, 9, 9, 9, 9]  STR/INT/DEX/SPD 8/12/13/13  init 18 actions 1 swings 1  race 1 flags 0x00
+     spell 90% breath 0%   flee cap 0%
+     atk weapon   1d5      tohit  85 range 0 SWING/THRUST {'sleep': 25} special 58
+     spells: PSIONIC FIRES 5%, SILENCE 5%, SLOW 5%, WEAKEN 10%, BLINDING FLASH 10%, CONJURATION 10%, TERROR 10%, ITCHING SKIN 15%, SLEEP 15%, MAKE WOUNDS 15%
+     resist: FIRE 10, LIGHT 15, COLD 35, PARALYSIS 35, AIR 50, POISON 50, MISSILES 10, ACID 35, HYPNOSIS 85, PSIONIC 15, LIFEFORCE 30, MAGIC 35, DEATH 15
+     companions: [(200, 35), (202, 20)]
+#221 TRICKERTREE (MAN O' GROVE)  L8 HP 8d6+48 STA 17d12+204 group 1d2 XP 10484
+     AC 12 loc [12, 6, 3, 0, 0, -1, 0, 3]  STR/INT/DEX/SPD 20/8/12/10  init 16 actions 1 swings 2  race 17 flags 0x00
+     spell 0% breath 25% SCREAM (insanity)  flee cap 0%
+     atk lashes   2d7      tohit  35 range 1  
+     atk grabs    4d4+4    tohit  55 range 1  {'KO': 20}
+     atk lashes   2d7      tohit  35 range 1  
+     resist: FIRE 10, LIGHT 100, COLD 80, PARALYSIS 100, AIR 100, POISON 50, MISSILES 25, ACID 25, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 50, MAGIC 50, DEATH 85
+     companions: [(221, 35)]
+#222 WRAITH (GHOSTLY IMAGE)  L12 HP 12d4+48 STA 17d8+96 group 1d1 XP 30352
+     AC -4 loc [-4, 0, 0, -2, -2, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 22 actions 2 swings 1  race 20 flags 0x0a
+     spell 50% breath 15% CRY (fear)  flee cap 0%
+     atk touches  1d7+7    tohit  40 range 0  {'paralyze': 75, 'stone': 10, 'drain': 75}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, WEAKEN 5%, WEAKEN 10%, ASPHYXIATION 10%, ASPHYXIATION 10%, SILENCE 10%, SILENCE 15%, LIFESTEAL 15%, LIFESTEAL 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+     companions: [(208, 50)]
+     treasure table: 180 (random) / 180 (set encounter)
+#223 FANTASMAGORA (DEMONIC FIGURE)  L16 HP 16d6+96 STA 22d12+400 group 1d1 XP 172220
+     AC -2 loc [-2, 0, 0, 0, 0, 0, 0, 0]  STR/INT/DEX/SPD 21/17/16/16  init 32 actions 2 swings 2  race 21 flags 0x00
+     spell 50% breath 20% ICY FROST  flee cap 0%
+     atk claws    2d12+24  tohit  25 range 0  {'paralyze': 40, 'stone': 10, 'critical': 5}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, BLINK 5%, MAGIC MISSILE 10%, LIFESTEAL 10%, WORD OF DEATH 10%, DEATH CLOUD 10%, DEATH WISH 15%, DEATH WISH 15%, DEATH WISH 15%
+     resist: FIRE 90, LIGHT 90, COLD 125, PARALYSIS 125, AIR 100, POISON 100, MISSILES 100, ACID 100, HYPNOSIS 125, PSIONIC 20, LIFEFORCE 50, MAGIC 50, DEATH 50
+#224 DANE DISCIPLE (DANE)  L4 HP 4d4+12 STA 7d7+49 group 2d3+1 XP 977
+     AC 9 loc [9, 0, 0, 9, 8, 8, 9, 7]  STR/INT/DEX/SPD 8/14/10/10  init 14 actions 1 swings 1  race 2 flags 0x00
+     spell 95% breath 0%   flee cap 20%
+     atk punches  2d3      tohit  85 range 0  
+     atk throw    1d5      tohit 100 range 2   special 27
+     spells: HASTE 5%, CHARM 5%, HEAL WOUNDS 5%, SLOW 10%, BLESS 10%, MAKE WOUNDS 10%, MAKE WOUNDS 10%, MAKE WOUNDS 15%, MAKE WOUNDS 15%, MAKE WOUNDS 15%
+     resist: FIRE 9, LIGHT 9, COLD 9, PARALYSIS 9, AIR 9, POISON 9, MISSILES 9, ACID 9, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 33, MAGIC 33, DEATH 9
+     companions: [(77, 35)]
+     treasure table: 23 (random) / 23 (set encounter)
+#225 DK. S A V A N T (DK. S A V A N T)  L42 HP 42d1+480 STA 50d12+650 group 1d1 XP 2300097
+     AC 0 loc [0, 0, 0, -7, -7, -7, -7, -7]  STR/INT/DEX/SPD 21/21/18/18  init 36 actions 3 swings 3  race 27 flags 0x00
+     spell 50% breath 0%   flee cap 0%
+     atk shoot    7d7+41   tohit  10 range 3  {'drain': 50} special 52
+     atk shoot    7d7+41   tohit   0 range 3  {'drain': 50, 'critical': 10} special 59
+     atk shoot    7d7+41   tohit   0 range 3  {'drain': 50, 'critical': 10} special 59
+     spells: MIND FLAY 5%, MIND FLAY 5%, MIND FLAY 5%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 10%, PSIONIC BLAST 15%, PSIONIC BLAST 15%, MENTAL ATTACK 15%
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 85, ACID 85, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 95, DEATH 125
+     companions: [(97, 100), (97, 100)]
+#226 T'RANG C'TLU (T'RANG C'TLU)  L14 HP 14d6+98 STA 17d8+136 group 2d2+3 XP 101609
+     AC 2 loc [2, 0, 0, 3, 1, 1, 4, 0]  STR/INT/DEX/SPD 13/14/14/14  init 26 actions 3 swings 3  race 0 flags 0x00
+     spell 35% breath 35% ACID SPRAY  flee cap 5%
+     atk weapon   2d8+8    tohit   0 range 1 SWING/THRUST {'paralyze': 65, 'drain': 35} special 4
+     atk stings   4d4+8    tohit   0 range 0  {'poison': 100}
+     atk weapon   2d8+8    tohit   0 range 1 SWING/THRUST {'paralyze': 65, 'drain': 35} special 4
+     spells: DEATH 5%, DEATH 5%, DEATH 5%, DEATH 10%, DEATH 10%, DEATH 10%, DEATH 10%, DEATH 15%, DEATH 15%, DEATH 15%
+     resist: FIRE 45, LIGHT 95, COLD 75, PARALYSIS 100, AIR 98, POISON 98, MISSILES 71, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 85, MAGIC 75, DEATH 75
+     companions: [(65, 100), (65, 100)]
+#227 UMPANI S.S.U.F. (UMPANI S.S.U.F.)  L15 HP 15d6+185 STA 20d12+240 group 1d2+4 XP 143841
+     AC 2 loc [2, 0, 0, -2, -4, -4, -2, -6]  STR/INT/DEX/SPD 20/16/14/14  init 29 actions 2 swings 3  race 0 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   3d7+6    tohit   0 range 0 SWING/THRUST {'critical': 5} special 26
+     atk shoot    2d24     tohit   0 range 3  {'critical': 10} special 25
+     atk shoot    2d24     tohit   0 range 3  {'critical': 10} special 25
+     resist: FIRE 65, LIGHT 80, COLD 45, PARALYSIS 100, AIR 65, POISON 75, MISSILES 85, ACID 60, HYPNOSIS 100, PSIONIC 75, LIFEFORCE 95, MAGIC 65, DEATH 100
+     companions: [(70, 100), (70, 100)]
+#228 T'RANG ASSASSIN (T'RANG)  L14 HP 14d4+86 STA 19d8+152 group 1d1+1 XP 42055
+     AC 3 loc [3, 0, 0, 1, -1, -1, 2, 0]  STR/INT/DEX/SPD 14/15/15/15  init 29 actions 3 swings 2  race 13 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   2d8+8    tohit  15 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     atk stings   2d3+4    tohit  35 range 0  {'poison': 90}
+     atk weapon   2d8+8    tohit  15 range 1 SWING/THRUST {'paralyze': 100, 'drain': 100, 'critical': 5} special 5
+     resist: FIRE 19, LIGHT 90, COLD 77, PARALYSIS 100, AIR 100, POISON 100, MISSILES 77, ACID 53, HYPNOSIS 120, PSIONIC 95, LIFEFORCE 75, MAGIC 65, DEATH 50
+     companions: [(61, 100), (61, 100)]
+     treasure table: 71 (random) / 71 (set encounter)
+#229 TSHOBER'S GHOST (TSHOBER'S GHOST)  L18 HP 18d4+248 STA 25d8+400 group 1d1 XP 169496
+     AC -6 loc [-6, 0, 0, -6, -6, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 22 actions 2 swings 2  race 20 flags 0x0a
+     spell 50% breath 15% CRY (fear)  flee cap 0%
+     atk touches  7d7+7    tohit  25 range 0  {'paralyze': 100, 'stone': 15, 'drain': 100}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, CONJURATION 5%, CONJURATION 10%, ASPHYXIATION 10%, ASPHYXIATION 10%, SILENCE 10%, DEATH CLOUD 15%, LIFESTEAL 15%, DEATH 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 100
+     companions: [(48, 40), (47, 100)]
+#230 PSI-BEAST (PSI-BEAST)  L12 HP 12d10+120 STA 17d10+300 group 1d1 XP 26159
+     AC 10 loc [10, 0, 3, 1, -1, 5, 0, 0]  STR/INT/DEX/SPD 18/10/10/14  init 22 actions 1 swings 1  race 18 flags 0x00
+     spell 85% breath 35% SCREAM (insanity)  flee cap 5%
+     atk bites    4d4      tohit  60 range 1   special 24
+     atk stings   3d4+4    tohit  70 range 1  {'poison': 75}
+     spells: MENTAL ATTACK 5%, MENTAL ATTACK 5%, MENTAL ATTACK 5%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, MENTAL ATTACK 10%, MENTAL ATTACK 15%, MENTAL ATTACK 15%, MENTAL ATTACK 15%
+     resist: FIRE 35, LIGHT 75, COLD 25, PARALYSIS 75, AIR 75, POISON 50, MISSILES 85, ACID 75, HYPNOSIS 120, PSIONIC 100, LIFEFORCE 75, MAGIC 50, DEATH 125
+#231 HIGH FATHER (HIGH FATHER)  L10 HP 10d4+60 STA 19d7+133 group 1d1+1 XP 107758
+     AC 6 loc [6, 0, 0, 4, 1, 1, 5, 0]  STR/INT/DEX/SPD 10/17/12/11  init 25 actions 2 swings 2  race 9 flags 0x00
+     spell 90% breath 0%   flee cap 0%
+     atk touches  1d1+99   tohit  35 range 0  {'paralyze': 100, 'drain': 100}
+     spells: CONJURATION 5%, ANTI-MAGIC 5%, HEALTHFULL 5%, CRUSH 10%, FIRESTORM 10%, DEEP FREEZE 10%, PRISMIC MISSILE 10%, LIFESTEAL 15%, DEATH 15%, LIGHTNING 15%
+     resist: FIRE 19, LIGHT 19, COLD 19, PARALYSIS 19, AIR 19, POISON 19, MISSILES 19, ACID 19, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 53, MAGIC 53, DEATH 19
+     companions: [(80, 35), (79, 100)]
+     treasure table: 1 (random) / 1 (set encounter)
+#232 ALMAGORTE (ALMAGORTE)  L6 HP 6d4+22 STA 11d7+77 group 1d1 XP 2425
+     AC 10 loc [10, 0, 0, 9, 8, 8, 10, 8]  STR/INT/DEX/SPD 8/15/10/10  init 16 actions 1 swings 1  race 1 flags 0x01
+     spell 95% breath 0%   flee cap 20%
+     atk punches  2d2      tohit  75 range 0  
+     atk throw    1d5      tohit  95 range 2   special 27
+     spells: ARMOR SHIELD 5%, WEB 5%, WHIPPING ROCKS 5%, CHILLING TOUCH 10%, FIREBALL 10%, SHRILL SOUND 10%, TERROR 15%, SLEEP 15%, MAGIC MISSILE 15%
+     resist: FIRE 11, LIGHT 11, COLD 11, PARALYSIS 11, AIR 11, POISON 11, MISSILES 11, ACID 11, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 37, MAGIC 37, DEATH 11
+     companions: [(78, 100), (78, 100)]
+     treasure table: 164 (random) / 164 (set encounter)
+#233 * S P A W N * (* S P A W N *)  L20 HP 20d6+286 STA 16d12+600 group 1d1 XP 233989
+     AC 0 loc [0, 0, 0, 2, 2, 2, 2, 2]  STR/INT/DEX/SPD 17/11/13/13  init 32 actions 2 swings 2  race 21 flags 0x00
+     spell 75% breath 20% FIRE  flee cap 0%
+     atk claws    2d12+48  tohit  35 range 0  {'critical': 5, 'KO': 40}
+     spells: ANTI-MAGIC 5%, MAGIC SCREEN 5%, PRISMIC MISSILE 5%, LIGHTNING 10%, LIGHTNING 10%, FIRESTORM 10%, FIRESTORM 10%, FIRE BOMB 15%, FIRE BOMB 15%, FIREBALL 15%
+     resist: FIRE 125, LIGHT 125, COLD 75, PARALYSIS 90, AIR 100, POISON 100, MISSILES 80, ACID 80, HYPNOSIS 125, PSIONIC 95, LIFEFORCE 95, MAGIC 85, DEATH 125
+#234 DRAGORRA (GREEN DRAGON)  L12 HP 12d8+148 STA 17d16+272 group 1d2+1 XP 73160
+     AC 4 loc [4, 6, 4, 2, 2, 4, 6, 5]  STR/INT/DEX/SPD 20/12/14/14  init 26 actions 2 swings 2  race 24 flags 0x00
+     spell 0% breath 75% FIRE  flee cap 0%
+     atk claws    5d5+5    tohit  40 range 0  
+     atk bites    8d8+8    tohit  45 range 0  {'critical': 10}
+     atk lashes   4d4+4    tohit  40 range 1  {'KO': 40}
+     resist: FIRE 85, LIGHT 60, COLD 85, PARALYSIS 85, AIR 75, POISON 50, MISSILES 65, ACID 75, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 75, MAGIC 65, DEATH 80
+#235 EMERALD DRAGON (EMERALD DRAGON)  L26 HP 26d8+368 STA 31d16+900 group 1d1 XP 425793
+     AC 0 loc [0, 2, 1, 0, 0, 2, 4, 3]  STR/INT/DEX/SPD 20/12/14/14  init 40 actions 4 swings 2  race 24 flags 0x00
+     spell 0% breath 80% FIRE  flee cap 0%
+     atk claws    7d7+7    tohit  15 range 0  {'critical': 5}
+     atk bites    4d12+24  tohit  20 range 0  {'critical': 15}
+     atk lashes   6d6+6    tohit  25 range 1  {'KO': 75}
+     resist: FIRE 85, LIGHT 60, COLD 85, PARALYSIS 85, AIR 75, POISON 50, MISSILES 65, ACID 75, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 75, MAGIC 65, DEATH 85
+#236 DRAGON PUP (GREEN DRAGON)  L6 HP 6d6+36 STA 13d16+208 group 2d3+2 XP 11914
+     AC 6 loc [6, 8, 6, 4, 4, 5, 8, 7]  STR/INT/DEX/SPD 18/10/12/12  init 20 actions 1 swings 2  race 24 flags 0x00
+     spell 0% breath 25% FIRE  flee cap 0%
+     atk claws    4d4+4    tohit  60 range 0  
+     atk bites    7d7+7    tohit  65 range 0  {'critical': 4}
+     atk lashes   5d5+5    tohit  65 range 1  {'KO': 25}
+     resist: FIRE 65, LIGHT 50, COLD 75, PARALYSIS 75, AIR 65, POISON 25, MISSILES 50, ACID 65, HYPNOSIS 85, PSIONIC 85, LIFEFORCE 40, MAGIC 50, DEATH 25
+     companions: [(56, 100)]
+#237 DRAGONESSA (DRAGONESSA)  L12 HP 12d8+450 STA 17d16+900 group 1d1 XP 201020
+     AC 2 loc [2, 6, 4, 2, 2, 4, 6, 5]  STR/INT/DEX/SPD 20/12/14/14  init 20 actions 3 swings 2  race 24 flags 0x00
+     spell 0% breath 95% FIRE  flee cap 0%
+     atk claws    5d5+5    tohit  40 range 0  
+     atk bites    8d8+8    tohit  45 range 0  {'critical': 10}
+     atk lashes   4d4+4    tohit  40 range 1  {'KO': 40}
+     resist: FIRE 85, LIGHT 60, COLD 85, PARALYSIS 85, AIR 75, POISON 50, MISSILES 65, ACID 75, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 75, MAGIC 65, DEATH 80
+#238 META-DROID (DEATH MACHINE)  L20 HP 20d1+500 STA 16d1+9000 group 1d1 XP 432609
+     AC 4 loc [4, 0, 0, -2, -8, -8, -8, -8]  STR/INT/DEX/SPD 24/10/16/14  init 30 actions 3 swings 3  race 26 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk shoot    0d0      tohit  10 range 3   special 50
+     atk shoot    5d5+25   tohit   0 range 3  {'critical': 5} special 15
+     atk grabs    3d10+10  tohit  10 range 1  {'paralyze': 80}
+     resist: FIRE 80, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 80, ACID 15, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 125
+#239 * BROMBADEG * (* BROMBADEG *)  L24 HP 24d12+424 STA 30d20+600 group 1d1 XP 543199
+     AC -2 loc [-2, 0, 0, 7, -4, 0, -8, 0]  STR/INT/DEX/SPD 24/14/10/12  init 36 actions 4 swings 2  race 23 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk grabs    6d6+60   tohit  50 range 1  {'paralyze': 40}
+     atk stings   10d10+50 tohit  60 range 1  {'poison': 100}
+     atk shoot    0d0      tohit   0 range 3   special 60
+     resist: FIRE 50, LIGHT 95, COLD 85, PARALYSIS 125, AIR 85, POISON 75, MISSILES 95, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 50, DEATH 125
+#240 GHOST=GORN (GHOST=GORN)  L8 HP 8d4+32 STA 10d9+90 group 1d1 XP 18074
+     AC -6 loc [-6, 0, 0, 7, 5, 6, 9, 6]  STR/INT/DEX/SPD 12/10/14/12  init 22 actions 2 swings 2  race 20 flags 0x0e
+     spell 35% breath 35% CRY (fear)  flee cap 0%
+     atk weapon   1d12+2   tohit  55 range 1 SWING/THRUST {'critical': 5} special 11
+     atk touches  3d3+3    tohit  50 range 0  {'paralyze': 100, 'drain': 100}
+     spells: SLEEP 5%, SLEEP 5%, SLEEP 5%, MAGIC MISSILE 10%, MAGIC MISSILE 10%, MAGIC MISSILE 10%, MAGIC MISSILE 10%, BLINDING FLASH 15%, BLINDING FLASH 15%, BLINDING FLASH 15%
+     resist: FIRE 90, LIGHT 125, COLD 35, PARALYSIS 125, AIR 125, POISON 125, MISSILES 95, ACID 95, HYPNOSIS 125, PSIONIC 75, LIFEFORCE 75, MAGIC 50, DEATH 125
+     treasure table: 181 (random) / 181 (set encounter)
+#241 UNGORN DAIMYO (UNGORN DAIMYO)  L18 HP 18d5+248 STA 22d9+400 group 1d1 XP 235242
+     AC -8 loc [-8, 0, 0, -2, -6, -6, -1, -4]  STR/INT/DEX/SPD 19/14/16/13  init 33 actions 4 swings 4  race 20 flags 0x0a
+     spell 50% breath 20% ICY FROST  flee cap 0%
+     atk weapon   2d7+4    tohit   0 range 0 THRUST {'critical': 10} special 57
+     atk touches  4d4+4    tohit   0 range 1  {'paralyze': 100, 'stone': 25, 'drain': 100}
+     spells: SLOW 5%, SILENCE 5%, SILENCE 5%, HOLD MONSTERS 10%, HOLD MONSTERS 10%, DEATH 10%, LIGHTNING 10%, BLADES 15%, BLADES 15%, LIGHTNING 15%
+     resist: FIRE 100, LIGHT 100, COLD 50, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 90, LIFEFORCE 125, MAGIC 75, DEATH 125
+     companions: [(156, 100), (156, 100)]
+     treasure table: 183 (random) / 183 (set encounter)
+#242 * D O O M * (* D O O M *)  L26 HP 26d8+588 STA 31d16+900 group 1d1 XP 809012
+     AC 2 loc [2, 4, 2, 0, 0, 2, 4, 3]  STR/INT/DEX/SPD 20/12/14/14  init 26 actions 3 swings 3  race 24 flags 0x00
+     spell 0% breath 50% ACID SPRAY  flee cap 0%
+     atk claws    8d8+8    tohit  10 range 0  {'critical': 8}
+     atk bites    8d8+36   tohit  10 range 0  {'critical': 20}
+     atk lashes   6d6+6    tohit  10 range 1  {'KO': 100}
+     resist: FIRE 85, LIGHT 60, COLD 85, PARALYSIS 85, AIR 75, POISON 50, MISSILES 65, ACID 75, HYPNOSIS 100, PSIONIC 100, LIFEFORCE 80, MAGIC 95, DEATH 125
+#243 D'ARBOLETH (D'ARBOLETH)  L36 HP 36d4+958 STA 17d8+3000 group 1d1 XP 1296450
+     AC -14 loc [-14, 0, 0, 0, 0, 0, 0, 0]  STR/INT/DEX/SPD 12/12/13/10  init 22 actions 2 swings 2  race 20 flags 0x0a
+     spell 50% breath 15% DEMON POWER (paralyze)  flee cap 0%
+     atk touches  9d9+99   tohit  25 range 0  {'paralyze': 100, 'stone': 25, 'drain': 100}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, CONJURATION 5%, CONJURATION 10%, ASPHYXIATION 10%, DEADLY AIR 10%, DEADLY AIR 10%, LIFESTEAL 15%, LIFESTEAL 15%, DEATH 15%
+     resist: SPECIAL 95, FIRE 95, LIGHT 95, COLD 95, PARALYSIS 95, AIR 95, POISON 95, MISSILES 95, ACID 95, HYPNOSIS 95, PSIONIC 95, LIFEFORCE 95, MAGIC 95, DEATH 125
+     companions: [(223, 50), (222, 100)]
+#244 HORRAGOTH (HORRAGOTH)  L36 HP 36d6+864 STA 22d12+3000 group 1d1 XP 2304614
+     AC -12 loc [-12, 0, 0, -6, -6, -6, -6, -6]  STR/INT/DEX/SPD 21/17/16/16  init 32 actions 3 swings 2  race 21 flags 0x00
+     spell 75% breath 20% POISON  flee cap 0%
+     atk claws    7d12+128 tohit  25 range 0  {'paralyze': 75, 'poison': 100, 'stone': 15, 'disease': 50, 'critical': 15}
+     spells: ANTI-MAGIC 5%, ANTI-MAGIC 5%, WORD OF DEATH 5%, DEATH CLOUD 10%, DEATH CLOUD 10%, WORD OF DEATH 10%, DEATH CLOUD 10%, DEATH WISH 15%, DEATH WISH 15%, DEATH WISH 15%
+     resist: FIRE 100, LIGHT 100, COLD 100, PARALYSIS 100, AIR 100, POISON 100, MISSILES 100, ACID 100, HYPNOSIS 125, PSIONIC 80, LIFEFORCE 80, MAGIC 80, DEATH 125
+     companions: [(211, 50), (205, 100)]
+#245 FIEND=9 WORLDS (FIEND=9 WORLDS)  L64 HP 64d1+1234 STA 64d10+6000 group 1d1 XP 3548834
+     AC -30 loc [-30, 0, -20, -20, -20, -20, -20, -20]  STR/INT/DEX/SPD 24/24/24/24  init 16 actions 4 swings 3  race 3 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk weapon   1d1+98   tohit   0 range 0 THRUST {'poison': 100} special 18
+     atk weapon   1d1+98   tohit   0 range 0 THRUST {'poison': 100} special 18
+     atk shoot    1d1+198  tohit   0 range 3  {'critical': 90} special 46
+     resist: FIRE 125, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 125, ACID 125, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 125
+#246 THING FROM HELL (THING FROM HELL)  L32 HP 32d1+6666 STA 32d10+6000 group 1d1 XP 1807545
+     AC -24 loc [-24, 0, -12, -12, -12, -12, 0, 0]  STR/INT/DEX/SPD 18/10/10/14  init 40 actions 1 swings 4  race 18 flags 0x00
+     spell 85% breath 35% SCREAM (insanity)  flee cap 5%
+     atk bites    1d1+1    tohit  60 range 1   special 24
+     atk stings   1d1+1    tohit  70 range 1  {'poison': 100}
+     spells: MIND FLAY 5%, MIND FLAY 5%, MIND FLAY 5%, MIND FLAY 10%, MIND FLAY 10%, MIND FLAY 10%, MIND FLAY 10%, MIND FLAY 15%, MIND FLAY 15%, MIND FLAY 15%
+     resist: FIRE 35, LIGHT 125, COLD 25, PARALYSIS 125, AIR 75, POISON 50, MISSILES 85, ACID 75, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 50, DEATH 125
+#247 BEAST=1000EYE (BEAST=1000EYE)  L99 HP 99d1+9000 STA 90d6+9000 group 1d1 XP 2880631
+     AC -16 loc [-16, 0, 0, -16, 0, 0, -16, 0]  STR/INT/DEX/SPD 4/11/6/6  init 36 actions 2 swings 4  race 17 flags 0x08
+     spell 50% breath 10% SCREAM (insanity)  flee cap 0%
+     atk shoot    3d3+3    tohit   0 range 1  {'poison': 50} special 44
+     atk stings   3d3+3    tohit   0 range 1  {'poison': 100}
+     atk shoot    3d3+3    tohit   0 range 1  {'poison': 50} special 44
+     spells: DAZZLING LIGHTS 5%, DAZZLING LIGHTS 5%, DAZZLING LIGHTS 5%, DAZZLING LIGHTS 10%, DAZZLING LIGHTS 10%, DAZZLING LIGHTS 10%, DAZZLING LIGHTS 10%, DAZZLING LIGHTS 15%, DAZZLING LIGHTS 15%, DAZZLING LIGHTS 15%
+     resist: FIRE 25, LIGHT 125, COLD 25, PARALYSIS 125, AIR 125, POISON 125, MISSILES 25, ACID 95, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 125
+#248 RA-SEP-RE-TEP (RA-SEP-RE-TEP)  L4 HP 4d2+32 STA 9d10+90 group 1d1 XP 1835
+     AC 9 loc [9, 0, 0, 8, 8, 8, 8, 8]  STR/INT/DEX/SPD 9/8/9/9  init 13 actions 1 swings 1  race 20 flags 0x00
+     spell 60% breath 0%   flee cap 0%
+     atk touches  1d3+3    tohit  85 range 0  {'paralyze': 50}
+     spells: TERROR 5%, TERROR 5%, WEAKEN 5%, SLOW 10%, SLEEP 10%, SLEEP 10%, MAKE WOUNDS 10%, MAKE WOUNDS 15%, CHILLING TOUCH 15%, CHILLING TOUCH 15%
+     resist: FIRE 35, LIGHT 50, COLD 75, PARALYSIS 20, AIR 120, POISON 120, MISSILES 10, ACID 15, HYPNOSIS 120, PSIONIC 120, LIFEFORCE 20, MAGIC 10, DEATH 50
+     companions: [(12, 100)]
+#249 COSMO-BOT (COSMO-BOT)  L24 HP 24d1+400 STA 24d1+9000 group 1d1 XP 385212
+     AC 0 loc [0, 0, 0, -6, -14, -14, -14, -14]  STR/INT/DEX/SPD 24/12/16/12  init 36 actions 4 swings 3  race 26 flags 0x00
+     spell 0% breath 0%   flee cap 0%
+     atk shoot    0d0      tohit   0 range 3   special 49
+     atk shoot    7d7+15   tohit   0 range 3  {'critical': 15} special 43
+     atk shoot    0d0      tohit   0 range 3   special 56
+     resist: FIRE 80, LIGHT 125, COLD 125, PARALYSIS 125, AIR 125, POISON 125, MISSILES 80, ACID 15, HYPNOSIS 125, PSIONIC 125, LIFEFORCE 125, MAGIC 125, DEATH 125
+     companions: [(54, 50), (54, 100)]

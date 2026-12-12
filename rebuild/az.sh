@@ -1,0 +1,14 @@
+#!/bin/sh
+# az.sh "dos cmd1" "dos cmd2" ...  -> runs in DOSBox-X with Aztec 4.2b on C:\AZTECC86, work dir D:\ ; output in work/OUT.TXT
+R=$(cd "$(dirname "$0")" && pwd); . "$R/paths.sh"
+W=$(cygpath -w "$R/work")
+A=$(cygpath -w "$(dirname "$AZTEC")")
+rm -f "$R/work/OUT.TXT"
+args=""
+cmds="SET CLIB=C:\\AZTECC86\\LIB\;"
+set -- "SET INCLUDE=C:\\AZTECC86\\INCLUDE\\" "SET PATH=C:\\AZTECC86\\BIN;Z:\\" "D:" "$@"
+B="$R/work/RUN.BAT"
+{ echo "@echo off"; echo "SET CLIB=C:\\AZTECC86\\LIB\\"; for c in "$@"; do case "$c" in SET*|D:) echo "$c";; *) echo "$c >> D:\\OUT.TXT";; esac; done; } | sed 's/$/\r/' > "$B"
+timeout ${AZT:-90} "$DOSBOX" -nopromptfolder -silent -exit -set "dosbox quit warning=false" -set "cpu cycles=max" -set "cpu core=dynamic" \
+  -c "mount c \"$A\"" -c "mount d \"$W\"" -c "D:\\RUN.BAT" -c "exit" > /dev/null 2>&1
+cat "$R/work/OUT.TXT" 2>/dev/null | tr -d '\r'

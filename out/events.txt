@@ -1,0 +1,3342 @@
+EVENT SCRIPTS (SCENARIO.DBS section 6, VMNPC 7bd5)
+  An NPC event n runs script (NPC record +0x40)[n]. Each meeting starts by running the events listed at
+  NPC record +0x82 (up to 8; usually event 1), after the intro message at +0x6a. Events are also started by talk answers ('$n'), triggers in
+  the NPC record (give/sell/buy/use item, bribe total, caught stealing, after a fight, end of meeting),
+  question answers (op 6) and other scripts (ops 12, 25-29, 34, 38, 41).
+  Each script has up to 8 ops {arg s16, p u8, opcode u8}; opcode 0 ends it. 'Stop' ops end the script quietly.
+  Map flags = the 128 per-map flags used by maze features. NPC flags = 15 per NPC (temporary copy + permanent).
+  Unique-kill flags (DS 0x5842) are set when a monster with a kill-flag byte (monster record +0xE0) dies;
+  monster +0xE4 links a monster to a roaming NPC, whose strength drops when that monster dies (VMEXE 6ca5).
+  Op 30 is what wakes the dormant rival-party NPCs.
+  'Party loses 1/n of each member's gold' (op 12 without an amount): afterwards the speaker pays the last member's share
+  once more (original bug: the amount is still set when the normal payment code follows).
+
+
+=== 0 H'JENN-RA   (on meeting: event 1)
+  event 1 = script 25
+      0: say msg 19420 "In a sickening atmosphere of brown gooey mire, the great lumbering"
+      1: set map flag 62 = 1 (permanent)
+      2: faction standing += random(-90) (not below -100)
+      3: NPC ATTACKS -> combat  [ends]
+
+=== 1 SHRITIS T'RANG   (on meeting: event 1)
+  event 1 = script 770
+      0: stop if NPC flag 3 is set
+      1: set NPC flag 3 = 1
+      2: say msg 29000 "From the shadows slithers the nine foot giant T'Rang known as Shritis," (style 2)
+      3: if NPC flag 8 set: run event 3
+      4: stop if NPC flag 8 is set
+      5: say msg 29005 "HSSST! DISGUSTING HUMANS... &%]" (style 2)
+  event 2 = script 771
+      0: say msg 29051 "RODAN LEWARX IS-DEAD! &%]" (style 2)
+      1: stop if NPC flag 1 is set
+      2: say msg 29035 "SSST-YOU-HAVE DONE-WELL! &%]" (style 2)
+      3: GIVE 25000 gold to the speaker (from the NPC's purse)
+      4: GIVE item GOLDEN MEDALLION to the speaker (or first free slot)
+      5: set NPC flag 1 = 1 (permanent)
+  event 3 = script 772
+      0: if NPC flag 1 clear: run event 4
+      1: say msg 29045 "HSSST! SHRITIS T'RANG BIDS-YOU WELCOME!" (style 2)
+  event 4 = script 773
+      0: ask msg 29012 "HSSST! HAVE-YOU SLAIN-THE FAMED UMPANI-TRACKER, RODAN LEWARX?"; answers: NO->event 5, YES->event 8; else msg 29011 "" (repeat until answered)
+  event 5 = script 774
+      0: run event 6
+      1: if NPC flag 4 clear: run event 7
+      2: stop unless NPC flag 4 is set
+      3: say msg 29050 "SSST! I-WAS TESTING-YOU... &%]" (style 2)
+      4: set NPC flag 1 = 1 (permanent)
+  event 6 = script 775
+      0: set NPC flag 4 = 0 (permanent)
+      1: stop if unique-kill flag 5 == 0
+      2: set NPC flag 4 = 1 (permanent)
+  event 7 = script 776
+      0: say msg 29015 "HHSSSSSTTT! WHAT-NEED THEN HAS-SHRITIS FOR-YOU, SSSST! &%]" (style 2)
+      1: NPC leaves ("^ LEAVES...")  [ends]
+  event 8 = script 777
+      0: say msg 29020 "SSST-AHHH! THEN YOU-MUST HAVE HIS-GOLDEN MEDALLION AS-PROOF-OF" (style 2)
+      1: ask msg 29027 "HSST! MAY-I SEE-THE MEDALLION?"; answers: NO->event 9, YES->event 10, SURE->event 10, OK->event 10; else msg 29026 "" (repeat until answered)
+  event 9 = script 778
+      0: say msg 29030 "HHHST! SHRITIS THINKS-THEN THAT-YOU-ARE TREACHEROUS FOOLS!!" (style 2)
+      1: faction standing += random(-25) (not below -100)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+  event 10 = script 779
+      0: run event 11
+      1: say msg 29035 "SSST-YOU-HAVE DONE-WELL! &%]" (style 2)
+      2: GIVE 25000 gold to the speaker (from the NPC's purse)
+      3: faction standing += random(20) (not below 35)
+      4: set NPC flag 1 = 1 (permanent)
+  event 11 = script 780
+      0: stop if party has GOLDEN MEDALLION
+      1: run event 9
+      2: NPC leaves quietly  [ends]
+  event 12 = script 781
+      0: run event 6
+      1: if NPC flag 4 clear: run event 4
+      2: stop unless NPC flag 4 is set
+      3: say msg 29051 "RODAN LEWARX IS-DEAD! &%]"
+
+=== 2 K'BORRA T'RANG   (on meeting: event 1)
+  event 1 = script 785
+      0: stop if NPC flag 1 is set
+      1: set NPC flag 1 = 1 (permanent)
+      2: say msg 29080 "A group of clacking T'Rang espies your party, begins approaching," (style 2)
+
+=== 4 GENERAL YAMO   (on meeting: event 1)
+  event 1 = script 520
+      0: if faction standing < -25: run event 2
+      1: say msg 23970 "With a voice stout and calm, he begins to speak: &%]" (style 2)
+      2: GIVE item THERMAL PINEAPPLE to the speaker (or first free slot)
+      3: say msg 24010 "Good luck on your mission... &%]" (style 2)
+      4: show picture 0 at slot 0,0 anim 0 (marked)
+      5: play music/sound 5
+      6: run event 4
+      7: NPC leaves quietly  [ends]
+  event 2 = script 521
+      0: faction standing += random(-90) (not below -100)
+      1: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      2: run event 3
+      3: set map flag 64 = 1 (permanent)
+      4: NPC ATTACKS -> combat  [ends]
+      5: NPC leaves quietly  [ends]
+  event 3 = script 522
+      0: set map flag 10 = 1 (permanent)
+      1: set map flag 76 = 1 (permanent)
+      2: set map flag 23 = 1 (permanent)
+      3: set map flag 25 = 1 (permanent)
+      4: set map flag 27 = 1 (permanent)
+      5: set map flag 77 = 1 (permanent)
+      6: set map flag 60 = 1 (permanent)
+  event 4 = script 523
+      0: say msg 24015 "...Suddenly there is a blinding explosion... &%]" (style 2)
+      1: play music/sound 5
+      2: pause 5
+      3: faction standing += random(35) (not below 35)
+      4: run event 3
+      5: run event 5
+      6: run event 6
+      7: NPC leaves quietly  [ends]
+  event 5 = script 524
+      0: set map flag 1 = 1 (permanent)
+      1: set map flag 9 = 1 (permanent)
+      2: set map flag 12 = 1 (permanent)
+      3: set map flag 15 = 1 (permanent)
+      4: set map flag 16 = 1 (permanent)
+      5: set map flag 58 = 1 (permanent)
+      6: set map flag 59 = 1 (permanent)
+  event 6 = script 525
+      0: set map flag 63 = 1 (permanent)
+      1: set map flag 66 = 1 (permanent)
+      2: set map flag 65 = 0 (permanent)
+      3: set map flag 29 = 0 (permanent)
+      4: play music/sound 5
+      5: say msg 24020 "Looking into the rubble of the General's Headquarters, you see an" (style 2)
+      6: play music/sound 5
+
+=== 5 RODAN LEWARX   (on meeting: event 1)
+  event 1 = script 786
+      0: stop if NPC flag 1 is set
+      1: set NPC flag 1 = 1
+      2: say msg 29100 "A bustle of thundering feet charge into the area before you... &%]" (style 2)
+      3: if faction standing < -25: run event 2
+      4: say msg 29115 "WELL-WELL, IF IT ISN'T THE NEPS!" (style 2)
+  event 2 = script 787
+      0: say msg 29110 "TRAITORS! &%]" (style 2)
+      1: NPC ATTACKS -> combat  [ends]
+      2: NPC leaves quietly  [ends]
+  event 3 = script 788
+      0: run event 4
+      1: stop if NPC flag 4 is set
+      2: say msg 29105 "SHRITIS T'RANG BEWARE, VENGEANCE SHALL BE MINE! &"
+  event 4 = script 789
+      0: stop if unique-kill flag 1 == 0
+      1: set NPC flag 4 = 1 (permanent)
+      2: say msg 29108 "SHRITIS T'RANG IS DEAD! &VENGEANCE IS MINE!!"
+
+=== 8 KING ULGAR   (on meeting: event 1)
+  event 1 = script 795
+      0: stop if NPC flag 1 is set
+      1: set NPC flag 1 = 1
+      2: say msg 29150 "A troop of Gorn soldiers surrounds the area in front of you... &%]" (style 2)
+      3: 20% chance: run event 3
+      4: if NPC flag 2 set: run event 2
+      5: stop if NPC flag 2 is set
+      6: say msg 29170 "The war fairs poorly for our side... &%]" (style 2)
+  event 2 = script 796
+      0: say msg 29165 "The war goes well for our side! &%]" (style 2)
+  event 3 = script 797
+      0: set NPC flag 2 = 1 (permanent)
+      1: stop unless random(100) <= 50
+      2: set NPC flag 2 = 0 (permanent)
+
+=== 9 LORD GALIERE   (on meeting: event 1)
+  event 1 = script 795
+      0: stop if NPC flag 1 is set
+      1: set NPC flag 1 = 1
+      2: say msg 29150 "A troop of Gorn soldiers surrounds the area in front of you... &%]" (style 2)
+      3: 20% chance: run event 3
+      4: if NPC flag 2 set: run event 2
+      5: stop if NPC flag 2 is set
+      6: say msg 29170 "The war fairs poorly for our side... &%]" (style 2)
+  event 2 = script 796
+      0: say msg 29165 "The war goes well for our side! &%]" (style 2)
+  event 3 = script 797
+      0: set NPC flag 2 = 1 (permanent)
+      1: stop unless random(100) <= 50
+      2: set NPC flag 2 = 0 (permanent)
+
+=== 10 CAPT. BOERIGARD   (on meeting: event 1)
+  event 1 = script 790
+      0: stop if NPC flag 1 is set
+      1: set NPC flag 1 = 1
+      2: say msg 29120 "Plodding up is the Gorn officer whom you released from the" (style 2)
+      3: if NPC flag 8 clear: run event 2
+      4: stop if NPC flag 2 is set
+      5: set NPC flag 2 = 1 (permanent)
+      6: say msg 29140 "Hail friends! &%]" (style 2)
+  event 2 = script 791
+      0: say msg 29125 "The Gorn Army has need of your help..." (style 2)
+      1: ask msg 29132 "Will you assist us?"; answers: NO->event 3, YES->event 4, SURE->event 4, OK->event 4; else msg 29131 "" (repeat until answered)
+  event 3 = script 792
+      0: say msg 29135 "Then I must be on my way, for there is war amongst the empire of Gorn!" (style 2)
+      1: faction standing += random(-10) (not below -100)
+      2: NPC leaves ("^ LEAVES...")  [ends]
+  event 4 = script 793
+      0: say msg 15850 "A plot has been unleashed by those who would envisage the" (style 2)
+      1: GIVE item LETTER = BOERIGARD to the speaker (or first free slot)
+      2: say msg 15870 "From there, make your way westward through the forest... &%]" (style 2)
+      3: faction standing += random(25) (not below 35)
+      4: set NPC flag 8 = 1 (permanent)
+      5: NPC leaves ("^ LEAVES...")  [ends]
+
+=== 11 BARLONE'   (on meeting: event 1)
+  event 1 = script 270
+      0: show picture 0 at slot 0,0 anim 48
+      1: if NPC flag 9 set: run event 12
+      2: if NPC flag 4 set: run event 11
+      3: if NPC flag 3 set: run event 9
+      4: if NPC flag 2 set: run event 10
+      5: say msg 20390 "Allow me to introduce myself... &%]"
+      6: ask msg 20397 "Would you like something to drink?"; answers: NO->event 2, YE->event 3, SURE->event 3, OK->event 3; else msg 20396 "" (repeat until answered)
+  event 2 = script 271
+      0: say msg 20400 "Suit yourself..." (style 2)
+      1: say msg 20405 "As I was saying, my friends and I have an interesting proposal"
+      2: ask msg 20422 "Do we have a deal?"; answers: NO->event 4, MAYBE->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 20421 "" (repeat until answered)
+  event 3 = script 272
+      0: say msg 20402 "Gensuda'..." (style 2)
+      1: say msg 20405 "As I was saying, my friends and I have an interesting proposal"
+      2: ask msg 20422 "Do we have a deal?"; answers: NO->event 4, MAYBE->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 20421 "" (repeat until answered)
+  event 4 = script 273
+      0: say msg 20425 "What's the matter, you don't trust us? &%]" (style 2)
+      1: set map flag 41 = 0 (permanent)
+      2: set NPC flag 2 = 1 (permanent)
+      3: faction standing += random(-5) (not below -100)
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 5 = script 274
+      0: say msg 20445 "This is a good day for us... &%]" (style 2)
+      1: set map flag 39 = 0 (permanent)
+      2: set NPC flag 3 = 1 (permanent)
+      3: faction standing += random(15) (not below 10)
+      4: set permanent flag 8 of NPC record 12
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves quietly  [ends]
+  event 6 = script 275
+      0: say msg 20465 "We know you won't fail us... &%]" (style 2)
+      1: set map flag 39 = 0 (permanent)
+      2: set NPC flag 3 = 1 (permanent)
+      3: send party back to where it was standing  [ends]
+      4: NPC leaves quietly  [ends]
+  event 7 = script 276
+      0: ask msg 20472 "When can we expect the next flying ship at Nyctalinth?"; answers: 088:53->event 8, 88:53->event 8; else msg 20471 "" (ask once)
+      1: say msg 20475 "Excuse us for a moment..." (style 2)
+      2: say msg 20480 "We don't find your trick amusing... &%]" (style 2)
+      3: set map flag 41 = 0 (permanent)
+      4: faction standing += random(-35) (not below -100)
+      5: clear picture slot 0,0
+      6: NPC leaves quietly  [ends]
+  event 8 = script 277
+      0: say msg 20475 "Excuse us for a moment..." (style 2)
+      1: say msg 20485 "Yes, that is possible... &%]" (style 2)
+      2: set map flag 39 = 0 (permanent)
+      3: set NPC flag 4 = 1 (permanent)
+      4: faction standing += random(35) (not below 0)
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves quietly  [ends]
+  event 9 = script 278
+      0: ask msg 20462 "Have you done the small favor we asked of you?"; answers: NO->event 6, YES->event 7; else msg 20461 "" (repeat until answered)
+  event 10 = script 279
+      0: say msg 20440 "I see you have reconsidered our offer..." (style 2)
+      1: say msg 20417 "We want you to do something for us... &%]"
+      2: ask msg 20422 "Do we have a deal?"; answers: NO->event 4, MAYBE->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 20421 "" (repeat until answered)
+  event 11 = script 350
+      0: run event 13
+      1: if NPC flag 7 set: run event 14
+      2: say msg 20491 "We may have another favor you can do for us later... &%]" (style 2)
+      3: set map flag 39 = 0 (permanent)
+      4: send party back to where it was standing  [ends]
+      5: NPC leaves quietly  [ends]
+  event 12 = script 351
+      0: say msg 29245 "You have betrayed the family! &%]" (style 2)
+      1: set map flag 40 = 1 (permanent)
+      2: set map flag 55 = 1 (permanent)
+      3: set permanent flag 4 of NPC record 12
+      4: NPC ATTACKS -> combat  [ends]
+      5: NPC leaves quietly  [ends]
+  event 13 = script 352
+      0: set NPC flag 7 = 1 (permanent)
+      1: stop if NPC flag 8 is set
+      2: stop if unique-kill flag 12 == 1
+      3: set NPC flag 7 = 0 (permanent)
+  event 14 = script 353
+      0: say msg 29200 "We of the Razuka have another proposition for you... &%]" (style 2)
+      1: ask msg 29217 "Do we have a deal?"; answers: NO->event 15, YES->event 16, SURE->event 16, OK->event 16; else msg 29216 "" (repeat until answered)
+      2: set map flag 39 = 0 (permanent)
+      3: send party back to where it was standing  [ends]
+      4: NPC leaves quietly  [ends]
+  event 15 = script 354
+      0: say msg 29240 "Perhaps you need more time to consider our generous offer... &%]" (style 2)
+      1: set map flag 39 = 0 (permanent)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 16 = script 355
+      0: speaker PAYS 40000 gold; if they cannot, run event 17
+      1: say msg 29230 "That's a very wise thing you have done... &%]" (style 2)
+      2: GIVE item DISPLACER CLOAK to the speaker (or first free slot)
+      3: give the party copies of every map this NPC's party holds
+      4: say msg 29235 "Perhaps some time we'll do business again... &%]" (style 2)
+      5: run event 18
+      6: NPC leaves quietly  [ends]
+  event 17 = script 356
+      0: say msg 29220 "You don't seem to have enough gold with you at the moment... &%]" (style 2)
+      1: set map flag 39 = 0 (permanent)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 18 = script 357
+      0: set map flag 40 = 1 (permanent)
+      1: set map flag 55 = 1 (permanent)
+      2: clear picture slot 0,0
+
+=== 12 RATSPUTIN   (on meeting: event 1)
+  event 1 = script 604
+      0: stop if NPC flag 1 is set
+      1: set NPC flag 1 = 1
+      2: say msg 29250 "A quick shadow darts from nowhere and stands before you..." (style 2)
+      3: if NPC flag 4 set: run event 2
+      4: if NPC flag 8 set: run event 3
+  event 2 = script 605
+      0: say msg 29245 "You have betrayed the family! &%]" (style 2)
+      1: faction standing += random(-85) (not below -100)
+      2: set permanent flag 9 of NPC record 11
+      3: NPC ATTACKS -> combat  [ends]
+      4: NPC leaves quietly  [ends]
+  event 3 = script 606
+      0: say msg 29255 "The Razuka asks that you contribute 20% of your gold to cover" (style 2)
+      1: ask msg 29262 "Will you pay?"; answers: NO->event 4, YES->event 5, SURE->event 5, OK->event 5; else msg 29261 "" (repeat until answered)
+  event 4 = script 607
+      0: say msg 29270 "Beware the sharp fang of the Razuka!" (style 2)
+      1: faction standing += random(-40) (not below -100)
+      2: set permanent flag 9 of NPC record 11
+      3: set NPC flag 4 = 1 (permanent)
+      4: NPC leaves ("^ LEAVES...")  [ends]
+  event 5 = script 608
+      0: party loses 1/5 of each member's gold
+      1: say msg 29275 "The Razuka are pleased to do business with you... &%]" (style 2)
+      2: set permanent flag 8 of NPC record 11
+      3: faction standing += random(25) (not below 35)
+  event 6 = script 609
+      0: stop unless NPC flag 8 is set
+      1: set permanent flag 9 of NPC record 11
+
+=== 14 DAME KE-LI   (on meeting: event 1)
+  event 1 = script 610
+      0: set map flag 40 = 1 (permanent)
+      1: stop if NPC flag 5 is set
+      2: set NPC flag 5 = 1
+      3: if NPC flag 1 set: run event 2
+      4: stop if NPC flag 1 is set
+      5: say msg 25610 "Welcome strangers, to the ancient city of Higardia, City of Sky... &%]" (style 2)
+      6: set NPC flag 1 = 1 (permanent)
+  event 2 = script 611
+      0: say msg 25626 "I, Ke-Li, Dame Queen of the Helazoid, hail you brave Crusaders! &%]" (style 2)
+  event 3 = script 612
+      0: say msg 25630 "This banner would not have been granted you without some achievement" (style 2)
+      1: TAKE item HELAZOID'S BANNER from the party
+      2: GIVE item HELAZOID PENDANT to the speaker (or first free slot)
+  event 4 = script 613
+      0: stop if NPC flag 2 is set
+      1: say msg 25640 "The credits will grant you passage into the Hall of Preservation," (style 2)
+      2: set NPC flag 2 = 1 (permanent)
+  event 5 = script 614
+      0: say msg 25670 "Our ancestors, the Higardi, forefathers of our civilization, departed"
+  event 6 = script 615
+      0: say msg 25680 "The Divine Plan, the living prophecy! &%]"
+  event 7 = script 616
+      0: say msg 25690 "The Great Test shall prove the truth of the Prophecy, for only"
+  event 8 = script 617
+      0: say msg 25700 "The Hall of Preservation, the safeguard of the legacy of our"
+  event 9 = script 618
+      0: say msg 25640 "The credits will grant you passage into the Hall of Preservation,"
+
+=== 15 JAN-ETTE   (on meeting: event 1)
+  event 1 = script 21
+      0: set NPC menu/shop mode 1
+      1: if NPC flag 8 set: run event 2
+      2: say msg 29700 "O'Haio, kind friends! &%]" (style 2)
+  event 2 = script 22
+      0: say msg 29670 "I recognise you! &%]" (style 2)
+      1: faction standing += random(-10) (not below -100)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+  event 3 = script 23
+      0: set NPC menu/shop mode 0
+      1: say msg 29680 "...Saying farewell, the pilot-girl, Jan-Ette, throttles her" (style 2)
+
+=== 16 MAGNA DANE   (on meeting: event 1)
+  event 1 = script 580
+      0: set map flag 92 = 1 (permanent)
+      1: if NPC flag 8 set: run event 5
+      2: say msg 24870 "YE HAVE RISEN HIGH IN THE HOUSE OF DANE! &%]" (style 2)
+      3: ask msg 24882 "DOST YE CHOOSE THE 'SPAWNING PIT', OR 'FORFEIT' THY TITLES?"; answers: SPAWNING->event 3, PIT->event 3, FORFEIT->event 2, FORFIET->event 2; else msg 24881 "" (repeat until answered)
+      4: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 581
+      0: run event 4
+      1: set map flag 93 = 0 (permanent)
+      2: say msg 24885 "THUS YE HAST DECIDED, SO SHALL IT BE!" (style 2)
+      3: say msg 24892 "FROM THIS MOMENT, YE ARE THE ENEMY OF ALL DANE! &%]" (style 2)
+      4: NPC ATTACKS -> combat  [ends]
+      5: NPC leaves quietly  [ends]
+  event 3 = script 582
+      0: run event 4
+      1: set map flag 95 = 0 (permanent)
+      2: set map flag 96 = 0 (permanent)
+      3: say msg 24885 "THUS YE HAST DECIDED, SO SHALL IT BE!" (style 2)
+      4: say msg 24900 "INTO THE PIT MUST YE THROW THE BOWELS OF OUR ENEMIES, &%]" (style 2)
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves quietly  [ends]
+  event 4 = script 583
+      0: set map flag 74 = 1 (permanent)
+      1: set map flag 75 = 1 (permanent)
+      2: set map flag 76 = 1 (permanent)
+      3: set map flag 77 = 1 (permanent)
+      4: set map flag 78 = 1 (permanent)
+  event 5 = script 584
+      0: run event 4
+      1: set map flag 93 = 0 (permanent)
+      2: say msg 24893 "MY CHILDREN, DESTROY THEM!! &%]" (style 2)
+      3: NPC ATTACKS -> combat  [ends]
+      4: NPC leaves quietly  [ends]
+
+=== 17 KYMAS TURAN   (on meeting: event 1)
+  event 1 = script 193
+      0: stop if NPC flag 3 is set
+      1: set NPC flag 3 = 1
+      2: say msg 29300 "Arms waving high above his head, vociferously espewing a barrage of" (style 2)
+      3: if NPC flag 8 set: run event 5
+      4: if NPC flag 1 clear: run event 2
+  event 2 = script 194
+      0: say msg 29310 "Hail, good brothers!" (style 2)
+      1: ask msg 29317 "Hast thou heard the word?"; answers: NO->event 3, YES->event 4; else msg 29316 "" (repeat until answered)
+  event 3 = script 195
+      0: say msg 29325 "As the holy prophecy becomes fulfilled, all that is shall return to" (style 2)
+      1: set NPC flag 1 = 1 (permanent)
+      2: faction standing += random(10) (not below -100)
+  event 4 = script 196
+      0: say msg 29320 "May the divine light guide ye then!" (style 2)
+  event 5 = script 197
+      0: set NPC flag 1 = 1 (permanent)
+      1: say msg 29310 "Hail, good brothers!" (style 2)
+      2: say msg 29335 "The Brotherhood of Dane hast declared that all must make sacrifice," (style 2)
+      3: ask msg 29342 "Will ye make the holy contribution?"; answers: NO->event 6, YES->event 7, SURE->event 7, OK->event 7; else msg 29341 "" (repeat until answered)
+  event 6 = script 198
+      0: say msg 29345 "Thou dost blaspheme the holy name and all Dane! &%]" (style 2)
+      1: faction standing += random(-35) (not below -100)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+  event 7 = script 199
+      0: party loses 1/10 of each member's gold
+      1: faction standing += random(5) (not below -100)
+      2: faction standing += random(5) (not below -100)
+      3: say msg 29350 "May the divine light guide ye, good brothers! &%]" (style 2)
+
+=== 18 XEN XHENG   (on meeting: event 1)
+  event 1 = script 732
+      0: stop if NPC flag 3 is set
+      1: set NPC flag 3 = 1
+      2: say msg 29400 "In the blink of an eye, the Master of 5 Flowers is standing before" (style 2)
+      3: if faction standing < -25: run event 3
+      4: say msg 29403 "Greetings, young masters!" (style 2)
+      5: if NPC flag 1 clear: run event 2
+      6: say msg 29410 "How may I help you this day?" (style 2)
+  event 2 = script 733
+      0: set NPC flag 1 = 1 (permanent)
+      1: say msg 29405 "Your good deed has helped us to preserve the Holy Work, and keep it" (style 2)
+      2: faction standing += random(10) (not below -100)
+  event 3 = script 734
+      0: say msg 29415 "You have betrayed the holy teachings and have strayed far from the" (style 2)
+      1: set NPC flag 1 = 1 (permanent)
+      2: if NPC flag 2 set: run event 4
+      3: set NPC flag 2 = 1 (permanent)
+      4: say msg 29420 "Because of your former good deeds, I shall forgive you this time," (style 2)
+      5: NPC leaves ("^ LEAVES...")  [ends]
+  event 4 = script 735
+      0: say msg 29425 "You are as the vermin that infests the eternal cesspool of vile" (style 2)
+      1: faction standing += random(-40) (not below -100)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+  event 5 = script 736
+      0: ask msg 29437 "Did you receive my letter?"; answers: NO->event 6, YES->event 7; else msg 29436 "" (repeat until answered)
+  event 6 = script 737
+      0: say msg 29440 "I left a note for you at the School of 5 Flowers... &"
+  event 7 = script 738
+      0: say msg 29445 "It is plain enough!"
+  event 8 = script 739
+      0: say msg 29450 "A mixture of the divine Dahlia into a vial of Holy Water will"
+
+=== 19 BROTHER TSHOBER   (on meeting: event 1)
+  event 1 = script 54
+      0: stop if NPC flag 3 is set
+      1: set NPC flag 3 = 1
+      2: say msg 29500 "In the distance you hear a horrid moaning... &%]" (style 2)
+      3: play music/sound 56
+      4: show picture 0 at slot 0,0 anim 20 (marked)
+      5: say msg 29505 "Brother TShober! &%]" (style 2)
+      6: run event 7
+  event 2 = script 55
+      0: say msg 29515 "Methinks (*hic*) the malodorous scum of Dane (may a stampede of" (style 2)
+      1: ask msg 29522 "Er, you haven't seen any around here, have you? (*hic*)"; answers: NO->event 4, YES->event 5; else msg 29521 "Huh, (*hic*) ?" (repeat until answered)
+  event 3 = script 56
+      0: say msg 29425 "You are as the vermin that infests the eternal cesspool of vile" (style 2)
+      1: faction standing += random(-30) (not below -100)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+  event 4 = script 57
+      0: say msg 29525 "Good thing too (*hic*), I'd make mincemeat out of 'em!!" (style 2)
+      1: set NPC flag 1 = 1 (permanent)
+  event 5 = script 58
+      0: say msg 29530 "Ulp! (*hic*) Heh, in that case (*hic*) I think I'll be on my... &%]" (style 2)
+      1: NPC leaves ("^ LEAVES...")  [ends]
+  event 6 = script 59
+      0: say msg 29540 "It must be kept safe from the (*hic) blasphemous maggots of Dane,"
+  event 7 = script 52
+      0: if faction standing < -25: run event 3
+      1: say msg 29510 "Hi-ho (*hic*), fair brothers!" (style 2)
+      2: if NPC flag 1 clear: run event 2
+
+=== 24 DUNGORE   (on meeting: event 9)
+  event 1 = script 10
+      0: say msg 15315 "Best buy in New City!" (style 2)
+      1: ask msg 15302 "You want a room for 50 G.P.?"; answers: NO->event 2, YE->event 3, SURE->event 3, OK->event 3; else msg 15301 "" (repeat until answered)
+  event 2 = script 11
+      0: say msg 15305 "It's not safe outside, but it's your skin!"
+  event 3 = script 12
+      0: speaker PAYS 50 gold; if they cannot, run event 8
+      1: say msg 15310 "Take the key, any room you like!" (style 2)
+      2: GIVE item INN KEY to the speaker (or first free slot)
+  event 4 = script 13
+      0: say msg 15335 "Made from the finest seeds and stalks!" (style 2)
+      1: ask msg 15322 "A round of ale will cost 30 G.P., ok?"; answers: NO->event 5, YE->event 6, SURE->event 6, OK->event 6; else msg 15321 "" (repeat until answered)
+  event 5 = script 14
+      0: say msg 15325 "You want to stay weaklings all your life?"
+  event 6 = script 15
+      0: speaker PAYS 30 gold; if they cannot, run event 8
+      1: say msg 15330 "Ale's good for the soul! &%" (style 2)
+      2: tell a rumour (-1,0)
+  event 7 = script 16
+      0: say msg 15255 "Utbaght!" (style 2)
+  event 8 = script 17
+      0: say msg 15265 "Hmm, I don't see enough change in your pocket!"
+  event 9 = script 18
+      0: set map flag 1 = 1 (permanent)
+
+=== 25 PALUKE   (on meeting: event 1)
+  event 1 = script 20
+      0: set map flag 12 = 1 (permanent)
+
+=== 26 ROSSARIAN   (on meeting: event 3, 1)
+  event 1 = script 30
+      0: stop if NPC flag 2 is set
+      1: say msg 15430 "&Haut! &%]&What do you want? &%]" (style 2)
+      2: ask msg 15472 "Who sent you?"; answers: BLACK MARKET->event 2; else msg 15471 "" (ask once)
+      3: stop if NPC flag 1 is set
+      4: say msg 15480 "Get out and stay out! &%]" (style 2)
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 31
+      0: say msg 15475 "Shhhh! &%]Spies are everywhere! &%]" (style 2)
+      1: set NPC flag 1 = 1 (permanent)
+      2: set NPC flag 2 = 1 (permanent)
+  event 3 = script 32
+      0: set map flag 13 = 1 (permanent)
+
+=== 28 SAVANT TROOPER   (on meeting: event 1)
+  event 1 = script 50
+      0: say msg 15195 "&Halt! &%]" (style 2)
+      1: ask msg 15182 "What-business have-you in-New-City?"; answers: PALUKE->event 2, ARMORY->event 2; else msg 15181 "" (ask once)
+      2: say msg 15185 "&New-City is-restricted... &%]&Do-not attempt-entry..." (style 2)
+      3: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 51
+      0: say msg 15190 "%&Destination-confirmed... &%]&You-may-pass..." (style 2)
+      1: set map flag 10 = 1 (permanent)
+      2: NPC leaves ("^ LEAVES...")  [ends]
+
+=== 29 FATHER RULAE   (on meeting: event 1)
+  event 1 = script 60
+      0: set map flag 49 = 1 (permanent)
+      1: stop if NPC flag 1 is set
+      2: set NPC flag 1 = 1
+      3: ask msg 15952 "Do you seek healing for the body, or guidance for the spirit?"; answers: HEAL->event 2, BODY->event 2, GUIDANCE->event 3, SPIRIT->event 3, SACRAMENT->event 4; else msg 15951 "May you find what you seek!" (ask once)
+  event 2 = script 61
+      0: ask msg 15957 "Are you prepared to make a sacrifice?"; answers: YE->event 6, SURE->event 6, OK->event 6; else msg 15956 "Nothing is gained without sacrifice..." (ask once)
+  event 3 = script 62
+      0: if NPC flag 4 set: run event 7
+      1: stop if NPC flag 4 is set
+      2: say msg 15975 "Slay not he that cannot hear! &%%]" (style 2)
+      3: stop if NPC flag 2 is set
+      4: set NPC flag 2 = 1 (permanent)
+      5: faction standing += random(10) (not below 35)
+  event 4 = script 63
+      0: say msg 15945 "Thy virtue doth shine as a radiant sun..." (style 2)
+      1: say msg 15971 "Enter herein, and follow the path before you!" (style 2)
+      2: set map flag 50 = 0 (permanent)
+      3: set NPC flag 4 = 1 (permanent)
+  event 6 = script 65
+      0: ask msg 15967 "Would you sacrifice all or but a little?"; answers: ALL->event 8, LITTLE->event 9; else msg 15966 "" (repeat until answered)
+  event 7 = script 66
+      0: say msg 15935 "Seek the land where flamingos fly!" (style 2)
+  event 8 = script 67
+      0: party loses all gold
+      1: set map flag 52 = 0 (permanent)
+      2: say msg 15970 "You shall receive in accordance with what you have given! &%" (style 2)
+      3: faction standing += random(0) (not below 10)
+  event 9 = script 68
+      0: party loses 1/5 of each member's gold
+      1: set map flag 51 = 0 (permanent)
+      2: say msg 15970 "You shall receive in accordance with what you have given! &%" (style 2)
+      3: faction standing += random(0) (not below -10)
+  event 10 = script 69
+      0: say msg 15990 "May the heavens watch over you!" (style 2)
+
+=== 30 SOGHEIM   (on meeting: event 1)
+  event 1 = script 70
+      0: set map flag 59 = 1 (permanent)
+  event 4 = script 73
+      0: say msg 16450 "Brombadeg, the Demon of the Sea! &%]" (style 2)
+  event 5 = script 74
+      0: say msg 16460 "Birds twice the size of a man, large enough to reach down out" (style 2)
+  event 6 = script 75
+      0: say msg 16470 "There's a tale that in early times ships traveled freely across" (style 2)
+  event 7 = script 76
+      0: say msg 16490 "Hieyie!" (style 2)
+
+=== 31 CAPT. BOERIGARD   (on meeting: event 4, 5)
+  event 1 = script 80
+      0: say msg 15830 "The location of Orkogre Castle is a well kept secret," (style 2)
+      1: ask msg 15842 "]Will you vow never to reveal what I tell you?"; answers: NO->event 2, YE->event 3, SURE->event 3, OK->event 3; else msg 15841 "" (repeat until answered)
+      2: set NPC flag 3 = 1
+      3: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 81
+      0: say msg 15845 "Then you can't be trusted!" (style 2)
+      1: set NPC flag 3 = 1
+      2: faction standing += random(-20) (not below -100)
+      3: NPC leaves ("^ LEAVES...")  [ends]
+  event 3 = script 82
+      0: say msg 15850 "A plot has been unleashed by those who would envisage the" (style 2)
+      1: GIVE item LETTER = BOERIGARD to the speaker (or first free slot)
+      2: say msg 15870 "From there, make your way westward through the forest... &%]" (style 2)
+      3: set NPC flag 3 = 1
+      4: faction standing += random(25) (not below 35)
+      5: set permanent flag 8 of NPC record 10
+      6: NPC leaves ("^ LEAVES...")  [ends]
+  event 4 = script 83
+      0: stop unless NPC flag 3 is set
+      1: NPC leaves quietly  [ends]
+  event 5 = script 84
+      0: stop if NPC flag 4 is set
+      1: set NPC flag 4 = 1 (permanent)
+      2: faction standing += random(15) (not below 35)
+      3: ACTIVATE roaming NPC Capt. Boerigard at New City (full strength)
+      4: set map flag 20 = 1 (permanent)
+
+=== 32 PROF.WUNDERLAND   (on meeting: event 1)
+  event 1 = script 90
+      0: set map flag 53 = 1 (permanent)
+  event 5 = script 98
+      0: say msg 16080 "Mmmm, let me think a moment... &%%]" (style 2)
+      1: GIVE item OLD CITY ACCESS KEY to the speaker (or first free slot)
+      2: set NPC flag 2 = 1 (permanent)
+  event 8 = script 97
+      0: say msg 16030 "The history of Old City! &%]" (style 2)
+  event 9 = script 94
+      0: if map flag 2 clear: run event 5
+      1: say msg 16090 "The access to the Old City is on the south side of New City... &%]" (style 2)
+  event 10 = script 99
+      0: say msg 16105 "Bye!" (style 2)
+
+=== 33 COIN WELL   (on meeting: event 1)
+  event 1 = script 100
+      0: say msg 17610 "A deep open well descends into darkness, and encircling it are" (style 1)
+      1: ask msg 17627 "What do you shout into the well?"; answers: COIN->event 2; else msg 17626 "" (ask once)
+      2: NPC leaves quietly  [ends]
+  event 2 = script 101
+      0: say msg 17630 "Rising up from the depths of the murky well, a tin plate" (style 1)
+      1: ask msg 17637 "Do you take the coins?"; answers: NO->event 3, YE->event 4, SURE->event 4, OK->event 4; else msg 17636 "" (repeat until answered)
+      2: NPC leaves quietly  [ends]
+  event 3 = script 102
+      0: NPC leaves quietly  [ends]
+  event 4 = script 103
+      0: say msg 17640 "Removing the coins from the plate, the tin quickly falls back into" (style 1)
+      1: GIVE item WELL COINS to the speaker (or first free slot)
+      2: set map flag 1 = 1 (permanent)
+      3: NPC leaves quietly  [ends]
+
+=== 34 BROTHER MOSER   (on meeting: event 2)
+  event 1 = script 110
+      0: say msg 17970 "The Gran Melange, the harbinger of dreams... &%]"
+      1: set NPC flag 1 = 1
+  event 2 = script 111
+      0: set map flag 45 = 1 (permanent)
+  event 3 = script 112
+      0: say msg 17955 "Bodendoi..." (style 2)
+  event 4 = script 113
+      0: ask msg 17937 "Know ye the place where the dreamers go?"; answers: NO->event 5, YE->event 6, SURE->event 6, OK->event 6, GRAN MELANGE->event 7; else msg 17936 "" (repeat until answered)
+  event 5 = script 114
+      0: say msg 17945 "Know ye the Land of Dreams!"
+  event 6 = script 115
+      0: set NPC flag 1 = 0 (permanent)
+      1: ask msg 17942 "O, Land of the Dreamers, what be thy name!?"; answers: GRAN MELANGE->event 7; else msg 17941 "" (ask once)
+      2: stop if NPC flag 1 is set
+      3: say msg 17947 "When you know the place of the dreamers, I shall tell you more..."
+  event 7 = script 110
+      0: say msg 17970 "The Gran Melange, the harbinger of dreams... &%]"
+      1: set NPC flag 1 = 1
+
+=== 35 KING ULGAR   (on meeting: event 1)
+  event 1 = script 120
+      0: show picture 0 at slot 0,0 anim 43
+      1: say msg 17320 "So the gods have decided to put the old king out of his misery" (style 2)
+      2: ask msg 17362 "But tell me strangers, what cause brings you this day?"; answers: DARTAEN ALLIANCE IS BROKEN->event 2; else msg 17361 "" (ask once)
+      3: stop if NPC flag 1 is set
+      4: say msg 17420 "Such tales weigh little against matters of more pressing" (style 2)
+      5: clear picture slot 0,0
+      6: NPC leaves quietly  [ends]
+  event 2 = script 121
+      0: set NPC flag 1 = 1 (permanent)
+      1: say msg 17370 "What's this?! &%]" (style 2)
+      2: ask msg 17387 "But what say you, be you willing to take a part?"; answers: NO->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 17386 "" (repeat until answered)
+  event 4 = script 123
+      0: say msg 17430 "Then our destiny be cast, decided here and now! &%" (style 2)
+      1: set map flag 29 = 1 (permanent)
+      2: faction standing += random(-90) (not below -100)
+      3: NPC ATTACKS -> combat  [ends]
+  event 5 = script 124
+      0: say msg 17390 "Then listen close and be quick! &%]" (style 2)
+      1: GIVE item KEY = THE GORN KING to the speaker (or first free slot)
+      2: say msg 17410 "Go now, away! &%]" (style 2)
+      3: set map flag 29 = 1 (permanent)
+      4: ACTIVATE roaming NPC King Ulgar at Orkogre Castle (full strength)
+      5: faction standing += random(25) (not below 0)
+      6: clear picture slot 0,0
+      7: NPC leaves quietly  [ends]
+
+=== 36 THE PALACE MUNK   (on meeting: event 1)
+  event 1 = script 130
+      0: ask msg 18002 "What is it that you seek?"; answers: DREAM->event 2; else msg 18001 "" (ask once)
+      1: say msg 18005 "Then you must seek elsewhere..." (style 2)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 2 = script 131
+      0: ask msg 18012 "And those that cannot walk the land of dreams?"; answers: LIVING DEAD->event 3; else msg 18011 "" (ask once)
+      1: say msg 18015 "You are not yet ready to walk the land of dreams..." (style 2)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 3 = script 132
+      0: say msg 18020 "You have learned well the lesson of those who would dream..." (style 2)
+      1: ask msg 18052 "Our membership fee is 500 pieces of gold, do you wish to join?"; answers: NO->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 18051 "" (repeat until answered)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 4 = script 133
+      0: say msg 18055 "Then perhaps another day..." (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 5 = script 134
+      0: speaker PAYS 500 gold; if they cannot, run event 6
+      1: set map flag 48 = 1 (permanent)
+      2: say msg 18060 "Then you are welcome to come as often as you need... &%]"
+      3: NPC leaves ("^ LEAVES...")  [ends]
+  event 6 = script 135
+      0: say msg 18057 "You may return when you can afford to pay..." (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+
+=== 37 NIRVANNA   (on meeting: event 1)
+  event 1 = script 140
+      0: say msg 18170 "I am the Spirit of Life, and the spirit that" (style 2)
+      1: ask msg 18187 "Will you take the SWORD, the STAFF, the GOWN, the RING, or the STONE?"; answers: SWORD->event 2, STAFF->event 3, GOWN->event 4, RING->event 5, STONE->event 6; else msg 18186 "" (repeat until answered)
+      2: say msg 18192 "You have seen the miraculous... &%]" (style 2)
+      3: every member +1 KAR (max 19)
+      4: set map flag 15 = 1 (permanent)
+      5: TELEPORT party to map 19, block 2 (3,0)  [ends]
+      6: NPC leaves quietly  [ends]
+  event 2 = script 141
+      0: say msg 18190 "So be it..." (style 2)
+      1: GIVE item SWORD = 4 WINDS to the speaker (or first free slot)
+      2: every member +1 STR (max 19)
+  event 3 = script 142
+      0: say msg 18190 "So be it..." (style 2)
+      1: GIVE item STAVE = 12 STARS to the speaker (or first free slot)
+      2: every member +1 INT (max 19)
+  event 4 = script 143
+      0: say msg 18190 "So be it..." (style 2)
+      1: GIVE item GOWN(U) = DIVINEMAIL to the speaker (or first free slot)
+      2: GIVE item GOWN(L) = DIVINEMAIL to the speaker (or first free slot)
+      3: every member +1 PIE (max 19)
+  event 5 = script 144
+      0: say msg 18190 "So be it..." (style 2)
+      1: GIVE item RING = INVISIBLTY to the speaker (or first free slot)
+      2: every member +1 DEX (max 19)
+  event 6 = script 145
+      0: say msg 18190 "So be it..." (style 2)
+      1: GIVE item AMULET = HEALING to the speaker (or first free slot)
+      2: every member +1 VIT (max 19)
+
+=== 38 DREAM MUNK   (on meeting: event 1)
+  event 1 = script 150
+      0: if map flag 26 clear: run event 2
+      1: if map flag 27 clear: run event 3
+      2: if map flag 28 clear: run event 4
+      3: NPC leaves quietly  [ends]
+  event 2 = script 151
+      0: say msg 17770 "An old, old munk is lying sedate and serene on a" (style 2)
+      1: show picture 1 at slot 0,1 anim 38
+      2: show picture 1 at slot 0,2 anim 38
+      3: say msg 17800 "Two nymphs suddenly appear from out of nowhere" (style 2)
+      4: clear picture slot 0,0
+      5: clear picture slot 0,1
+      6: clear picture slot 0,2
+      7: run event 5
+  event 3 = script 152
+      0: say msg 17820 "Splayed in an uncomely fashion in the corner lies a ragged beggar" (style 2)
+      1: show picture 0 at slot 0,0 anim 0 (marked)
+      2: say msg 17832 "A figure emerges..." (style 2)
+      3: show picture 0 at slot 0,0 anim 34 (marked)
+      4: say msg 17835 "His voice barely audible, you strain to hear: &%]" (style 2)
+      5: show picture 0 at slot 0,0 anim 0 (marked)
+      6: say msg 17860 "You turn back to face the pitiful wretch in the corner... &%]" (style 2)
+      7: run event 6
+  event 4 = script 153
+      0: say msg 17870 "Sitting upright upon a cushion, drawing smoke through a"
+      1: clear picture slot 0,0
+      2: say msg 17905 "When the fog lifts, he is gone... &%]" (style 2)
+      3: GIVE item MYSTERIOUS PASTILLE to the speaker (or first free slot)
+      4: run event 7
+      5: NPC leaves quietly  [ends]
+  event 5 = script 154
+      0: say msg 17805 "You stand there aghast, as if dazed, not flinching... &%%]" (style 2)
+      1: GIVE item SMOKING PIPE to the speaker (or first free slot)
+      2: set map flag 26 = 1 (permanent)
+      3: set map flag 20 = 1 (permanent)
+      4: NPC leaves quietly  [ends]
+  event 6 = script 155
+      0: set map flag 27 = 1 (permanent)
+      1: set map flag 22 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+  event 7 = script 156
+      0: set map flag 28 = 1 (permanent)
+      1: set map flag 24 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+
+=== 39 BROTHER TSHOBER   (on meeting: event 14, 1, 13)
+  event 1 = script 160
+      0: stop if NPC flag 4 is set
+      1: set NPC flag 4 = 1
+      2: ask msg 18537 "How may I help you, good brothers?"; answers: SLAY NOT HE THAT CANNOT HEAR->event 2, SLAY NOT HE WHO CANNOT HEAR->event 2; else msg 18536 "" (ask once)
+      3: stop if NPC flag 5 is set
+      4: if NPC flag 1 clear: run event 3
+      5: ask msg 18572 "Be you wanting to cross the river?"; answers: YE->event 6, SURE->event 6; else msg 18571 "" (ask once)
+  event 2 = script 161
+      0: faction standing += random(25) (not below 35)
+      1: say msg 18670 "Be thankful ye that hath an ear! &%]" (style 2)
+      2: if NPC flag 1 clear: run event 3
+      3: ask msg 18677 "Are you willing to face danger to continue thy holy journey?"; answers: NO->event 10, YE->event 11, SURE->event 11; else msg 18676 "" (repeat until answered)
+  event 3 = script 162
+      0: ask msg 18542 "Are you traveling to the Holy City of Munkharama?"; answers: NO->event 4, YE->event 5; else msg 18541 "" (repeat until answered)
+  event 4 = script 163
+      0: say msg 18545 "Well then, I suppose it's none of my business..." (style 2)
+  event 5 = script 164
+      0: set NPC flag 1 = 1 (permanent)
+      1: say msg 18550 "Good fortune you have found me then, for the iniquitous Munks of" (style 2)
+  event 6 = script 165
+      0: say msg 18575 "Good!" (style 2)
+      1: ask msg 18582 "Um, that is then, you wish to pay the 150 GP fee, er, donation?"; answers: NO->event 7, YE->event 8, SURE->event 8; else msg 18581 "" (repeat until answered)
+  event 7 = script 166
+      0: say msg 18585 "Hrrumph! &%]" (style 2)
+  event 8 = script 167
+      0: speaker PAYS 150 gold; if they cannot, run event 9
+      1: set map flag 1 = 0 (permanent)
+      2: set NPC flag 2 = 1
+      3: NPC leaves quietly  [ends]
+  event 9 = script 168
+      0: say msg 18577 "Thy purse is lacking!" (style 2)
+  event 10 = script 169
+      0: say msg 18680 "Very well then, brothers..." (style 2)
+      1: set NPC flag 5 = 1
+      2: ask msg 18572 "Be you wanting to cross the river?"; answers: YE->event 6, SURE->event 6; else msg 18571 "" (ask once)
+  event 11 = script 170
+      0: if NPC flag 1 clear: run event 5
+      1: say msg 18685 "You must find a way into the Hidden Temple of Munkharama, which" (style 2)
+      2: GIVE item CABLE TROLLY to the speaker (or first free slot)
+      3: ACTIVATE roaming NPC Brother TShober at New City (full strength)
+      4: set map flag 2 = 1 (permanent)
+      5: set NPC flag 5 = 1
+  event 12 = script 171
+      0: ask msg 18572 "Be you wanting to cross the river?"; answers: YE->event 6, SURE->event 6; else msg 18571 "" (ask once)
+  event 13 = script 172
+      0: stop unless NPC flag 2 is set
+      1: NPC leaves quietly  [ends]
+  event 14 = script 173
+      0: stop if NPC flag 3 is set
+      1: set NPC flag 3 = 1 (permanent)
+      2: say msg 18530 "Welcome brothers! &%]" (style 2)
+
+=== 40 XEN XHENG   (on meeting: event 1)
+  event 1 = script 180
+      0: stop if NPC flag 3 is set
+      1: set NPC flag 3 = 1
+      2: if NPC flag 1 clear: run event 10
+      3: run event 3
+  event 2 = script 181
+      0: say msg 18855 "I see you are learning well the virtuous ways of the holy path... &%]" (style 2)
+      1: set NPC flag 1 = 1 (permanent)
+  event 3 = script 182
+      0: ask msg 18862 "Have you obtained the holy work?"; answers: NO->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 18861 "" (repeat until answered)
+  event 4 = script 183
+      0: say msg 18865 "Careful, least thy failure become a habit! &%]" (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 5 = script 184
+      0: run event 11
+      1: ask msg 18872 "Ah, very good then, may I have it?"; answers: NO->event 6, YE->event 7, SURE->event 7, OK->event 7; else msg 18871 "" (repeat until answered)
+  event 6 = script 185
+      0: say msg 18875 "Then you shall receive in accordance with what you have given!" (style 2)
+      1: set map flag 74 = 1 (permanent)
+      2: set map flag 75 = 0 (permanent)
+      3: ACTIVATE roaming NPC Xen Xheng at Munkharama (full strength)
+      4: faction standing += random(-80) (not below -100)
+      5: set permanent flag 2 of NPC record 18
+      6: send party back to where it was standing  [ends]
+      7: NPC leaves quietly  [ends]
+  event 7 = script 186
+      0: say msg 18880 "Good, good! You have done well! &%]" (style 2)
+      1: TAKE item HOLY COVENANT from the party
+      2: ask msg 18897 "Do you wish to learn the ways of the 5 Flowers?"; answers: NO->event 12, YE->event 13, SURE->event 13, OK->event 13; else msg 18896 "" (repeat until answered)
+  event 10 = script 189
+      0: ask msg 18852 "Slay not he that cannot hear!"; answers: BE THANKFUL YE THAT HATH AN EAR->event 2; else msg 18851 "" (ask once)
+      1: stop if NPC flag 1 is set
+      2: say msg 18930 "We wish you well good brothers, but only they that follow the" (style 2)
+      3: send party back to where it was standing  [ends]
+      4: NPC leaves quietly  [ends]
+  event 11 = script 190
+      0: stop if party has HOLY COVENANT
+      1: say msg 18865 "Careful, least thy failure become a habit! &%]" (style 2)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 12 = script 191
+      0: say msg 18900 "Thy destiny then is thy own... &%]" (style 2)
+      1: ACTIVATE roaming NPC Xen Xheng at Munkharama (full strength)
+      2: set map flag 74 = 1 (permanent)
+      3: set map flag 75 = 0 (permanent)
+      4: send party back to where it was standing  [ends]
+      5: NPC leaves quietly  [ends]
+  event 13 = script 192
+      0: say msg 18920 "Then so be it... &%]" (style 2)
+      1: set map flag 74 = 1 (permanent)
+      2: set map flag 75 = 0 (permanent)
+      3: set map flag 76 = 0 (permanent)
+      4: faction standing += random(35) (not below 35)
+      5: ACTIVATE roaming NPC Xen Xheng at Munkharama (full strength)
+      6: set map flag 84 = 1 (permanent)
+
+=== 41 LORD GALIERE   (on meeting: event 1)
+  event 1 = script 200
+      0: stop if NPC flag 1 is set
+      1: say msg 17020 "How yet more of your kind do come to plague us! &%]" (style 2)
+      2: run event 4
+      3: stop if NPC flag 1 is set
+      4: say msg 17030 "You must leave our lands now!" (style 2)
+      5: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 201
+      0: say msg 17050 "I see by this letter you bring important news of the empire" (style 2)
+      1: set map flag 1 = 1 (permanent)
+      2: ACTIVATE roaming NPC Lord Galiere at New City (full strength)
+      3: set NPC flag 1 = 1 (permanent)
+      4: set map flag 2 = 1 (permanent)
+  event 3 = script 202 (empty)
+  event 4 = script 203
+      0: stop unless party has LETTER = BOERIGARD
+      1: ask msg 17042 "Do you show Lord Galiere the letter from Capt. Boerigard?"; answers: NO->event 3, YE->event 2, SURE->event 2, OK->event 2; else msg 17041 "" (repeat until answered)
+
+=== 42 GHOST=MURKATOS   (on meeting: event 1)
+  event 1 = script 205
+      0: if map flag 107 clear: run event 2
+      1: if map flag 108 clear: run event 3
+      2: if map flag 109 clear: run event 4
+      3: if map flag 110 clear: run event 5
+      4: NPC leaves quietly  [ends]
+  event 2 = script 206
+      0: say msg 17555 "Mine is the spirit of Murkatos, borne of Gorn, and Wizard of" (style 2)
+      1: set map flag 89 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+  event 3 = script 207
+      0: say msg 19092 "Follow me!" (style 2)
+      1: set map flag 108 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+  event 4 = script 208
+      0: say msg 19105 "Charging through the wall at a rampage, a mad laughing ghost" (style 2)
+      1: set map flag 109 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+  event 5 = script 209
+      0: say msg 19120 "Through the wall charges the gloating ghost at full gallop," (style 2)
+      1: GIVE item CRUX = CROSSING to the speaker (or first free slot)
+      2: set map flag 110 = 1 (permanent)
+      3: set map flag 35 = 1 (permanent)
+      4: NPC leaves quietly  [ends]
+
+=== 43 T'RANG GUARD   (on meeting: event 1)
+  event 1 = script 210
+      0: if map flag 90 clear: run event 2
+      1: if map flag 91 clear: run event 3
+      2: if map flag 92 clear: run event 4
+      3: NPC leaves quietly  [ends]
+  event 2 = script 211
+      0: say msg 19020 "Ssssst-The Watchers told-us you-were coming... &%]" (style 2)
+      1: set map flag 90 = 1 (permanent)
+      2: set map flag 3 = 1 (permanent)
+      3: NPC leaves quietly  [ends]
+  event 3 = script 212
+      0: say msg 19265 "Sssst-Not-this way! &%]" (style 2)
+      1: set map flag 91 = 1 (permanent)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 4 = script 213
+      0: say msg 19255 "Hssst-You-are the-ones-the Watchers have-spoken of... &%]" (style 2)
+      1: set map flag 92 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+
+=== 44 H'JENN-RA   (on meeting: event 1)
+  event 1 = script 220
+      0: if NPC flag 1 set: run event 4
+      1: if map flag 54 clear: run event 3
+      2: if map flag 53 clear: run event 2
+      3: NPC leaves quietly  [ends]
+  event 2 = script 221
+      0: say msg 19300 "HSSSHHHTT! I-AM H'JENN-RA T'RANG... &%%]" (style 2)
+      1: set map flag 39 = 1 (permanent)
+      2: set map flag 41 = 1 (permanent)
+      3: set map flag 44 = 1 (permanent)
+      4: set map flag 46 = 0 (permanent)
+      5: set map flag 56 = 0 (permanent)
+      6: NPC leaves quietly  [ends]
+  event 3 = script 222
+      0: set map flag 53 = 1 (permanent)
+      1: say msg 19360 "I-SEE YOU-HAVE RETURNED-SSSST! &%%]" (style 2)
+      2: set map flag 42 = 0 (permanent)
+      3: set map flag 40 = 1 (permanent)
+      4: set map flag 47 = 1 (permanent)
+      5: set map flag 49 = 0 (permanent)
+      6: set NPC flag 1 = 1 (permanent)
+      7: NPC leaves quietly  [ends]
+  event 4 = script 223
+      0: set map flag 54 = 1 (permanent)
+      1: ask msg 19432 "HSSST-HAVE-YOU OBTAINED THE-MAP-OF THE-BOAT FROM-THE SIX-SPEARS?"; answers: NO->event 5, YE->event 6; else msg 19431 "" (repeat until answered)
+      2: NPC leaves quietly  [ends]
+  event 5 = script 224
+      0: say msg 19385 "HSSST! DO-NOT RETURN UNTIL-YOU HAVE-OBTAINED THE-MAP-OF THE-BOAT!" (style 2)
+      1: set map flag 42 = 0 (permanent)
+      2: set map flag 49 = 0 (permanent)
+      3: NPC leaves quietly  [ends]
+  event 6 = script 225
+      0: ask msg 19437 "SSSSTT-GOOD! WILL-YOU GIVE-IT TO-ME?"; answers: NO->event 7, YE->event 8, SURE->event 8, OK->event 8; else msg 19436 "" (repeat until answered)
+      1: say msg 19440 "BAHHHHSSTT-LIARS! &%YOU-SEEK TO-DECIEVE THE-GREAT H'JENN-RA?!" (style 2)
+      2: faction standing += random(-10) (not below -100)
+      3: run event 5
+      4: NPC leaves quietly  [ends]
+  event 7 = script 226
+      0: set map flag 42 = 0 (permanent)
+      1: set map flag 49 = 0 (permanent)
+      2: set map flag 51 = 0 (permanent)
+      3: set map flag 43 = 0 (permanent)
+      4: NPC leaves quietly  [ends]
+  event 8 = script 227
+      0: stop unless party has *BOAT*
+      1: say msg 19445 "You pass the parchment through the window and H'Jenn-Ra quickly" (style 2)
+      2: TAKE item *BOAT* from the party
+      3: say msg 19390 "HSSSS-GOOD-GOOD! &%%]" (style 2)
+      4: faction standing += random(35) (not below 0)
+      5: run event 9
+      6: NPC leaves quietly  [ends]
+  event 9 = script 228
+      0: set map flag 50 = 1 (permanent)
+      1: set map flag 43 = 0 (permanent)
+      2: set map flag 42 = 0 (permanent)
+      3: set map flag 55 = 0 (permanent)
+      4: set map flag 52 = 1 (permanent)
+      5: NPC leaves quietly  [ends]
+
+=== 45 SV. ?GUARD?   (on meeting: event 1, 7)
+  event 1 = script 236
+      0: set NPC menu/shop mode 1
+      1: show picture 0 at slot 0,0 anim 25
+  event 2 = script 235
+      0: say msg 19685 "Pointing the hand-held device at the frozen Guard, you pull" (style 2)
+      1: set NPC menu/shop mode 0
+      2: say msg 19695 "MzzzPfssstzt... &-_System_Failure_- &Bzzzzzztt! &%%]" (style 2)
+      3: set map flag 36 = 1 (permanent)
+      4: set map flag 16 = 1 (permanent)
+      5: set NPC flag 1 = 1
+      6: GIVE item PARCHMENT to the speaker (or first free slot)
+      7: set map flag 40 = 0 (permanent)
+  event 3 = script 237
+      0: if map flag 35 clear: run event 4
+      1: if map flag 36 clear: run event 2
+      2: if map flag 37 clear: run event 5
+  event 4 = script 238
+      0: say msg 19685 "Pointing the hand-held device at the frozen Guard, you pull" (style 2)
+      1: set NPC menu/shop mode 0
+      2: set map flag 35 = 1 (permanent)
+      3: set map flag 14 = 1 (permanent)
+      4: set NPC flag 1 = 1
+  event 5 = script 239
+      0: say msg 19685 "Pointing the hand-held device at the frozen Guard, you pull" (style 2)
+      1: set NPC menu/shop mode 0
+      2: set map flag 37 = 1 (permanent)
+      3: set map flag 18 = 1 (permanent)
+      4: set NPC flag 1 = 1
+  event 6 = script 234
+      0: clear picture slot 0,0
+      1: set map flag 35 = 1 (permanent)
+      2: set map flag 36 = 1 (permanent)
+      3: set map flag 37 = 1 (permanent)
+  event 7 = script 233
+      0: stop unless NPC flag 1 is set
+      1: NPC ATTACKS -> combat  [ends]
+
+=== 46 SHRITIS T'RANG   (on meeting: event 1)
+  event 1 = script 240
+      0: say msg 19800 "From out of the shadows a menacing spider-like creature" (style 2)
+      1: ask msg 19812 "H'Jenn-Ra has sent you to me?"; answers: NO->event 2, YE->event 3; else msg 19811 "" (repeat until answered)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 2 = script 241
+      0: say msg 19815 "H'Jenn-Ra T'Rang waits for you!" (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 3 = script 242
+      0: say msg 19820 "Then take heed little pups... &%]" (style 2)
+      1: ask msg 19832 "What word has H'Jenn-Ra T'Rang for Shritis?"; answers: STRIKE->event 4; else msg 19831 "" (ask once)
+      2: say msg 19835 "I do not believe you! &%]" (style 2)
+      3: say msg 19815 "H'Jenn-Ra T'Rang waits for you!" (style 2)
+      4: send party back to where it was standing  [ends]
+      5: NPC leaves quietly  [ends]
+  event 4 = script 243
+      0: say msg 19840 "To strike?!... &%]" (style 2)
+      1: ACTIVATE roaming NPC Shritis T'Rang at New City (full strength)
+      2: set map flag 7 = 0 (permanent)
+      3: set map flag 5 = 1 (permanent)
+      4: ask msg 19857 "Would you partake of my vengeance upon the cow-bellied Umpani?"; answers: NO->event 5, YE->event 6, SURE->event 6, OK->event 6; else msg 19856 "" (repeat until answered)
+      5: NPC leaves quietly  [ends]
+  event 5 = script 244
+      0: say msg 19860 "HSSSTTT-BAH! &H'Jenn-Ra sends me worthless plasm... &%]" (style 2)
+      1: faction standing += random(-15) (not below -100)
+      2: NPC leaves quietly  [ends]
+  event 6 = script 245
+      0: say msg 19865 "So H'Jenn-Ra may have chosen shrewdly after all... &%]" (style 2)
+      1: faction standing += random(15) (not below 0)
+      2: set permanent flag 8 of NPC record 1
+      3: NPC leaves quietly  [ends]
+
+=== 47 BERTIE   (on meeting: event 4, 1)
+  event 1 = script 250
+      0: stop if NPC flag 5 is set
+      1: say msg 20250 "Why I never! &%"
+      2: set NPC flag 5 = 1
+      3: set map flag 10 = 1 (permanent)
+      4: ask msg 20262 "Have you nice shiney coins??!"; answers: NO->event 2, YE->event 3; else msg 20261 "" (repeat until answered)
+  event 2 = script 251
+      0: say msg 20265 "Yetch! &%Get out of my shoppe!! &%]" (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 3 = script 252
+      0: say msg 20270 "Good good!! &%]" (style 2)
+  event 4 = script 253
+      0: stop unless NPC flag 5 is set
+      1: stop unless random(100) <= 50
+      2: set NPC flag 1 = 0 (permanent)
+      3: 25% chance: run event 5
+      4: stop if NPC flag 1 is set
+      5: 25% chance: run event 6
+      6: stop if NPC flag 1 is set
+      7: 25% chance: run event 7
+  event 5 = script 254
+      0: stop if NPC flag 2 is set
+      1: say msg 20285 "Come on, I could finish ten times by now!!" (style 2)
+      2: set NPC flag 2 = 1
+      3: set NPC flag 1 = 1
+  event 6 = script 255
+      0: stop if NPC flag 3 is set
+      1: say msg 20290 "Make mind up already!" (style 2)
+      2: set NPC flag 3 = 1
+      3: set NPC flag 1 = 1
+  event 7 = script 256
+      0: stop if NPC flag 4 is set
+      1: say msg 20295 "Hurry up! &%You so slow!" (style 2)
+      2: set NPC flag 4 = 1
+      3: set NPC flag 1 = 1
+  event 8 = script 257
+      0: say msg 20315 "Magic juice work very fast, be quick but make wing fur fly!" (style 2)
+
+=== 48 BLIENMEIS   (on meeting: event 1)
+  event 1 = script 260
+      0: stop if NPC flag 1 is set
+      1: set NPC flag 1 = 1
+      2: set map flag 11 = 1 (permanent)
+      3: if NPC flag 2 set: run event 4
+      4: stop if NPC flag 2 is set
+      5: say msg 20510 "Coins for the blind... &%]"
+      6: ask msg 20517 "Kind Sirs, could you spare a few coins for the unfortunate?"; answers: NO->event 2, YE->event 3, SURE->event 3, OK->event 3; else msg 20516 "" (repeat until answered)
+  event 2 = script 261
+      0: say msg 20520 "Pah! &%May the Razuka treat you so fairly! &%]" (style 2)
+      1: faction standing += random(-15) (not below -100)
+      2: NPC leaves quietly  [ends]
+  event 3 = script 262
+      0: speaker PAYS 20 gold
+      1: say msg 20525 "The old blind Rattkin embraces you, patting you on the back," (style 2)
+      2: set NPC flag 2 = 1 (permanent)
+      3: NPC steals random items from the speaker
+      4: faction standing += random(15) (not below 10)
+  event 4 = script 263
+      0: say msg 20535 "Ah! I recall same generous footsteps not too long passed... &%]" (style 2)
+  event 5 = script 264
+      0: say msg 20540 "Oddly enough, though Old Blienmeis obviously flinched at your" (style 2)
+      1: GIVE item SIGNET RING to the speaker (or first free slot)
+      2: say msg 20555 "A cool breeze crosses by you, and Old Blienmeis turns to" (style 2)
+      3: set map flag 12 = 0 (permanent)
+      4: NPC steals random items from the speaker
+      5: NPC leaves quietly  [ends]
+  event 6 = script 265
+      0: say msg 20585 "Stay away from there!" (style 2)
+  event 7 = script 266
+      0: say msg 20582 "They say it was created by an ancient Rattkin Magi..." (style 2)
+
+=== 49 BARLONE'   (on meeting: event 1)
+  event 1 = script 270
+      0: show picture 0 at slot 0,0 anim 48
+      1: if NPC flag 9 set: run event 12
+      2: if NPC flag 4 set: run event 11
+      3: if NPC flag 3 set: run event 9
+      4: if NPC flag 2 set: run event 10
+      5: say msg 20390 "Allow me to introduce myself... &%]"
+      6: ask msg 20397 "Would you like something to drink?"; answers: NO->event 2, YE->event 3, SURE->event 3, OK->event 3; else msg 20396 "" (repeat until answered)
+  event 2 = script 271
+      0: say msg 20400 "Suit yourself..." (style 2)
+      1: say msg 20405 "As I was saying, my friends and I have an interesting proposal"
+      2: ask msg 20422 "Do we have a deal?"; answers: NO->event 4, MAYBE->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 20421 "" (repeat until answered)
+  event 3 = script 272
+      0: say msg 20402 "Gensuda'..." (style 2)
+      1: say msg 20405 "As I was saying, my friends and I have an interesting proposal"
+      2: ask msg 20422 "Do we have a deal?"; answers: NO->event 4, MAYBE->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 20421 "" (repeat until answered)
+  event 4 = script 273
+      0: say msg 20425 "What's the matter, you don't trust us? &%]" (style 2)
+      1: set map flag 41 = 0 (permanent)
+      2: set NPC flag 2 = 1 (permanent)
+      3: faction standing += random(-5) (not below -100)
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 5 = script 274
+      0: say msg 20445 "This is a good day for us... &%]" (style 2)
+      1: set map flag 39 = 0 (permanent)
+      2: set NPC flag 3 = 1 (permanent)
+      3: faction standing += random(15) (not below 10)
+      4: set permanent flag 8 of NPC record 12
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves quietly  [ends]
+  event 6 = script 275
+      0: say msg 20465 "We know you won't fail us... &%]" (style 2)
+      1: set map flag 39 = 0 (permanent)
+      2: set NPC flag 3 = 1 (permanent)
+      3: send party back to where it was standing  [ends]
+      4: NPC leaves quietly  [ends]
+  event 7 = script 276
+      0: ask msg 20472 "When can we expect the next flying ship at Nyctalinth?"; answers: 088:53->event 8, 88:53->event 8; else msg 20471 "" (ask once)
+      1: say msg 20475 "Excuse us for a moment..." (style 2)
+      2: say msg 20480 "We don't find your trick amusing... &%]" (style 2)
+      3: set map flag 41 = 0 (permanent)
+      4: faction standing += random(-35) (not below -100)
+      5: clear picture slot 0,0
+      6: NPC leaves quietly  [ends]
+  event 8 = script 277
+      0: say msg 20475 "Excuse us for a moment..." (style 2)
+      1: say msg 20485 "Yes, that is possible... &%]" (style 2)
+      2: set map flag 39 = 0 (permanent)
+      3: set NPC flag 4 = 1 (permanent)
+      4: faction standing += random(35) (not below 0)
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves quietly  [ends]
+  event 9 = script 278
+      0: ask msg 20462 "Have you done the small favor we asked of you?"; answers: NO->event 6, YES->event 7; else msg 20461 "" (repeat until answered)
+  event 10 = script 279
+      0: say msg 20440 "I see you have reconsidered our offer..." (style 2)
+      1: say msg 20417 "We want you to do something for us... &%]"
+      2: ask msg 20422 "Do we have a deal?"; answers: NO->event 4, MAYBE->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 20421 "" (repeat until answered)
+  event 11 = script 350
+      0: run event 13
+      1: if NPC flag 7 set: run event 14
+      2: say msg 20491 "We may have another favor you can do for us later... &%]" (style 2)
+      3: set map flag 39 = 0 (permanent)
+      4: send party back to where it was standing  [ends]
+      5: NPC leaves quietly  [ends]
+
+=== 50 MAA-GOGG   (on meeting: event 1)
+  event 1 = script 280
+      0: if map flag 3 clear: run event 2
+      1: if map flag 4 clear: run event 3
+      2: NPC leaves quietly  [ends]
+  event 2 = script 281
+      0: play music/sound 46
+      1: show picture 0 at slot 0,0 anim 46 (marked)
+      2: play music/sound 46
+      3: say msg 20020 "BAHHL-GRAAAG... &%]" (style 2)
+      4: set map flag 3 = 1 (permanent)
+      5: NPC leaves quietly  [ends]
+  event 3 = script 282
+      0: say msg 20085 "The pygmy tree begins to grow..." (style 2)
+      1: show picture 0 at slot 0,0 anim 50
+      2: pause 28
+      3: show picture 0 at slot 0,0 anim 46
+      4: ask msg 20092 "NOBB-BAHHGG UUD-RAAHGG... &WHO SUMMONS THE SPIRIT MAA-GOOGG?"; answers: SPECIAL SAUCE->event 6; else msg 20091 "" (ask once)
+      5: say msg 20095 "KOLL-BAHH NUWT-KAAHH... &%]"
+      6: run event 4
+  event 4 = script 283
+      0: set NPC menu/shop mode 4
+      1: show picture 0 at slot 0,0 anim 50
+      2: say msg 20103 "And the mighty tree shrinks back down into a sapling... &%]"
+      3: set NPC menu/shop mode 3
+      4: say msg 20105 "Then into a small twig... &%]"
+      5: set NPC menu/shop mode 2
+      6: say msg 20107 "Finally becoming a tiny root... &%]"
+      7: run event 5
+  event 5 = script 284
+      0: set NPC menu/shop mode 1
+      1: say msg 20109 "And then into nothingness... &%]"
+      2: clear picture slot 0,0
+      3: say msg 20115 "The small pot lies broken upon the stone face of the engraved slab," (style 2)
+      4: set map flag 8 = 1 (permanent)
+      5: set map flag 4 = 1 (permanent)
+      6: set map flag 10 = 0 (permanent)
+      7: NPC leaves quietly  [ends]
+
+=== 51 BLIENMEIS   (on meeting: event 1)
+  event 1 = script 290
+      0: stop if NPC flag 1 is set
+      1: say msg 20620 "It warms my cockles to hear your footsteps again... &%]" (style 2)
+      2: set NPC flag 1 = 1
+      3: set map flag 17 = 1 (permanent)
+  event 2 = script 292 (empty)
+  event 3 = script 293
+      0: speaker PAYS 1000 gold; if they cannot, run event 4
+      1: GIVE item RED RUBBER BALL to the speaker (or first free slot)
+      2: say msg 20645 "This will get you inside, but after that you're on your own..."
+      3: set NPC flag 2 = 1 (permanent)
+  event 4 = script 294
+      0: say msg 20638 "Tch! You haven't the jingle!"
+  event 5 = script 295
+      0: NPC steals random items from the speaker
+      1: say msg 20587 "Ooo, that tickles!!" (style 2)
+  event 6 = script 291
+      0: say msg 20630 "They say the Razuka operate out of the old Funhouse... &%]"
+      1: stop if NPC flag 2 is set
+      2: ask msg 20642 "]Will you pay 1000 gold pieces for a nose?"; answers: NO->event 2, YE->event 3, SURE->event 3, OK->event 3; else msg 20641 "" (repeat until answered)
+  event 7 = script 296
+      0: if NPC flag 3 set: run event 10
+      1: stop if NPC flag 3 is set
+      2: say msg 20650 "The Ring of Reflextion contains a very special power... &%]"
+      3: ask msg 20657 "]Will you pay 12000 gold pieces for it?"; answers: NO->event 8, YE->event 9, SURE->event 9, OK->event 9; else msg 20656 "" (repeat until answered)
+  event 8 = script 297
+      0: say msg 20665 "Perhaps you will change your mind later..."
+  event 9 = script 298
+      0: speaker PAYS 12000 gold; if they cannot, run event 4
+      1: GIVE item RING = REFLEXTION to the speaker (or first free slot)
+      2: set NPC flag 3 = 1 (permanent)
+      3: say msg 20660 "You must invoke the magic of the ring to transfer its power..."
+  event 10 = script 299
+      0: say msg 20582 "They say it was created by an ancient Rattkin Magi..."
+
+=== 52 GHOSTY VISAGE   (on meeting: event 1)
+  event 1 = script 360
+      0: if map flag 47 clear: run event 2
+      1: if map flag 21 clear: run event 3
+      2: if map flag 26 clear: run event 4
+      3: if map flag 31 clear: run event 5
+      4: if map flag 36 clear: run event 6
+      5: if map flag 41 clear: run event 7
+      6: if map flag 17 clear: run event 8
+      7: NPC leaves quietly  [ends]
+  event 2 = script 361
+      0: show picture 0 at slot 0,0 anim 51 (marked)
+      1: say msg 21545 "A soft apparition appears upon the mountainside... &%]" (style 2)
+      2: show picture 0 at slot 0,0 anim 0 (marked)
+      3: set map flag 46 = 1 (permanent)
+      4: set map flag 47 = 1 (permanent)
+      5: NPC leaves quietly  [ends]
+  event 3 = script 362
+      0: play music/sound 30
+      1: show picture 0 at slot 0,0 anim 41 (marked)
+      2: say msg 21480 "Gnoll trolls and skeleton bowls, &" (style 2)
+      3: show picture 0 at slot 0,0 anim 0 (marked)
+      4: set map flag 20 = 1 (permanent)
+      5: set map flag 21 = 1 (permanent)
+      6: NPC leaves quietly  [ends]
+  event 4 = script 363
+      0: play music/sound 38
+      1: show picture 0 at slot 0,0 anim 35 (marked)
+      2: say msg 21485 "Mummy's tombs and hexing looms, &" (style 2)
+      3: show picture 0 at slot 0,0 anim 0 (marked)
+      4: set map flag 25 = 1 (permanent)
+      5: set map flag 26 = 1 (permanent)
+      6: NPC leaves quietly  [ends]
+  event 5 = script 364
+      0: play music/sound 46
+      1: show picture 0 at slot 0,0 anim 46 (marked)
+      2: say msg 21490 "Blackened chains on dead men's veins, &" (style 2)
+      3: show picture 0 at slot 0,0 anim 0 (marked)
+      4: set map flag 30 = 1 (permanent)
+      5: set map flag 31 = 1 (permanent)
+      6: NPC leaves quietly  [ends]
+  event 6 = script 365
+      0: play music/sound 33
+      1: show picture 0 at slot 0,0 anim 40 (marked)
+      2: say msg 21495 "Icy fires and goblin pyres, &" (style 2)
+      3: show picture 0 at slot 0,0 anim 0 (marked)
+      4: set map flag 35 = 1 (permanent)
+      5: set map flag 36 = 1 (permanent)
+      6: NPC leaves quietly  [ends]
+  event 7 = script 366
+      0: show picture 0 at slot 0,0 anim 51 (marked)
+      1: say msg 21505 "Her frail and noble body shaking, she calls... &%]" (style 2)
+      2: show picture 0 at slot 0,0 anim 0 (marked)
+      3: set map flag 40 = 1 (permanent)
+      4: set map flag 41 = 1 (permanent)
+      5: NPC leaves quietly  [ends]
+  event 8 = script 367
+      0: play music/sound 45
+      1: show picture 0 at slot 0,0 anim 29 (marked)
+      2: say msg 21515 "Stopping just before you, the doomed bird looks into your face and" (style 2)
+      3: show picture 0 at slot 0,0 anim 0 (marked)
+      4: set map flag 17 = 1 (permanent)
+      5: NPC leaves quietly  [ends]
+
+=== 53 GHOST IN CHAINS   (on meeting: event 1)
+  event 1 = script 368
+      0: say msg 21580 "Before you appears a shackled ghost... &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+
+=== 54 THE VISION   (on meeting: event 1)
+  event 1 = script 370
+      0: if map flag 19 clear: run event 2
+      1: if map flag 21 clear: run event 5
+      2: if map flag 23 clear: run event 8
+      3: if map flag 25 clear: run event 11
+      4: NPC leaves quietly  [ends]
+  event 2 = script 371
+      0: set map flag 19 = 1 (permanent)
+      1: show picture 0 at slot 0,0 anim 52
+      2: say msg 21705 "Upon the wall of the cavern hangs a mirror of black stone... &%]" (style 2)
+      3: ask msg 21727 "Rat's tails and demon's blood, what name be under South Witch hood?"; answers: XANDASA->event 3; else msg 21726 "" (ask once)
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 3 = script 372
+      0: say msg 21740 "Upon calling out the name, a wild pandemonium of hisses and" (style 2)
+      1: play music/sound 48
+      2: show picture 0 at slot 0,0 anim 38 (marked)
+      3: say msg 21750 "Thou that calls my name, shall know thy bane!" (style 2)
+      4: ask msg 21757 "Wilt thou fill my hold, with 1000 coins of gold?"; answers: NO->event 18, YE->event 19, SURE->event 19; else msg 21756 "" (repeat until answered)
+      5: set map flag 18 = 1 (permanent)
+      6: set map flag 26 = 0 (permanent)
+      7: run event 4
+  event 4 = script 373
+      0: show picture 0 at slot 0,0 anim 17
+      1: say msg 21765 "Thou knowest this form?" (style 2)
+      2: say msg 21795 "From him shall one universe end to beget yet another! &%]" (style 2)
+      3: NPC ATTACKS -> combat (as monster ?STATUE?)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 5 = script 374
+      0: set map flag 21 = 1 (permanent)
+      1: show picture 0 at slot 0,0 anim 52
+      2: say msg 21700 "Upon the wall of the cavern hangs a mirror of black stone... &%]" (style 2)
+      3: ask msg 21722 "Bat's boils and raven's blood, what name be under East Witch hood?"; answers: BARBANA->event 6; else msg 21721 "" (ask once)
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 6 = script 375
+      0: say msg 21740 "Upon calling out the name, a wild pandemonium of hisses and" (style 2)
+      1: play music/sound 48
+      2: show picture 0 at slot 0,0 anim 38 (marked)
+      3: say msg 21750 "Thou that calls my name, shall know thy bane!" (style 2)
+      4: ask msg 21757 "Wilt thou fill my hold, with 1000 coins of gold?"; answers: NO->event 18, YE->event 19, SURE->event 19; else msg 21756 "" (repeat until answered)
+      5: set map flag 20 = 1 (permanent)
+      6: set map flag 26 = 0 (permanent)
+      7: run event 7
+  event 7 = script 376
+      0: show picture 0 at slot 0,0 anim 64
+      1: say msg 21765 "Thou knowest this form?" (style 2)
+      2: say msg 21790 "In the scheme of his master, yet another game shall unfold! &%]" (style 2)
+      3: NPC ATTACKS -> combat (as monster ?ALETHEIDES?)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 8 = script 377
+      0: set map flag 23 = 1 (permanent)
+      1: show picture 0 at slot 0,0 anim 52
+      2: say msg 21710 "Upon the wall of the cavern hangs a mirror of black stone... &%]" (style 2)
+      3: ask msg 21732 "Toad's warts and black cat's blood, what name be under West Witch hood?"; answers: CARMELA->event 9; else msg 21731 "" (ask once)
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 9 = script 378
+      0: say msg 21740 "Upon calling out the name, a wild pandemonium of hisses and" (style 2)
+      1: play music/sound 48
+      2: show picture 0 at slot 0,0 anim 38 (marked)
+      3: say msg 21750 "Thou that calls my name, shall know thy bane!" (style 2)
+      4: ask msg 21757 "Wilt thou fill my hold, with 1000 coins of gold?"; answers: NO->event 18, YE->event 19, SURE->event 19; else msg 21756 "" (repeat until answered)
+      5: set map flag 22 = 1 (permanent)
+      6: set map flag 26 = 0 (permanent)
+      7: run event 10
+  event 10 = script 379
+      0: show picture 0 at slot 0,0 anim 65
+      1: say msg 21765 "Thou knowest this form?" (style 2)
+      2: say msg 21785 "Behind her darkened brow, doth lie the secret illumination! &%]" (style 2)
+      3: NPC ATTACKS -> combat (as monster ?VI DOMINA?)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 11 = script 380
+      0: set map flag 25 = 1 (permanent)
+      1: show picture 0 at slot 0,0 anim 52
+      2: say msg 21715 "Upon the wall of the cavern hangs a mirror of black stone... &%]" (style 2)
+      3: ask msg 21737 "Dragon's wings and ogre's blood, what name be under North Witch hood?"; answers: NARALDA->event 12; else msg 21736 "" (ask once)
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 12 = script 381
+      0: say msg 21740 "Upon calling out the name, a wild pandemonium of hisses and" (style 2)
+      1: play music/sound 48
+      2: show picture 0 at slot 0,0 anim 38 (marked)
+      3: say msg 21750 "Thou that calls my name, shall know thy bane!" (style 2)
+      4: ask msg 21757 "Wilt thou fill my hold, with 1000 coins of gold?"; answers: NO->event 18, YE->event 19, SURE->event 19; else msg 21756 "" (repeat until answered)
+      5: set map flag 24 = 1 (permanent)
+      6: set map flag 26 = 0 (permanent)
+      7: run event 13
+  event 13 = script 382
+      0: show picture 0 at slot 0,0 anim 66
+      1: say msg 21765 "Thou knowest this form?" (style 2)
+      2: say msg 21780 "In death shall you meet, and in death shall he be victorious! &%]" (style 2)
+      3: NPC ATTACKS -> combat (as monster ?DARK SAVANT?)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 18 = script 388
+      0: clear picture slot 0,0
+      1: NPC leaves quietly  [ends]
+  event 19 = script 389
+      0: speaker PAYS 1000 gold; if they cannot, run event 18
+      1: say msg 21760 "The prophesy be done! &%]" (style 2)
+
+=== 55 HILYNDA   (on meeting: event 1)
+  event 1 = script 390
+      0: if map flag 28 clear: run event 2
+      1: if map flag 45 clear: run event 4
+      2: NPC leaves quietly  [ends]
+  event 2 = script 391
+      0: set map flag 27 = 1 (permanent)
+      1: set map flag 28 = 1 (permanent)
+      2: show picture 0 at slot 0,0 anim 52
+      3: say msg 21800 "Upon the wall of the cavern hangs a mirror of black stone... &%]" (style 2)
+      4: set NPC menu/shop mode 1
+      5: say msg 21805 "Peering behind you, there is a small dais and a bright object" (style 2)
+      6: run event 3
+      7: NPC leaves quietly  [ends]
+  event 3 = script 392
+      0: set map flag 29 = 0 (permanent)
+      1: set map flag 30 = 0 (permanent)
+      2: set map flag 31 = 0 (permanent)
+      3: set map flag 32 = 0 (permanent)
+      4: set map flag 33 = 0 (permanent)
+      5: clear picture slot 0,0
+      6: NPC leaves quietly  [ends]
+  event 4 = script 393
+      0: set map flag 42 = 1 (permanent)
+      1: play music/sound 48
+      2: show picture 0 at slot 0,0 anim 51 (marked)
+      3: say msg 21840 "From the smokey plumes arises the full form of the golden witch," (style 2)
+      4: show picture 0 at slot 0,0 anim 0 (marked)
+      5: GIVE item ELYSIAD = DIVINITY to the speaker (or first free slot)
+      6: run event 5
+      7: NPC leaves quietly  [ends]
+  event 5 = script 394
+      0: say msg 21865 "Picking up the obsidian tetrahedron, you feel a flowing surge of" (style 2)
+      1: every member +1 random stat (max 19)
+      2: NPC leaves quietly  [ends]
+
+=== 56 SPHINX   (on meeting: event 1)
+  event 1 = script 399
+      0: if map flag 59 clear: run event 2
+      1: if map flag 60 clear: run event 3
+      2: NPC leaves quietly  [ends]
+  event 2 = script 395
+      0: play music/sound 43
+      1: show picture 0 at slot 0,0 anim 37 (marked)
+      2: run event 6
+      3: TAKE item REBUS EGGE from the party
+      4: set map flag 59 = 1 (permanent)
+      5: set map flag 60 = 0 (permanent)
+      6: NPC leaves quietly  [ends]
+  event 3 = script 396
+      0: show picture 0 at slot 0,0 anim 67
+      1: say msg 21975 "Before you shines a great rainbow arch, spanning across a pool" (style 2)
+      2: ask msg 21980 "Do you step onto the arch?"; answers: NO->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 21979 "" (repeat until answered)
+      3: clear picture slot 0,0
+      4: NPC leaves quietly  [ends]
+  event 4 = script 397
+      0: clear picture slot 0,0
+      1: NPC leaves quietly  [ends]
+  event 5 = script 398
+      0: set map flag 61 = 0 (permanent)
+      1: say msg 21982 "Stepping upon the end of the rainbow arch, you magically" (style 2)
+      2: clear picture slot 0,0
+      3: NPC leaves quietly  [ends]
+  event 6 = script 799
+      0: say msg 21960 "Is he not a body, that from toil doth he bring forth sustenance? &%]" (style 2)
+      1: move picture slot 0,0 to 1,0
+      2: say msg 21966 "...Then the wonderous manifestation swoops down to the edge of the" (style 2)
+      3: move picture slot 1,0 to 2,0
+      4: say msg 21971 "And she calls across the churning ocean and the colorful arch: &%]" (style 2)
+      5: clear picture slot 2,0
+
+=== 57 THE COLOSSUS   (on meeting: event 1)
+  event 1 = script 400
+      0: if map flag 72 clear: run event 2
+      1: if map flag 74 clear: run event 3
+      2: if map flag 76 clear: run event 4
+      3: if map flag 78 clear: run event 5
+      4: if map flag 80 clear: run event 6
+      5: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 401
+      0: set map flag 71 = 1 (permanent)
+      1: set map flag 72 = 1 (permanent)
+      2: say msg 22020 "GARAAWWWW! &%]CHEWY FOOD!" (style 2)
+      3: NPC ATTACKS -> combat (as monster BONEHEAD)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 3 = script 402
+      0: set map flag 73 = 1 (permanent)
+      1: set map flag 74 = 1 (permanent)
+      2: say msg 22025 "BURRGGGAAAHH! &%]STUUFFFIIINSSS!!" (style 2)
+      3: NPC ATTACKS -> combat (as monster BRUNATZ)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 4 = script 403
+      0: set map flag 75 = 1 (permanent)
+      1: set map flag 76 = 1 (permanent)
+      2: say msg 22030 "HAWWGAAH! &%]OGO GETS NEW SHOES!" (style 2)
+      3: NPC ATTACKS -> combat (as monster L'IL OGO)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 5 = script 404
+      0: set map flag 77 = 1 (permanent)
+      1: set map flag 78 = 1 (permanent)
+      2: say msg 22035 "MMMMM! &%]M U N C H K I N S!" (style 2)
+      3: NPC ATTACKS -> combat (as monster MUNSTACHIO)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 6 = script 405
+      0: set map flag 79 = 1 (permanent)
+      1: set map flag 80 = 1 (permanent)
+      2: say msg 22040 "O-HO-HO! &%]LITTLE JELLY TUBES!" (style 2)
+      3: NPC ATTACKS -> combat (as monster GRUENGARD)  [ends]
+      4: NPC leaves quietly  [ends]
+
+=== 58 UMPANI GUARDS   (on meeting: event 1)
+  event 1 = script 410
+      0: if map flag 2 clear: run event 2
+      1: if map flag 3 clear: run event 3
+      2: if map flag 4 clear: run event 4
+      3: if map flag 5 clear: run event 5
+      4: if map flag 6 clear: run event 6
+      5: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 411
+      0: set map flag 74 = 0 (permanent)
+      1: set map flag 2 = 1 (permanent)
+      2: set map flag 1 = 1 (permanent)
+      3: if faction standing < -25: run event 19
+      4: say msg 22425 "This domain is under the jurisdiction of the Umpani Imperium... &%]" (style 2)
+      5: ask msg 22442 "Are you here to enlist?"; answers: NO->event 17, YE->event 18, SURE->event 18, OK->event 18; else msg 22441 "" (repeat until answered)
+      6: NPC leaves ("^ LEAVES...")  [ends]
+  event 3 = script 412
+      0: set map flag 3 = 1 (permanent)
+      1: if faction standing < -25: run event 19
+      2: say msg 22475 "No one is permitted beyond this point without proper orders... &%]" (style 2)
+      3: run event 16
+      4: ask msg 22502 "May I see your orders?"; answers: NO->event 14, YE->event 15, SURE->event 15, OK->event 15; else msg 22501 "" (repeat until answered)
+      5: NPC leaves quietly  [ends]
+  event 4 = script 413
+      0: set map flag 4 = 1 (permanent)
+      1: if faction standing < -25: run event 13
+      2: say msg 23810 "Authorized personnel only... &%]" (style 2)
+      3: run event 12
+      4: ask msg 23817 "Do you show the Umpani Guardsman your orders?"; answers: NO->event 13, YE->event 10, SURE->event 10, OK->event 10; else msg 23816 "" (repeat until answered)
+      5: set map flag 75 = 1 (permanent)
+      6: say msg 23840 "These orders direct you to the office of General Yamo... &%]" (style 2)
+      7: NPC leaves quietly  [ends]
+  event 5 = script 414
+      0: set map flag 5 = 1 (permanent)
+      1: if faction standing < -25: run event 13
+      2: run event 9
+      3: say msg 23850 "The General is waiting..." (style 2)
+      4: say msg 23876 "You're in the wrong area... &%]" (style 2)
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves quietly  [ends]
+  event 6 = script 415
+      0: set map flag 6 = 1 (permanent)
+      1: if faction standing < -25: run event 13
+      2: say msg 23860 "This area is restricted... &%]" (style 2)
+      3: run event 8
+      4: ask msg 23867 "Do you show the guard your orders?"; answers: NO->event 13, YE->event 7, SURE->event 7, OK->event 7; else msg 23866 "" (repeat until answered)
+      5: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      6: faction standing += random(-15) (not below -100)
+      7: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+  event 7 = script 416
+      0: stop unless party has I.U.F. #6 ORDERS
+      1: say msg 23875 "These orders direct you to the office of General Yamo... &%]" (style 2)
+      2: send party back to where it was standing  [ends]
+      3: NPC leaves quietly  [ends]
+  event 8 = script 417
+      0: stop if party has I.U.F. #6 ORDERS
+      1: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      2: faction standing += random(-15) (not below -100)
+      3: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 9 = script 418
+      0: stop if party has I.U.F. #6 ORDERS
+      1: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      2: faction standing += random(-15) (not below -100)
+      3: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      4: NPC leaves quietly  [ends]
+  event 10 = script 419
+      0: stop if party has I.U.F. #6 ORDERS
+      1: say msg 23876 "You're in the wrong area... &%]" (style 2)
+      2: NPC leaves quietly  [ends]
+  event 11 = script 420
+      0: say msg 23820 "New recruits should report to the enlistment station, due south..." (style 2)
+      1: NPC leaves quietly  [ends]
+  event 12 = script 421
+      0: stop if party has I.U.F. #1 ORDERS
+      1: stop if party has I.U.F. #2 ORDERS
+      2: stop if party has I.U.F. #3 ORDERS
+      3: stop if party has I.U.F. #4 ORDERS
+      4: stop if party has I.U.F. #5 ORDERS
+      5: stop if party has I.U.F. #6 ORDERS
+      6: ask msg 23832 "What are you doing here?"; answers: RECRUITS->event 11, VICTORY->event 11, SCOUTS->event 11, S.T.F.->event 11; else msg 23831 "" (repeat until answered)
+      7: run event 14
+  event 13 = script 422
+      0: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      1: faction standing += random(-15) (not below -100)
+      2: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      3: NPC leaves quietly  [ends]
+  event 14 = script 423
+      0: say msg 22515 "Leave the premises, now!" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 15 = script 424
+      0: say msg 22505 "These orders do not authorize you beyond this point... &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 16 = script 425
+      0: stop if party has I.U.F. #1 ORDERS
+      1: stop if party has I.U.F. #2 ORDERS
+      2: stop if party has I.U.F. #3 ORDERS
+      3: stop if party has I.U.F. #4 ORDERS
+      4: stop if party has I.U.F. #5 ORDERS
+      5: stop if party has I.U.F. #6 ORDERS
+      6: say msg 22515 "Leave the premises, now!" (style 2)
+      7: NPC leaves quietly  [ends]
+  event 17 = script 426
+      0: say msg 22445 "Then depart or draw your weapons!" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 18 = script 427
+      0: say msg 22450 "Enlistments may proceed to the Recruiting Station, on the south side" (style 2)
+      1: set map flag 74 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+  event 19 = script 428
+      0: say msg 23835 "UNAUTHORIZED PERSONNEL ON BASE! &%]" (style 2)
+      1: faction standing += random(-15) (not below -100)
+      2: NPC ATTACKS -> combat (as monster UMPANI ARMSMAN)  [ends]
+      3: NPC leaves quietly  [ends]
+
+=== 59 SGT. BALBRAK   (on meeting: event 16, 1)
+  event 1 = script 440
+      0: if faction standing < -25: run event 19
+      1: if NPC flag 4 set: run event 5
+      2: if NPC flag 3 set: run event 4
+      3: if NPC flag 2 set: run event 3
+      4: if NPC flag 1 set: run event 2
+      5: say msg 22540 "It's a great opportunity you know... &%]" (style 2)
+      6: ask msg 22552 "Do you want to enlist as scouts for the Imperial Umpani Federation?"; answers: NO->event 17, YE->event 18, SURE->event 18, OK->event 18; else msg 22551 "" (repeat until answered)
+      7: NPC leaves quietly  [ends]
+  event 2 = script 441
+      0: run event 15
+      1: say msg 22578 "Well well, how are the new cadets fairing? &%]" (style 2)
+      2: say msg 22590 "Now for your first assignment... &%]" (style 2)
+      3: GIVE item I.U.F. #4 ORDERS to the speaker (or first free slot)
+      4: set NPC flag 2 = 1 (permanent)
+      5: say msg 22600 "Comb the Tramontane forest for anything that might be dangerous... &%]" (style 2)
+      6: set map flag 80 = 0 (permanent)
+      7: NPC leaves quietly  [ends]
+  event 3 = script 442
+      0: say msg 22610 "I was beginning to worry about you new recruits... &%]" (style 2)
+      1: ask msg 22617 "Did you find any T'Rang hiding out in the area?"; answers: NO->event 13, YE->event 14; else msg 22616 "" (repeat until answered)
+      2: say msg 22650 "Here are your new orders..." (style 2)
+      3: GIVE item I.U.F. #5 ORDERS to the speaker (or first free slot)
+      4: set NPC flag 3 = 1 (permanent)
+      5: say msg 22652 "For your next assignment I'm sending you to New City... &%]" (style 2)
+      6: run event 10
+      7: NPC leaves quietly  [ends]
+  event 4 = script 443
+      0: say msg 22670 "It's about time you recruits got back!" (style 2)
+      1: ask msg 22677 "You delivered the message to Rodan Lewarx?"; answers: NO->event 8, YE->event 9; else msg 22676 "" (repeat until answered)
+      2: say msg 22680 "That document is vital to the Umpani Imperium!! &%]" (style 2)
+      3: NPC leaves quietly  [ends]
+  event 5 = script 444
+      0: say msg 23850 "The General is waiting..." (style 2)
+      1: NPC leaves quietly  [ends]
+  event 6 = script 445
+      0: stop if unique-kill flag 2 == 1
+      1: say msg 22645 "Really? &%]That's odd, according to one of our trackers, he reported" (style 2)
+      2: say msg 22633 "You have failed in your mission... &%]" (style 2)
+      3: NPC leaves quietly  [ends]
+  event 8 = script 448
+      0: say msg 22680 "That document is vital to the Umpani Imperium!! &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 9 = script 449
+      0: stop unless NPC flag 9 is set
+      1: say msg 22685 "Rodan must have taken the news well if you're still in one piece to" (style 2)
+      2: set NPC flag 4 = 1 (permanent)
+      3: GIVE 8170 gold to the speaker (from the NPC's purse)
+      4: GIVE item I.U.F. #6 ORDERS to the speaker (or first free slot)
+      5: say msg 22700 "Present them to the guards at Command HQ and they'll escort you... &%]" (style 2)
+      6: NPC leaves quietly  [ends]
+  event 10 = script 450
+      0: GIVE item HUMPA CARD to the speaker (or first free slot)
+      1: say msg 22660 "You are to meet with the Master Tracker, Rodan Lewarx... &%]" (style 2)
+      2: GIVE item YAMO'S DISPATCH to the speaker (or first free slot)
+      3: say msg 22663 "It's a message from General Yamo himself... &%]" (style 2)
+      4: NPC leaves quietly  [ends]
+  event 11 = script 451
+      0: say msg 22630 "Huh?!?... &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 12 = script 452
+      0: run event 6
+      1: say msg 22640 "Good job! &%]" (style 2)
+      2: GIVE 5500 gold to the speaker (from the NPC's purse)
+  event 13 = script 453
+      0: say msg 22620 "Hmmmm, maybe just a false sighting then... &%]" (style 2)
+      1: GIVE 200 gold to the speaker (from the NPC's purse)
+  event 14 = script 454
+      0: ask msg 22627 "Did you destroy them?"; answers: NO->event 11, YE->event 12; else msg 22626 "" (repeat until answered)
+  event 15 = script 455
+      0: stop if party has I.U.F. #3 ORDERS
+      1: say msg 22573 "I thought I sent you recruits to the Supply Depot... &%]" (style 2)
+      2: NPC leaves quietly  [ends]
+  event 16 = script 456
+      0: set map flag 23 = 1 (permanent)
+  event 17 = script 457
+      0: say msg 22555 "Too bad, you look like a fairly fit group... &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 18 = script 458
+      0: say msg 22560 "My name is Sergeant Balbrak, and I'll be your commanding officer... &%]"
+      1: set NPC flag 1 = 1 (permanent)
+      2: set map flag 10 = 1 (permanent)
+      3: GIVE item I.U.F. #1 ORDERS to the speaker (or first free slot)
+      4: say msg 22570 "And by the way... &%]" (style 2)
+      5: faction standing += random(35) (not below 35)
+      6: NPC leaves quietly  [ends]
+  event 19 = script 459
+      0: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      1: set map flag 23 = 1 (permanent)
+      2: set map flag 76 = 1 (permanent)
+      3: faction standing += random(-75) (not below -100)
+      4: NPC ATTACKS -> combat (as monster SGT. BALBRAK)  [ends]
+      5: NPC leaves quietly  [ends]
+
+=== 60 FUNHOUSE GADGET   (on meeting: event 18, 1)
+  event 1 = script 340
+      0: stop if NPC flag 2 is set
+      1: set NPC flag 2 = 1
+      2: if map flag 61 set: run event 2
+      3: if map flag 62 set: run event 4
+  event 2 = script 341
+      0: set NPC menu/shop mode 10
+      1: show picture 0 at slot 0,0 anim 53
+      2: if map flag 98 set: run event 3
+      3: say msg 20920 "You insert the roped bar into the grooves which span the shaft," (style 1)
+      4: set map flag 98 = 1 (permanent)
+      5: run event 19
+      6: NPC leaves quietly  [ends]
+  event 3 = script 342
+      0: say msg 20925 "A thick rope hanging from a bar spanning the shaft dangles below..." (style 1)
+      1: run event 19
+      2: NPC leaves quietly  [ends]
+  event 4 = script 343
+      0: set NPC menu/shop mode 11
+      1: show picture 0 at slot 0,0 anim 53
+      2: if map flag 47 set: run event 5
+      3: say msg 21080 "Grabbing onto the rope so conveniently dangling from above, your" (style 2)
+      4: set map flag 46 = 0 (permanent)
+      5: set map flag 47 = 1 (permanent)
+      6: run event 19
+      7: NPC leaves quietly  [ends]
+  event 5 = script 344
+      0: say msg 20935 "Grabbing onto the rope, you find no where to go other than to" (style 1)
+      1: ask msg 20932 "Do you climb back up the rope?"; answers: NO->event 7, YE->event 6, SURE->event 6, OK->event 6; else msg 20931 "" (repeat until answered)
+  event 6 = script 345
+      0: set map flag 48 = 0 (permanent)
+      1: run event 19
+      2: NPC leaves quietly  [ends]
+  event 7 = script 346
+      0: run event 19
+      1: NPC leaves quietly  [ends]
+  event 18 = script 348
+      0: stop unless NPC flag 1 is set
+      1: run event 19
+      2: NPC leaves quietly  [ends]
+  event 19 = script 349
+      0: clear picture slot 0,0
+      1: set map flag 61 = 0 (permanent)
+      2: set map flag 62 = 0 (permanent)
+
+=== 61 FUNHOUSE GADGET   (on meeting: event 18, 1)
+  event 1 = script 320
+      0: stop if NPC flag 2 is set
+      1: set NPC flag 2 = 1
+      2: if map flag 55 set: run event 2
+      3: if map flag 56 set: run event 5
+      4: if map flag 57 set: run event 6
+      5: if map flag 58 set: run event 9
+      6: if map flag 59 set: run event 13
+      7: if map flag 60 set: run event 15
+  event 2 = script 321
+      0: set NPC menu/shop mode 21
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20865 "Looking down the passage, you face a row of gaping pits which" (style 1)
+  event 3 = script 322
+      0: stop unless map flag 55 is set
+      1: say msg 20875 "You heave the painted ball down the passage towards the target..." (style 2)
+      2: TAKE item PAINTED BALL from the party
+      3: 40% chance: run event 4
+      4: say msg 20880 "Missing the bull's-eye, the ball bounces off the target and falls" (style 2)
+      5: set map flag 32 = 0 (permanent)
+      6: run event 19
+      7: set NPC flag 1 = 1
+  event 4 = script 323
+      0: say msg 20885 "BULL'S-EYE!" (style 2)
+      1: set map flag 94 = 1 (permanent)
+      2: set map flag 35 = 0 (permanent)
+      3: run event 19
+      4: set NPC flag 1 = 1
+      5: NPC leaves quietly  [ends]
+  event 5 = script 324
+      0: set NPC menu/shop mode 2
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20900 "Up you go!" (style 2)
+      3: run event 19
+      4: NPC leaves quietly  [ends]
+  event 6 = script 325
+      0: if map flag 96 set: run event 7
+      1: set NPC menu/shop mode 3
+      2: show picture 0 at slot 0,0 anim 53
+      3: say msg 20825 "Looking closer at the dome, you note a gaping hole in its face... &[]" (style 1)
+  event 7 = script 326
+      0: set NPC menu/shop mode 4
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20825 "Looking closer at the dome, you note a gaping hole in its face... &[]" (style 1)
+      3: say msg 20830 "The heavy black ball rests inside the tube, perched upon a" (style 1)
+      4: run event 19
+      5: NPC leaves quietly  [ends]
+  event 8 = script 327
+      0: stop unless map flag 57 is set
+      1: set NPC menu/shop mode 4
+      2: say msg 20835 "You drop the ball into the dome, making a loud" (style 1)
+      3: TAKE item BLACK BALL from the party
+      4: set map flag 96 = 1 (permanent)
+      5: set NPC flag 1 = 1
+  event 9 = script 328
+      0: if map flag 96 set: run event 10
+      1: set NPC menu/shop mode 7
+      2: if map flag 97 set: run event 11
+      3: show picture 0 at slot 0,0 anim 53
+      4: say msg 21095 "Stepping onto the plate, you note the pad directly underneath" (style 1)
+      5: run event 19
+      6: NPC leaves quietly  [ends]
+  event 10 = script 329
+      0: set NPC menu/shop mode 7
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 21110 "Stepping onto the plate, you hear a slight click... &%]" (style 2)
+      3: set NPC menu/shop mode 8
+      4: say msg 21115 "Suddenly the entire plate shoots skyward, propelling you up the" (style 2)
+      5: set map flag 40 = 0 (permanent)
+      6: run event 12
+      7: NPC leaves quietly  [ends]
+  event 11 = script 330
+      0: set NPC menu/shop mode 8
+  event 12 = script 331
+      0: set map flag 96 = 0 (permanent)
+      1: set map flag 97 = 1 (permanent)
+      2: run event 19
+  event 13 = script 332
+      0: if map flag 97 set: run event 14
+      1: set NPC menu/shop mode 5
+      2: show picture 0 at slot 0,0 anim 53
+      3: say msg 21100 "Inspecting the tube, you see the pad underneath it" (style 1)
+      4: run event 19
+      5: NPC leaves quietly  [ends]
+  event 14 = script 333
+      0: set NPC menu/shop mode 6
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 21100 "Inspecting the tube, you see the pad underneath it" (style 1)
+      3: say msg 21085 "Resting on the pad is an odd black ball," (style 1)
+      4: GIVE item BLACK BALL to the speaker (or first free slot)
+      5: set map flag 97 = 0 (permanent)
+      6: run event 19
+      7: NPC leaves quietly  [ends]
+  event 15 = script 334
+      0: set NPC menu/shop mode 9
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20965 "Launched upward through the shaft, you grab hold of a long wooden" (style 2)
+      3: set map flag 40 = 1 (permanent)
+      4: run event 19
+      5: NPC leaves quietly  [ends]
+  event 18 = script 338
+      0: stop unless NPC flag 1 is set
+      1: run event 19
+      2: NPC leaves quietly  [ends]
+  event 19 = script 339
+      0: clear picture slot 0,0
+      1: set map flag 55 = 0 (permanent)
+      2: set map flag 56 = 0 (permanent)
+      3: set map flag 57 = 0 (permanent)
+      4: set map flag 58 = 0 (permanent)
+      5: set map flag 59 = 0 (permanent)
+      6: set map flag 60 = 0 (permanent)
+
+=== 62 FUNHOUSE GADGET   (on meeting: event 18, 1)
+  event 1 = script 300
+      0: stop if NPC flag 2 is set
+      1: set NPC flag 2 = 1
+      2: if map flag 50 set: run event 2
+      3: if map flag 51 set: run event 5
+      4: if map flag 52 set: run event 8
+      5: if map flag 53 set: run event 12
+      6: if map flag 54 set: run event 16
+  event 2 = script 301
+      0: if map flag 90 set: run event 3
+      1: set NPC menu/shop mode 19
+      2: show picture 0 at slot 0,0 anim 53
+      3: say msg 20765 "Mounted upon the wall are two blocks which support short steel" (style 1)
+  event 3 = script 302
+      0: set NPC menu/shop mode 20
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20755 "Mounted to the wall, a spinning fan whirls round and round, blowing" (style 1)
+      3: run event 19
+      4: NPC leaves quietly  [ends]
+  event 4 = script 303
+      0: stop unless map flag 50 is set
+      1: set NPC menu/shop mode 20
+      2: say msg 20770 "You stretch the elastic band between the two hooked" (style 1)
+      3: TAKE item RUBBER BAND from the party
+      4: set map flag 90 = 1 (permanent)
+      5: set NPC flag 1 = 1
+  event 5 = script 304
+      0: if map flag 91 clear: run event 6
+      1: set NPC menu/shop mode 13
+      2: show picture 0 at slot 0,0 anim 53
+      3: say msg 20840 "A large spool stands mounted over an open shaft, and attached" (style 1)
+      4: say msg 20850 "The chain is hanging down the shaft..." (style 1)
+  event 6 = script 305
+      0: set NPC menu/shop mode 12
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20840 "A large spool stands mounted over an open shaft, and attached" (style 1)
+      3: say msg 20845 "The chain is wound up onto the spool..." (style 1)
+      4: run event 19
+      5: NPC leaves quietly  [ends]
+  event 7 = script 306
+      0: stop unless map flag 51 is set
+      1: set NPC menu/shop mode 14
+      2: say msg 20855 "Attaching the handle to the spindle of the spool, you crank up" (style 1)
+      3: set map flag 91 = 0 (permanent)
+      4: set NPC flag 1 = 1
+  event 8 = script 307
+      0: if map flag 91 clear: run event 9
+      1: if map flag 92 set: run event 10
+      2: set NPC menu/shop mode 16
+      3: show picture 0 at slot 0,0 anim 53
+      4: say msg 20990 "A long plank, secured to a pivot block, rests underneath an" (style 1)
+      5: say msg 20995 "Hanging from the shaft is a long heavy metal chain..." (style 1)
+  event 9 = script 308
+      0: set NPC menu/shop mode 15
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20990 "A long plank, secured to a pivot block, rests underneath an" (style 1)
+      3: run event 19
+      4: NPC leaves quietly  [ends]
+  event 10 = script 309
+      0: set NPC menu/shop mode 17
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20990 "A long plank, secured to a pivot block, rests underneath an" (style 1)
+      3: say msg 20995 "Hanging from the shaft is a long heavy metal chain..." (style 1)
+      4: say msg 21000 "A black pyramid is hooked to the end of the heavy chain, and it" (style 1)
+      5: run event 19
+      6: NPC leaves quietly  [ends]
+  event 11 = script 310
+      0: stop unless map flag 52 is set
+      1: set NPC menu/shop mode 17
+      2: say msg 21005 "With a heave and a grunt you hoist the black pyramid up and hook" (style 1)
+      3: TAKE item BLACK PYRAMID from the party
+      4: set map flag 92 = 1 (permanent)
+      5: set NPC flag 1 = 1
+  event 12 = script 311
+      0: set NPC menu/shop mode 18
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20990 "A long plank, secured to a pivot block, rests underneath an" (style 1)
+      3: if map flag 91 set: run event 13
+      4: say msg 21015 "Stepping onto the plank, your end pivots to the floor, triggering"
+      5: set map flag 91 = 1 (permanent)
+      6: if map flag 92 clear: run event 14
+      7: run event 15
+  event 13 = script 312
+      0: say msg 21010 "Stepping onto the plank, your end pivots to the floor, but nothing" (style 1)
+      1: run event 19
+      2: NPC leaves quietly  [ends]
+  event 14 = script 313
+      0: say msg 21020 "A heavy chain suddenly drops from the ceiling over the other end of" (style 1)
+      1: run event 19
+      2: NPC leaves quietly  [ends]
+  event 15 = script 314
+      0: say msg 21025 "A weighty pyramid suddenly drops onto the other" (style 2)
+      1: set map flag 16 = 0 (permanent)
+      2: run event 19
+      3: NPC leaves quietly  [ends]
+  event 16 = script 315
+      0: set NPC menu/shop mode 1
+      1: show picture 0 at slot 0,0 anim 53
+      2: say msg 20785 "You brazenly step into the cascading troughs..." (style 2)
+      3: run event 19
+      4: NPC leaves quietly  [ends]
+  event 18 = script 317
+      0: stop unless NPC flag 1 is set
+      1: run event 19
+      2: NPC leaves quietly  [ends]
+  event 19 = script 318
+      0: clear picture slot 0,0
+      1: set map flag 50 = 0 (permanent)
+      2: set map flag 51 = 0 (permanent)
+      3: set map flag 52 = 0 (permanent)
+      4: set map flag 53 = 0 (permanent)
+      5: set map flag 54 = 0 (permanent)
+
+=== 63 TERMINALCONSOLE   (on meeting: event 1)
+  event 1 = script 5
+      0: if map flag 105 clear: run event 2
+      1: if map flag 106 clear: run event 3
+      2: NPC leaves quietly  [ends]
+  event 2 = script 6
+      0: show picture 0 at slot 0,0 anim 55
+      1: say msg 19548 "Deactivation Sequence Initiated &%" (style 2)
+      2: set NPC menu/shop mode 1
+      3: say msg 19555 "That is all you can read before the face of the box turns black..." (style 2)
+      4: say msg 19566 "Sensing the information might be of some importance, you hastily" (style 2)
+      5: GIVE item PARCHMENT to the speaker (or first free slot)
+      6: set map flag 105 = 1 (permanent)
+      7: clear picture slot 0,0
+  event 3 = script 7
+      0: set map flag 106 = 1 (permanent)
+      1: NPC leaves quietly  [ends]
+
+=== 64 SGT. KABOMM   (on meeting: event 1)
+  event 1 = script 460
+      0: stop if NPC flag 4 is set
+      1: set NPC flag 4 = 1
+      2: if faction standing < -25: run event 5
+      3: run event 2
+      4: ask msg 22807 "May I see your orders?"; answers: NO->event 5, YE->event 6, SURE->event 6; else msg 22806 "" (repeat until answered)
+      5: say msg 22870 "What can I get for you?" (style 2)
+  event 2 = script 461
+      0: stop if party has I.U.F. #1 ORDERS
+      1: stop if party has I.U.F. #2 ORDERS
+      2: stop if party has I.U.F. #3 ORDERS
+      3: stop if party has I.U.F. #4 ORDERS
+      4: stop if party has I.U.F. #5 ORDERS
+      5: stop if party has I.U.F. #6 ORDERS
+      6: run event 3
+      7: NPC leaves quietly  [ends]
+  event 3 = script 462
+      0: ask msg 22817 "What are you doing here?"; answers: RECRUITS->event 4, VICTORY->event 4; else msg 22816 "" (ask once)
+      1: say msg 23876 "You're in the wrong area... &%]" (style 2)
+      2: NPC leaves quietly  [ends]
+  event 4 = script 463
+      0: say msg 22825 "New recruits, huh? &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 5 = script 464
+      0: say msg 22820 "Guards!!!" (style 2)
+      1: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      2: NPC leaves quietly  [ends]
+  event 6 = script 465
+      0: stop if NPC flag 2 is set
+      1: run event 7
+      2: stop if NPC flag 1 is set
+      3: say msg 22830 "Standard N.E.P.S. issue, huh? &%]" (style 2)
+      4: ask msg 22837 "Do you have 9250 gold pieces?"; answers: NO->event 8, YE->event 9, SURE->event 9, OK->event 9; else msg 22836 "" (repeat until answered)
+      5: NPC leaves quietly  [ends]
+  event 7 = script 466
+      0: stop unless party has IUFSTFTUFS BADGE
+      1: say msg 22875 "Well, well, T.U.F.S.! &%]" (style 2)
+      2: ask msg 22887 "Do you want to pay the 14250 gold pieces?"; answers: NO->event 14, YES->event 15, SURE->event 15, OK->event 15; else msg 22886 "" (repeat until answered)
+  event 8 = script 467
+      0: say msg 22840 "I tell you what, since you're just greenhorns, I'll give you a" (style 2)
+      1: ask msg 22847 "Can you pay the 8000 gold pieces?"; answers: NO->event 10, YE->event 11, SURE->event 11, OK->event 11; else msg 22846 "" (repeat until answered)
+      2: NPC leaves quietly  [ends]
+  event 9 = script 468
+      0: speaker PAYS 9250 gold; if they cannot, run event 12
+      1: GIVE item IUFSTFNEPS BADGE to the speaker (or first free slot)
+      2: GIVE item FLAK VEST to the speaker (or first free slot)
+      3: GIVE item FLAK VEST to the speaker (or first free slot)
+      4: GIVE item MUSKET to the speaker (or first free slot)
+      5: GIVE item MUSKET to the speaker (or first free slot)
+      6: run event 13
+      7: NPC leaves quietly  [ends]
+  event 10 = script 469
+      0: say msg 22850 "I can't do better than that... &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 11 = script 470
+      0: speaker PAYS 8000 gold; if they cannot, run event 12
+      1: GIVE item IUFSTFNEPS BADGE to the speaker (or first free slot)
+      2: GIVE item FLAK VEST to the speaker (or first free slot)
+      3: GIVE item FLAK VEST to the speaker (or first free slot)
+      4: GIVE item MUSKET to the speaker (or first free slot)
+      5: GIVE item MUSKET to the speaker (or first free slot)
+      6: GIVE item WALRIBLADE to the speaker (or first free slot)
+      7: run event 13
+  event 12 = script 471
+      0: say msg 22855 "I don't see enough gold there..." (style 2)
+      1: NPC leaves quietly  [ends]
+  event 13 = script 472
+      0: GIVE item POWDER_& SHOT to the speaker (or first free slot)
+      1: GIVE item POWDER_& SHOT to the speaker (or first free slot)
+      2: set NPC flag 1 = 1 (permanent)
+      3: say msg 22860 "Proceed over to the Firing Range, where Lieutenant Gromo will" (style 2)
+      4: GIVE item I.U.F. #2 ORDERS to the speaker (or first free slot)
+      5: NPC leaves quietly  [ends]
+  event 14 = script 473
+      0: say msg 22890 "Sorry, but I can't make any deals on these items... &%]" (style 2)
+  event 15 = script 474
+      0: say msg 22895 "Sold!" (style 2)
+      1: speaker PAYS 14250 gold; if they cannot, run event 12
+      2: GIVE item FLAK JACKET to the speaker (or first free slot)
+      3: GIVE item BLUNDER BUSS to the speaker (or first free slot)
+      4: set NPC flag 2 = 1 (permanent)
+
+=== 65 LT. GROMO   (on meeting: event 1)
+  event 1 = script 480
+      0: set map flag 27 = 1 (permanent)
+      1: if map flag 50 clear: run event 2
+      2: if faction standing < -25: run event 9
+      3: ask msg 22917 "You got Orders to be here?"; answers: NO->event 4, YE->event 5, RECRUITS->event 6, VICTORY->event 6; else msg 22916 "" (repeat until answered)
+      4: say msg 22920 "No one gets on the range without proper orders... &%]" (style 2)
+      5: send party back to where it was standing  [ends]
+      6: NPC leaves quietly  [ends]
+  event 2 = script 481
+      0: if NPC flag 3 set: run event 3
+      1: set NPC flag 3 = 1 (permanent)
+      2: say msg 23080 "Good shooting, Neps! &%]" (style 2)
+      3: GIVE item IUFSTFTUFS BADGE to the speaker (or first free slot)
+      4: say msg 23085 "T.U.F.S. stands for Trained Umpani Force Scouts! &%]" (style 2)
+      5: NPC leaves quietly  [ends]
+  event 3 = script 482
+      0: say msg 23070 "The lieutenant removes your target and departs..." (style 2)
+      1: NPC leaves quietly  [ends]
+  event 4 = script 483
+      0: say msg 22920 "No one gets on the range without proper orders... &%]" (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 5 = script 484
+      0: run event 7
+      1: stop unless NPC flag 1 is set
+      2: ask msg 22952 "You want to practice on the range?"; answers: NO->event 10, YE->event 11, SURE->event 11, OK->event 11; else msg 22951 "" (repeat until answered)
+      3: NPC leaves quietly  [ends]
+  event 6 = script 485
+      0: say msg 22925 "Greenhorns, huh? &%]" (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 7 = script 486
+      0: stop if NPC flag 1 is set
+      1: stop unless party has I.U.F. #2 ORDERS
+      2: set NPC flag 1 = 1 (permanent)
+      3: say msg 22930 "S.T.F., huh? &%]" (style 2)
+  event 8 = script 487
+      0: say msg 22995 "When you're done, these are your new orders to report back" (style 2)
+      1: GIVE item I.U.F. #3 ORDERS to the speaker (or first free slot)
+      2: set NPC flag 2 = 1 (permanent)
+      3: NPC leaves quietly  [ends]
+  event 9 = script 489
+      0: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      1: set map flag 29 = 0 (permanent)
+      2: set map flag 27 = 1 (permanent)
+      3: set map flag 77 = 1 (permanent)
+      4: NPC ATTACKS -> combat  [ends]
+      5: NPC leaves quietly  [ends]
+  event 10 = script 490
+      0: say msg 22955 "Well, you won't have much luck if you don't practice a bit..." (style 2)
+      1: stop if NPC flag 2 is set
+      2: say msg 22958 "But now that basic training is over, these are your new orders" (style 2)
+      3: set NPC flag 2 = 1 (permanent)
+      4: GIVE item I.U.F. #3 ORDERS to the speaker (or first free slot)
+      5: say msg 22962 "When you're ready to get on the range let me know..." (style 2)
+      6: NPC leaves quietly  [ends]
+  event 11 = script 491
+      0: say msg 22965 "A target and 3 rounds cost 125 gold pieces, six to a pack... &%]" (style 2)
+      1: ask msg 22972 "You need a six-pack of targets and ammo for 750 gold pieces?"; answers: NO->event 10, YE->event 12, SURE->event 12, OK->event 12; else msg 22971 "" (repeat until answered)
+      2: NPC leaves quietly  [ends]
+  event 12 = script 492
+      0: speaker PAYS 750 gold; if they cannot, run event 13
+      1: say msg 22980 "You're all set, so head on out back to the range..." (style 2)
+      2: GIVE item PRACTICE TARGET to the speaker (or first free slot)
+      3: say msg 22985 "Put your target up on the back wall and then shoot from behind the" (style 2)
+      4: if NPC flag 2 clear: run event 8
+      5: NPC leaves quietly  [ends]
+  event 13 = script 493
+      0: say msg 22975 "Don't have the cash, huh?" (style 2)
+      1: run event 10
+      2: NPC leaves quietly  [ends]
+
+=== 66 K'BORRA T'RANG   (on meeting: event 1)
+  event 1 = script 500
+      0: if map flag 2 clear: run event 9
+      1: set map flag 3 = 1 (permanent)
+      2: if faction standing < -25: run event 2
+      3: if NPC flag 1 set: run event 3
+      4: say msg 23515 "Hssstt! &%]" (style 2)
+      5: ask msg 23522 "Are you willing to assist us?"; answers: NO->event 7, YE->event 8, SURE->event 8, OK->event 8; else msg 23521 "" (repeat until answered)
+      6: NPC leaves quietly  [ends]
+  event 2 = script 501
+      0: say msg 23512 "The T'Rang cautiously approaches your party, when suddenly a glimmer" (style 2)
+      1: faction standing += random(-20) (not below -100)
+      2: set map flag 4 = 1 (permanent)
+      3: NPC ATTACKS -> combat  [ends]
+      4: NPC leaves quietly  [ends]
+  event 3 = script 502
+      0: say msg 23550 "Hhhsssstt! We have been awaiting your return..." (style 2)
+      1: ask msg 23557 "Have you discovered the coordinates of the Umpani Mother Ship?"; answers: NO->event 4, YE->event 5; else msg 23556 "" (repeat until answered)
+      2: NPC leaves ("^ LEAVES...")  [ends]
+  event 4 = script 503
+      0: say msg 23560 "Hsssttt! We shall wait for your return..." (style 2)
+      1: NPC leaves quietly  [ends]
+  event 5 = script 504
+      0: ask msg 23567 "What are the space coordinates for the Umpani Spaceship?"; answers: S:18,49 D:34,82,+17->event 6; else msg 23566 "" (ask once)
+      1: say msg 23570 "Traitors! &%]" (style 2)
+      2: faction standing += random(-40) (not below -100)
+      3: set map flag 4 = 1 (permanent)
+      4: NPC ATTACKS -> combat  [ends]
+      5: NPC leaves quietly  [ends]
+  event 6 = script 505
+      0: say msg 23575 "Sssssttt! Excellent... &%]" (style 2)
+      1: faction standing += random(25) (not below 35)
+      2: set map flag 4 = 1 (permanent)
+      3: ACTIVATE roaming NPC K'Borra T'Rang at Rattkin Ruins (full strength)
+      4: NPC leaves quietly  [ends]
+  event 7 = script 506
+      0: say msg 23525 "Then die at the claw of the T'Rang!" (style 2)
+      1: faction standing += random(-40) (not below -100)
+      2: set map flag 4 = 1 (permanent)
+      3: NPC ATTACKS -> combat  [ends]
+      4: NPC leaves quietly  [ends]
+  event 8 = script 507
+      0: say msg 23530 "Sssstt! Good, good... &%]" (style 2)
+      1: faction standing += random(10) (not below 0)
+      2: set NPC flag 1 = 1 (permanent)
+      3: set map flag 4 = 0 (permanent)
+      4: NPC leaves ("^ LEAVES...")  [ends]
+  event 9 = script 508
+      0: say msg 23570 "Traitors! &%]" (style 2)
+      1: faction standing += random(-40) (not below -100)
+      2: set map flag 2 = 1 (permanent)
+      3: NPC ATTACKS -> combat  [ends]
+      4: NPC leaves quietly  [ends]
+
+=== 67 RODAN LEWARX   (on meeting: event 1)
+  event 1 = script 510
+      0: if faction standing < -25: run event 2
+      1: say msg 23650 "The massive figure stands before you, nostrils flaired, probing each" (style 2)
+      2: run event 3
+      3: ask msg 23667 "Do you hand Rodan Lewarx your orders from Sgt. Balbrak?"; answers: NO->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 23666 "" (repeat until answered)
+      4: say msg 23670 "NO ORDERS!?? &%]" (style 2)
+      5: faction standing += random(-50) (not below -100)
+      6: NPC ATTACKS -> combat  [ends]
+      7: NPC leaves quietly  [ends]
+  event 2 = script 511
+      0: faction standing += random(-50) (not below -100)
+      1: say msg 23671 "YOU MUST BE SPIES!!!" (style 2)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+  event 3 = script 512
+      0: play music/sound 34
+      1: say msg 23640 "S.T.F. NEPS, BY LOOKING AT YOU... &%]" (style 2)
+      2: stop if party has I.U.F. #5 ORDERS
+      3: say msg 23670 "NO ORDERS!?? &%]" (style 2)
+      4: faction standing += random(-50) (not below -100)
+      5: NPC ATTACKS -> combat  [ends]
+      6: NPC leaves quietly  [ends]
+  event 4 = script 513
+      0: say msg 23670 "NO ORDERS!?? &%]" (style 2)
+      1: faction standing += random(-50) (not below -100)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+  event 5 = script 514
+      0: say msg 23675 "IT SAYS HERE THAT YOU ARE TO DELIVER A MESSAGE FROM GENERAL YAMO" (style 2)
+      1: ask msg 23682 "Do you give Rodan the document from General Yamo?"; answers: NO->event 6, YE->event 7, SURE->event 7, OK->event 7; else msg 23681 "" (repeat until answered)
+      2: say msg 23671 "YOU MUST BE SPIES!!!" (style 2)
+      3: faction standing += random(-50) (not below -100)
+      4: NPC ATTACKS -> combat  [ends]
+      5: NPC leaves quietly  [ends]
+  event 6 = script 515
+      0: say msg 23685 "YOU DARE DISOBEY A DIRECT ORDER??! &%]" (style 2)
+      1: say msg 23671 "YOU MUST BE SPIES!!!" (style 2)
+      2: faction standing += random(-50) (not below -100)
+      3: NPC ATTACKS -> combat  [ends]
+      4: NPC leaves quietly  [ends]
+  event 7 = script 516
+      0: say msg 23690 "Handing the document to Rodan, he tears it open and hastily" (style 2)
+      1: faction standing += random(5) (not below 0)
+      2: ACTIVATE roaming NPC Rodan Lewarx at New City (full strength)
+      3: set permanent flag 9 of NPC record 59
+      4: NPC leaves quietly  [ends]
+
+=== 68 UMPANI ARMSMAN   (on meeting: event 1)
+  event 1 = script 430
+      0: if map flag 7 clear: run event 2
+      1: if map flag 8 clear: run event 3
+      2: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 431
+      0: set map flag 7 = 1 (permanent)
+      1: if faction standing < -25: run event 9
+      2: run event 8
+      3: say msg 23935 "Orders!" (style 2)
+      4: ask msg 23942 "Do you show the soldier your orders?"; answers: NO->event 9, YE->event 7, SURE->event 7, OK->event 7; else msg 23941 "" (repeat until answered)
+      5: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      6: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      7: NPC leaves quietly  [ends]
+  event 3 = script 432
+      0: set map flag 8 = 1 (permanent)
+      1: if faction standing < -25: run event 9
+      2: run event 6
+      3: say msg 24060 "This area is restricted... &%]" (style 2)
+      4: ask msg 24067 "Do you give the Armsman your orders?"; answers: NO->event 4, YE->event 5, SURE->event 5, OK->event 5; else msg 24066 "" (repeat until answered)
+      5: NPC leaves quietly  [ends]
+  event 4 = script 433
+      0: say msg 24075 "Guards, seize them!" (style 2)
+      1: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      2: NPC leaves quietly  [ends]
+  event 5 = script 434
+      0: say msg 24080 "These orders do not grant you access to the Spaceport... &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 6 = script 436
+      0: stop if party has I.U.F. #1 ORDERS
+      1: stop if party has I.U.F. #2 ORDERS
+      2: stop if party has I.U.F. #3 ORDERS
+      3: stop if party has I.U.F. #4 ORDERS
+      4: stop if party has I.U.F. #5 ORDERS
+      5: stop if party has I.U.F. #6 ORDERS
+      6: say msg 24081 "Leave the area immediately or I'll have to place you under arrest..." (style 2)
+      7: NPC leaves quietly  [ends]
+  event 7 = script 437
+      0: stop unless party has I.U.F. #6 ORDERS
+      1: say msg 23945 "The general is waiting!" (style 2)
+      2: NPC leaves quietly  [ends]
+  event 8 = script 438
+      0: stop if party has I.U.F. #6 ORDERS
+      1: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      2: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      3: NPC leaves quietly  [ends]
+  event 9 = script 439
+      0: say msg 23870 "INTRUDER ALERT! &%]" (style 2)
+      1: NPC ATTACKS -> combat (as monster UMPANI TROOPER)  [ends]
+      2: NPC leaves quietly  [ends]
+
+=== 69 ALMAGORTE   (on meeting: event 1)
+  event 1 = script 530
+      0: set map flag 3 = 1 (permanent)
+      1: stop if NPC flag 2 is set
+      2: set NPC flag 2 = 1
+      3: if faction standing < -25: run event 9
+      4: say msg 24240 "The Fellowship of Dane welcomes ye, good brothers..." (style 2)
+      5: stop if NPC flag 1 is set
+      6: ask msg 24247 "Hast ye heard the word?"; answers: NO->event 2, YES->event 3; else msg 24246 "" (repeat until answered)
+  event 2 = script 531
+      0: say msg 24255 "They that hear the word are often drawn to the Tower of Dane, divine" (style 2)
+      1: ask msg 24262 "Dost ye wish the help of the Fellowship?"; answers: NO->event 4, YES->event 5, SURE->event 5, OK->event 5; else msg 24261 "" (repeat until answered)
+  event 3 = script 532
+      0: say msg 24250 "May the divine light guide ye then..." (style 2)
+      1: NPC leaves ("^ LEAVES...")  [ends]
+  event 4 = script 533
+      0: say msg 24265 "May the divine light guide ye then..." (style 2)
+      1: NPC leaves ("^ LEAVES...")  [ends]
+  event 5 = script 534
+      0: say msg 24270 "Then blessings be upon ye, lost children... &%]" (style 2)
+      1: set NPC flag 3 = 0 (permanent)
+      2: ask msg 24277 "And what token of thy faith dost ye offer, my children?"; answers: GOLD->event 6, MONEY->event 6, COIN->event 6; else msg 24276 "" (ask once)
+      3: stop if NPC flag 3 is set
+      4: say msg 24280 "Ah, let Fellowship enter thy hearts, good brothers, and show ye" (style 2)
+      5: run event 7
+  event 6 = script 535
+      0: say msg 24285 "Truely ye dost already see the light, fine brothers!" (style 2)
+      1: set NPC flag 3 = 1
+      2: run event 7
+  event 7 = script 536
+      0: ask msg 24292 "A token shall we say, of 100 gold pieces?"; answers: NO->event 8, YES->event 10, SURE->event 10, OK->event 10; else msg 24291 "" (repeat until answered)
+  event 8 = script 537
+      0: say msg 24295 "Alas, poor brothers, thy faith is as weak as thy purse... &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+  event 9 = script 538
+      0: NPC ATTACKS -> combat  [ends]
+      1: NPC leaves quietly  [ends]
+  event 10 = script 539
+      0: say msg 24300 "Fair offering then, Initiates! &%]" (style 2)
+      1: speaker PAYS 100 gold; if they cannot, run event 8
+      2: faction standing += random(20) (not below 25)
+      3: set NPC flag 1 = 1 (permanent)
+      4: set permanent flag 8 of NPC record 17
+  event 11 = script 540
+      0: say msg 24310 "The Fellowship has many levels of attainment, ye are at the"
+  event 12 = script 541
+      0: say msg 24330 "Only a few shall pass the Trial of the Fellowship and arise within"
+  event 13 = script 542
+      0: say msg 24340 "May the sacrament serve ye well!" (style 2)
+
+=== 70 SPIRIT OF DANE   (on meeting: event 1)
+  event 1 = script 545
+      0: say msg 24425 "All who would accept the Trial of the Fellowship, must prove" (style 2)
+      1: set map flag 10 = 1 (permanent)
+      2: NPC ATTACKS -> combat  [ends]
+      3: NPC leaves quietly  [ends]
+
+=== 71 TOLLEN DANE   (on meeting: event 1)
+  event 1 = script 550
+      0: say msg 24450 "Greetings, bretheren of the Fellowship..." (style 2)
+      1: if map flag 117 clear: run event 2
+      2: if map flag 12 clear: run event 3
+      3: if map flag 13 clear: run event 4
+      4: if map flag 14 clear: run event 5
+      5: if map flag 15 clear: run event 6
+      6: if map flag 16 clear: run event 7
+      7: NPC leaves ("^ LEAVES...")  [ends]
+  event 2 = script 551
+      0: set map flag 117 = 1 (permanent)
+      1: say msg 24480 "Ye have passed the test of the Temple of the Wanderers! &%]" (style 2)
+      2: say msg 24485 "Ye must show a token of thy good faith in accordance with" (style 2)
+      3: ask msg 24492 "Will ye accept thy Fellowship dues?"; answers: NO->event 8, YES->event 9, SURE->event 9, OK->event 9; else msg 24491 "" (repeat until answered)
+      4: speaker PAYS 10000 gold; if they cannot, run event 10
+      5: set map flag 116 = 1 (permanent)
+      6: run event 11
+      7: NPC leaves ("^ LEAVES...")  [ends]
+  event 3 = script 552
+      0: set map flag 12 = 1 (permanent)
+      1: say msg 24455 "Ye have passed the test of the Temple of the Initiate! &%]" (style 2)
+      2: say msg 24485 "Ye must show a token of thy good faith in accordance with" (style 2)
+      3: ask msg 24492 "Will ye accept thy Fellowship dues?"; answers: NO->event 8, YES->event 9, SURE->event 9, OK->event 9; else msg 24491 "" (repeat until answered)
+      4: speaker PAYS 250 gold; if they cannot, run event 10
+      5: set map flag 11 = 1 (permanent)
+      6: run event 11
+      7: NPC leaves ("^ LEAVES...")  [ends]
+  event 4 = script 553
+      0: set map flag 13 = 1 (permanent)
+      1: say msg 24460 "Ye have passed the test of the Temple of Divine Order! &%]" (style 2)
+      2: say msg 24485 "Ye must show a token of thy good faith in accordance with" (style 2)
+      3: ask msg 24492 "Will ye accept thy Fellowship dues?"; answers: NO->event 8, YES->event 9, SURE->event 9, OK->event 9; else msg 24491 "" (repeat until answered)
+      4: speaker PAYS 500 gold; if they cannot, run event 10
+      5: set map flag 114 = 1 (permanent)
+      6: run event 11
+      7: NPC leaves ("^ LEAVES...")  [ends]
+  event 5 = script 554
+      0: set map flag 14 = 1 (permanent)
+      1: say msg 24465 "Ye have passed the test of the Temple of Eternal Night! &%]" (style 2)
+      2: say msg 24485 "Ye must show a token of thy good faith in accordance with" (style 2)
+      3: ask msg 24492 "Will ye accept thy Fellowship dues?"; answers: NO->event 8, YES->event 9, SURE->event 9, OK->event 9; else msg 24491 "" (repeat until answered)
+      4: speaker PAYS 1000 gold; if they cannot, run event 10
+      5: set map flag 62 = 1 (permanent)
+      6: run event 11
+      7: NPC leaves ("^ LEAVES...")  [ends]
+  event 6 = script 555
+      0: set map flag 15 = 1 (permanent)
+      1: say msg 24470 "Ye have passed the test of the Temple of Aerial Whimsey! &%]" (style 2)
+      2: say msg 24485 "Ye must show a token of thy good faith in accordance with" (style 2)
+      3: ask msg 24492 "Will ye accept thy Fellowship dues?"; answers: NO->event 8, YES->event 9, SURE->event 9, OK->event 9; else msg 24491 "" (repeat until answered)
+      4: speaker PAYS 2000 gold; if they cannot, run event 10
+      5: set map flag 70 = 1 (permanent)
+      6: run event 11
+      7: NPC leaves ("^ LEAVES...")  [ends]
+  event 7 = script 556
+      0: set map flag 16 = 1 (permanent)
+      1: say msg 24475 "Ye have passed the test of the Temple of Deadly Coffers! &%]" (style 2)
+      2: say msg 24485 "Ye must show a token of thy good faith in accordance with" (style 2)
+      3: ask msg 24492 "Will ye accept thy Fellowship dues?"; answers: NO->event 8, YES->event 9, SURE->event 9, OK->event 9; else msg 24491 "" (repeat until answered)
+      4: speaker PAYS 5000 gold; if they cannot, run event 10
+      5: set map flag 99 = 1 (permanent)
+      6: run event 11
+      7: NPC leaves ("^ LEAVES...")  [ends]
+  event 8 = script 557
+      0: say msg 24495 "Thy unfaithful gesture is unacceptable for one of the Fellowship... &%]" (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 9 = script 558 (empty)
+  event 10 = script 559
+      0: say msg 24500 "Alas, good brothers, thy faith is a bit lacking..." (style 2)
+      1: send party back to where it was standing  [ends]
+      2: NPC leaves quietly  [ends]
+  event 11 = script 560
+      0: say msg 24505 "Ye hast done well!" (style 2)
+      1: faction standing += random(10) (not below -100)
+      2: set permanent flag 8 of NPC record 17
+
+=== 72 MYNTOR   (on meeting: event 1)
+  event 1 = script 565
+      0: set map flag 53 = 1 (permanent)
+      1: say msg 24600 "Only they that know ever journey into the realm that lies" (style 2)
+      2: ask msg 24612 "Dost ye wish to learn?"; answers: NO->event 2, YES->event 3, SURE->event 3, OK->event 3; else msg 24611 "" (repeat until answered)
+      3: NPC leaves quietly  [ends]
+  event 2 = script 566
+      0: say msg 24615 "So be it..." (style 2)
+      1: say msg 24625 "And the figure and all the other Danes fade away, one by one..." (style 2)
+      2: NPC leaves quietly  [ends]
+  event 3 = script 567
+      0: say msg 24615 "So be it..." (style 2)
+      1: say msg 24620 "Search ye for the word... &%]" (style 2)
+      2: set map flag 54 = 0 (permanent)
+      3: say msg 24625 "And the figure and all the other Danes fade away, one by one..." (style 2)
+      4: NPC leaves quietly  [ends]
+
+=== 73 ASTRAL VISION   (on meeting: event 1)
+  event 1 = script 570
+      0: set map flag 69 = 1 (permanent)
+      1: say msg 24720 "After a few moments you are breathing and open your eyes..." (style 2)
+      2: set NPC menu/shop mode 1
+      3: show picture 0 at slot 0,0 anim 70
+      4: say msg 24722 "It is still dark, but there is a glowing object in the distance... &%]" (style 2)
+      5: say msg 24726 "And then it begins to disappear... &%]" (style 2)
+      6: run event 2
+      7: NPC leaves quietly  [ends]
+  event 2 = script 571
+      0: clear picture slot 0,0
+      1: say msg 24729 "And then you see a figure..." (style 2)
+      2: show picture 0 at slot 0,0 anim 65 (marked)
+      3: say msg 24731 "It is a young woman... &%]" (style 2)
+      4: show picture 0 at slot 0,0 anim 0 (marked)
+      5: say msg 24736 "With a start, you open your eyes yet again... &%]" (style 2)
+      6: GIVE item GOLDEN IDOL to the speaker (or first free slot)
+      7: NPC leaves quietly  [ends]
+
+=== 74 DEMON SPAWN   (on meeting: event 1)
+  event 1 = script 575
+      0: say msg 24955 "Up from the scorching pyre ascends the raging Hellspawn... &%]" (style 2)
+      1: set map flag 107 = 0 (permanent)
+      2: set map flag 98 = 0 (permanent)
+      3: set permanent flag 8 of NPC record 16
+      4: run event 2
+      5: NPC ATTACKS -> combat  [ends]
+      6: NPC leaves quietly  [ends]
+  event 2 = script 576
+      0: set map flag 74 = 1 (permanent)
+      1: set map flag 75 = 1 (permanent)
+      2: set map flag 76 = 1 (permanent)
+      3: set map flag 77 = 1 (permanent)
+      4: set map flag 78 = 1 (permanent)
+
+=== 75 PHOONZANG   (on meeting: event 1)
+  event 1 = script 590
+      0: if map flag 25 clear: run event 2
+      1: if map flag 26 clear: run event 3
+      2: if map flag 28 clear: run event 4
+      3: NPC leaves quietly  [ends]
+  event 2 = script 591
+      0: say msg 25160 "WELCOME MY LOST CHILDREN... &%]" (style 2)
+      1: set map flag 25 = 1 (permanent)
+      2: NPC leaves quietly  [ends]
+  event 3 = script 592
+      0: set map flag 26 = 1 (permanent)
+      1: set map flag 45 = 1 (permanent)
+      2: say msg 25782 "I AM THE CREATOR, THE BUILDER, THE FATHER, THE PROPHET," (style 2)
+      3: ask msg 25792 "What name do you utter?"; answers: PHOONZANG->event 5; else msg 25791 "" (ask once)
+      4: say msg 25795 "The statue stands silent, unmoving, lifeless and dead..." (style 2)
+      5: NPC leaves quietly  [ends]
+  event 4 = script 593
+      0: say msg 25880 "HAIL MIGHTY CRUSADERS! &%]" (style 2)
+      1: set map flag 28 = 1 (permanent)
+      2: set map flag 56 = 1 (permanent)
+      3: set map flag 54 = 1 (permanent)
+      4: NPC leaves quietly  [ends]
+  event 5 = script 594
+      0: say msg 25800 "The eyes of the statue soften slightly, then glow, and the familiar" (style 2)
+      1: set map flag 44 = 1 (permanent)
+      2: set map flag 43 = 1 (permanent)
+      3: NPC leaves quietly  [ends]
+
+=== 76 * BROMBADEG *   (on meeting: event 1)
+  event 1 = script 600
+      0: set NPC menu/shop mode 1
+      1: play music/sound 57
+      2: show picture 0 at slot 0,0 anim 73 (marked)
+      3: play music/sound 57
+      4: say msg 25250 "Softly she sings her haunting chant, against the sound of the rushing" (style 2)
+      5: play music/sound 57
+      6: run event 2
+      7: NPC leaves quietly  [ends]
+  event 2 = script 601
+      0: say msg 25255 "Enticing and beautiful, no one notices you drifting in until..." (style 2)
+      1: set NPC menu/shop mode 0
+      2: show monster group picture 0 at 0,0 (1)
+      3: play music/sound 44
+      4: say msg 25260 "BROMBADEG HAS RISEN!" (style 2)
+      5: play music/sound 44
+      6: NPC ATTACKS -> combat  [ends]
+      7: NPC leaves quietly  [ends]
+
+=== 77 THE SPACESHIP   (on meeting: event 1)
+  event 1 = script 620
+      0: set map flag 58 = 1 (permanent)
+      1: stop if NPC flag 5 is set
+      2: set NPC flag 5 = 1
+      3: show picture 0 at slot 0,0 anim 75
+      4: if NPC flag 1 set: run event 3
+      5: stop if NPC flag 1 is set
+      6: say msg 25920 "The ship is locked and sealed tight..." (style 2)
+      7: say msg 25925 "A small round grille beside the doorway hatch appears to be the only" (style 2)
+  event 2 = script 621
+      0: if NPC flag 1 clear: run event 17
+      1: set NPC flag 5 = 0 (permanent)
+      2: set NPC flag 1 = 1 (permanent)
+      3: end meeting  [ends]
+  event 3 = script 622
+      0: say msg 25922 "The ship's doorway hatch is open..." (style 2)
+      1: ask msg 25942 "Do you wish to enter the ship?"; answers: NO->event 4, YES->event 5; else msg 25941 "" (repeat until answered)
+  event 4 = script 623
+      0: NPC leaves quietly  [ends]
+  event 5 = script 624
+      0: say msg 25945 "Entering the ancient spacecraft, you look around... &%]" (style 2)
+      1: set NPC flag 7 = 1
+      2: ask msg 25952 "Do you wish to search the ship?"; answers: NO->event 6, YES->event 7; else msg 25951 "" (repeat until answered)
+  event 6 = script 625 (empty)
+  event 7 = script 626
+      0: set NPC flag 6 = 0 (permanent)
+      1: if NPC flag 2 clear: run event 8
+      2: stop if NPC flag 6 is set
+      3: if NPC flag 3 clear: run event 14
+      4: stop if NPC flag 6 is set
+      5: if NPC flag 4 clear: run event 15
+      6: stop if NPC flag 6 is set
+      7: say msg 25980 "Searching carefully, you find nothing..." (style 2)
+  event 8 = script 627
+      0: say msg 25955 "You begin searching throughout the craft, looking for anything which" (style 2)
+      1: ask msg 25967 "Do you want to open the black box?"; answers: NO->event 9, YES->event 10; else msg 25966 "" (repeat until answered)
+  event 9 = script 628
+      0: run event 11
+  event 10 = script 629
+      0: set NPC flag 2 = 1 (permanent)
+      1: say msg 25970 "Inside the box is a package of brown waxen wrappings... &%]" (style 2)
+      2: GIVE item *GLOBE* to the speaker (or first free slot)
+      3: run event 11
+  event 11 = script 630
+      0: ask msg 25977 "Do you wish to search some more?"; answers: NO->event 12, YES->event 13; else msg 25976 "" (repeat until answered)
+  event 12 = script 631
+      0: set NPC flag 6 = 1
+  event 13 = script 632
+      0: set NPC flag 6 = 0 (permanent)
+  event 14 = script 633
+      0: set NPC flag 3 = 1 (permanent)
+      1: say msg 25985 "Examining the main console bank, you notice an odd indenture," (style 2)
+      2: run event 11
+  event 15 = script 634
+      0: set NPC flag 4 = 1 (permanent)
+      1: say msg 25990 "While examining the controls, you discover an inconspicuous" (style 2)
+      2: GIVE item RING = THE GLOBE to the speaker (or first free slot)
+      3: run event 11
+  event 16 = script 635
+      0: stop unless NPC flag 3 is set
+      1: say msg 26000 "Placing the locket within the indenture, it makes a perfect fit... &%]" (style 2)
+  event 17 = script 636
+      0: say msg 25935 "The doorway hatch slides back, opening the entrance to the ship..." (style 2)
+  event 18 = script 637
+      0: stop unless NPC flag 7 is set
+      1: say msg 26005 "Exiting the ship, you are relieved to have discovered a potential" (style 2)
+      2: set NPC flag 7 = 0 (permanent)
+
+=== 78 THE SPHINX   (on meeting: event 1)
+  event 1 = script 690
+      0: say msg 26130 "You've had long to consider my puzzle... &%]" (style 2)
+      1: ask msg 26137 "What do you reply?"; answers: MAN->event 2, WOMAN->event 2; else msg 26136 "" (ask once)
+      2: say msg 26165 "Posh! &%]" (style 2)
+      3: say msg 26130 "You've had long to consider my puzzle... &%]" (style 2)
+      4: ask msg 26137 "What do you reply?"; answers: MAN->event 2, WOMAN->event 2; else msg 26136 "" (ask once)
+      5: say msg 26175 "Dear me, it would seem that you're not the quizzical kind... &%]" (style 2)
+      6: say msg 26141 "Indeed, &What is a Man, &__What is a Man, &____What is a Man! &%]" (style 2)
+      7: NPC leaves quietly  [ends]
+  event 2 = script 691
+      0: say msg 26140 "Close enough! &%]" (style 2)
+      1: NPC leaves quietly  [ends]
+
+=== 79 GHOSTLY HAG   (on meeting: event 1)
+  event 1 = script 695
+      0: set map flag 13 = 1 (permanent)
+      1: say msg 26216 "WWWWHERE ISSS MMMMY BMOCYENOBBBB? &%]" (style 2)
+      2: NPC leaves quietly  [ends]
+
+=== 80 DK. S A V A N T   (on meeting: event 1)
+  event 1 = script 700
+      0: if map flag 61 clear: run event 2
+      1: if map flag 63 clear: run event 3
+      2: NPC leaves quietly  [ends]
+  event 2 = script 701
+      0: set map flag 61 = 1 (permanent)
+      1: say msg 27690 "A luminous glow of colorful light bathes the room, and within it" (style 2)
+      2: play music/sound 17
+      3: show picture 0 at slot 0,0 anim 65
+      4: if NPC flag 6 set: run event 15
+      5: set NPC flag 6 = 1 (permanent)
+      6: say msg 27700 "~4You found it! &%]" (style 2)
+      7: ask msg 27712 "Do you know what he was talking about?"; answers: NO->event 4, YES->event 5; else msg 27711 "" (repeat until answered)
+  event 3 = script 702
+      0: set NPC menu/shop mode 1
+      1: show picture 0 at slot 0,0 anim 70
+      2: show picture 1 at slot 0,1 anim 65 (marked)
+      3: say msg 27830 "Uunngowwahh! &%]" (style 2)
+      4: set NPC menu/shop mode 0
+      5: say msg 27850 "Behold, The Astral Dominae! &[]" (style 2)
+      6: clear picture slot 0,0
+      7: run event 12
+  event 4 = script 703
+      0: say msg 27715 "Hmmm... &%]" (style 2)
+      1: set map flag 60 = 0 (permanent)
+      2: set map flag 64 = 0 (permanent)
+      3: play music/sound 17
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 5 = script 704
+      0: ask msg 27732 "Have you tried using them?"; answers: NO->event 6, YES->event 7; else msg 27731 "" (repeat until answered)
+      1: NPC leaves quietly  [ends]
+  event 6 = script 705
+      0: ask msg 27737 "Do you even have them?"; answers: NO->event 4, YES->event 7; else msg 27736 "" (repeat until answered)
+      1: NPC leaves quietly  [ends]
+  event 7 = script 706
+      0: ask msg 27747 "Maybe I should try, what do you say?"; answers: NO->event 4, YES->event 8, OK->event 8, SURE->event 8; else msg 27746 "" (repeat until answered)
+      1: NPC leaves quietly  [ends]
+  event 8 = script 707
+      0: run event 9
+      1: say msg 27740 "I think there is supposed to be more than one key!" (style 2)
+      2: run event 4
+      3: NPC leaves quietly  [ends]
+  event 9 = script 708
+      0: stop unless party has RING = THE GLOBE
+      1: stop unless party has LOCKET = THE TOMB
+      2: TAKE item RING = THE GLOBE from the party
+      3: TAKE item LOCKET = THE TOMB from the party
+      4: run event 10
+      5: run event 11
+      6: NPC leaves quietly  [ends]
+  event 10 = script 709
+      0: say msg 27750 "...You hand the mysterious blue locket and the odd ring from"
+      1: move picture slot 0,0 to 0,1
+      2: set NPC menu/shop mode 1
+      3: show picture 1 at slot 0,0 anim 70
+      4: say msg 27760 "Up from the center of the floor arises a dark globe seated upon"
+      5: play music/sound 42
+      6: show picture 2 at slot 0,2 anim 66 (marked)
+      7: say msg 27780 "~*DID YOU THINK YOU COULD FOOL ME?!! &%]" (style 2)
+  event 11 = script 710
+      0: show picture 0 at slot 0,1 anim 0 (marked)
+      1: say msg 27800 "~*AND NOW MY FRIENDS, SINCE YOU HAVE BEEN GOOD ENOUGH TO LEAD ME TO" (style 2)
+      2: clear picture slot 0,0
+      3: move picture slot 0,2 to 0,0
+      4: say msg 27805 "...Flinging himself upon the dark crystal ball, he grasps and tears" (style 2)
+      5: set map flag 63 = 0 (permanent)
+      6: NPC ATTACKS -> combat (as monster DK. S A V A N T)  [ends]
+      7: NPC leaves quietly  [ends]
+  event 12 = script 711
+      0: move picture slot 0,1 to 0,0
+      1: say msg 27910 "Springing the Astral Dominae free from its perch, she hands the" (style 2)
+      2: GIVE item *ASTRAL* *DOMINAE* to the speaker (or first free slot)
+      3: say msg 27920 "Keep this safe until we can get away from here... &%]" (style 2)
+      4: ask msg 27957 "Did you find a spacecraft?"; answers: NO->event 13, YES->event 14; else msg 27956 "" (repeat until answered)
+      5: NPC leaves quietly  [ends]
+  event 13 = script 712
+      0: say msg 27960 "I have an idea... &%]" (style 2)
+      1: set map flag 65 = 0 (permanent)
+      2: set map flag 66 = 0 (permanent)
+      3: play music/sound 17
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 14 = script 713
+      0: say msg 27990 "Xama-Tama! &%]" (style 2)
+      1: set map flag 65 = 0 (permanent)
+      2: play music/sound 17
+      3: clear picture slot 0,0
+      4: NPC leaves quietly  [ends]
+  event 15 = script 714
+      0: ask msg 27697 "Did you find the special keys?"; answers: NO->event 4, YES->event 5; else msg 27696 "" (repeat until answered)
+      1: NPC leaves quietly  [ends]
+
+=== 81 STRANGE MACHINE   (on meeting: event 1)
+  event 1 = script 720
+      0: stop if NPC flag 5 is set
+      1: set NPC flag 5 = 1
+      2: set NPC menu/shop mode 1
+      3: show picture 0 at slot 0,0 anim 55
+      4: say msg 27020 "You stand at the helm of the blank machine, trying to comprehend" (style 2)
+  event 2 = script 721
+      0: say msg 27030 "You insert the Comm-Link Device into the side of the machine..." (style 2)
+      1: set NPC menu/shop mode 0
+      2: say msg 27035 "Activation Sequence Initiated &" (style 2)
+      3: run event 3
+      4: say msg 27125 "Terminal Linkage Disconnect &%]" (style 2)
+      5: set NPC menu/shop mode 1
+  event 3 = script 722
+      0: set NPC flag 1 = 0 (permanent)
+      1: ask msg 27042 "SERVER:"; answers: 023@41A2->event 4, 018@67C1->event 5; else msg 27041 "" (ask once)
+      2: stop if NPC flag 1 is set
+      3: say msg 27045 "SERVER NOT RECOGNIZED" (style 2)
+  event 4 = script 723
+      0: say msg 27050 "Server 023@41A2 Accepted" (style 2)
+      1: ask msg 27057 "HOST MODULE:"; answers: BLACK SHIP COMMAND->event 6; else msg 27056 "" (ask once)
+      2: stop if NPC flag 1 is set
+      3: set NPC flag 1 = 1
+      4: say msg 27060 "HOST MODULE NOT AVAILABLE" (style 2)
+  event 5 = script 724
+      0: say msg 27052 "Server 018@67C1 Accepted" (style 2)
+      1: ask msg 27422 "HOST MODULE:"; answers: CENTRAL SECURITY->event 8; else msg 27421 "" (ask once)
+      2: stop if NPC flag 1 is set
+      3: set NPC flag 1 = 1
+      4: say msg 27060 "HOST MODULE NOT AVAILABLE" (style 2)
+  event 6 = script 725
+      0: from now on event 7 runs script 726
+      1: run event 7
+      2: say msg 27065 "HOST MODULE: &Black Ship Command &LOADED" (style 2)
+      3: run event 10
+      4: set NPC flag 1 = 1
+  event 7 = script 726
+      0: from now on event 10 runs script 640
+      1: from now on event 11 runs script 641
+      2: from now on event 12 runs script 642
+      3: from now on event 13 runs script 643
+  event 8 = script 727
+      0: from now on event 7 runs script 675
+      1: run event 7
+      2: say msg 27067 "HOST MODULE: &Central Security &LOADED &%]" (style 2)
+      3: run event 10
+      4: set NPC flag 1 = 1
+  event 9 = script 728
+      0: from now on event 10 runs script 645
+      1: from now on event 11 runs script 646
+      2: from now on event 12 runs script 647
+      3: from now on event 13 runs script 648
+      4: run event 10
+      5: run event 7
+  event 10 = script 640
+      0: ask msg 27072 "HOST: Black Ship Command &Options: S)tatus L)og F)iles E)xit"; answers: S->event 12, L->event 13, F->event 9, E->event 11; else msg 27071 "Command Not Recognized" (repeat until answered)
+      1: stop if NPC flag 1 is set
+      2: goto op 0
+  event 11 = script 641
+      0: say msg 27075 "HOST TERMINATED" (style 2)
+      1: set NPC flag 1 = 1
+  event 12 = script 678
+      0: if NPC flag 4 clear: run event 14
+      1: stop unless NPC flag 4 is set
+      2: say msg 27435 "* SECURITY STATUS * &" (style 2)
+  event 13 = script 679
+      0: say msg 27450 "* SECURITY CONTROL *" (style 2)
+      1: set NPC flag 2 = 0 (permanent)
+      2: ask msg 27457 "SECURITY DEVICE:"; answers: PRIMARY ENTRY->event 15, TERMINAL CPU->event 16, SECURITY CELL->event 17; else msg 27456 "" (ask once)
+      3: stop if NPC flag 2 is set
+      4: say msg 27460 "DEVICE NOT FOUND" (style 2)
+  event 14 = script 680
+      0: say msg 27442 "* SECURITY STATUS * &" (style 2)
+  event 15 = script 681
+      0: set NPC flag 2 = 1
+      1: set map flag 62 = 1 (permanent)
+      2: say msg 27475 "DEVICE DEACTIVATED" (style 2)
+  event 16 = script 682
+      0: set NPC flag 2 = 1
+      1: set NPC flag 1 = 1
+  event 17 = script 683
+      0: say msg 27475 "DEVICE DEACTIVATED" (style 2)
+      1: set NPC flag 2 = 1
+      2: stop unless NPC flag 4 is set
+      3: set NPC flag 4 = 0 (permanent)
+      4: set map flag 68 = 0 (permanent)
+  event 18 = script 664
+      0: set NPC flag 2 = 1
+      1: say msg 27390 "Name  : PHOONZANG,??? &" (style 2)
+  event 19 = script 665
+      0: set NPC flag 2 = 1
+      1: if NPC flag 3 set: run event 12
+      2: stop if NPC flag 3 is set
+      3: set NPC flag 3 = 1 (permanent)
+      4: from now on event 14 runs script 670
+      5: run event 14
+
+=== 82 VI DOMINA   (on meeting: event 1)
+  event 1 = script 730
+      0: say msg 27610 "Uunnnnghhh! &%]" (style 2)
+      1: GIVE item VITALIA'S DEVICE to the speaker (or first free slot)
+      2: say msg 27630 "It's a small transmitter, so I can keep track of you... &%]" (style 2)
+      3: play music/sound 17
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+
+=== 83 SPACESHIP   (on meeting: event 1, 5)
+  event 1 = script 740
+      0: stop if NPC flag 5 is set
+      1: set NPC flag 5 = 1
+      2: show picture 0 at slot 0,0 anim 75
+      3: say msg 28100 "At last reaching the tarnished craft secreted here by Phoonzang those" (style 2)
+  event 2 = script 741
+      0: say msg 28130 "Using the small device that Vi gave to you, you push the button... &%]" (style 2)
+      1: play music/sound 42
+      2: say msg 28140 "I BELIEVE YOU HAVE SOMETHING I WANT! &%]" (style 2)
+      3: play music/sound 42
+      4: say msg 28145 "The Dark Savant has returned!!" (style 2)
+      5: run event 3
+      6: set NPC flag 3 = 1
+      7: NPC leaves quietly  [ends]
+  event 3 = script 742
+      0: move picture slot 0,0 to 1,0
+      1: show picture 1 at slot 0,0 anim 66 (marked)
+      2: show picture 2 at slot 0,2 anim 76 (marked)
+      3: say msg 28150 "Your eyes bulge at the horrible sight before you, a battered and" (style 2)
+      4: play music/sound 42
+      5: say msg 28160 "YOU HAVE BEEN MY PAWNS ALL ALONG... &%]" (style 2)
+      6: ask msg 28212 "Will you keep the GLOBE or trade it for the GIRL?"; answers: GLOBE->event 10, GIRL->event 11; else msg 28211 "" (repeat until answered)
+  event 5 = script 746
+      0: stop unless NPC flag 3 is set
+      1: NPC leaves quietly  [ends]
+  event 10 = script 743
+      0: say msg 28220 "You see the Dark Savant nod slightly and raise his hand, and then..." (style 2)
+      1: set map flag 60 = 1 (permanent)
+      2: set map flag 61 = 0 (permanent)
+      3: clear picture slot 1,0
+      4: clear picture slot 0,2
+      5: clear picture slot 0,0
+      6: set NPC flag 3 = 1
+      7: NPC leaves quietly  [ends]
+  event 11 = script 744
+      0: say msg 28240 "Most reluctantly and with trembling hand, you hold out the Astral" (style 2)
+      1: TAKE item *ASTRAL* *DOMINAE* from the party
+      2: say msg 28245 "~*THE PRIZE IS MINE! &%AHH HA HA HA HA HA!!" (style 2)
+      3: clear picture slot 0,0
+      4: say msg 28250 "And then he and the globe are gone..." (style 2)
+      5: move picture slot 0,2 to 0,0
+      6: say msg 28260 "The figure of the girl lies slumped upon the ground... &%]" (style 2)
+      7: run event 12
+  event 12 = script 745
+      0: clear picture slot 0,0
+      1: move picture slot 1,0 to 0,0
+      2: say msg 28280 "Gently, you carry her limp body into the tarnished spacecraft... &%]" (style 2)
+      3: set map flag 62 = 0 (permanent)
+      4: set map flag 60 = 1 (permanent)
+      5: clear picture slot 0,0
+      6: set NPC flag 3 = 1
+      7: NPC leaves quietly  [ends]
+
+=== 84 THE ENEMY   (on meeting: event 1)
+  event 1 = script 750
+      0: if map flag 75 clear: run event 2
+      1: if map flag 72 clear: run event 3
+      2: if map flag 73 clear: run event 4
+      3: NPC leaves quietly  [ends]
+  event 2 = script 751
+      0: say msg 28130 "Using the small device that Vi gave to you, you push the button... &%]" (style 2)
+      1: play music/sound 42
+      2: say msg 28140 "I BELIEVE YOU HAVE SOMETHING I WANT! &%]" (style 2)
+      3: play music/sound 42
+      4: say msg 28145 "The Dark Savant has returned!!" (style 2)
+      5: show picture 0 at slot 0,0 anim 66 (marked)
+      6: show picture 1 at slot 0,2 anim 76 (marked)
+      7: run event 5
+  event 3 = script 752
+      0: show picture 1 at slot 0,2 anim 76 (marked)
+      1: play music/sound 34
+      2: say msg 28580 "The battle over, an Umpani Colonel enters through the door..." (style 2)
+      3: show picture 0 at slot 0,0 anim 69 (marked)
+      4: say msg 28590 "~"Well done! &%]" (style 2)
+      5: clear picture slot 0,2
+      6: clear picture slot 0,0
+      7: NPC leaves quietly  [ends]
+  event 4 = script 753
+      0: show picture 1 at slot 0,2 anim 76 (marked)
+      1: play music/sound 55
+      2: say msg 28650 "The battle over, a towering T'Rang slithers through the door..." (style 2)
+      3: show picture 0 at slot 0,0 anim 18 (marked)
+      4: say msg 28660 "~7HSSSTT-YOU WILL COME WITH USSSS!... &%]" (style 2)
+      5: clear picture slot 0,2
+      6: clear picture slot 0,0
+      7: NPC leaves quietly  [ends]
+  event 5 = script 754
+      0: say msg 28150 "Your eyes bulge at the horrible sight before you, a battered and" (style 2)
+      1: play music/sound 42
+      2: say msg 28160 "YOU HAVE BEEN MY PAWNS ALL ALONG... &%]" (style 2)
+      3: ask msg 28212 "Will you keep the GLOBE or trade it for the GIRL?"; answers: GLOBE->event 10, GIRL->event 11; else msg 28211 "" (repeat until answered)
+      4: NPC leaves quietly  [ends]
+  event 6 = script 755
+      0: say msg 28430 "" (style 2)
+      1: play music/sound 5
+      2: show picture 0 at slot 0,1 anim 75
+      3: move picture slot 0,0 to 0,2
+      4: run event 7
+      5: run event 8
+      6: NPC leaves quietly  [ends]
+  event 7 = script 756
+      0: say msg 28440 "" (style 2)
+      1: play music/sound 54
+      2: show picture 2 at slot 0,0 anim 77 (marked)
+      3: say msg 28450 "" (style 2)
+      4: clear picture slot 0,2
+      5: clear picture slot 0,0
+      6: move picture slot 0,1 to 0,0
+  event 8 = script 757
+      0: say msg 28460 "" (style 2)
+      1: clear picture slot 0,0
+      2: set map flag 75 = 1 (permanent)
+      3: set map flag 71 = 0 (permanent)
+  event 9 = script 758
+      0: clear picture slot 0,0
+      1: say msg 28250 "And then he and the globe are gone..." (style 2)
+      2: move picture slot 0,2 to 0,0
+      3: say msg 28260 "The figure of the girl lies slumped upon the ground... &%]" (style 2)
+  event 10 = script 760
+      0: say msg 28220 "You see the Dark Savant nod slightly and raise his hand, and then..." (style 2)
+      1: set map flag 74 = 0 (permanent)
+      2: set map flag 75 = 1 (permanent)
+      3: clear picture slot 0,2
+      4: clear picture slot 0,0
+      5: NPC leaves quietly  [ends]
+  event 11 = script 761
+      0: say msg 28240 "Most reluctantly and with trembling hand, you hold out the Astral" (style 2)
+      1: TAKE item *ASTRAL* *DOMINAE* from the party
+      2: say msg 28245 "~*THE PRIZE IS MINE! &%AHH HA HA HA HA HA!!" (style 2)
+      3: run event 9
+      4: if map flag 100 set: run event 6
+      5: run event 12
+      6: run event 13
+      7: NPC leaves quietly  [ends]
+  event 12 = script 762
+      0: say msg 28550 "Suddenly a hail of fighting figures burst in through the door..." (style 2)
+      1: show picture 1 at slot 0,0 anim 0 (marked)
+      2: play music/sound 55
+      3: show picture 0 at slot 0,1 anim 18 (marked)
+      4: play music/sound 34
+      5: show picture 1 at slot 0,2 anim 69 (marked)
+  event 13 = script 763
+      0: say msg 28555 "It is the T'Rang, and battling fiercly amongst them a troop of" (style 2)
+      1: ask msg 28572 "Whose side do you join, the UMPANI or the T'RANG?"; answers: UMPANI->event 14, T'RANG->event 15; else msg 28571 "" (repeat until answered)
+      2: NPC leaves quietly  [ends]
+  event 14 = script 764
+      0: set map flag 72 = 0 (permanent)
+      1: set map flag 75 = 1 (permanent)
+      2: move picture slot 0,1 to 0,0
+      3: show picture 1 at slot 0,2 anim 0 (marked)
+      4: NPC ATTACKS -> combat (as monster T'RANG C'TLU)  [ends]
+      5: NPC leaves quietly  [ends]
+  event 15 = script 765
+      0: set map flag 73 = 0 (permanent)
+      1: set map flag 75 = 1 (permanent)
+      2: move picture slot 0,2 to 0,0
+      3: show picture 0 at slot 0,1 anim 0 (marked)
+      4: NPC ATTACKS -> combat (as monster UMPANI S.S.U.F.)  [ends]
+      5: NPC leaves quietly  [ends]
+
+=== 85 TSHOBER'S GHOST   (on meeting: event 1)
+  event 1 = script 53
+      0: say msg 29500 "In the distance you hear a horrid moaning... &%]" (style 2)
+      1: play music/sound 38
+      2: show picture 0 at slot 0,0 anim 35
+      3: say msg 29550 "TShober's Ghost!!! &%]" (style 2)
+      4: play music/sound 38
+      5: set map flag 5 = 1 (permanent)
+      6: NPC ATTACKS -> combat  [ends]
+      7: NPC leaves quietly  [ends]
+
+=== 86 JAN-ETTE BATTLE   (on meeting: event 1)
+  event 1 = script 2
+      0: set map flag 1 = 1 (permanent)
+      1: say msg 29600 "In the field ahead you hear the din of a battle in progress..." (style 2)
+      2: show picture 0 at slot 2,2 anim 18 (marked)
+      3: show picture 0 at slot 2,1 anim 18 (marked)
+      4: set NPC menu/shop mode 1
+      5: show picture 1 at slot 2,0 anim 24 (marked)
+      6: run event 4
+  event 2 = script 3
+      0: say msg 29620 "Deciding not to get involved, you watch as the fight continues... &%]" (style 2)
+      1: faction standing += random(-25) (not below -100)
+      2: ACTIVATE roaming NPC Jan-Ette at New City (full strength)
+      3: set permanent flag 8 of NPC record 15
+      4: clear picture slot 2,0
+      5: show picture 0 at slot 2,2 anim 0 (marked)
+      6: show picture 0 at slot 2,1 anim 0 (marked)
+      7: NPC leaves quietly  [ends]
+  event 3 = script 4
+      0: set map flag 2 = 0 (permanent)
+      1: say msg 29630 "You run to help the struggling girl..." (style 2)
+      2: clear picture slot 2,0
+      3: clear picture slot 2,2
+      4: clear picture slot 2,1
+      5: NPC leaves quietly  [ends]
+  event 4 = script 19
+      0: say msg 29602 "A group of brown spidery creatures are flailing with long glowing" (style 2)
+      1: set NPC menu/shop mode 0
+      2: say msg 29605 "Suddenly, from between them shoots a bright red sled into the air..." (style 2)
+      3: set NPC menu/shop mode 1
+      4: say msg 29608 "But it is immediately snared by a net which grabs the end of the" (style 2)
+      5: ask msg 29592 "Do you wish to join her in battle against the spider-men?"; answers: NO->event 2, YES->event 3, SURE->event 3, OK->event 3; else msg 29591 "" (repeat until answered)
+
+=== 87 JAN-ETTE   (on meeting: event 1)
+  event 1 = script 8
+      0: set map flag 2 = 1 (permanent)
+      1: say msg 29650 "The battle over, the pilot-girl returns to her fiery vessel and" (style 2)
+      2: set NPC menu/shop mode 1
+      3: show picture 0 at slot 0,0 anim 24 (marked)
+      4: say msg 29655 "Thy courage is great, and thy arms strong! &%]" (style 2)
+      5: faction standing += random(35) (not below 35)
+      6: run event 2
+      7: NPC leaves quietly  [ends]
+  event 2 = script 9
+      0: GIVE item HELAZOID'S BANNER to the speaker (or first free slot)
+      1: say msg 29665 "Carry it with you, that all Helazoid shall know you as friend... &%]" (style 2)
+      2: ACTIVATE roaming NPC Jan-Ette at New City (full strength)
+      3: set NPC menu/shop mode 0
+      4: show picture 0 at slot 0,0 anim 0 (marked)
+      5: say msg 29680 "...Saying farewell, the pilot-girl, Jan-Ette, throttles her" (style 2)
+      6: NPC leaves quietly  [ends]
+
+=== 88 JAN-ETTE   (on meeting: event 1)
+  event 1 = script 1
+      0: set map flag 10 = 1 (permanent)
+      1: say msg 29750 "Suddenly, from out of the blue, descends a flying red rocket... &%]" (style 2)
+      2: set NPC menu/shop mode 1
+      3: say msg 29755 "O'Haio, strangers! &%]" (style 2)
+      4: set NPC menu/shop mode 0
+      5: NPC leaves quietly  [ends]
+
+=== 89 HELAZOID GUARD   (on meeting: event 1)
+  event 1 = script 28
+      0: set NPC menu/shop mode 1
+      1: if faction standing < -25: run event 2
+      2: say msg 29710 "O'Haio, noble ones! &%]" (style 2)
+      3: set NPC menu/shop mode 0
+      4: NPC leaves quietly  [ends]
+  event 2 = script 29
+      0: say msg 29715 "Begone, strangers! &%]" (style 2)
+      1: set NPC menu/shop mode 0
+      2: NPC leaves quietly  [ends]
+
+=== SCRIPTS NOT REFERENCED BY ANY NPC EVENT TABLE (reached via op 46 or unused)
+  script 642
+      0: say msg 27080 "* STATUS MONITOR * &" (style 2)
+  script 643
+      0: say msg 27095 "COMMAND LOG &Access Restricted &%]" (style 2)
+  script 645
+      0: say msg 27200 "* FILES *" (style 2)
+      1: ask msg 27207 "FILES: S)hip P)ersonnel E)xit"; answers: S->event 12, P->event 13, E->event 11; else msg 27206 "Function Not Available" (repeat until answered)
+  script 646
+      0: say msg 27210 "EXITING FILES..." (style 2)
+  script 647
+      0: from now on event 14 runs script 650
+      1: from now on event 15 runs script 651
+      2: from now on event 16 runs script 652
+      3: say msg 27215 "Accessing: SHIP FILES" (style 2)
+      4: set NPC flag 2 = 0 (permanent)
+      5: ask msg 27222 "NAME:"; answers: NARGISST->event 14, HORATHA->event 15, DEDAELIS->event 16; else msg 27221 "" (ask once)
+      6: stop if NPC flag 2 is set
+      7: say msg 27225 "RECORD NOT ON FILE" (style 2)
+  script 648
+      0: from now on event 11 runs script 655
+      1: run event 11
+      2: say msg 27300 "Accessing: PERSONNEL FILES" (style 2)
+      3: set NPC flag 2 = 0 (permanent)
+      4: ask msg 27307 "NAME:"; answers: DOMINA->event 19, H'JENN-RA->event 14, SHRITIS->event 15, YAMO->event 16, LEWARX->event 17, PHOONZANG->event 18; else msg 27306 "" (ask once)
+      5: stop if NPC flag 2 is set
+      6: say msg 27225 "RECORD NOT ON FILE" (style 2)
+  script 650
+      0: set NPC flag 2 = 1
+      1: say msg 27230 "Ship  : NARGISST &" (style 2)
+  script 651
+      0: set NPC flag 2 = 1
+      1: say msg 27240 "Ship  : HORATHA &" (style 2)
+  script 652
+      0: set NPC flag 2 = 1
+      1: say msg 27250 "SHIP CLASSIFIED &" (style 2)
+  script 655
+      0: from now on event 14 runs script 660
+      1: from now on event 15 runs script 661
+      2: from now on event 16 runs script 662
+      3: from now on event 17 runs script 663
+      4: from now on event 18 runs script 664
+      5: from now on event 19 runs script 665
+      6: from now on event 12 runs script 666
+  script 660
+      0: set NPC flag 2 = 1
+      1: say msg 27310 "Name  : H'JENN-RA &" (style 2)
+  script 661
+      0: set NPC flag 2 = 1
+      1: say msg 27330 "Name  : SHRITIS &" (style 2)
+  script 662
+      0: set NPC flag 2 = 1
+      1: say msg 27350 "Name  : YAMO, OLEXANDER &" (style 2)
+  script 663
+      0: set NPC flag 2 = 1
+      1: say msg 27370 "Name  : LEWARX, RODAN &" (style 2)
+  script 666
+      0: say msg 27251 "* Access Denied *" (style 2)
+  script 670
+      0: from now on event 15 runs script 671
+      1: from now on event 16 runs script 672
+      2: from now on event 17 runs script 673
+      3: run event 15
+      4: run event 16
+      5: run event 17
+  script 671
+      0: set NPC flag 1 = 1
+      1: say msg 27410 "Name  : DOMINA, VI &" (style 2)
+      2: say msg 27480 "Shocked at the sudden voice, you wheel around to face a panting" (style 2)
+      3: clear picture slot 0,0
+      4: play music/sound 52
+      5: show picture 0 at slot 0,0 anim 65 (marked)
+      6: play music/sound 52
+  script 672
+      0: say msg 27485 "Not very subtle in your attempts at espionage are you... &%]" (style 2)
+      1: play music/sound 42
+      2: move picture slot 0,0 to 0,1
+      3: play music/sound 42
+      4: show picture 1 at slot 0,0 anim 66 (marked)
+      5: say msg 27510 "Before you have time to consider a reply, the mysterious" (style 2)
+      6: play music/sound 42
+      7: say msg 27520 "RETURN TO THE SHIP AT ONCE! &%]" (style 2)
+  script 673
+      0: clear picture slot 0,1
+      1: clear picture slot 0,0
+      2: show picture 0 at slot 0,0 anim 55
+      3: say msg 27540 "The forgotten machine beeps impatiently behind you... &%]" (style 2)
+      4: set map flag 66 = 0 (permanent)
+      5: set NPC flag 4 = 1 (permanent)
+  script 675
+      0: from now on event 10 runs script 676
+      1: from now on event 11 runs script 677
+      2: from now on event 12 runs script 678
+      3: from now on event 13 runs script 679
+      4: from now on event 14 runs script 680
+      5: from now on event 15 runs script 681
+      6: from now on event 16 runs script 682
+      7: from now on event 17 runs script 683
+  script 676
+      0: ask msg 27432 "HOST: Central Security &Options: S)tatus C)ontrol E)xit"; answers: S->event 12, C->event 13, E->event 11; else msg 27431 "Command Not Recognized" (repeat until answered)
+      1: stop if NPC flag 1 is set
+      2: goto op 0
+  script 677
+      0: say msg 27075 "HOST TERMINATED" (style 2)
+      1: set NPC flag 1 = 1

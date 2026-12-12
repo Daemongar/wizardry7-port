@@ -1,0 +1,586 @@
+SHOP AND MERCHANT RULES (VMNPC)
+
+Merchants are ordinary NPCs. TRADE (aedd) gives BUY / SELL / GIVE / POOL / EXIT.
+  BUY needs stock; SELL and GIVE need an item; NPC flag bit 1 (+0x93 & 2) removes BUY and SELL.
+  POOL (d537) moves the whole party's gold to the trading character.
+  Merchant gold (+0x7E) is never spent or checked by BUY or SELL. It only matters for stealing gold.
+  Selling does not add the item to the merchant's stock.
+
+STOCK (be56, rebuilt at the start of every meeting):
+  1. If the NPC is one of the 22 roaming NPCs, every map piece it carries (items 400-410) is on sale.
+  2. The NPC's stock list is a treasure record (section 7). Only line types 2 and 3 are used, and every
+     item in the line's range [first, first+count) gets its own roll (loot, by contrast, picks one item):
+       type 2: chance = c %
+       type 3: chance = days_elapsed - 5*c %, at most 50 %   (days_elapsed = clock minutes / 1440)
+     The roll is not random() but the next byte of the 100-byte table at DS 0x5990 (values 0..99),
+     walked in order from byte 0 at each meeting: on sale if byte < chance. At most 30 items.
+     The table is re-rolled one byte at a time: one random byte every 240 game minutes, and one per rest
+     that reaches 4 hours. So the shelf is the same each time you meet the merchant until bytes change,
+     and an item you bought comes back next meeting if its byte still passes.
+  Each stock item comes with full charges (bonus + n*s of its charges dice).
+
+BUY (a5b8): price = item price x (charges if sold by count) x markup / 100   (map pieces: no markup)
+  Refused: '(UNUSABLE)' unless the item's class, race AND gender masks all allow the buyer, except
+    HUMANs may buy any type 0-4 (weapons, launchers, ammo) and GNOMEs any type 5 (amulet/ring)
+    regardless of the masks (same exemption in the list display 955b; confirmed in disassembly).
+    The shop only checks this; equipping is checked as usual elsewhere.
+  '(FULL)' if no free inventory slot, '(SHORT GP)' if the buyer's own gold < price (POOL first).
+
+SELL (a828): value = item price x count                       (sold by count)
+                     item price x 100/maxcharges x charges/100 (others; charges 0 counts as 1;
+                                                                no charges dice -> full price)
+             offer = value x sell% / 100                       (map pieces 400-409: full value)
+  Refused: '(EQUIPPED)'; 'YOU NEED IT!' for quest items (item flag +0x37 bit 1) unless it is the
+    merchant's wanted item (+0x76); 'NO THANKS' if the offer is 0 (except the wanted item) and always
+    for *FOOLS* (410). Map pieces can only be sold to roaming NPCs; the map then belongs to that NPC
+    in the rival simulation (a4fb), and buying one moves it to the party.
+  A sale or purchase can run the NPC's scripted trigger (type 3 sell item / 4 buy item, see npcs.txt).
+
+GIVE (abbb): hands over an item for nothing. Disposition + item price/10/(NPC level+1) (clamped
+  -100..100). Faction standing does NOT change: +5..9 was meant, but the price part is passed as a long, so its
+  high word (0) is taken as the change of standing (original bug). Same refusals as SELL apart from the price.
+STEAL, BRIBE: see npcs.txt.
+
+MERCHANTS (NPC records with a stock list or a markup)
+
+# 1 SHRITIS T'RANG   markup 125%  sells-for 30%  gold 15000  level 14  ROAMING (also sells any map pieces it carries)
+       25%                         SHOCK ROD                     562 gp
+        5%                         STUN ROD                     3500 gp
+
+# 2 K'BORRA T'RANG   markup 110%  sells-for 30%  gold 500  level 6  ROAMING (also sells any map pieces it carries)
+        5%                         SHOCK ROD                     495 gp
+
+# 3 D'RANG T'RANG    markup 115%  sells-for 40%  gold 5000  level 12  ROAMING (also sells any map pieces it carries)
+       25%                         SHOCK ROD                     517 gp
+        5%                         STUN ROD                     3220 gp
+
+# 5 RODAN LEWARX     markup 125%  sells-for 30%  gold 15000  level 15  ROAMING (also sells any map pieces it carries)
+        5%                         MUSKET                      10000 gp
+       50%                         POWDER_& SHOT                 625 gp  (x25)
+       15%                         FLAK VEST                    1562 gp
+       15%                         FLAK JACKET                  4062 gp
+       65%                         WALRIBLADE                    181 gp
+
+# 6 TRK. RHALLICK    markup 115%  sells-for 35%  gold 7500  level 12  ROAMING (also sells any map pieces it carries)
+        5%                         MUSKET                       9200 gp
+       50%                         POWDER_& SHOT                 575 gp  (x25)
+       15%                         FLAK VEST                    1437 gp
+       15%                         FLAK JACKET                  3737 gp
+       65%                         WALRIBLADE                    166 gp
+
+# 7 LT.GRUNTWRAPPER  markup 115%  sells-for 40%  gold 2500  level 10  ROAMING (also sells any map pieces it carries)
+       10%                         WALRIBLADE                    166 gp
+
+# 8 KING ULGAR       markup 110%  sells-for 60%  gold 12000  level 16  ROAMING (also sells any map pieces it carries)
+      100%                         SPEAR                          22 gp
+      100%                         AWL PIKE                      148 gp
+       15%                         SPEAR+2                      2750 gp
+        2%                         NO-DACHI                     4400 gp
+       50%                         QUILT TUNIC                   192 gp
+       50%                         QUILT LEGGING                 209 gp
+       20%                         LEATHER CUIRASS               313 gp
+       20%                         LEATHER HAUBERK               495 gp
+       20%                         LEATHER LEGGING               264 gp
+       20%                         LEATHER HELM                  159 gp
+       20%                         CUIR GAUNTLETS                264 gp
+       10%                         LEATHER GREAVES               715 gp
+       10%                         STUDDED HAUBERK              1045 gp
+       10%                         STUD CHAUSSES                 990 gp
+
+# 9 LORD GALIERE     markup 115%  sells-for 45%  gold 7000  level 14  ROAMING (also sells any map pieces it carries)
+      100%                         SPEAR                          23 gp
+      100%                         AWL PIKE                      155 gp
+       15%                         SPEAR+2                      2875 gp
+        2%                         NO-DACHI                     4600 gp
+       50%                         QUILT TUNIC                   201 gp
+       50%                         QUILT LEGGING                 218 gp
+       20%                         LEATHER CUIRASS               327 gp
+       20%                         LEATHER HAUBERK               517 gp
+       20%                         LEATHER LEGGING               276 gp
+       20%                         LEATHER HELM                  166 gp
+       20%                         CUIR GAUNTLETS                276 gp
+       10%                         LEATHER GREAVES               747 gp
+       10%                         STUDDED HAUBERK              1092 gp
+       10%                         STUD CHAUSSES                1035 gp
+
+#10 CAPT. BOERIGARD  markup 110%  sells-for 25%  gold 500  level 9  ROAMING (also sells any map pieces it carries)
+       50%                         SPEAR+2                      2750 gp
+       50%                         STUDDED HAUBERK              1045 gp
+
+#12 RATSPUTIN        markup 100%  sells-for 20%  gold 12500  level 10  ROAMING (also sells any map pieces it carries)
+       25%                         BITE DAGGER                    30 gp  (x6)
+       25%                         FEATHER DARTS                 100 gp  (x10)
+       25%                         SLING                          35 gp
+       25%                         BULLET STONE                   25 gp  (x25)
+       10%                         SHURIKEN                      300 gp  (x15)
+       10%                         POISON DART                   950 gp  (x10)
+       50%                         IRON KEY                       50 gp
+       50%                         PEWTER KEY                    100 gp
+       10%                         BRASS KEY                     250 gp
+       10%                         SILVER KEY                    500 gp
+
+#13 MICK THE PICK    markup 85%  sells-for 20%  gold 2500  level 7  ROAMING (also sells any map pieces it carries)
+      100%                         IRON KEY                       42 gp
+      100%                         PEWTER KEY                     85 gp
+       50%                         BRASS KEY                     212 gp
+       50%                         SILVER KEY                    425 gp
+       50%                         BREAD ROLLS                    63 gp  (x5)
+       25%                         SNEEZE POWDER                  42 gp
+       25%                         FLASH POWDER                  127 gp
+       25%                         SNAKE DUST                     72 gp
+       25%                         BONE DUST                     127 gp
+       35%                         BITE DAGGER                    25 gp  (x6)
+       35%                         FEATHER DARTS                  85 gp  (x10)
+       35%                         SLING                          29 gp
+       35%                         BULLET STONE                   21 gp  (x25)
+       35%                         SHORT BOW                     212 gp
+       35%                         LONG BOW                      510 gp
+       35%                         WILLOW ARROW                  170 gp  (x100)
+       35%                         LT. CROSSBOW                  318 gp
+       35%                         QUARREL                       255 gp  (x100)
+       35%                         POIGNARD                      357 gp
+       35%                         STILETTO                      216 gp  (x3)
+       25%                         SPIKE STONE                   680 gp  (x20)
+       25%                         SHRIKE ARROW                  297 gp  (x50)
+       25%                         BARBED ARROW                  382 gp  (x25)
+
+#14 DAME KE-LI       markup 100%  sells-for 5%  gold 20000  level 20  ROAMING (also sells any map pieces it carries)
+      100%                         CREDIT CARD                   100 gp
+      100%                         CREDIT CARD                   100 gp
+      100%                         PK CRYSTAL                  25000 gp
+       50%                         MYSTIC'S RING                5000 gp
+       50%                         RING PRO FROST               4000 gp
+       50%                         RING PRO MAGIC               5000 gp
+       50%                         AMULET = SPIDERS             4000 gp
+       50%                         AMULET = STILLNESS           5000 gp
+       50%                         AMULET = AIRS                5000 gp
+       50%                         AMULET = ILLUSIONS           5000 gp
+      100%                         ANKH = MIGHT                 4000 gp
+      100%                         ANKH = YOUTH                 5000 gp
+      100%                         ANKH = SPEED                 5000 gp
+      100%                         ANKH = DEXTERITY             5000 gp
+      100%                         ANKH = SANCTITY              5000 gp
+      100%                         ANKH = HEALING              10000 gp
+      100%                         CLOAK = FORTUNE             15000 gp
+
+#15 JAN-ETTE         markup 100%  sells-for 5%  gold 8500  level 16  ROAMING (also sells any map pieces it carries)
+       25%                         CREDIT CARD                   100 gp
+       20%                         POWERPAK                     2000 gp  (x20)
+
+#17 KYMAS TURAN      markup 120%  sells-for 25%  gold 10000  level 10  ROAMING (also sells any map pieces it carries)
+       20%                         ROBES (U) +1                  600 gp
+       20%                         ROBES (L) +1                  600 gp
+       50%                         MITRE                         240 gp
+       20%                         SILKEN GLOVES                 720 gp
+       20%                         ROCK CRYSTALS                 900 gp
+       20%                         BRIMSTONE NUGGETS             900 gp
+       20%                         AROMATIC SALTS                900 gp
+       20%                         MANTA ROOTS                   900 gp
+       20%                         LION'S CLAWS                 1500 gp
+       20%                         JU-JU STONES                 1500 gp
+       20%                         DRAGON'S TEETH               3000 gp
+       10%                         FIREBALL                     1200 gp
+       10%                         BLINK                         900 gp
+       10%                         ILLUSION                     1800 gp
+       10%                         CONJURE                      1800 gp
+       10%                         LEVITATE                     1800 gp
+       10%                         ZAP UNDEAD                   1800 gp
+       10%                         RESURRECT                    3000 gp
+       10%                         ARMORMELT                    1200 gp
+       10%                         CRUSH                        1800 gp
+       10%                         CONFUSION                     720 gp
+       10%                         WIZARD EYE                   1800 gp
+       10%                         REMOVE CURSE                 3600 gp
+       10%                         RESTFULL                      600 gp
+       10%                         HEALFULL                     1800 gp
+       10%                         BLADES                       1200 gp
+       10%                         LOCATE OBJECT                3600 gp
+       10%                         LOCATE PERSON                3600 gp
+
+#18 XEN XHENG        markup 105%  sells-for 30%  gold 12000  level 14  ROAMING (also sells any map pieces it carries)
+       75%                         NINJATO                       735 gp
+       75%                         SHURIKEN                      315 gp  (x15)
+       75%                         SAI                          1312 gp
+       75%                         NUNCHAKA                      840 gp
+      day 41+: (day-40)% max 50    NO-DACHI                     4200 gp
+      day 76+: (day-75)% max 50    BUSHIDO BLADE                7875 gp
+       75%                         DO-MARU (U)                   630 gp
+       75%                         DO-MARU (L)                   525 gp
+       75%                         NINJA GARB (U)                 84 gp
+       75%                         NINJA GARB (L)                 84 gp
+       75%                         NINJA COWL                     52 gp
+       75%                         TABI BOOTS                     89 gp
+      day 76+: (day-75)% max 50    TOSEI-DO (U)                 3150 gp
+      day 76+: (day-75)% max 50    TOSEI-DO (L)                 3150 gp
+
+#19 BROTHER TSHOBER  markup 100%  sells-for 35%  gold 1000  level 6  ROAMING (also sells any map pieces it carries)
+       10%                         LT. HEAL                      300 gp  (x3)
+       10%                         MOD. HEAL                     750 gp  (x3)
+       10%                         HV. HEAL                     1500 gp  (x3)
+       10%                         MOD. STAMINA                  255 gp  (x3)
+       10%                         HV. STAMINA                   450 gp  (x3)
+       10%                         CURE LT. CND                  200 gp
+       10%                         CURE POISON                   600 gp  (x2)
+       10%                         CURE PARALYZ                  400 gp
+       10%                         SUPERMAN                      500 gp
+       10%                         CHERRY BOMB                   400 gp
+       10%                         FIRE BOMB                     900 gp
+       10%                         POISON BOMB                   600 gp
+       10%                         ACID BOMB                     750 gp
+       10%                         STINK BOMB                    350 gp
+       10%                         HOLY WATER                    200 gp
+
+#20 BELA             markup 100%  sells-for 50%  gold 5000  level 21  ROAMING (also sells any map pieces it carries)
+       50%                         SEA SHELLS                    100 gp
+       50%                         FRECKLED WHITE BALL            50 gp
+       50%                         BEANIE                        200 gp
+       50%                         GNARLED WHEEL                 249 gp
+       50%                         UMBRELLA                       85 gp
+       50%                         RUBBER SHOE (1)                65 gp
+
+#24 DUNGORE          markup 100%  sells-for 25%  gold 200  level 6
+      100%                         DUNGORE'S MALT ALE             15 gp
+      100%                         DUNGORE'S MALT ALE             15 gp
+      100%                         BREAD ROLLS                    75 gp  (x5)
+      100%                         BREAD ROLLS                    75 gp  (x5)
+      100%                         BUNCH = BANANAS                20 gp
+       50%                         GOLDEN APPLES                  75 gp  (x3)
+      100%                         INN KEY                        50 gp
+
+#25 PALUKE           markup 100%  sells-for 50%  gold 5000  level 9
+       60%                         CLOTH SHIRT                    10 gp
+       60%                         CLOTH PANTS                    10 gp
+       60%                         ROBES (U)                      15 gp
+       60%                         ROBES (L)                      15 gp
+       60%                         FUR HALTER                     25 gp
+       60%                         CHAMOIS SKIRT                  25 gp
+       60%                         SUEDE DOUBLET                  85 gp
+       60%                         SUEDE PANTS                    60 gp
+       60%                         SKULLCAP                       30 gp
+       60%                         FEATHERED HAT                  75 gp
+       60%                         SANDALS                        25 gp
+       60%                         BUSKINS                        50 gp
+       60%                         FUR LEGGING                   165 gp
+       60%                         QUILT TUNIC                   175 gp
+       60%                         QUILT LEGGING                 190 gp
+       60%                         LEATHER CUIRASS               285 gp
+       60%                         LEATHER HAUBERK               450 gp
+       60%                         LEATHER LEGGING               240 gp
+       60%                         LEATHER HELM                  145 gp
+      day 16+: (day-15)% max 50    LEATHER BOOTS                 325 gp
+      day 16+: (day-15)% max 50    BUCKLER SHIELD                 65 gp
+      day 16+: (day-15)% max 50    BREAST PLATE                  600 gp
+      day 16+: (day-15)% max 50    STEEL HELM                    300 gp
+      day 16+: (day-15)% max 50    TARNISHED MAIL                400 gp
+      day 16+: (day-15)% max 50    CHAIN HAUBERK                1250 gp
+      day 16+: (day-15)% max 50    CHAIN CHAUSSES               1150 gp
+      day 16+: (day-15)% max 50    MAIL COIF                     350 gp
+      day 16+: (day-15)% max 50    MAIL MITTENS                  450 gp
+      day 16+: (day-15)% max 50    CHAIN HOSEN                   485 gp
+      day 16+: (day-15)% max 50    ROUND SHIELD                  350 gp
+      day 61+: (day-60)% max 50    PLATE MAIL (U)               1850 gp
+      day 61+: (day-60)% max 50    PLATE MAIL (L)               1600 gp
+      day 61+: (day-60)% max 50    BASCINET                      850 gp
+      day 61+: (day-60)% max 50    STEEL GAUNTLETS              1500 gp
+      day 61+: (day-60)% max 50    SOLLERET                     1650 gp
+      day 61+: (day-60)% max 50    HEATER SHIELD                 750 gp
+      day 31+: (day-30)% max 50    BRONZE CUIRASS               1000 gp
+      day 31+: (day-30)% max 50    LEATHER GREAVES               650 gp
+      day 31+: (day-30)% max 50    STUDDED HAUBERK               950 gp
+      day 31+: (day-30)% max 50    STUD CHAUSSES                 900 gp
+      day 31+: (day-30)% max 50    OLIVESKIN LEGGINGS            450 gp
+      day 31+: (day-30)% max 50    PHRYGIAN CAP                  875 gp
+      day 31+: (day-30)% max 50    HELM&COIF                     750 gp
+      day 31+: (day-30)% max 50    KABUTO                        700 gp
+      day 31+: (day-30)% max 50    SILKEN GLOVES                 600 gp
+      day 31+: (day-30)% max 50    CHAMOIS GLOVES                600 gp
+      day 31+: (day-30)% max 50    COPPER GLOVES                1500 gp
+
+#26 ROSSARIAN        markup 100%  sells-for 45%  gold 10000  level 10
+       50%                         DAGGER                         15 gp
+       50%                         MAIN GAUCHE                    30 gp
+       50%                         BASELARD                       45 gp
+       50%                         WAKIZASHI                     240 gp
+       50%                         RAPIER                        125 gp
+       50%                         CUTLASS                        50 gp
+       50%                         TARNISHED SWORD                35 gp
+       50%                         LONGSWORD                      60 gp
+       50%                         BROADSWORD                     85 gp
+       50%                         KATANA                        400 gp
+       50%                         BASTARD SWORD                 120 gp
+       50%                         CLAYMORE                      600 gp
+       50%                         BEARDED WAR AXE                50 gp
+       50%                         BATTLE AXE                    100 gp
+       50%                         ANOINTED FLAIL                140 gp
+       50%                         WAR SCEPTRE                    75 gp
+       50%                         MACE                           65 gp
+       50%                         STAFF                           5 gp
+       50%                         MORNING STAR                  100 gp
+       50%                         HAMMER                         15 gp
+       50%                         WAR HAMMER                     70 gp
+       50%                         SPEAR                          20 gp
+       50%                         AWL PIKE                      135 gp
+       50%                         QUARTER STAFF                  10 gp
+       50%                         BO                             12 gp
+       50%                         HALBERD                       135 gp
+       35%                         BITE DAGGER                    30 gp  (x6)
+       35%                         FEATHER DARTS                 100 gp  (x10)
+       35%                         SLING                          35 gp
+       35%                         BULLET STONE                   25 gp  (x25)
+       35%                         SHORT BOW                     250 gp
+       35%                         LONG BOW                      600 gp
+       35%                         WILLOW ARROW                  200 gp  (x100)
+       35%                         LT. CROSSBOW                  375 gp
+       35%                         QUARREL                       300 gp  (x100)
+      day 31+: (day-30)% max 50    POIGNARD                      420 gp
+      day 31+: (day-30)% max 50    STILETTO                      255 gp  (x3)
+      day 31+: (day-30)% max 50    WALRIBLADE                    145 gp
+      day 31+: (day-30)% max 50    NINJATO                       700 gp
+      day 31+: (day-30)% max 50    FLAMBERGE                    3000 gp
+      day 31+: (day-30)% max 50    ZWEIHANDER                   4000 gp
+      day 31+: (day-30)% max 50    NO-DACHI                     4000 gp
+      day 31+: (day-30)% max 50    BIPENNIS                     3250 gp
+      day 31+: (day-30)% max 50    ZIZKA STAR                   1400 gp
+      day 31+: (day-30)% max 50    BEC DE CORBIN                 935 gp
+      day 31+: (day-30)% max 50    BULLWHIP                      185 gp
+      day 31+: (day-30)% max 50    SHURIKEN                      300 gp  (x15)
+      day 31+: (day-30)% max 50    SAI                          1250 gp
+      day 31+: (day-30)% max 50    NUNCHAKA                      800 gp
+      day 31+: (day-30)% max 50    LANCE                         450 gp
+      day 31+: (day-30)% max 50    MONSTRANCE                    450 gp
+      day 31+: (day-30)% max 50    FAUCHARD                     2000 gp
+      day 31+: (day-30)% max 50    NAGINATA                     2500 gp
+      day 121+: (day-120)% max 50  BROADSWORD +1                3000 gp
+      day 121+: (day-120)% max 50  VORPAL BLADE                 6750 gp
+      day 121+: (day-120)% max 50  DRAGON SLAYER                6000 gp
+      day 121+: (day-120)% max 50  BUSHIDO BLADE                7500 gp
+      day 121+: (day-120)% max 50  POISON DART                   950 gp  (x10)
+      day 121+: (day-120)% max 50  CRUSADER'S 2H AXE+1          8000 gp
+      day 121+: (day-120)% max 50  HAYAI BO                     1750 gp
+      day 121+: (day-120)% max 50  HOLY BASHER                 12000 gp
+
+#27 BELCANZOR        markup 100%  sells-for 35%  gold 5000  level 10
+      day 16+: (day-15)% max 50    RING = RESOUNDING            3000 gp
+      day 16+: (day-15)% max 50    RING = SHIELDING             3000 gp
+       50%                         STAFF = CHARMING             2500 gp
+       50%                         STAFF = BLESSING             1500 gp
+       65%                         MAGIC SCREEN                  900 gp
+       65%                         MAGIC MISSILE                 250 gp
+       65%                         TERROR                        200 gp
+       65%                         DISPEL UNDEAD                 300 gp
+       65%                         SLOW                          200 gp
+       65%                         KNOCK KNOCK                   500 gp
+       65%                         HOLD MONSTERS                 500 gp
+       65%                         WHIPPING ROCKS                400 gp
+       65%                         MISSILE PROTECT               350 gp
+       65%                         ARMORPLATE                    500 gp
+       65%                         ENCHANTED BLADE               500 gp
+       65%                         HASTE                         500 gp
+       65%                         FIREBALL                     1000 gp
+       65%                         BLINK                         750 gp
+       65%                         ILLUSION                     1500 gp
+      100%                         RESURRECT                    2500 gp
+      100%                         REMOVE CURSE                 3000 gp
+       65%                         BOOK = RESTING               2000 gp
+       65%                         BOOK = BARRIERS              3000 gp
+       65%                         BOOK = KNOCKS                4000 gp
+       65%                         BOOK = DIRECTION             1000 gp
+       65%                         BOOK = DETECTION             2500 gp
+       65%                         BOOK = HASTE                 2500 gp
+       65%                         BOOK = WATCHBELLS            3000 gp
+       65%                         BOOK = BLESSINGS             2500 gp
+       65%                         BOOK = CHARMING              2500 gp
+       75%                         FAERIE DUST                   100 gp
+       75%                         SNEEZE POWDER                  50 gp
+       75%                         FLASH POWDER                  150 gp
+       75%                         SNAKE DUST                     85 gp
+       75%                         BONE DUST                     150 gp
+       75%                         SPARKLE STIX                  375 gp  (x25)
+       75%                         ICICLE STIX                   640 gp  (x16)
+       75%                         CRACKER STIX                  900 gp  (x9)
+       75%                         FIRE STIX                    1800 gp  (x9)
+
+#29 FATHER RULAE     markup 100%  sells-for 10%  gold 500  level 14
+      100%                         HOLY WATER                    200 gp
+      100%                         HOLY WATER                    200 gp
+      100%                         LT. HEAL                      300 gp  (x3)
+      100%                         MOD. HEAL                     750 gp  (x3)
+      100%                         MOD. STAMINA                  255 gp  (x3)
+      100%                         CURE LT. CND                  200 gp
+      100%                         CURE POISON                   600 gp  (x2)
+      100%                         CURE PARALYZ                  400 gp
+      100%                         RESURRECT                    3500 gp
+       50%                         CROSS = TURNING              2500 gp
+       50%                         CROSS = PROTECTION            400 gp
+
+#30 SOGHEIM          markup 100%  sells-for 25%  gold 200  level 6  ** BUY/SELL disabled **
+       10%                         LT. HEAL                      300 gp  (x3)
+       10%                         MOD. HEAL                     750 gp  (x3)
+       10%                         HV. HEAL                     1500 gp  (x3)
+       10%                         MOD. STAMINA                  255 gp  (x3)
+       10%                         HV. STAMINA                   450 gp  (x3)
+       10%                         CURE LT. CND                  200 gp
+       10%                         CURE POISON                   600 gp  (x2)
+       10%                         CURE PARALYZ                  400 gp
+       10%                         SUPERMAN                      500 gp
+       10%                         CHERRY BOMB                   400 gp
+       10%                         FIRE BOMB                     900 gp
+       10%                         POISON BOMB                   600 gp
+       10%                         ACID BOMB                     750 gp
+       10%                         STINK BOMB                    350 gp
+       10%                         HOLY WATER                    200 gp
+
+#31 CAPT. BOERIGARD  markup 110%  sells-for 25%  gold 500  level 9  ROAMING (also sells any map pieces it carries)  ** BUY/SELL disabled **
+       50%                         SPEAR+2                      2750 gp
+       50%                         STUDDED HAUBERK              1045 gp
+
+#32 PROF.WUNDERLAND  markup 100%  sells-for 5%  gold 100  level 15  ** BUY/SELL disabled **
+       25%                         BITE DAGGER                    30 gp  (x6)
+       25%                         FEATHER DARTS                 100 gp  (x10)
+       25%                         SLING                          35 gp
+       25%                         BULLET STONE                   25 gp  (x25)
+       10%                         BASELARD                       45 gp
+       25%                         IRON KEY                       50 gp
+       25%                         PEWTER KEY                    100 gp
+
+#34 BROTHER MOSER    markup 100%  sells-for 35%  gold 7500  level 8
+       90%                         LT. HEAL                      300 gp  (x3)
+       90%                         MOD. HEAL                     750 gp  (x3)
+       90%                         HV. HEAL                     1500 gp  (x3)
+       90%                         MOD. STAMINA                  255 gp  (x3)
+       90%                         HV. STAMINA                   450 gp  (x3)
+       90%                         CURE LT. CND                  200 gp
+       90%                         CURE POISON                   600 gp  (x2)
+       90%                         CURE PARALYZ                  400 gp
+      100%                         CURE STONE                   2500 gp
+      100%                         CURE DISEASE                 2500 gp
+       50%                         SUPERMAN                      500 gp
+       50%                         CHERRY BOMB                   400 gp
+       50%                         FIRE BOMB                     900 gp
+       50%                         POISON BOMB                   600 gp
+       50%                         ACID BOMB                     750 gp
+       50%                         STINK BOMB                    350 gp
+       50%                         INVISIBLE POTION              400 gp
+       70%                         FAERIE DUST                   100 gp
+       70%                         SNEEZE POWDER                  50 gp
+       70%                         FLASH POWDER                  150 gp
+       70%                         SNAKE DUST                     85 gp
+       70%                         BONE DUST                     150 gp
+       70%                         CRUSHED WIDOWS               1000 gp
+      100%                         MOSER'S MOJO TEA              400 gp  (x5)
+       50%                         RESURRECT                    3500 gp
+
+#39 BROTHER TSHOBER  markup 100%  sells-for 35%  gold 1000  level 6  ROAMING (also sells any map pieces it carries)
+      100%                         SLING                          35 gp
+      100%                         BULLET STONE                   25 gp  (x25)
+      100%                         SPIKE STONE                   800 gp  (x20)
+      100%                         ANGEL'S TONGUE               1000 gp
+
+#40 XEN XHENG        markup 105%  sells-for 30%  gold 12000  level 14  ROAMING (also sells any map pieces it carries)  wants HOLY COVENANT
+       75%                         NINJATO                       735 gp
+       75%                         SHURIKEN                      315 gp  (x15)
+       75%                         SAI                          1312 gp
+       75%                         NUNCHAKA                      840 gp
+      day 41+: (day-40)% max 50    NO-DACHI                     4200 gp
+      day 76+: (day-75)% max 50    BUSHIDO BLADE                7875 gp
+       75%                         DO-MARU (U)                   630 gp
+       75%                         DO-MARU (L)                   525 gp
+       75%                         NINJA GARB (U)                 84 gp
+       75%                         NINJA GARB (L)                 84 gp
+       75%                         NINJA COWL                     52 gp
+       75%                         TABI BOOTS                     89 gp
+      day 76+: (day-75)% max 50    TOSEI-DO (U)                 3150 gp
+      day 76+: (day-75)% max 50    TOSEI-DO (L)                 3150 gp
+
+#41 LORD GALIERE     markup 115%  sells-for 45%  gold 7000  level 14  ROAMING (also sells any map pieces it carries)  wants LETTER = BOERIGARD
+      100%                         SPEAR                          23 gp
+      100%                         AWL PIKE                      155 gp
+       15%                         SPEAR+2                      2875 gp
+        2%                         NO-DACHI                     4600 gp
+       50%                         QUILT TUNIC                   201 gp
+       50%                         QUILT LEGGING                 218 gp
+       20%                         LEATHER CUIRASS               327 gp
+       20%                         LEATHER HAUBERK               517 gp
+       20%                         LEATHER LEGGING               276 gp
+       20%                         LEATHER HELM                  166 gp
+       20%                         CUIR GAUNTLETS                276 gp
+       10%                         LEATHER GREAVES               747 gp
+       10%                         STUDDED HAUBERK              1092 gp
+       10%                         STUD CHAUSSES                1035 gp
+
+#47 BERTIE           markup 100%  sells-for 35%  gold 6000  level 14
+      100%                         FEATHER DARTS                 100 gp  (x10)
+      100%                         SLING                          35 gp
+      100%                         BULLET STONE                   25 gp  (x25)
+      100%                         SHORT BOW                     250 gp
+      100%                         LONG BOW                      600 gp
+      100%                         WILLOW ARROW                  200 gp  (x100)
+      100%                         LT. CROSSBOW                  375 gp
+      100%                         QUARREL                       300 gp  (x100)
+       50%                         SPIKE STONE                   800 gp  (x20)
+       50%                         SHRIKE ARROW                  350 gp  (x50)
+       50%                         BARBED ARROW                  450 gp  (x25)
+       35%                         IMPALING STONE               1215 gp  (x9)
+       35%                         TA-LI STONE                  2500 gp  (x20)
+       35%                         ENCHANTED BOW                2000 gp
+       35%                         ARMOR PIERCER                 900 gp  (x25)
+       35%                         VIPER ARROW                  1500 gp  (x20)
+       35%                         HV. CROSSBOW                 1250 gp
+       35%                         HUNTER QUARREL               1125 gp  (x25)
+      day 76+: (day-75)% max 50    WRIST ROCKET                 2400 gp
+      day 76+: (day-75)% max 50    MEDUSA STONE                 2250 gp  (x9)
+      100%                         MYSTIC ARROW                 2500 gp  (x20)
+      100%                         FEATHER WEIGHT               2000 gp
+
+#48 BLIENMEIS        markup 100%  sells-for 20%  gold 10000  level 36
+      100%                         IRON KEY                       50 gp
+      100%                         PEWTER KEY                    100 gp
+
+#51 BLIENMEIS        markup 100%  sells-for 20%  gold 10000  level 36
+      100%                         BITE DAGGER                    30 gp  (x6)
+      100%                         FEATHER DARTS                 100 gp  (x10)
+       75%                         POISON DART                   950 gp  (x10)
+       85%                         SHURIKEN                      300 gp  (x15)
+      100%                         THIEVES DAGGER               8500 gp
+       75%                         PIPES = DOOM                 5000 gp
+       65%                         JOURNEY MAP KIT              2500 gp
+       65%                         BOOK = RELICS               10000 gp
+       65%                         FILCHER'S BAND               9000 gp
+       65%                         FLYNN'S CAP                  5000 gp
+       65%                         GOATFOOT BOOTS               7000 gp
+       65%                         KNOCK PICKS                  3000 gp  (x3)
+      100%                         IRON KEY                       50 gp
+      100%                         PEWTER KEY                    100 gp
+      100%                         BRASS KEY                     250 gp
+      100%                         SILVER KEY                    500 gp
+
+#64 SGT. KABOMM      markup 100%  sells-for 45%  gold 10000  level 32
+      100%                         STILETTO                      255 gp  (x3)
+      100%                         WALRIBLADE                    145 gp
+      100%                         FLAK VEST                    1250 gp
+      100%                         FLAK JACKET                  3250 gp
+      100%                         MUSKET                       8000 gp
+      day 121+: (day-120)% max 50  BLUNDER BUSS                20000 gp
+      100%                         POWDER_& SHOT                 500 gp  (x25)
+      100%                         POWDER_& SHOT                 500 gp  (x25)
+      100%                         POWDER_& SHOT                 500 gp  (x25)
+
+#69 ALMAGORTE        markup 100%  sells-for 25%  gold 2000  level 6
+       50%                         LT. HEAL                      300 gp  (x3)
+       50%                         MOD. HEAL                     750 gp  (x3)
+       50%                         HV. HEAL                     1500 gp  (x3)
+       50%                         MOD. STAMINA                  255 gp  (x3)
+       50%                         HV. STAMINA                   450 gp  (x3)
+       50%                         CURE LT. CND                  200 gp
+       50%                         CURE POISON                   600 gp  (x2)
+       50%                         CURE PARALYZ                  400 gp
+       50%                         FAERIE DUST                   100 gp
+       50%                         SNEEZE POWDER                  50 gp
+       50%                         FLASH POWDER                  150 gp
+       50%                         SNAKE DUST                     85 gp
+       50%                         BONE DUST                     150 gp
+      100%                         JONGA POWDER                  500 gp
+      100%                         BREAD ROLLS                    75 gp  (x5)
+      100%                         GOLDEN APPLES                  75 gp  (x3)
+      100%                         BUNCH = BANANAS                20 gp
+

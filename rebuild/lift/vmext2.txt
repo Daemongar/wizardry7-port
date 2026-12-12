@@ -1,0 +1,1106 @@
+== f_6a64 @ 6a64  frame 0x8
+    if (ae != 0) goto L6a73;
+    goto L6aef;
+L6a73:
+    if (f_69aa(&a4, &a6, &a8, &aa, &ac, ae, 0) == 0) goto L6aef;
+    AX = g_91a8;
+    goto L6ae2;
+L6a9d:
+    return [2];
+L6aa1:
+    if (g_9188 == 0) goto L6aac;
+    return [0];
+L6aac:
+    B(5 * g_91aa + ae + g_91ae) = 1;
+    return [4];
+L6ac1:
+    B(5 * g_91aa + ae + g_91ae) = 3;
+    return [0];
+L6ae2:
+    if (AX u>= 6) goto L6aef;
+    SWITCH AX * 2  0:L6a9d 1:L6aac 2:L6a9d 3:L6aa1 4:L6a9d 5:L6ac1
+L6aef:
+    v2 = ac << CL:6 + (aa * 8) + a8;
+    if (f_3cbb(g_0e14 + 0x09b0, v2) == 0) goto L6b71;
+    AX = g_91a8;
+    goto L6b64;
+L6b1f:
+    B(5 * g_91aa + ae + g_91ae) = 3;
+    goto L6b71;
+L6b32:
+    B(5 * g_91aa + ae + g_91ae) = 1;
+    goto L6b71;
+L6b45:
+    B(5 * g_91aa + ae + g_91ae) = 2;
+    goto L6b71;
+L6b64:
+    if (AX u>= 6) goto L6b71;
+    SWITCH AX * 2  0:L6b1f 1:L6b32 2:L6b45 3:L6b32 4:L6b1f 5:L6b32
+L6b71:
+    if (f_3cbb(g_0e14 + 0x08b0, v2) != 0) goto L6b88;
+    goto L6c00;
+L6b88:
+    AX = g_91a8;
+    goto L6bf3;
+L6b8d:
+    B(5 * g_91aa + ae + g_91ae) = 2;
+    goto L6c00;
+L6ba0:
+    B(5 * g_91aa + ae + g_91c7) = 1;
+    goto L6c00;
+L6bb3:
+    B(5 * g_91aa + ae + g_91ae) = 3;
+    goto L6c00;
+L6bc6:
+    B(5 * g_91aa + ae + g_91e0) = 1;
+    if (g_91aa >= 4) goto L6be3;
+    B(5 * g_91aa + ae + g_91e5) = 1;
+L6be3:
+    return [0];
+L6bf3:
+    if (AX u>= 6) goto L6c00;
+    SWITCH AX * 2  0:L6bc6 1:L6b8d 2:L6ba0 3:L6bc6 4:L6ba0 5:L6bb3
+L6c00:
+    if (f_3cbb(g_0e14 + 0x0930, v2) == 0) goto L6c64;
+    AX = g_830c;
+    goto L6c4b;
+L6c19:
+    B(5 * g_91aa + ae + g_91ae) = 3;
+    goto L6c64;
+L6c2c:
+    B(5 * g_91aa + ae + g_91e0) = 2;
+    if (g_91aa >= 4) goto L6c49;
+    B(5 * g_91aa + ae + g_91e5) = 2;
+L6c49:
+    goto L6c64;
+L6c4b:
+    if (AX == 10) goto L6c2c;
+    if (AX == 14) goto L6c19;
+    if (AX == 19) goto L6c19;
+    if (AX == 25) goto L6c2c;
+    if (AX == 31) goto L6c19;
+L6c64:
+    AX = g_82ee;
+    goto L6ccf;
+L6c69:
+    v4 = f_3d3d(g_0e14 + 144, v2, 4);
+    goto L6ce3;
+L6c82:
+    v4 = f_3d3d(g_0e14 + 656, v2, 4);
+    goto L6ce3;
+L6c9b:
+    v4 = f_686a(a4, a6, a8, aa, ac);
+    goto L6ce3;
+L6cb5:
+    v4 = f_68e2(a4, a6, a8, aa, ac);
+    goto L6ce3;
+L6ccf:
+    if (AX == 0) goto L6c69;
+    if (AX == 1) goto L6c82;
+    if (AX == 2) goto L6c9b;
+    if (AX == 3) goto L6cb5;
+L6ce3:
+    f_6a2b(v2, &v6, &v8);
+    if (g_82ee == v8) goto L6d11;
+    if (v6 < 7) goto L6d09;
+    if (v6 <= 9) goto L6d11;
+    AX = v6;
+L6d09:
+    if (AX > 11) goto L6d11;
+    goto L6e5d;
+L6d11:
+    AX = v6;
+    goto L6e50;
+L6d17:
+    v4 = 8;
+    goto L6e5d;
+L6d1f:
+    v4 = 9;
+    goto L6e5d;
+L6d27:
+    v4 = 10;
+    goto L6e5d;
+L6d2f:
+    v4 = 11;
+    goto L6e5d;
+L6d37:
+    if (g_91aa != 0) goto L6d43;
+    v4 = 12;
+L6d43:
+    goto L6e5d;
+L6d46:
+    if (g_91aa != 0) goto L6d52;
+    v4 = 13;
+L6d52:
+    goto L6e5d;
+L6d55:
+    B(5 * g_91aa + ae + g_91f9) = v8 + 1;
+    goto L6e5d;
+L6d70:
+    W(10 * g_91aa + (ae * 2) + g_9214) = v8 + 1;
+    goto L6e5d;
+L6d8f:
+    W(10 * g_91aa + (ae * 2) + g_9246) = v8 + 1;
+    goto L6e5d;
+L6dae:
+    v4 = 14;
+    goto L6e5d;
+L6db6:
+    v4 = 15;
+    goto L6e5d;
+L6dbe:
+    B(5 * g_91aa + ae + g_9276) = 1;
+    goto L6e5d;
+L6dd2:
+    B(5 * g_91aa + ae + g_91ae) = 3;
+    goto L6e5d;
+L6de5:
+    W(10 * g_91aa + (ae * 2) + g_9292) = 1;
+L6dfb:
+    if (v6 == 14) goto L6e17;
+    W(10 * g_91aa + (ae * 2) + g_92c4) = 1;
+L6e17:
+    goto L6e5d;
+L6e19:
+    B(5 * g_91aa + ae + g_9276) = 2;
+    goto L6e5d;
+L6e50:
+    if (AX u>= 18) goto L6e5d;
+    SWITCH AX * 2  0:L6e5d 1:L6d17 2:L6d1f 3:L6d27 4:L6d2f 5:L6d37 6:L6d46 7:L6d55 8:L6d70 9:L6d8f 10:L6dae 11:L6db6 12:L6dbe 13:L6dd2 14:L6de5 15:L6dfb 16:L6e19 17:L6de5
+L6e5d:
+    if (g_830c != g_8f28) goto L6e92;
+    if (ac != g_8f2a) goto L6e92;
+    if (a8 != g_8f2e) goto L6e92;
+    if (aa != g_8f2c) goto L6e92;
+    B(5 * g_91aa + ae + g_9276) = 3;
+L6e92:
+    return [v4];
+== f_6e96 @ 6e96  frame 0x8
+    if (a10 == 0) goto L6efc;
+    if (f_69aa(&a6, &a8, &aa, &ac, &ae, a10, 0) == 0) goto L6efc;
+    AX = g_91a8;
+    goto L6eef;
+L6ecc:
+    return [2];
+L6ed0:
+    if (g_9188 == 0) goto L6edb;
+    return [0];
+L6edb:
+    return [4];
+L6edf:
+    return [0];
+L6eef:
+    if (AX u>= 6) goto L6efc;
+    SWITCH AX * 2  0:L6ecc 1:L6edb 2:L6ecc 3:L6ed0 4:L6ecc 5:L6edf
+L6efc:
+    v2 = ae << CL:6 + (ac * 8) + aa;
+    if (f_3cbb(g_0e14 + 0x08b0, v2) == 0) goto L6f3a;
+    AX = g_91a8;
+    goto L6f30;
+L6f2c:
+    return [0];
+L6f30:
+    if (AX == 0) goto L6f2c;
+    if (AX == 3) goto L6f2c;
+L6f3a:
+    AX = (g_82ee + a4) % 4;
+    goto L6fb0;
+L6f4a:
+    v4 = f_68e2(a6, a8, aa, ac, ae);
+    goto L6fc4;
+L6f64:
+    v4 = f_3d3d(g_0e14 + 144, v2, 4);
+    goto L6fc4;
+L6f7d:
+    v4 = f_3d3d(g_0e14 + 656, v2, 4);
+    goto L6fc4;
+L6f96:
+    v4 = f_686a(a6, a8, aa, ac, ae);
+    goto L6fc4;
+L6fb0:
+    if (AX == 0) goto L6f4a;
+    if (AX == 1) goto L6f64;
+    if (AX == 2) goto L6f7d;
+    if (AX == 3) goto L6f96;
+L6fc4:
+    f_6a2b(v2, &v6, &v8);
+    v8 = (v8 + a4 + 1) % 4;
+    if (v8 == g_82ee) goto L6fee;
+    goto L705e;
+L6fee:
+    AX = v6;
+    goto L7051;
+L6ff3:
+    v4 = 8;
+    goto L705e;
+L6ffa:
+    v4 = 9;
+    goto L705e;
+L7001:
+    v4 = 10;
+    goto L705e;
+L7008:
+    v4 = 11;
+    goto L705e;
+L700f:
+    if (g_91aa != 0) goto L701b;
+    v4 = 12;
+L701b:
+    goto L705e;
+L701d:
+    if (g_91aa != 0) goto L7029;
+    v4 = 13;
+L7029:
+    goto L705e;
+L702b:
+    v4 = 14;
+    goto L705e;
+L7032:
+    v4 = 15;
+    goto L705e;
+L7051:
+    if (AX u>= 12) goto L705e;
+    SWITCH AX * 2  0:L705e 1:L6ff3 2:L6ffa 3:L7001 4:L7008 5:L700f 6:L701d 7:L705e 8:L705e 9:L705e 10:L702b 11:L7032
+L705e:
+    return [v4];
+== f_7062 @ 7062  frame 0x4
+    B(17 * g_92f2 + g_9300) = a4.b;
+    B(17 * g_92f2 + g_9302) = a18.b;
+    if (a4 < 250) goto L708b;
+    goto L725e;
+L708b:
+    v2 = uB(350 * a4 + (aa * 2) + a1a + g_6a52);
+    v4 = uB(350 * a4 + aa + g_6a9b);
+    if (a18 > 0) goto L70c3;
+    goto L723d;
+L70c3:
+    if (a1e > 0) goto L70cc;
+    goto L723d;
+L70cc:
+    B(17 * g_92f2 + g_9302) = (100 - a18) % 100;
+    CX = 100;
+    BX = 17 * g_92f2;
+    if (a1e == 1) goto L70f2;
+    goto L717d;
+L70f2:
+    W(BX + g_92f4) = a6 - (((g_03ae - v2) * a18 - 50) / CX);
+    if (a1a == 0) goto L7152;
+    W(17 * g_92f2 + g_92f4) -= (((160 - (uB(350 * a4 + (aa * 2) + a1a + g_6a52))) * 2) * uB(17 * g_92f2 + g_9302)) / 100;
+L7152:
+    W(17 * g_92f2 + g_92f6) = a8 - (((g_03dc - v4) * a18 - 50) / 100);
+    goto L723b;
+L717d:
+    if (a1e == 2) goto L7186;
+    goto L721c;
+L7186:
+    W(17 * g_92f2 + g_92f4) = (uB(17 * g_92f2 + g_9302) * (160 - v2)) / 100 + v2 + a6;
+    if (a1a == 0) goto L71f3;
+    W(17 * g_92f2 + g_92f4) -= (((160 - (uB(350 * a4 + (aa * 2) + a1a + g_6a52))) * 2) * uB(17 * g_92f2 + g_9302)) / 100;
+L71f3:
+    W(17 * g_92f2 + g_92f6) = (uB(17 * g_92f2 + g_9302) * (66 - v4)) / 100 + v4 + a8;
+    goto L723b;
+L721c:
+    if (a1e != 3) goto L723b;
+    W(17 * g_92f2 + g_92f4) = a6;
+    W(17 * g_92f2 + g_92f6) = a8;
+L723b:
+    goto L725c;
+L723d:
+    W(17 * g_92f2 + g_92f4) = v2 + a6;
+    W(17 * g_92f2 + g_92f6) = v4 + a8;
+L725c:
+    goto L7277;
+L725e:
+    W(17 * g_92f2 + g_92f4) = a6;
+    W(17 * g_92f2 + g_92f6) = a8;
+L7277:
+    B(17 * g_92f2 + g_92fc) = aa.b;
+    B(17 * g_92f2 + g_92fd) = ac.b;
+    B(17 * g_92f2 + g_92fe) = ae.b;
+    B(17 * g_92f2 + g_92ff) = a10.b;
+    W(17 * g_92f2 + g_92f8) = a12;
+    W(17 * g_92f2 + g_92fa) = a14;
+    B(17 * g_92f2 + g_9301) = a16.b;
+    B(17 * g_92f2 + g_9303) = a1a.b;
+    B(17 * g_92f2 + g_9304) = a1c.b;
+    g_92f2++;
+    if (g_92f2 < 120) goto L72d7;
+L72cd:
+    f_0827(0);
+    goto L72cd;
+L72d7:
+    return [AX];
+== f_72d8 @ 72d8  frame 0x10
+    AX = 4;
+    if (g_91a8 != 0) goto L72eb;
+    AX = 3;
+L72eb:
+    va = AX;
+    v2 = -1;
+    v4 = -1;
+    if (g_91a8 > 0) goto L7302;
+    goto L737a;
+L7302:
+    if (a4 == 3) goto L730b;
+    goto L737a;
+L730b:
+    if (g_91a8 < 3) goto L7318;
+    if (g_91a8 != 5) goto L731d;
+L7318:
+    AX = 21;
+    goto L7320;
+L731d:
+    AX = 20;
+L7320:
+    vc = AX;
+    if (g_91a8 < 3) goto L7331;
+    if (g_91a8 != 5) goto L7336;
+L7331:
+    AX = 22;
+    goto L7339;
+L7336:
+    AX = 21;
+L7339:
+    ve = AX;
+    if (a8 != 0) goto L735b;
+    v2 = f_696e(vc, ve);
+    v4 = f_695a(vc);
+    goto L737a;
+L735b:
+    if (a8 != 4) goto L737a;
+    v2 = f_696e(ve, vc);
+    v4 = f_695a(ve);
+L737a:
+    AX = a6;
+    goto L757c;
+L7380:
+    if (v2 == -1) goto L73ba;
+    AX = 0;
+    if (a4 != 1) goto L73a8;
+    AX = 2;
+L73a8:
+    f_7062(255, v2, -1, AX, 0, 0, 0, v4, -1, a4, a10, 0, 0, 0);
+L73ba:
+    goto L7589;
+L73bd:
+    if (v2 == -1) goto L73f1;
+    f_7062(255, v2, -1, 2, 0, 0, 0, v4, -1, a4, a14, 0, 0, 0);
+L73f1:
+    goto L7589;
+L73f4:
+    if (g_91a8 != 0) goto L7454;
+    if (a4 >= 3) goto L7451;
+    AX = 0;
+    CX = a4;
+    if (a4 != 1) goto L742e;
+    AX = 2;
+    CX = a4;
+L742e:
+    f_7062(255, f_696e(a16 + a4, CX + a18), -1, AX, 0, 0, 0, f_695a(a16 + a4), -1, a4, aa, 0, 0, 0);
+L7451:
+    goto L7505;
+L7454:
+    if (g_91a8 < 3) goto L7462;
+    if (g_91a8 != 5) goto L74b1;
+L7462:
+    if (a4 >= 4) goto L74af;
+    f_7062(255, f_696e(a32 + a4, a34 + a4), v2, 2, 2, 0, 0, f_695a(a32 + a4), v4, a4, a10, 0, 0, 0);
+L74af:
+    goto L7505;
+L74b1:
+    if (g_91a8 >= 5) goto L7505;
+    if (a4 >= 4) goto L7505;
+    f_7062(255, f_696e(a46 + a4, a48 + a4), v2, 2, 2, 0, 0, f_695a(a46 + a4), v4, a4, a14, 0, 0, 0);
+L7505:
+    goto L7589;
+L7508:
+    if (g_91a8 % 2 != 1) goto L755a;
+    if (a4 >= 4) goto L755a;
+    if (g_9aec == 0) goto L7549;
+    AX = a1c + a4;
+    goto L754f;
+L7549:
+    AX = a1a + a4;
+L754f:
+    f_7062(252, AX, -1, 2, 0, 0, 0, -1, -1, a4, ac, 0, 0, 0);
+L755a:
+    goto L7589;
+L757c:
+    if (AX u>= 16) goto L7589;
+    SWITCH AX * 2  0:L7589 1:L7380 2:L73f4 3:L7380 4:L7508 5:L73bd 6:L7380 7:L7380 8:L7589 9:L7589 10:L73f4 11:L73f4 12:L73f4 13:L73f4 14:L73f4 15:L73f4
+L7589:
+    v2 = -1;
+    v4 = -1;
+    if (a4 < va) goto L759e;
+    goto L7a2b;
+L759e:
+    v10 = -1;
+    AX = a6;
+    goto L79ce;
+L75a9:
+    AX = a2e;
+    if (a6 != 8) goto L75b5;
+    AX = a2a;
+L75b5:
+    v6 = AX;
+    AX = a30;
+    if (a6 != 8) goto L75c4;
+    AX = a2c;
+L75c4:
+    v8 = AX;
+    v2 = v6 + a4 + 1 + 1 + 1;
+    v4 = -1;
+L75d8:
+    if (a6 != 7) goto L7603;
+    v2 = f_696e(a42 + a4, a44 + a4);
+    v4 = f_695a(a42 + a4);
+L7603:
+    if (g_91a8 != 0) goto L7653;
+    f_7062(255, f_696e(a1e + a4, a20 + a4), v2, 2, 2, 0, 0, f_695a(a1e + a4), v4, a4, aa, 0, 0, 0);
+    goto L76a1;
+L7653:
+    if (g_91a8 != 2) goto L76a1;
+    f_7062(255, f_696e(a36 + a4, a38 + a4), v2, 2, 2, 0, 0, f_695a(a36 + a4), v4, a4, ae, 0, 0, 0);
+L76a1:
+    if (a6 == 3) goto L76aa;
+    goto L778c;
+L76aa:
+    if (g_831a == 0) goto L7700;
+    if (a4 != 0) goto L7700;
+    if (a8 != 2) goto L7700;
+    f_7062(5, W(10 * a4 + (a8 * 2) + g_036e), 0, g_831a + 12, 0, 0, 0, 72, 248, a4, 0, 0, 0, 0);
+    goto L778a;
+L7700:
+    f_7062(5, W(10 * a4 + (a8 * 2) + g_036e), 0, a4 * 2 + g_91a4 + 5, 0, 0, 0, 72, 248, a4, 0, g_91a4, 0, 0);
+    f_7062(5, W(10 * a4 + (a8 * 2) + g_036e), 0, a4 + 1, 0, 0, 0, 72, 248, a4, 0, g_91a4, 0, 0);
+L778a:
+    goto L77d3;
+L778c:
+    if (a6 != 6) goto L77d3;
+    f_7062(5, W(10 * a4 + (a8 * 2) + g_036e), 0, a4 + 1, 0, 0, 0, 72, 248, a4, 0, g_91a4, 0, 0);
+L77d3:
+    if (g_91a8 != 0) goto L783e;
+    f_7062(255, f_696e(a22 + a4, a24 + a4), f_696e(a26 + a4, a28 + a4), 2, 2, 0, 0, f_695a(a22 + a4), f_695a(a26 + a4), a4, aa, 0, 0, 0);
+    goto L78a7;
+L783e:
+    if (g_91a8 != 2) goto L78a7;
+    f_7062(255, f_696e(a3a + a4, a3c + a4), f_696e(a3e + a4, a40 + a4), 2, 2, 0, 0, f_695a(a3a + a4), f_695a(a3e + a4), a4, ae, 0, 0, 0);
+L78a7:
+    if (a6 == 8) goto L78b3;
+    if (a6 != 9) goto L78e3;
+L78b3:
+    f_7062(255, v6 + a4, -1, 2, 0, 0, 0, -1, -1, a4, aa, 0, 0, 0);
+L78e3:
+    goto L79db;
+L78e6:
+    if (a4 >= 4) goto L7935;
+    f_7062(255, f_696e(a4a + a4, a4c + a4), -1, 2, 0, 0, 0, f_695a(a4a + a4), -1, a4, a12, 0, 0, 0);
+L7935:
+    goto L79db;
+L7938:
+    v10 = 9;
+    vc = 1;
+    ve = g_82e8 + 1 + 1;
+    goto L79db;
+L794d:
+    v10 = 9;
+    vc = 7;
+    AX = 0;
+    if (g_82e8 == 0) goto L7964;
+    AX = 8;
+L7964:
+    ve = AX;
+    goto L79db;
+L7969:
+    v10 = 10;
+    if (g_91a8 != 0) goto L797b;
+L797b:
+    CX = 0;
+    if (a6 != 13) goto L7987;
+    CX = 1;
+L7987:
+    vc = AX + CX;
+    ve = 0;
+    goto L79db;
+L7993:
+    v10 = 10;
+    vc = 9;
+    AX = 11;
+    if (a6 != 14) goto L79a9;
+    AX = 10;
+L79a9:
+    ve = AX;
+    goto L79db;
+L79ce:
+    if (AX u>= 16) goto L79db;
+    SWITCH AX * 2  0:L79db 1:L7603 2:L79db 3:L7603 4:L79db 5:L78e6 6:L7603 7:L75d8 8:L75a9 9:L75a9 10:L7938 11:L794d 12:L7969 13:L7969 14:L7993 15:L7993
+L79db:
+    if (v10 == -1) goto L7a2b;
+    f_7062(v10, W(10 * a4 + (a8 * 2) + g_036e), 0, vc, ve, 0, 0, 72, 248, a4, W(a4 * 2 + g_0576), g_91a4, 0, 2);
+L7a2b:
+    return [AX];
+== f_7a2c @ 7a2c  frame 0x12
+    v4 = -1;
+    v6 = -1;
+    AX = a6;
+    goto L7efa;
+L7a42:
+    if (a26 != -1) goto L7a4b;
+    goto L7acf;
+L7a4b:
+    if (a4 == 0) goto L7a54;
+    goto L7acf;
+L7a54:
+    if (a6 != 8) goto L7a60;
+    AX = a26 + 1;
+    goto L7a66;
+L7a60:
+    AX = a26 + 1 + 1 + 1;
+L7a66:
+    v2 = AX;
+    AX = -1;
+    if (a8 >= 2) goto L7a88;
+    AX = v2 + 1;
+L7a88:
+    AX = -1;
+    if (a8 >= 2) goto L7a95;
+    AX = v2;
+L7a95:
+    if (a6 != 8) goto L7aac;
+    if (a8 > 2) goto L7ab8;
+L7aac:
+    if (a6 != 9) goto L7abe;
+    if (a8 >= 2) goto L7abe;
+L7ab8:
+    AX = v2 + 1;
+    goto L7ac1;
+L7abe:
+    AX = -1;
+L7ac1:
+    f_7062(253, v2, AX, 2, 2, 0, 0, AX, AX, a4, aa, 0, 1, 0);
+L7acf:
+    if (a6 == 3) goto L7ad8;
+    goto L7b5b;
+L7ad8:
+    if (a4 < 4) goto L7ae1;
+    goto L7b5b;
+L7ae1:
+    if (a34 == -1) goto L7b36;
+    f_7062(253, f_6996(a34 + a4, a36 + a4), -1, 2, 0, 0, 0, f_6982(a34 + a4), -1, a4, ae, 0, 1, 0);
+L7b36:
+    v4 = f_6996(a30 + a4, a32 + a4);
+    v6 = f_6982(a30 + a4);
+L7b5b:
+    if (a6 != 6) goto L7b8c;
+    if (a4 >= 4) goto L7b8c;
+    v4 = f_6996(a22 + a4, a24 + a4);
+    v6 = f_6982(a22 + a4);
+L7b8c:
+    if (g_91a8 != 0) goto L7be8;
+    if (a4 >= 4) goto L7be6;
+    f_7062(253, f_6996(a1e + a4, a20 + a4), v4, 2, 2, 0, 0, f_6982(a1e + a4), v6, a4, aa, 0, 1, 0);
+L7be6:
+    goto L7c42;
+L7be8:
+    if (g_91a8 != 2) goto L7c42;
+    if (a4 >= 5) goto L7c42;
+    f_7062(253, f_6996(a2c + a4, a2e + a4), v4, 2, 2, 0, 0, f_6982(a2c + a4), v6, a4, ae, 0, 1, 0);
+L7c42:
+    if (a26 == -1) goto L7c95;
+    if (a4 != 0) goto L7c95;
+    if (a6 == 8) goto L7c5a;
+    if (a6 != 9) goto L7c95;
+L7c5a:
+    AX = -1;
+    if (a8 >= 2) goto L7c79;
+    AX = a26;
+L7c79:
+    f_7062(253, a26, -1, 2, 0, 0, 0, AX, -1, a4, aa, 0, 1, 0);
+L7c95:
+    goto L7f07;
+L7c98:
+    if (a4 >= 4) goto L7cc3;
+    v4 = f_6996(a38 + a4, a3a + a4);
+    v6 = f_6982(a38 + a4);
+L7cc3:
+    if (g_91a8 != 0) goto L7d20;
+    if (a4 >= 4) goto L7d1d;
+    f_7062(253, f_6996(a16 + a4, a18 + a4), v4, 2, 2, 0, 0, f_6982(a16 + a4), v6, a4, aa, 0, 1, 0);
+L7d1d:
+    goto L7e28;
+L7d20:
+    if (g_91a8 < 3) goto L7d31;
+    if (g_91a8 == 5) goto L7d31;
+    goto L7dcc;
+L7d31:
+    if (a4 < 5) goto L7d3a;
+    goto L7dca;
+L7d3a:
+    if (g_91a8 != 2) goto L7d7b;
+    if (v4 == -1) goto L7d7b;
+    f_7062(253, v4, -1, 2, 0, 0, 0, v6, -1, a4, ae, 0, 1, 0);
+L7d7b:
+    f_7062(253, f_6996(a28 + a4, a2a + a4), -1, 2, 0, 0, 0, f_6982(a28 + a4), -1, a4, a10, 0, 1, 0);
+L7dca:
+    goto L7e28;
+L7dcc:
+    if (g_91a8 >= 5) goto L7e28;
+    if (a4 >= 4) goto L7e28;
+    f_7062(253, f_6996(a3c + a4, a3e + a4), -1, 2, 0, 0, 0, f_6982(a3c + a4), -1, a4, a14, 0, 1, 0);
+L7e28:
+    goto L7f07;
+L7e2b:
+    if (a4 >= 4) goto L7e80;
+    f_7062(251, f_696e(a1a + a4, a1c + a4), -1, 2, 0, 0, 0, f_695a(a1a + a4), -1, a4, ac, 0, 1, 0);
+L7e80:
+    goto L7f07;
+L7e83:
+    if (a4 >= 4) goto L7ed8;
+    f_7062(253, f_6996(a40 + a4, a42 + a4), -1, 2, 0, 0, 0, f_6982(a40 + a4), -1, a4, a12, 0, 1, 0);
+L7ed8:
+    goto L7f07;
+L7efa:
+    if (AX u>= 16) goto L7f07;
+    SWITCH AX * 2  0:L7f07 1:L7b8c 2:L7cc3 3:L7acf 4:L7e2b 5:L7e83 6:L7acf 7:L7c98 8:L7a42 9:L7a42 10:L7cc3 11:L7cc3 12:L7cc3 13:L7cc3 14:L7cc3 15:L7cc3
+L7f07:
+    if (a4 < 4) goto L7f10;
+    goto L813a;
+L7f10:
+    if (a8 == 1) goto L7f1c;
+    if (a8 != 3) goto L7f21;
+L7f1c:
+    AX = 0;
+    goto L7f24;
+L7f21:
+    AX = 1;
+L7f24:
+    v12 = AX;
+    AX = 0;
+    if (a8 <= 2) goto L7f33;
+    AX = 1;
+L7f33:
+    v6 = AX;
+    vc = -1;
+    AX = a6;
+    goto L80e9;
+L7f41:
+    vc = 9;
+    ve = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_03e6);
+    v10 = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_03e8);
+    v8 = 4;
+    va = g_82e8 + 5;
+    goto L80f9;
+L7f83:
+    vc = 9;
+    ve = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_0436);
+    v10 = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_0438);
+    v8 = 9;
+    AX = 0;
+    if (g_82e8 == 0) goto L7fc6;
+    AX = 10;
+L7fc6:
+    va = AX;
+    goto L80f9;
+L7fcc:
+    vc = 10;
+    if (g_91a8 != 0) goto L7ffc;
+    AX = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_0486);
+    goto L801e;
+L7ffc:
+    AX = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_04d6);
+L801e:
+    ve = AX;
+    if (g_91a8 != 0) goto L804c;
+    AX = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_0488);
+    goto L806e;
+L804c:
+    AX = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_04d8);
+L806e:
+    v10 = AX;
+    if (g_91a8 != 0) goto L807e;
+L807e:
+    CX = 0;
+    if (a6 != 13) goto L808a;
+    CX = 1;
+L808a:
+    v8 = AX + CX;
+    va = 0;
+    goto L80f9;
+L8096:
+    vc = 10;
+    ve = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_0526);
+    v10 = W(a4 << CL:4 + (v12 * 8) + (v6 * 4) + g_0528);
+    v8 = 12;
+    AX = 14;
+    if (a6 != 14) goto L80d8;
+    AX = 13;
+L80d8:
+    va = AX;
+    goto L80f9;
+L80e9:
+    if (AX - 10 u>= 6) goto L80f9;
+    SWITCH (AX - 10) * 2  10:L7f41 11:L7f83 12:L7fcc 13:L7fcc 14:L8096 15:L8096
+L80f9:
+    if (vc == -1) goto L813a;
+    f_7062(vc, ve, v10, v8, va, 0, 0, 72, 248, a4, W(a4 * 2 + g_0576), v6, 1, 3);
+L813a:
+    return [AX];
+== f_813b @ 813b  frame 0x12
+    if (a4 >= 4) goto L8158;
+    if (a6 <= 0) goto L8158;
+    if (a6 >= 4) goto L8158;
+    AX = 1;
+    goto L815b;
+L8158:
+    AX = 0;
+L815b:
+    v12 = AX;
+    if (v12 != 0) goto L8167;
+    goto L8312;
+L8167:
+    if (W(10 * a4 + (a6 * 2) + g_9242) != 0) goto L8187;
+    if (W(10 * a4 + (a6 * 2) + g_92c0) != 0) goto L8187;
+    goto L8312;
+L8187:
+    if (a6 != 2) goto L81d9;
+    f_7062(255, f_6996(a20 + a4, a22 + a4), -1, 2, 0, 0, 0, f_6982(a20 + a4), -1, a4, 3, 0, 0, 0);
+    goto L822a;
+L81d9:
+    if (a4 <= 0) goto L822a;
+    AX = -1;
+    if (a6 != 3) goto L81fc;
+    AX = a2a + a4;
+L81fc:
+    if (a6 != 3) goto L8219;
+    AX = a2a + a4;
+    goto L821f;
+L8219:
+    AX = a28 + a4;
+L821f:
+    f_7062(255, AX, -1, 2, 0, 0, 0, AX, -1, a4, 3, 0, 0, 0);
+L822a:
+    BX = 10 * a4 + (a6 * 2);
+    if (W(10 * a4 + (a6 * 2) + g_9242) != 0) goto L8243;
+    goto L8312;
+L8243:
+    v2 = (g_82ee - (W(BX + g_9242) - 1) + 6) % 4;
+    v4 = 0;
+    if (v2 % 2 != 0) goto L8272;
+    AX = v2 % 2;
+    if (a4 > 0) goto L8278;
+L8272:
+    if (a6 != 2) goto L82a4;
+L8278:
+    if (AX == 0) goto L8281;
+    AX = 3;
+    goto L8284;
+L8281:
+    AX = 0;
+L8284:
+    v4 = AX + (a4 * 8) + 1 + 1 + 1;
+    v6 = g_91a4;
+    v8 = W(BX + g_0260);
+    goto L82c7;
+L82a4:
+    if (a4 <= 0) goto L82c7;
+    v4 = a4 + 32;
+    AX = 0;
+    if (a6 != 3) goto L82bf;
+    AX = 1;
+L82bf:
+    v6 = AX;
+    v8 = 0;
+L82c7:
+    if (v4 == 0) goto L8312;
+    if (a6 == 2) goto L82f6;
+    if (DX != 1) goto L82f6;
+    AX = 1;
+    goto L82f9;
+L82f6:
+    AX = 0;
+L82f9:
+    f_7062(4, v8, 0, v4, 1, AX, a6, 72, 248, a4, 0, v6, 0, 0);
+L8312:
+    AX = uB(5 * a4 + a6 + g_91c5);
+    goto L8570;
+L8326:
+    if (g_91a8 == 2) goto L8330;
+    goto L84d6;
+L8330:
+    if (a4 < 5) goto L8339;
+    goto L84d3;
+L8339:
+    f_7062(255, f_6996(a18 + a4, a1a + a4), -1, 2, 0, 0, 0, f_6982(a18 + a4), -1, a4, ac, 0, 0, 0);
+    ve = -1;
+    va = -1;
+    v10 = -1;
+    vc = -1;
+    if (a40 == -1) goto L83c1;
+    ve = f_6996(a40 + a4, a42 + a4);
+    v10 = f_6982(a40 + a4);
+L83c1:
+    if (a4 <= 0) goto L83ef;
+    va = f_696e(a3c + a4 - 1, a3e + a4 - 1);
+    vc = f_695a(a3c + a4 - 1);
+L83ef:
+    if (va != -1) goto L83fe;
+    if (ve != -1) goto L83fe;
+    goto L84d3;
+L83fe:
+    f_7062(255, ve, va, 2, 2, 0, 0, v10, vc, a4, ac, 0, 0, 0);
+    if (va != -1) goto L8430;
+    goto L84d3;
+L8430:
+    if (g_91a8 != 0) goto L843a;
+    goto L84d3;
+L843a:
+    if (a4 == 4) goto L8445;
+    goto L84d3;
+L8445:
+    if (a6 != 0) goto L848d;
+    f_7062(255, f_696e(194, 195), -1, 2, 0, 0, 0, f_695a(194), -1, a4, ac, 0, 0, 0);
+    goto L84d3;
+L848d:
+    if (a6 != 4) goto L84d3;
+    f_7062(255, f_696e(195, 194), -1, 2, 0, 0, 0, f_695a(195), -1, a4, ac, 0, 0, 0);
+L84d3:
+    goto L856e;
+L84d6:
+    if (g_91a8 == 4) goto L84e0;
+    goto L856e;
+L84e0:
+    if (a4 < 4) goto L84e9;
+    goto L856e;
+L84e9:
+    f_4066(a10, f_6996(a38 + a4, a3a + a4), 2, f_6982(a38 + a4));
+    if (a4 >= 2) goto L856e;
+    if (a6 != 2) goto L856e;
+    f_7062(254, f_6996(a4 + 25, a4 + 25), -1, 2, 0, 0, 0, f_6982(a4 + 25), -1, a4, a10, 0, 1, 0);
+L856e:
+    goto L8578;
+L8570:
+    if (AX != 1) goto L8578;
+    goto L8326;
+L8578:
+    AX = uB(5 * a4 + a6 + g_91ac);
+    goto L864b;
+L858c:
+    if (a4 >= 5) goto L85c0;
+    f_4066(aa, f_6996(a1c + a4, a1e + a4), 2, f_6982(a1c + a4));
+L85c0:
+    goto L8658;
+L85c3:
+    if (a4 >= 5) goto L85f7;
+    f_4066(a16, f_6996(a30 + a4, a32 + a4), 2, f_6982(a30 + a4));
+L85f7:
+    goto L8658;
+L85f9:
+    if (a4 >= 5) goto L863b;
+    if ((g_91a6 + g_82e8) % 2 == 0) goto L861a;
+    AX = a34 + a4;
+    CX = 2;
+    DX = (g_91a6 + g_82e8) % 2;
+    goto L861d;
+L861a:
+    AX = -1;
+L861d:
+    if (DX == 0) goto L862b;
+    AX = a36 + a4;
+    goto L8631;
+L862b:
+    AX = a34 + a4;
+L8631:
+    f_4066(a14, AX, CX, AX);
+L863b:
+    goto L8658;
+L863d:
+    goto L8658;
+L863f:
+    goto L8658;
+L864b:
+    if (AX u>= 5) goto L8658;
+    SWITCH AX * 2  0:L863f 1:L858c 2:L85c3 3:L85f9 4:L863d
+L8658:
+    if (v12 != 0) goto L8661;
+    goto L87b1;
+L8661:
+    if (W(10 * a4 + (a6 * 2) + g_9210) != 0) goto L8681;
+    if (W(10 * a4 + (a6 * 2) + g_928e) != 0) goto L8681;
+    goto L87b1;
+L8681:
+    if (a6 != 2) goto L86b8;
+    f_4066(3, f_6996(a24 + a4, a26 + a4), 2, f_6982(a24 + a4));
+    goto L86f1;
+L86b8:
+    if (a4 <= 0) goto L86f1;
+    AX = -1;
+    if (a6 != 3) goto L86cd;
+    AX = a2e + a4;
+L86cd:
+    if (a6 != 3) goto L86e0;
+    AX = a2e + a4;
+    goto L86e6;
+L86e0:
+    AX = a2c + a4;
+L86e6:
+    f_4066(3, AX, 2, AX);
+L86f1:
+    BX = 10 * a4 + (a6 * 2);
+    if (W(10 * a4 + (a6 * 2) + g_9210) != 0) goto L870a;
+    goto L87b1;
+L870a:
+    v2 = (g_82ee - (W(BX + g_9210) - 1) + 6) % 4;
+    v4 = 0;
+    if (v2 % 2 != 0) goto L8739;
+    AX = v2 % 2;
+    if (a4 > 0) goto L873f;
+L8739:
+    if (a6 != 2) goto L875d;
+L873f:
+    v4 = AX + (a4 * 8) + 1;
+    v6 = g_91a4;
+    v8 = W(BX + g_0260);
+    goto L8780;
+L875d:
+    if (a4 <= 0) goto L8780;
+    v4 = a4 + 32;
+    AX = 0;
+    if (a6 != 3) goto L8778;
+    AX = 1;
+L8778:
+    v6 = AX;
+    v8 = 0;
+L8780:
+    if (v4 == 0) goto L87b1;
+    f_7062(4, v8, 0, v4, 0, 0, 0, 72, 248, a4, 0, v6, 0, 0);
+L87b1:
+    if (a4 < 4) goto L87ba;
+    goto L8a28;
+L87ba:
+    if (B(5 * a4 + a6 + g_9274) == 3) goto L87cf;
+    goto L886c;
+L87cf:
+    if (a4 > 0) goto L87e2;
+    if (a6 == 2) goto L87e2;
+    goto L886c;
+L87e2:
+    if (a4 != 0) goto L87fd;
+    if (a6 != 2) goto L87fd;
+    if (g_8f22 == 0) goto L87fd;
+    g_8f20 = -1;
+L87fd:
+    if (a4 != 0) goto L8810;
+    if (a6 != 2) goto L8810;
+    AX = 2;
+    goto L8813;
+L8810:
+    AX = 1;
+L8813:
+    v4 = AX;
+    AX = a4;
+    if (v4 == 2) goto L8820;
+    AX = a4 - 1;
+L8820:
+    v8 = AX;
+    f_7062(12, W(10 * a4 + (a6 * 2) + g_03aa), W(v8 * 2 + g_03dc), v4, 0, 0, 0, 72, 248, a4, W(v8 * 2 + g_0576), 0, 1, 1);
+L886c:
+    if (B(5 * a4 + a6 + g_9274) == 1) goto L8885;
+    if (B(5 * a4 + a6 + g_9274) != 2) goto L88f4;
+L8885:
+    if (a4 > 0) goto L8895;
+    if (a6 != 2) goto L88f4;
+L8895:
+    f_7062(11, W(10 * a4 + (a6 * 2) + g_03aa), W(a4 * 2 + g_03dc), uB(5 * a4 + a6 + g_9274), 0, 0, 0, 72, 248, a4, W(a4 * 2 + g_0576), 0, 1, 1);
+L88f4:
+    BX = 5 * a4 + a6;
+    if (B(5 * a4 + a6 + g_91f7) != 0) goto L8909;
+    goto L8a28;
+L8909:
+    if (a4 != 0) goto L892a;
+    if (a6 != 2) goto L892a;
+    if (g_8f22 == 0) goto L892a;
+    g_8f20 = uB(BX + g_91f7);
+    goto L8a28;
+L892a:
+    if (a4 > 0) goto L893d;
+    if (a6 == 2) goto L893d;
+    goto L8a28;
+L893d:
+    v2 = (g_82ee - (uB(BX + g_91f7) - 1) + 6) % 4;
+    AX = v2;
+    goto L8a0e;
+L895e:
+    AX = 5;
+    BX = a4 * 2;
+    if (v2 != 0) goto L898d;
+    AX = 4;
+    BX = a4 * 2;
+L898d:
+    f_7062(3, W(10 * a4 + (a6 * 2) + g_03aa), W(BX + g_03dc), 1, 2, AX, 0, 72, 248, a4, W(a4 * 2 + g_0576), 0, 1, 1);
+    goto L8a28;
+L89b9:
+    AX = 0;
+    if (v2 != 3) goto L89ca;
+    AX = 1;
+L89ca:
+    f_7062(3, W(10 * a4 + (a6 * 2) + g_03aa), W(a4 * 2 + g_03dc), 3, 0, 0, 0, 72, 248, a4, W(a4 * 2 + g_0576), AX, 1, 1);
+    goto L8a28;
+L8a0e:
+    if (AX != 0) goto L8a16;
+    goto L895e;
+L8a16:
+    if (AX == 1) goto L89b9;
+    if (AX != 2) goto L8a23;
+    goto L895e;
+L8a23:
+    if (AX == 3) goto L89b9;
+L8a28:
+    return [AX];
+== f_8a29 @ 8a29  frame 0x16
+    vc = uB(a4 + 11);
+    BX = a4;
+    if (B(a4 + 10) == 0) goto L8a43;
+    goto L8b36;
+L8a43:
+    v2 = uB(BX + 8);
+    goto L8b20;
+L8a4e:
+    va = 0;
+    v16.b = v2.b;
+    v15.b = 0;
+    v6 = 0;
+    if (uB(a4 + 8) + 1 != v2) goto L8a75;
+    AX = 3;
+    goto L8a78;
+L8a75:
+    AX = 1;
+L8a78:
+    v8 = AX;
+    v4 = v6;
+    goto L8b12;
+L8a84:
+    f_4018(uB(a4 + 12), W(uB(a4 + 13) * 10 + (vc * 2) + g_0260) + (uB(v2 * 2 + uB(a4 + 15) + g_6fca)), uB(v2 + g_7013) + va, W(a4 + 4), W(a4 + 6), 32, 144, uB(a4 + 15), &v16, 0, 0);
+    va += W(uB(a4 + 13) * 2 + g_029c);
+    v4++;
+L8b12:
+    if (v4 >= v8) goto L8b1d;
+    goto L8a84;
+L8b1d:
+    v2++;
+L8b20:
+    if (uB(a4 + 8) + 1 + 1 + 1 <= v2) goto L8b33;
+    goto L8a4e;
+L8b33:
+    goto L8bc9;
+L8b36:
+    va = 0;
+    v16.b = B(a4 + 8);
+    v15.b = 0;
+    v4 = 0;
+L8b4d:
+    f_4018(uB(a4 + 12), uB(uB(a4 + 8) * 2 + uB(a4 + 15) + g_6fca), W(uB(a4 + 13) * 2 + g_0292) + va, W(a4 + 4), W(a4 + 6), 32, 144, uB(a4 + 15), &v16, 0, 0);
+    va += W(uB(a4 + 13) * 2 + g_029c);
+    v4++;
+    if (v4 < 3) goto L8b4d;
+L8bc9:
+    return [AX];

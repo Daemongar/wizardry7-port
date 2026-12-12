@@ -1,0 +1,4 @@
+@echo off
+rem Wizardry VII test copy (bug-fix build), with sound.  The picture fills the window; Alt+Enter = full screen.
+rem To change the window size, edit windowresolution=1280x960 below (keep it 4:3, e.g. 960x720 or 1600x1200).
+start "" "@DOSBOX@" -nopromptfolder -defaultconf -set "dosbox quit warning=false" -set "sdl output=opengl" -set "sdl windowresolution=1280x960" -set "render aspect=true" -c "mount c \"%~dp0.\"" -c "c:" -c "DS"

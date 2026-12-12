@@ -1,0 +1,75 @@
+WIZARDRY VII - TIME, RESTING, RECOVERY AND AGING
+=================================================
+Sources: VMAZE 725c (maze action loop), 6cdb (REST), 69a3 (recovery tick), 624d (buff timers),
+5ea4 (lighting); VPCVW 5192 (encumbrance); RESIDENT 15d6/1823 (item regen sums).
+
+THE CLOCK
+  One u32 counter of MINUTES (DS 0x8f1c), saved with the game.  Day = 1440 minutes.
+  Every maze action (step, turn, search, open, use...) = 1 minute.  Rest = 10 minutes per step.
+  Lighting: palette chosen by hour of day ((time % 1440) / 60, 24-entry table at DS 0xc4).
+  Party spell timers (6 slots at DS 0x82f2) count down by the minutes that pass.
+  Every 60 minutes: roaming NPC / rival party simulation tick (fbe2).
+  Every 240 minutes: one byte of a 100-byte random table (DS 0x5990) is re-rolled; shops use
+  that table when deciding what extra stock is on the shelf (VMNPC be56, stock also grows with days).
+  Random encounter while moving: random(1000) > 994, i.e. 0.5% per action (plus set encounters).
+
+RECOVERY TICK (69a3), run for every living member (not dead/stoned):
+  HP  += random(rest die) + (regen - drain - poison strength) x ticks
+        regen = sum of equipped items' regen nibble (+1 innate for LORDS)
+        drain = sum of equipped items' drain nibble (cursed/death gear: 1-3)
+        poison strength = set when poisoned (traps, monsters, tainted food)
+        HP reaching 0 this way kills (poison death).
+  Stamina 0 -> character falls ASLEEP for 6-11.
+  Stamina += (max x pct/100)/2 + random(half of that) + 1     (only when a pct is given: rest hours)
+  Every timed condition (afraid, asleep, paralyzed, blind, poisoned, diseased, insane, nauseous,
+  cursed, silenced) counts down 1 per tick; DWARVES count down 3 per tick.  0xFF = permanent.
+  HOBBITS: stamina +2 per tick.
+  (The Dwarf and Hobbit rules here, and the hourly amounts F, VIT and RAWULF below, sit in code patched in 2017 -
+  they may not be Sir-Tech's.)
+  Poison ends when its timer or its strength reaches 0.
+  SP (only when flagged): every realm + random(growth die + 1)   (growth die = char+0x160+realm).
+  DISEASED characters get none of the above except item regen/drain/poison, conditions do not
+  count down, and each tick has a 1% chance of a complication: a random permanent condition
+  (paralyzed, blind, poisoned (+1-2 strength), insane, nauseous or cursed), and within that
+  10% for -1 to a random stat (not KAR, min 1) and 10% for max HP -0..2.
+
+WALKING (725c), when time % 10 == 5 (every 10 minutes):
+  Every living member: one recovery tick (no rest die, no stamina gain).
+  The member in slot (time % 60) / 10 -- so each member once an hour -- also:
+     loses 1 + LOAD stamina and regains SP (+random(die+1) per realm).
+  So while walking HP only comes back from regen items; stamina only goes down.
+  If every conscious member is asleep the party rests automatically.
+
+LOAD (VPCVW 5192, char+0x23F), load % = carried weight x 100 / capacity:
+     <= 50%   no penalty
+     51-66%   attacks capped at 3; small to-hit/AC penalties (5/10)
+     67-75%   attacks capped at 2; penalties 10/20; extra stamina loss max/100 per hour
+     76-90%   attacks 1;            penalties 20/40; extra stamina loss max/50 per hour
+     > 90%    attacks 1;            penalties 40/80; extra stamina loss max/25 per hour
+
+RESTING (6cdb)
+  Not allowed while SWIMMING (allowed aboard the Wikum boat).
+  Each 10-minute step: everyone asleep except one random member (the watch), recovery tick.
+  Each full hour (6 steps), per member:
+     HP + random( (F x level)/2 + 2  [+ (VIT-14)/2 if VIT >= 15] )   F = 1, RAWULF 2
+     stamina + 10% of max (half fixed, half random), + 1
+     SP: every realm + random(growth die + 1)
+     poison strength -1
+  then the roaming-NPC tick, then the interruption check:
+     rest continues with chance 975/1000 (990/1000 on EASY); a failed check ends the rest with
+     a random encounter of the current map.  SAFE-REST squares ('R' in asciimaps) never fail
+     (and may show a one-time event on the first step).
+  Length: with music on, until the rest tune ends; with music off, at least 48 steps (8 hours);
+  any key stops it at the next step.
+  On waking: 50% chance the whole party ages 1 day; members above half stamina wake fully.
+
+AGING (age in days at char+0x08)
+  Start: 18.0-20.7 years.  Rest: +1 day on half of all rests.  Healing the party in combat
+  (party heal effects): +1 day to the healed.  Stone-cure: +183..365 days.  Resurrection:
+  +365..547 days and the death counter +1.  Youth items (invoke codes 12/17): -1 year if over 18.
+  Age has no effect on stats or level-up gains in this code.  It only feeds a 0..20 figure on
+  the character sheet: (20 - ((years - 18)/4 + deaths - 1)) x VIT / 18.
+
+DIFFICULTY (options: NORMAL / EASY / EXPERT, g_5988)
+  EASY: monsters fight with AC +2, to-hit +2 (both worse), initiative -5; rest interrupts 1%/hour.
+  EXPERT: monsters AC -2, to-hit -2 (better), initiative +5.  (Other effects in VMELE 505-590.)

@@ -1,0 +1,107 @@
+506e VPCMK.OVR 5068 ratio 1.00: 0 diffs  
+50d2 VTREA.OVR 56c2 ratio 1.00: 0 diffs  
+5192 VPCLV.OVR 50cd ratio 1.00: 0 diffs  0x9408=0x93e0
+530e VPCMK.OVR 70d7 ratio 1.00: 0 diffs  
+5d1d VTREA.OVR d985 ratio 1.00: 0 diffs  
+5d9c VPCMK.OVR 67b0 ratio 1.00: 0 diffs  f_6731=f_5d1d g_9538=g_9402 g_953a=g_9404
+5e4c VTREA.OVR da04 ratio 1.00: 0 diffs  
+5ea7 VPCMK.OVR 68bb ratio 1.00: 0 diffs  
+5ee8 VPCLV.OVR 5414 ratio 1.00: 0 diffs  f_53d3=f_5ea7
+5fe5 VPCMK.OVR 6adf ratio 1.00: 0 diffs  g_9540=g_940a g_9542=g_940c g_95aa=g_942e g_95ac=g_9430
+608d VPCLV.OVR 55b9 ratio 1.00: 0 diffs  f_50cd=f_5192 f_52c8=f_5d9c f_5414=f_5ee8 f_5511=f_5fe5 g_9416=g_93ee g_9418=g_93f0 g_941a=g_93f2 g_941c=g_93f4 g_9436=g_942e g_9438=g_9430 g_943a=g_9432
+6b5e VTREA.OVR d2ff ratio 1.00: 0 diffs  
+6c6c VTREA.OVR d40d ratio 1.00: 0 diffs  
+6ce7 VPCMK.OVR 548c ratio 1.00: 0 diffs  f_5411=f_6c6c
+71f4 VTREA.OVR 935f ratio 1.00: 0 diffs  
+7244 VDOPT.OVR 6d16 ratio 0.84: 85 diffs  
+       +if (a6 == 19) goto #;
+       +#(v2);
+       +#:
+       +#(aa);
+       -goto #;
+       -#:
+       -if (B(584 * aa + #) != 2) goto #;
+       -if (3 * a8 <= 21 - uB(584 * aa + #)) goto #;
+       -B(584 * aa + #)--;
+       +#(aa);
+       +goto #;
+       +#:
+79c5 VTREA.OVR da5f ratio 1.00: 0 diffs  g_966a=g_9512
+7a36 VTREA.OVR dad0 ratio 1.00: 0 diffs  
+7a74 VTREA.OVR db0e ratio 1.00: 0 diffs  
+7b00 VTREA.OVR db9a ratio 1.00: 0 diffs  
+7ba1 VTREA.OVR dc3b ratio 1.00: 0 diffs  
+7c3a VTREA.OVR dcd4 ratio 1.00: 0 diffs  f_d985=f_5d1d f_da04=f_5e4c f_dad0=f_7a36 f_dc3b=f_7ba1 g_9124=g_9562
+7ccb VPCMK.OVR 80b0 ratio 0.99: 0 diffs  f_6731=f_5d1d f_7daa=f_79c5 f_7e1b=f_7a36 f_7e59=f_7a74 f_7ee5=f_7b00 f_7f86=f_7ba1 f_801f=f_7c3a g_971c=g_9512 g_976c=g_9562
+89bb VTREA.OVR 9b1f ratio 0.88: 10 diffs  
+       -if (#(a4, #, 1, 1) == 0) goto #;
+       +AX = #;
+       +if (a6 == 0) goto #;
+       +AX = #;
+       +#:
+       +if (#(a4, AX, a6, a6) == 0) goto #;
+       +v2 = -1;
+       -#(a4, v2, v4, #);
+       -#(a4, 1);
+       +#(a4, v2, v4, #);
+8af3 VBASE.OVR bd66 ratio 0.94: 8 diffs  
+       -if (# <= 3) goto #;
+       +if (# <= 5) goto #;
+       -v2 = 160 - ((#(BX, 2) + 1) / 2);
+       +v2 = 84 - ((#(BX, 2) + 1) / 2);
+       -v2 = 12;
+       +v2 = 4;
+       -#(v2, 12 * # + 146);
+       +#(v2, 12 * # + 112);
+8c5f VTREA.OVR 5d6b ratio 1.00: 0 diffs  f_5b70=f_8bad
+9058 VPCMK.OVR 8fce ratio 1.00: 0 diffs  f_67b0=f_5d9c f_6860=f_5e4c f_6adf=f_5fe5 g_95ae=g_9432 g_976c=g_9562
+90fe VPCLV.OVR 71d0 ratio 0.98: 1 diffs  
+       +#();
+97da VPCLV.OVR 7205 ratio 1.00: 0 diffs  
+a3e5 VTREA.OVR 8599 ratio 1.00: 0 diffs  
+a471 VTREA.OVR 8625 ratio 1.00: 0 diffs  f_8599=f_a3e5
+b9be VTREA.OVR d247 ratio 1.00: 0 diffs  
+ba67 VPCLV.OVR 7537 ratio 1.00: 0 diffs  f_50cd=f_5192 g_9422=g_93fa g_9424=g_93fc g_9426=g_93fe g_9428=g_9400
+bc8e VPCLV.OVR 775e ratio 1.00: 0 diffs  f_748e=f_b9be
+bd5a VPCLV.OVR 782a ratio 1.00: 0 diffs  0x9494=0x9436 f_775e=f_bc8e g_941e=g_93f6 g_9420=g_93f8 g_948e=g_9434 g_9490=g_9614 g_9492=g_967a g_9570=g_9600 g_9584=g_95ec
+d321 VPCMK.OVR 718b ratio 0.84: 18 diffs  
+       +goto #;
+       -if (v2 < 10) goto #;
+       +#:
+       +if (strlen(a6) > v2) goto #;
+       +goto #;
+       -if (v2 < 8) goto #;
+       +#:
+       +if (strlen(a8) > v2) goto #;
+       +goto #;
+       -if (v2 < 6) goto #;
+       +#:
+       +if (strlen(aa) > v2) goto #;
+d468 VPCLV.OVR 8643 ratio 0.95: 0 diffs  0x95dc=0x96dc f_8514=f_d321 g_9598=g_9698 g_95d0=g_96d0
+d6bd VPCMK.OVR 750f ratio 1.00: 0 diffs  g_952c=g_93f6 g_952e=g_93f8
+d777 VPCMK.OVR 597c ratio 1.00: 0 diffs  
+d8fd VPCMK.OVR 514b ratio 1.00: 0 diffs  
+dab5 VPCMK.OVR 623b ratio 1.00: 0 diffs  f_514b=f_d8fd
+dfab VPCMK.OVR 9074 ratio 0.94: 4 diffs  
+       -if (uB(584 * a4 + v2 + #) >= sB(a6 + v2) - 65) goto #;
+       +if (uB(584 * a4 + v2 + #) <= sB(a6 + v2) - 65) goto #;
+       -if (v2 < 8) goto #;
+       +if (v2 < 7) goto #;
+dfff VPCMK.OVR 9074 ratio 0.81: 11 diffs  
+       +W(a6 * 2 + #) = 1;
+       -if (uB(584 * a4 + v2 + #) >= sB(a6 + v2) - 65) goto #;
+       -B(584 * a4 + v2 + #) = B(a6 + v2) + 191;
+       +if (uB(584 * a4 + v2 + #) >= sB(a8 + v2) - 65) goto #;
+       +if (aa == 0) goto #;
+       +B(584 * a4 + v2 + #) = B(a8 + v2) + 191;
+       +goto #;
+       +#:
+       +W(a6 * 2 + #) = 0;
+       -if (v2 < 8) goto #;
+       +if (v2 < 7) goto #;
+e075 VPCMK.OVR 914e ratio 0.88: 2 diffs  
+       -if (a8 != 0) goto #;
+       -#:
+e1f9 VPCMK.OVR 92d8 ratio 1.00: 0 diffs  f_914e=f_e075
+e220 VPCMK.OVR 92ff ratio 0.86: 0 diffs  f_9074=f_dfab
+e47b VPCMK.OVR b0ca ratio 1.00: 0 diffs  

@@ -1,0 +1,4288 @@
+
+== ovmain @ 5055  frame 0x0
+    if (g_830a != 17) goto L506a;
+    f_b1b3(g_8af0);
+L506a:
+    return [0];
+
+== f_506e @ 506e  frame 0x2
+    f_3f5b(0);
+    v2 = open(mkname(a4, 1), 0);
+    if (v2 != -1) goto L50a4;
+    fatal(28);
+L50a4:
+    f_4025(v2, 0);
+    close(v2);
+    if (a6 == 0) goto L50d1;
+    f_3921(0, 0, 319, 199);
+L50d1:
+    return [AX];
+
+== f_50d2 @ 50d2  frame 0xe
+    if (g_8f20 > 0) goto L50e2;
+    goto L5191;
+L50e2:
+    v2 = (g_82ee - (g_8f20 - 1) + 6) % 4;
+    AX = v2;
+    goto L5137;
+L50fc:
+    ve.b = 1;
+    vd.b = 2;
+    AX = 5;
+    if (v2 != 0) goto L5110;
+    AX = 4;
+L5110:
+    vc.b = AX;
+    vb.b = 0;
+    v4 = 0;
+    goto L514b;
+L511e:
+    ve.b = 3;
+    vd.b = 0;
+    AX = 0;
+    if (v2 != 3) goto L5132;
+    AX = 1;
+L5132:
+    v4 = AX;
+    goto L514b;
+L5137:
+    if (AX == 0) goto L50fc;
+    if (AX == 1) goto L511e;
+    if (AX == 2) goto L50fc;
+    if (AX == 3) goto L511e;
+L514b:
+    f_4018(3, uB(uve.b * 2 + v4 + g_6e6c) + 1, uB(uve.b + g_6eb5) + 1, 72, 248, 33, 143, v4, &ve, 0, 0);
+L5191:
+    return [AX];
+
+== f_5192 @ 5192  frame 0x12
+    ve = 0;
+    vc = 0;
+    va = 0;
+    v8 = uB(584 * a4 + g_5e37);
+    v6 = uB(584 * a4 + g_5e38);
+    v4 = 0;
+    v2 = 9;
+    v10 = hi($ldv());
+    v12 = $ldv();
+    if (v10 > 0) goto L51fe;
+    if (v10 != 0) goto L5200;
+    if (v12 u<= 50) goto L5200;
+L51fe:
+    goto L5203;
+L5200:
+    goto L52fb;
+L5203:
+    if (DX > 0) goto L520f;
+    if (DX != 0) goto L5211;
+    if (AX u<= 66) goto L5211;
+L520f:
+    goto L5234;
+L5211:
+    vc = 5;
+    va = 10;
+    if (v8 <= 3) goto L5226;
+    v8 = 3;
+L5226:
+    if (v6 <= 3) goto L5231;
+    v6 = 3;
+L5231:
+    goto L52fb;
+L5234:
+    if (DX > 0) goto L5240;
+    if (DX != 0) goto L5242;
+    if (AX u<= 75) goto L5242;
+L5240:
+    goto L5283;
+L5242:
+    ve = 1;
+    vc = 10;
+    va = 20;
+    if (v8 <= 2) goto L525c;
+    v8 = 2;
+L525c:
+    if (v6 <= 2) goto L5267;
+    v6 = 2;
+L5267:
+    v4 = W(584 * a4 + g_5c12) / 100;
+    v2 = 131;
+    goto L52fb;
+L5283:
+    if (v10 > 0) goto L5291;
+    if (v10 != 0) goto L5293;
+    if (v12 u<= 90) goto L5293;
+L5291:
+    goto L52c8;
+L5293:
+    ve = 2;
+    vc = 20;
+    va = 40;
+    v8 = 1;
+    v6 = 1;
+    v4 = W(584 * a4 + g_5c12) / 50;
+    v2 = 84;
+    goto L52fb;
+L52c8:
+    ve = 4;
+    vc = 40;
+    va = 80;
+    v8 = 1;
+    v6 = 1;
+    v4 = W(584 * a4 + g_5c12) / 25;
+    v2 = 22;
+L52fb:
+    REP movs di=0x93e0 si=&ve cx=7
+    return [0x93e0];
+
+== f_530e @ 530e  frame 0x4
+    v2 = hi(f_396f(0, 188, 319, 194));
+    v4 = f_396f(0, 188, 319, 194);
+    f_3850(160 - ((strlen(a4) * 6) / 2), 188);
+    f_386a(85, 0);
+    f_3895(a4, 0);
+    f_3921(0, 188, 319, 194);
+    if (a6 <= 0) goto L5393;
+    f_0827(0);
+L5393:
+    f_07a5(g_905a);
+    f_3996(v4, v2, 1);
+    return [f_3921(0, 188, 319, 194)];
+
+== f_53c2 @ 53c2  frame 0xc
+    v6 = (a4 % 3) * 50 + 4;
+    v8 = (a4 / 3) * 39 + 112;
+    f_3850(v6, v8);
+    f_3877(uB(a4 * 2 + g_69bc), 5);
+    if (a8 == 0) goto L5452;
+    f_3948(v6 + 4, v8 + 32, strlen(584 * a4 + 0x5bf4) * 6 + v6 + 1 + 1, v8 + 36, 24);
+L5452:
+    f_386a(1, 0);
+    f_3850(v6 + 4, v8 + 32);
+    f_3895(584 * a4 + 0x5bf4, 0);
+    f_1af8(v6 + 34, v8 + 7, 3, 22, W(584 * a4 + g_5c0c), W(584 * a4 + g_5c0e), 27);
+    f_1af8(v6 + 38, v8 + 7, 3, 22, W(584 * a4 + g_5c10), W(584 * a4 + g_5c12), 86);
+    va = 0;
+    vc = 0;
+    v2 = 0;
+L54f7:
+    va += W(584 * a4 + (v2 * 4) + g_5c1c);
+    vc += W(584 * a4 + (v2 * 4) + g_5c1e);
+    v2++;
+    if (v2 < 6) goto L54f7;
+    f_1af8(v6 + 42, v8 + 7, 3, 22, va, vc, 152);
+    if (a6 == 0) goto L5567;
+    f_3921(v6, v8, v6 + 46, v8 + 38);
+L5567:
+    return [AX];
+
+== f_5568 @ 5568  frame 0x12
+    f_3989(g_93f6, g_93f8, 0, 0);
+    v2 = 0;
+    goto L55ec;
+L5588:
+    f_53c2(v2, 0, 0);
+    va = (v2 % 3) * 50 + 4;
+    vc = (v2 / 3) * 39 + 112;
+    f_0aed(v2, va, vc, va + 46, vc + 38, (char)(v2 + 49), 0);
+    v2++;
+L55ec:
+    if (v2 < g_69c8) goto L5588;
+    f_0aed(g_69c8, -1, 0, 0, 0, 0, 0);
+    f_3921(1, 112, 171, 187);
+    if (g_0e32 == 0) goto L562b;
+    goto L5723;
+L562b:
+    v10 = hi(f_396f(154, 144, 177, 163));
+    v12 = f_396f(154, 144, 177, 163);
+    f_3850(154, 144);
+    f_3877(18, 7);
+    f_3850(154, 156);
+    f_3877(19, 7);
+    f_3850(166, 156);
+    f_3877(20, 7);
+    f_3921(154, 144, 177, 163);
+    v4 = -2;
+L56b6:
+    if (v4 != -2) goto L56f9;
+    v2 = (uchar)f_3b79(1);
+    if (v2 != 27) goto L56d3;
+    v4 = -1;
+    AX = v2;
+L56d3:
+    if (AX < 49) goto L56f7;
+    if (g_69c8 + 49 <= AX) goto L56f7;
+    v4 = AX - 49;
+    f_53c2(v4, 1, 1);
+L56f7:
+    goto L56b6;
+L56f9:
+    f_3996(v12, v10, 1);
+    f_3921(154, 144, 177, 163);
+    return [v4];
+L5723:
+    f_08f6(g_0e2e, g_0e30);
+    v8 = 0;
+L5736:
+    v6 = f_409a(&va, &vc);
+    AX = 0;
+    if (v6 != 0) goto L5753;
+    AX = 1;
+L5753:
+    v8 |= AX;
+    f_34d0(20);
+    v4 = f_0954(0x59fe) - 1;
+    if (g_59fa == 0) goto L5783;
+    f_08f6(0, 0);
+    return [-1];
+L5783:
+    if (g_5b3e != 1) goto L57aa;
+    f_53c2(v4, 1, 1);
+    f_08f6(0, 0);
+    return [v4];
+L57aa:
+    if (v6 == 0) goto L5736;
+    if (v8 == 0) goto L5736;
+    f_08f6(0, 0);
+    return [-1];
+
+== f_57c8 @ 57c8  frame 0x12
+    if (g_0e32 == 0) goto L57d8;
+    goto L58c2;
+L57d8:
+    v10 = hi(f_396f(154, 144, 177, 163));
+    v12 = f_396f(154, 144, 177, 163);
+    f_3850(154, 144);
+    f_3877(18, 7);
+    f_3850(154, 156);
+    f_3877(21, 7);
+    f_3850(166, 156);
+    f_3877(22, 7);
+    f_3921(154, 144, 177, 163);
+    v4 = -2;
+L5863:
+    if (v4 != -2) goto L5898;
+    v2 = (uchar)f_3b79(1);
+    if (v2 != 27) goto L5880;
+    v4 = -1;
+    AX = v2;
+L5880:
+    if (AX < 48) goto L5896;
+    if (AX > 57) goto L5896;
+    v4 = (AX - 39) % 10;
+L5896:
+    goto L5863;
+L5898:
+    f_3996(v12, v10, 1);
+    f_3921(154, 144, 177, 163);
+    return [v4];
+L58c2:
+    f_08f6(g_0e26, g_0e28);
+    v2 = 0;
+L58d5:
+    f_0aed(v2, (v2 / 5) * 79 + 1 + 1, (v2 % 5) * 14 + 113, (v2 / 5) * 79 + 78, (v2 % 5) * 14 + 125, (char)((v2 + 1) % 10 + 48), 0);
+    v2++;
+    if (v2 < 10) goto L58d5;
+    f_0aed(10, -1, 0, 0, 0, 0, 0);
+    v8 = 0;
+L5964:
+    v6 = f_409a(&va, &vc);
+    AX = 0;
+    if (v6 != 0) goto L5981;
+    AX = 1;
+L5981:
+    v8 |= AX;
+    f_34d0(20);
+    v4 = f_0954(0x59fe) - 1;
+    if (g_59fa == 0) goto L59b1;
+    f_08f6(0, 0);
+    return [-1];
+L59b1:
+    if (g_5b3e != 1) goto L59ca;
+    f_08f6(0, 0);
+    return [v4];
+L59ca:
+    if (v6 == 0) goto L5964;
+    if (v8 == 0) goto L5964;
+    f_08f6(0, 0);
+    return [-1];
+
+== f_59e8 @ 59e8  frame 0x4
+    if (g_940e != -1) goto L59f6;
+    return [AX];
+L59f6:
+    v2 = ((g_940e / 5) * 13) * 6 + (g_940e / 5) + 6;
+    v4 = ((g_940e % 5) * 2) * 6 + ((g_940e % 5) * 2) + 116;
+    f_3850(v2, v4);
+    f_3877(ub_9410, 4);
+    f_b9be(0x9414, v2 + 14, v4, g_9412);
+    if (B(g_942a + g_060e) != 1) goto L5aaf;
+    f_3850(v2 + 56, v4 + 6);
+    f_386a(2, 0);
+    f_032e(g_942c, 3, 0);
+L5aaf:
+    f_386a(21, 255);
+    f_3850(v2 - 1 - 1, v4 - 1);
+    return [f_3877(4, 0)];
+
+== f_5add @ 5add  frame 0x12
+    g_940e = -1;
+    if (a6 >= 0) goto L5afd;
+    if (a6 >= 0) goto L5afc;
+    AX = -a6;
+L5afc:
+    AX = AX - 1;
+L5afd:
+    v2 = AX;
+    v8 = ((v2 / 5) * 13) * 6 + (v2 / 5) + 1 + 1;
+    va = ((v2 % 5) * 2) * 6 + ((v2 % 5) * 2) + 113;
+    if (g_0e32 != 0) goto L5b4e;
+    goto L5cc1;
+L5b4e:
+    if (a6 >= 0) goto L5b89;
+    f_409a(&v4, &v6);
+    f_40a7(0, 0, 0, 0, v4 + ae, v6 + a10);
+    f_3c5e();
+    goto L5cbf;
+L5b89:
+    vc = hi(f_396f(v8, va, v8 + 75, va + 12));
+    ve = f_396f(v8, va, v8 + 75, va + 12);
+    f_3948(v8, va, v8 + 75, va + 12, 255);
+    f_bc8e(a4, v2, a8, aa, ac);
+    f_386a(21, 255);
+    f_3850(v8, va);
+    f_3877(4, 0);
+    v10 = hi(f_396f(v8, va, v8 + 75, va + 12));
+    v12 = f_396f(v8, va, v8 + 75, va + 12);
+    f_0013(v12 + 12, v10, g_0e1e, g_0e20, 988);
+    f_3996(v12, v10, 1);
+    f_3996(ve, vc, 1);
+    f_409a(&v4, &v6);
+    v4 = clamp(v4 + ae - 36, 0, 319);
+    v6 = clamp(v6 + a10 - 6, 0, 199);
+    f_40a7(g_0e1e, g_0e20, 76, 13, v4, v6);
+    f_3c5e();
+L5cbf:
+    goto L5d06;
+L5cc1:
+    if (a6 >= 0) goto L5ccf;
+    g_940e = -1;
+    goto L5d06;
+L5ccf:
+    g_940e = v2;
+    strcpy(0x9414, aa);
+    g_9410 = uB(a8 + 5);
+    g_942a = uB(a8 + 4);
+    g_942c = uB(a8 + 6);
+    g_9412 = 1;
+    f_59e8();
+L5d06:
+    return [f_3921(1, 112, 171, 182)];
+
+== f_5d1d @ 5d1d  frame 0xc
+    v2 = 0;
+L5d28:
+    vc.b = B(20 * v2 + (W(v2 * 2 + g_830e) * 2) + 468);
+    vb.b = 0;
+    f_4018(2, W(12 * a8 + (v2 * 2) + 420) + a4, W(12 * a8 + (v2 * 2) + 444) + a6, 0, 319, 0, 199, 0, &vc, 0, 0);
+    v2++;
+    if (v2 < 6) goto L5d28;
+    return [v2];
+
+== f_5d9c @ 5d9c  frame 0x4
+    f_3989(g_9402, g_9404, 0, 0);
+    v2 = 0;
+L5dba:
+    v4 = 0;
+L5dbf:
+    f_386a(W(v2 * 4 + (v4 * 2) + 6), 0);
+    f_3850(W(v2 * 8 + (v4 * 4) + 348), W(v2 * 8 + (v4 * 4) + 350));
+    f_032e(W(584 * a4 + (v2 * 4) + (v4 * 2) + g_5c1c), 3, 3);
+    v4++;
+    if (v4 < 2) goto L5dbf;
+    v2++;
+    if (v2 >= 6) goto L5e3f;
+    goto L5dba;
+L5e3f:
+    return [f_5d1d(0, 0, 0)];
+
+== f_5e4c @ 5e4c  frame 0x2
+    v2 = 0;
+L5e57:
+    if (a4 < 0) goto L5e65;
+    if (v2 != a4) goto L5e70;
+L5e65:
+    W(v2 * 2 + g_830e)++;
+L5e70:
+    if (W(20 * v2 + (W(v2 * 2 + g_830e) * 2) + 468) != -1) goto L5e9b;
+    W(v2 * 2 + g_830e) = 0;
+L5e9b:
+    v2++;
+    if (v2 < 6) goto L5e57;
+    return [v2];
+
+== f_5ea7 @ 5ea7  frame 0x2
+    v2 = 0;
+L5eb2:
+    if (W(v2 * 4 + 74) >= a4) goto L5ec9;
+    v2++;
+    goto L5eb2;
+L5ec9:
+    return [clamp(a4 + a6, W(v2 * 4 + 72), W(v2 * 4 + 74))];
+
+== f_5ee8 @ 5ee8  frame 0x10
+    v6 = hi(f_37f6(5, W(a4 * 2 + g_69bc), &va, &vc));
+    v8 = f_37f6(5, W(a4 * 2 + g_69bc), &va, &vc);
+    ve = va;
+    v4 = 0;
+    goto L5fd7;
+L5f1f:
+    v2 = 0;
+    goto L5fc9;
+L5f27:
+    v10 = uB(far:v8 + ve);
+    if (v10 != 255) goto L5f3d;
+    goto L5fc3;
+L5f3d:
+    f_393b(v2 * 2 + a6, v4 * 2 + a8, f_5ea7(v10, -1));
+    f_393b(v2 * 2 + a6 + 1, v4 * 2 + a8, v10);
+    f_393b(v2 * 2 + a6, v4 * 2 + a8 + 1, v10);
+    f_393b(v2 * 2 + a6 + 1, v4 * 2 + a8 + 1, f_5ea7(v10, 1));
+L5fc3:
+    ve++;
+    v2++;
+L5fc9:
+    if (v2 >= va) goto L5fd4;
+    goto L5f27;
+L5fd4:
+    v4++;
+L5fd7:
+    if (vc - 1 - 1 <= v4) goto L5fe4;
+    goto L5f1f;
+L5fe4:
+    return [AX];
+
+== f_5fe5 @ 5fe5  frame 0xa
+    f_3989(g_940a, g_940c, 0, 0);
+    if (g_942e <= 0) goto L6040;
+    va.b = 1;
+    v9.b = 0;
+    f_4018(15, 90, 45, 0, 319, 65 - g_942e, 199, 0, &va, 0, 0);
+L6040:
+    AX = 5;
+    if (g_9430 != 0) goto L604f;
+    AX = a4 + 1 + 1;
+L604f:
+    va.b = AX;
+    v9.b = 0;
+    return [f_4018(15, 90, 20 - g_942e + 25, 0, 319, 0, 199, 0, &va, 0, 0)];
+
+== f_608d @ 608d  frame 0x7c
+    f_3989(g_93ee, g_93f0, 0, 0);
+    f_3989(g_93f2, g_93f4, 0, 0);
+    f_5ee8(a4, 14, 18);
+    f_386a(0, 0);
+    f_3850(40 - ((strlen(584 * a4 + 0x5bf4) * 6) / 2), 76);
+    f_3895(584 * a4 + 0x5bf4, 0);
+    f_386a(1, 0);
+    f_3850(90, 6);
+    f_0582(uB(584 * a4 + g_5e2c) + 140, &v58);
+    f_3877(uv58.b, 0);
+    f_3877(45, 0);
+    f_0582(uB(584 * a4 + g_5e2b) + 100, &v58);
+    f_3895(&v58, 0);
+    f_386a(132, 0);
+    f_3850(90, 12);
+    f_0582(uB(584 * a4 + g_5e2d) + 120, &v58);
+    f_3895(&v58, 0);
+    f_3850(90, 18);
+    f_0582(200, &v58);
+    f_3895(&v58, 0);
+    f_032e(W(584 * a4 + g_5c18), 4, 0);
+    g_942e = $ldv();
+    g_942e = clamp(g_942e, 0, 20);
+    if (B(584 * a4 + g_5e2f) u>= 3) goto L62d3;
+    AX = 0;
+    goto L62d6;
+L62d3:
+    AX = 1;
+L62d6:
+    g_9430 = AX;
+    g_9432 = 0;
+    f_5fe5(g_9432);
+    f_386a(85, 0);
+    v2 = 0;
+L62fa:
+    f_3850(115, 6 * v2 + 35);
+    f_0582(v2 + 204, &v58);
+    f_3895(&v58, 0);
+    f_032e(uB(584 * a4 + v2 + g_5d64), 3, 0);
+    v2++;
+    if (v2 < 8) goto L62fa;
+    f_386a(253, 0);
+    f_0582(201, &v58);
+    f_3850(228, 6);
+    f_3895(&v58, 0);
+    f_0582(uB(584 * a4 + g_5e2d) * 10 + uB(584 * a4 + g_5e2e) + 800, &v58);
+    f_3850(6 * (52 - strlen(&v58)), 6);
+    f_3895(&v58, 0);
+    f_386a(71, 0);
+    f_0582(202, &v58);
+    f_3850(228, 12);
+    f_3895(&v58, 0);
+    f_3877(32, 0);
+    f_02da(W(584 * a4 + g_5c00), W(584 * a4 + g_5c02), 10, 0);
+    f_0582(203, &v58);
+    f_3850(228, 18);
+    f_3895(&v58, 0);
+    f_3877(32, 0);
+    f_02da(W(584 * a4 + g_5c04), W(584 * a4 + g_5c06), 10, 0);
+    f_386a(29, 0);
+    f_0582(212, &v58);
+    f_3850(6, 93);
+    f_3895(&v58, 0);
+    f_3877(32, 0);
+    f_386a(27, 0);
+    f_02c4(W(584 * a4 + g_5c0c), &v58);
+    f_3895(&v58, 0);
+    f_3877(47, 0);
+    f_02c4(W(584 * a4 + g_5c0e), &v58);
+    f_3895(&v58, 0);
+    f_386a(29, 0);
+    f_0582(213, &v58);
+    f_3850(6, 99);
+    f_3895(&v58, 0);
+    f_3877(32, 0);
+    f_386a(27, 0);
+    v8 = (W(584 * a4 + g_5c10) * 100) / W(584 * a4 + g_5c12);
+    if (v8 >= 1) goto L65cc;
+    if (W(584 * a4 + g_5c10) <= 0) goto L65cc;
+    AX = 1;
+    goto L65cf;
+L65cc:
+    AX = v8;
+L65cf:
+    v8 = AX;
+    f_02c4(v8, &v58);
+    f_3895(&v58, 0);
+    f_3895(0x9098, 0);
+    f_386a(29, 0);
+    f_3877(40, 0);
+    f_02c4(W(584 * a4 + g_5c12), &v58);
+    f_3895(&v58, 0);
+    f_3877(41, 0);
+    f_386a(196, 0);
+    f_0582(214, &v58);
+    f_3850(91, 93);
+    f_3895(&v58, 0);
+    f_3877(32, 0);
+    f_0222(W(584 * a4 + g_5c08), W(584 * a4 + g_5c0a), &v58);
+    f_3895(&v58, 0);
+    f_15d6(a4);
+    REP movs di=&v7c si=f_5192(a4) cx=7
+    B(584 * a4 + g_5e33) = v72.b;
+    f_386a(v70, 0);
+    f_0582(215, &v58);
+    f_3850(91, 99);
+    f_3895(&v58, 0);
+    f_3877(32, 0);
+    f_02c4(W(584 * a4 + g_5c14) / 10, &v58);
+    f_3895(&v58, 0);
+    f_3877(47, 0);
+    f_02c4(W(584 * a4 + g_5c16) / 10, &v58);
+    f_3895(&v58, 0);
+    f_5d9c(a4);
+    v4 = 0;
+    v6 = W(uB(584 * a4 + g_5e2f) * 2 + g_0920);
+    if (v6 != -1) goto L67cb;
+    if (B(584 * a4 + g_5d5c) u<= 0) goto L67cb;
+    AX = 0;
+    goto L67ce;
+L67cb:
+    AX = v6;
+L67ce:
+    v6 = AX;
+    if (v6 > 0) goto L67ea;
+    if (B(584 * a4 + g_5d5d) u<= 0) goto L67ea;
+    AX = 1;
+    goto L67ed;
+L67ea:
+    AX = v6;
+L67ed:
+    v6 = AX;
+    if (v6 == -1) goto L6816;
+    f_3850(81, 45);
+    f_3877(uv6.b, 6);
+    v4++;
+L6816:
+    v6e = 0x0706;
+    v6c = 0x0405;
+    v6a = 0x0908;
+    v68 = 1;
+    v6 = -1;
+    v2 = 0;
+L6834:
+    ASM movzx ax,BYTE PTR [bx-0x6e]
+    AX = v2;
+    goto L684f;
+L684f:
+    v8 = AX;
+    if (v4 >= 6) goto L68cc;
+    if (W(v8 * 2 + g_092c) == v6) goto L68cc;
+    if (B(584 * a4 + v8 + g_5d5a) u<= 0) goto L68cc;
+    f_3850((v4 / 3) * 23 + 81, (v4 % 3) * 11 + 45);
+    f_3877(uB(v8 * 2 + g_092c), 6);
+    v6 = W(v8 * 2 + g_092c);
+    v4++;
+L68cc:
+    v2++;
+    if (v2 >= 8) goto L68da;
+    goto L6834;
+L68da:
+    return [AX];
+
+== f_68db @ 68db  frame 0x9e
+    v4 = 0;
+    if (g_0e32 == 0) goto L68fe;
+    v4 = f_409a(&v6, &v8);
+L68fe:
+    f_3989(g_93ee, g_93f0, 0, 0);
+    f_0683(0, &v4c, uB(584 * a4 + g_5e2d), 0);
+    f_0582(217, &v9e);
+    f_3850(6, 93);
+    f_386a(54, 0);
+    f_3895(&v9e, 0);
+    f_386a(52, 0);
+    f_02c4($ldv(), &v9e);
+    f_3895(&v9e, 0);
+    f_0582(218, &v9e);
+    f_3850(6, 99);
+    f_386a(88, 0);
+    f_3895(&v9e, 0);
+    f_386a(85, 0);
+    f_02c4(W(584 * a4 + g_5c1a), &v9e);
+    f_3895(&v9e, 0);
+    if (W(584 * a4 + g_5c18) >= 16) goto L6a45;
+    va = W(W(584 * a4 + g_5c18) * 4 + bp + -78);
+    vc = W(W(584 * a4 + g_5c18) * 4 + bp + -80);
+    goto L6a8b;
+L6a45:
+    v4e = W(584 * a4 + g_5c18) - 16;
+    va = HI + ((v10 - v14) * sign(v4e) + ((ve -c v12) * v4e)) +c ve;
+    vc = (v10 - v14) * v4e + v10;
+L6a8b:
+    f_0582(219, &v9e);
+    f_3850(91, 93);
+    f_386a(135, 0);
+    f_3895(&v9e, 0);
+    f_3850(91, 99);
+    f_386a(133, 0);
+    f_02da(vc - W(584 * a4 + g_5c00), va -c W(584 * a4 + g_5c02), 8, 0);
+    f_3921(6, 93, 151, 105);
+    if (g_0e32 == 0) goto L6b44;
+L6b28:
+    if (v4 == 0) goto L6b42;
+    if (f_409a(&v6, &v8) == 0) goto L6b42;
+    goto L6b28;
+L6b42:
+    goto L6b5d;
+L6b44:
+    v2 = (uchar)f_3b79(1);
+    if (v2 == 13) goto L6b5d;
+    if (v2 != 27) goto L6b44;
+L6b5d:
+    return [AX];
+
+== f_6b5e @ 6b5e  frame 0x8
+    v2 = (a6 / a12) * ae;
+    v4 = (a6 % a12) * a10;
+    v6 = hi(f_396f(a8 + v2 - 1, aa + v4 - 1, 6 * ac + a8 + v2 + 1, aa + v4 + 9));
+    v8 = f_396f(a8 + v2 - 1, aa + v4 - 1, 6 * ac + a8 + v2 + 1, aa + v4 + 9);
+    f_0d2a(a8 + v2, aa + v4, 6 * ac + a8 + v2, aa + v4 + 8, 0);
+    f_386a(a14, 192);
+    f_3850(((ac - strlen(a4)) * 6) / 2 + a8 + v2 + 1, aa + v4 + 1 + 1);
+    f_3895(a4, 0);
+    f_3921(a8 + v2 - 1, aa + v4 - 1, 6 * ac + a8 + v2 + 1, aa + v4 + 9);
+    return [f_3996(v8, v6, 1)];
+
+== f_6c6c @ 6c6c  frame 0x0
+    f_3948(a4 - 1, a6 - 1, a8 + 1, a6 - 1, ac);
+    f_3948(a8 + 1, a6 - 1, a8 + 1, aa + 1, ac);
+    f_3948(a4 - 1, aa + 1, a8 + 1, aa + 1, ac);
+    return [f_3948(a4 - 1, a6 - 1, a4 - 1, aa + 1, ac)];
+
+== f_6ce7 @ 6ce7  frame 0x1aa
+    v6 = ((a14 - 1) / a12 + 1) * ae + a8 - (ae - (6 * ac));
+    v8 = a10 * a12 + aa - (a10 - 9);
+    if (a6 != 0) goto L6d2d;
+    goto L6dcf;
+L6d2d:
+    v1a8 = f_12ca(a8 - 6, aa - 21, v6 + 6, v8 + 6, "V.$$$");
+    f_0ce1(a8 - 5, aa - 20, v6 + 5, v8 + 5);
+    f_0582(a6, &v1a6);
+    f_386a(1, 194);
+    f_3850(160 - ((strlen(&v1a6) * 6) / 2), aa - 13);
+    f_3895(&v1a6, 0);
+    goto L6df1;
+L6dcf:
+    v1a8 = f_12ca(a8 - 1, aa - 1, v6 + 1, v8 + 1, "V.$$$");
+L6df1:
+    v2 = 0;
+    v4 = 0;
+L6dfb:
+    SI = v4 * 2;
+    BX = a1c;
+    if (W(a1c + v4 * 2) != -1) goto L6e0d;
+    goto L6f2f;
+L6e0d:
+    if (W(BX + SI) == 1) goto L6e15;
+    goto L6f29;
+L6e15:
+    f_0582(a4 + v4, 20 * v2 + (&v156));
+    va = (v2 / a12) * ae;
+    vc = (v2 % a12) * a10;
+    f_0d2a(a8 + va, aa + vc, 6 * ac + a8 + va, aa + vc + 8, 0);
+    AX = a16;
+    if (v4 != a18) goto L6e8c;
+    AX = 26;
+L6e8c:
+    f_386a(AX, 192);
+    f_3850(((ac - (strlen(20 * v2 + (&v156)))) * 6) / 2 + a8 + va + 1, aa + vc + 1 + 1);
+    f_3895(20 * v2 + (&v156), 0);
+    f_0aed(v2, a8 + va, aa + vc, 6 * ac + a8 + va, aa + vc + 8, 0, 0);
+    W(v2 * 2 + bp + -42) = v4;
+    v2++;
+L6f29:
+    v4++;
+    goto L6dfb;
+L6f2f:
+    f_0aed(v2, -1, 0, 0, 0, 0, 0);
+    f_3921(0, 0, 319, 199);
+    if (g_0e32 == 0) goto L6f73;
+L6f5e:
+    v4 = f_0954(0x59fe);
+    if (g_5b3e == 0) goto L6f5e;
+    goto L7115;
+L6f73:
+    v4 = 0;
+L6f78:
+    va = (v4 / a12) * ae;
+    vc = (v4 % a12) * a10;
+    f_6c6c(a8 + va, aa + vc, 6 * ac + a8 + va, aa + vc + 8, 22);
+    f_3921(a8 - 1, aa - 1, v6 + 1, v8 + 1);
+    f_6c6c(a8 + va, aa + vc, 6 * ac + a8 + va, aa + vc + 8, 0);
+L700c:
+    if (f_3a97(1) != 0) goto L701a;
+    goto L700c;
+L701a:
+    v1aa = (uchar)f_3b79(1);
+    va = v4 / a12;
+    vc = (v2 - 1) / a12 + 1;
+L703e:
+    AX = v1aa;
+    goto L70cc;
+L7045:
+    v4 = (v4 + a12 - 1) % a12 + (va * a12);
+    goto L70e3;
+L7064:
+    v4 = (v4 + 1) % a12 + (va * a12);
+    goto L70e3;
+L707f:
+    va = (va + vc - 1) % vc;
+    v4 = v4 % a12 + (va * a12);
+    goto L70e3;
+L70a7:
+    va = (va + 1) % vc;
+    v4 = v4 % a12 + (va * a12);
+    goto L70e3;
+L70cc:
+    if (AX == 8) goto L707f;
+    if (AX != 9) goto L70d9;
+    goto L7045;
+L70d9:
+    if (AX == 10) goto L70a7;
+    if (AX == 11) goto L7064;
+L70e3:
+    if (v4 < v2) goto L70ee;
+    goto L703e;
+L70ee:
+    if (v1aa == 13) goto L70f8;
+    goto L6f78;
+L70f8:
+    v4++;
+    f_3921(a8 - 1, aa - 1, v6 + 1, v8 + 1);
+L7115:
+    v4--;
+    va = (v4 / a12) * ae;
+    vc = (v4 % a12) * a10;
+    f_0ea6(a8 + va, aa + vc, ac, 1, 1);
+    f_0ea6(a8 + va, aa + vc, ac, 1, 0);
+    f_14a0(v1a8, 1);
+    if (a1a == 0) goto L71c7;
+    if (a6 == 0) goto L71ad;
+    f_3921(a8 - 6, aa - 21, v6 + 6, v8 + 6);
+    goto L71c7;
+L71ad:
+    f_3921(a8 - 1, aa - 1, v6 + 1, v8 + 1);
+L71c7:
+    g_9052 = v4;
+    return [W(g_9052 * 2 + bp + -42)];
+
+== f_71d7 @ 71d7  frame 0x0
+    f_53c2(a4, 1, 1);
+    return [f_34d0(1000)];
+
+== f_71f4 @ 71f4  frame 0x0
+    if (a8 != 1) goto L721e;
+    if (a6 <= 0) goto L720e;
+    a6 -= a4;
+    goto L721c;
+L720e:
+    if (0 - a4 >= a6) goto L721c;
+    a6 = 0 - a4;
+L721c:
+    goto L7240;
+L721e:
+    if (a8 != 0) goto L7240;
+    if (a6 >= 0) goto L7232;
+    a6 += a4;
+    goto L7240;
+L7232:
+    if (a6 >= a4) goto L7240;
+    a6 = a4;
+L7240:
+    return [a6];
+
+== f_7244 @ 7244  frame 0x8
+    goto L7960;
+L7250:
+    g_82fe += 50 * a8;
+    g_8300 = f_71f4(5 * a8 + 70, g_8300, 0);
+    goto L79c4;
+L7278:
+    g_82f2 += 35 * a8;
+    g_82f4 = f_71f4((a8 - 1) / 2 + 1, g_82f4, 0);
+    goto L79c4;
+L72a2:
+    g_82f6 += 50 * a8;
+    g_82f8 = f_71f4((a8 - 1) / 2 + 1, g_82f8, 0);
+    goto L79c4;
+L72cc:
+    g_8306 += 5 * a8;
+    goto L79c4;
+L72d9:
+    g_8302 += 100 * a8;
+    goto L79c4;
+L72e6:
+    g_82fa += 50 * a8;
+    g_82fc = f_71f4(5 * a8, g_82fc, 0);
+    goto L79c4;
+L730b:
+    AX = 0;
+    if (a6 == 19) goto L7317;
+    AX = aa;
+L7317:
+    v2 = AX;
+    AX = g_69c8;
+    if (a6 == 19) goto L7327;
+    AX = aa + 1;
+L7327:
+    v4 = AX;
+    AX = a8;
+    if (a6 == 19) goto L7335;
+    AX = a8 * 2;
+L7335:
+    v6 = AX;
+    AX = 0;
+    if (a6 == 19) goto L7344;
+    AX = a8;
+L7344:
+    v8 = AX;
+    goto L73b3;
+L7349:
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    W(584 * v2 + g_5c10) = clamp(f_2105(0, W(584 * v2 + g_5c12)) + W(584 * v2 + g_5c10), ?, ?);
+    if (a6 == 19) goto L73b0;
+    f_71d7(v2);
+L73b0:
+    v2++;
+L73b3:
+    if (v2 < v4) goto L7349;
+    goto L79c4;
+L73be:
+    v2 = uB(584 * aa + g_5d5d) - (25 * a8);
+    if (v2 >= 0) goto L73e5;
+    v2 = 0;
+    BX = 584 * aa;
+L73e5:
+    B(BX + g_5d5d) = v2.b;
+    f_71d7(aa);
+    goto L79c4;
+L73f6:
+    v2 = uB(584 * aa + g_5e32) - a8;
+    if (v2 > 0) goto L7419;
+    v2 = 0;
+    B(584 * aa + g_5d5f) = 0;
+    BX = 584 * aa;
+L7419:
+    B(BX + g_5e32) = v2.b;
+    v2 = uB(BX + g_5d5f) - (5 * a8);
+    if (v2 > 0) goto L7444;
+    v2 = 0;
+    B(BX + g_5e32) = 0;
+L7444:
+    B(BX + g_5d5f) = v2.b;
+    f_71d7(aa);
+    goto L79c4;
+L7455:
+    BX = 584 * aa;
+    if (B(584 * aa + g_5e2f) == 2) goto L7467;
+    goto L74e1;
+L7467:
+    if (3 * a8 <= 21 - uB(BX + g_5d67)) goto L74e1;
+    B(BX + g_5d67)--;
+    W(584 * aa + g_5bfc) += random(183) + 183;
+    W(584 * aa + g_5bfe) +c= sign(random(183) + 183);
+    if (random(18) <= uB(584 * aa + g_5d67)) goto L74d5;
+    B(584 * aa + g_5e2f) = 3;
+    W(584 * aa + g_5c0c) = 0;
+    W(584 * aa + g_5c10) = 0;
+    goto L74da;
+L74d5:
+    B(BX + g_5e2f) = 0;
+L74da:
+    f_71d7(aa);
+L74e1:
+    goto L79c4;
+L74e4:
+    v2 = uB(584 * aa + g_5d61) - (25 * a8);
+    if (v2 >= 0) goto L750b;
+    v2 = 0;
+    BX = 584 * aa;
+L750b:
+    B(BX + g_5d61) = v2.b;
+    f_71d7(aa);
+    goto L79c4;
+L751c:
+    if (3 * a8 <= 18 - uB(584 * aa + g_5d67)) goto L7542;
+    B(584 * aa + g_5d60) = 0;
+L7542:
+    f_71d7(aa);
+    goto L79c4;
+L754c:
+    v2 = 0;
+    goto L758f;
+L7553:
+    v4 = uB(584 * aa + g_5d5c) - (a8 * a8 + 4);
+    if (v4 >= 0) goto L757e;
+    v4 = 0;
+    BX = 584 * aa;
+L757e:
+    B(BX + g_5d5c) = v4.b;
+    f_71d7(v2);
+    v2++;
+L758f:
+    if (v2 < g_69c8) goto L7553;
+    goto L79c4;
+L759b:
+    v4 = 1;
+L75a0:
+    if (v4 == 1) goto L75bc;
+    if (v4 == 2) goto L75bc;
+    if (v4 == 4) goto L75bc;
+    if (v4 == 8) goto L75bc;
+    if (v4 != 9) goto L75f5;
+L75bc:
+    v2 = uB(584 * aa + v4 + g_5d5a) - (a8 * a8 + 4);
+    if (v2 >= 0) goto L75ee;
+    v2 = 0;
+    BX = 584 * aa + v4;
+L75ee:
+    B(BX + g_5d5a) = v2.b;
+L75f5:
+    v4++;
+    if (v4 <= 9) goto L75a0;
+    f_71d7(aa);
+    goto L79c4;
+L760a:
+    AX = 0;
+    if (a6 == 88) goto L7616;
+    AX = aa;
+L7616:
+    v2 = AX;
+    AX = g_69c8;
+    if (a6 == 88) goto L7626;
+    AX = aa + 1;
+L7626:
+    v4 = AX;
+    AX = 4;
+    if (a6 == 88) goto L7635;
+    AX = 7;
+L7635:
+    v6 = AX;
+    AX = 0;
+    if (a6 == 88) goto L7644;
+    AX = a8;
+L7644:
+    v8 = AX;
+    goto L76bc;
+L7649:
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    W(584 * v2 + g_5c0c) = clamp(f_2105(0, W(584 * v2 + g_5c0e)) + W(584 * v2 + g_5c0c), ?, ?);
+    W(584 * v2 + g_5bfc) += 1;
+    W(584 * v2 + g_5bfe) +c= 0;
+    if (a6 == 88) goto L76b9;
+    f_71d7(v2);
+L76b9:
+    v2++;
+L76bc:
+    if (v2 < v4) goto L7649;
+    goto L79c4;
+L76c7:
+    BX = 584 * aa;
+    if (B(584 * aa + g_5e2f) == 3) goto L76d9;
+    goto L775b;
+L76d9:
+    if (3 * a8 <= 21 - uB(BX + g_5d67)) goto L775b;
+    B(BX + g_5d67)--;
+    B(BX + g_5e2f) = 0;
+    W(584 * aa + g_5c0c) = clamp(W(BX + g_5c0e) / 3, 1, W(BX + g_5c0e));
+    W(584 * aa + g_5c10) = W(584 * aa + g_5c12) / 10;
+    W(584 * aa + g_5c1a)++;
+    W(584 * aa + g_5bfc) += random(183) + 365;
+    W(584 * aa + g_5bfe) +c= sign(random(183) + 365);
+    f_71d7(aa);
+L775b:
+    goto L79c4;
+L775e:
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    v2 = f_2105(?, ?);
+    W(584 * a4 + g_5c10) += v2;
+    if (W(584 * a4 + g_5c10) <= W(584 * a4 + g_5c12)) goto L77a8;
+    W(584 * a4 + g_5c10) = W(584 * a4 + g_5c12);
+L77a8:
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    v2 = f_2105(?, ?);
+    W(584 * a4 + g_5c0c) += v2;
+    if (W(584 * a4 + g_5c0c) <= W(584 * a4 + g_5c0e)) goto L77f3;
+    W(584 * a4 + g_5c0c) = W(584 * a4 + g_5c0e);
+L77f3:
+    goto L79c4;
+L77f6:
+    v2 = 0;
+L77fb:
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    v4 = f_2105(?, ?);
+    W(584 * a4 + (v2 * 4) + g_5c1c) += v4;
+    if (W(584 * a4 + (v2 * 4) + g_5c1c) <= W(584 * a4 + (v2 * 4) + g_5c1e)) goto L7851;
+    W(584 * a4 + (v2 * 4) + g_5c1c) = W(584 * a4 + (v2 * 4) + g_5c1e);
+L7851:
+    v2++;
+    if (v2 < 6) goto L77fb;
+    goto L79c4;
+L785f:
+    g_8aee = f_57c8();
+    if (g_8aee == -1) goto L78b1;
+    if (W(584 * a4 + (120 * g_9434) + (12 * g_8aee) + g_5c34) <= 0) goto L78b1;
+    f_c111(a4, 584 * a4 + (120 * g_9434) + (12 * g_8aee) + 0x5c34, 22 * g_8aee + 0x9436, a8);
+L78b1:
+    goto L79c4;
+L78b4:
+    v4 = 0;
+L78b9:
+    v2 = 0;
+L78be:
+    if (random(100) >= 15 * a8) goto L7901;
+    B(584 * aa + (120 * v4) + (12 * v2) + g_5c3b) = uB(584 * aa + (120 * v4) + (12 * v2) + g_5c3b) & (-3);
+L7901:
+    v2++;
+    if (v2 < 10) goto L78be;
+    v4++;
+    if (v4 < 2) goto L78b9;
+    goto L79c4;
+L791a:
+    g_8aee = f_57c8();
+    if (g_8aee == -1) goto L795e;
+    if (W(584 * a4 + (120 * g_9434) + (12 * g_8aee) + g_5c34) <= 0) goto L795e;
+    f_bfa9(a4, 584 * a4 + (120 * g_9434) + (12 * g_8aee) + 0x5c34, a8);
+L795e:
+    goto L79c4;
+L7960:
+    SPARSE AX  12:L730b 17:L73be 19:L730b 25:L751c 33:L73f6 37:L72cc 46:L72d9 49:L72a2 56:L7455 61:L759b 63:L7250 64:L785f 66:L754c 69:L74e4 78:L760a 82:L7278 84:L72e6 87:L78b4 88:L760a 92:L791a 94:L76c7 97:L775e 98:L77f6 default:L79c4
+L79c4:
+    return [AX];
+
+== f_79c5 @ 79c5  frame 0x4
+    v4 = 0;
+    v2 = 0;
+L79d5:
+    if (uB(6 * v2 + g_0620) != a6) goto L7a27;
+    if (f_3cbb(584 * a4 + 0x5e12, v2) == 0) goto L7a27;
+    f_0582(v2 + 0x0fa0, 20 * v4 + 0x0e38);
+    W(v4 * 2 + g_9512) = v2;
+    v4++;
+L7a27:
+    v2++;
+    if (v2 < 102) goto L79d5;
+    return [v4];
+
+== f_7a36 @ 7a36  frame 0xa
+    va.b = 1;
+    v9.b = 0;
+    return [f_4018(1, 50, 115, 0, 319, 0, 199, 0, &va, 0, 0)];
+
+== f_7a74 @ 7a74  frame 0x0
+    f_3850(10 * a8 + a4 - 1, a6);
+    AX = 0;
+    if (aa == 0) goto L7a9e;
+    AX = 1;
+L7a9e:
+    f_3877((uchar)(AX + 16), 7);
+    f_3850(10 * a8 + a4, a6);
+    f_386a(0, 0);
+    f_3877((uchar)(a8 + 1), 2);
+    if (a8 != 0) goto L7aff;
+    if (aa != 0) goto L7aff;
+    f_3948(a4 - 1, a6, a4 - 1, a6 + 8, 194);
+L7aff:
+    return [AX];
+
+== f_7b00 @ 7b00  frame 0x0
+    f_0ddf(a4, a6, a4 + 20, a6 + 6);
+    f_3948(a4, a6, a4 + 20, a6 + 6, W(a8 * 4 + 8));
+    f_3850(a4 + 1 + 1, a6 + 1);
+    if (aa <= 0) goto L7b87;
+    if (aa > ac) goto L7b87;
+    f_386a(1, 0);
+    f_032e(aa, 3, 0);
+    goto L7ba0;
+L7b87:
+    f_386a(0, 0);
+    f_3895("***", 0);
+L7ba0:
+    return [AX];
+
+== f_7ba1 @ 7ba1  frame 0xc
+    v2 = 0;
+L7bac:
+    f_02c4(W(584 * a4 + (v2 * 4) + g_5c1c), &vc);
+    f_386a(W(v2 * 4 + 6), 0);
+    f_3850(W(v2 * 4 + 396) + 9 - ((strlen(&vc) * 6) / 2), W(v2 * 4 + 398));
+    f_3895(&vc, 0);
+    v2++;
+    if (v2 >= 6) goto L7c39;
+    goto L7bac;
+L7c39:
+    return [AX];
+
+== f_7c3a @ 7c3a  frame 0x0
+    g_9090 = W(far:g_0002 + 2);
+    g_908e = W(far:g_0002);
+    g_9094 = g_9090 -c g_908c;
+    g_9092 = g_908e - g_908a;
+    if (sign(g_9562) > g_9094) goto L7c81;
+    if (sign(g_9562) != g_9094) goto L7c83;
+    if (g_9562 u<= g_9092) goto L7c83;
+L7c81:
+    goto L7cca;
+L7c83:
+    g_908c = g_9090;
+    g_908a = g_908e;
+    f_7a36();
+    f_7ba1(a4);
+    f_5e4c(a6);
+    f_5d1d(50, 115, 1);
+    f_3921(50, 115, 147, 197);
+L7cca:
+    return [AX];
+
+== f_7ccb @ 7ccb  frame 0x50
+    v2 = 0;
+L7cd6:
+    W(v2 * 2 + bp + -80) = W(v2 * 2 + g_830e);
+    W(v2 * 2 + g_830e) = 0;
+    v2++;
+    if (v2 < 6) goto L7cd6;
+    g_904e = -1;
+    v4 = 50;
+    v6 = 115;
+    v8 = 269;
+    va = 197;
+    vc = 149;
+    v14 = 22;
+    v3a = f_12ca(v4 - 1, v6 - 1, v8 + 1, va + 1, "V.$$$");
+    f_0ce1(v4, v6, v8, va);
+    f_0ce1(149, v6, v8, va);
+    f_7a36();
+    f_7ba1(a4);
+    f_5d1d(50, 115, 1);
+    f_0582(a6, &v38);
+    f_1108(vc + 6, v6 + 6, 8, 1, a8, &v38);
+    f_0582(a6 + 1, &v38);
+    f_1108(vc + 66, v6 + 6, 8, 1, 1, &v38);
+    f_3850(vc + 72, v6 + 20);
+    f_386a(205, 0);
+    f_3877(10, 2);
+    v3c = -1;
+    v3e = 0;
+    v40 = 0;
+    v2 = 0;
+L7e28:
+    AX = 0;
+    CX = v2;
+    if (v2 != v3e) goto L7e36;
+    AX = 1;
+    CX = v2;
+L7e36:
+    f_7a74(vc + 12, v6 + 20, CX, AX);
+    v2++;
+    if (v2 < 7) goto L7e28;
+    v42 = 0;
+    f_7b00(vc + 94, v6 + 21, v42, 0, 0);
+    v44 = f_79c5(a4, v42);
+    AX = 7;
+    if (v44 >= 7) goto L7e93;
+    AX = v44;
+L7e93:
+    v24 = AX;
+    v18 = 0;
+    v22 = -1;
+    f_0fde(vc + 6, v6 + 34, 15, 7, v18, v22, v24);
+    v12 = 0;
+    f_101f(vc + 106, v6 + 34, 8, 7, v12);
+    f_0aed(0, vc + 106, v6 + v12 + 42, vc + 114, v6 + v12 + 46, 0, 0);
+    f_0aed(1, vc + 106, v6 + 34, vc + 114, v6 + 40, 9, 0);
+    f_0aed(2, vc + 106, v6 + 70, vc + 114, v6 + 76, 11, 0);
+    f_0aed(3, vc + 6, v6 + 6, vc + 54, v6 + 14, 13, 0);
+    f_0aed(4, vc + 66, v6 + 6, vc + 114, v6 + 14, 27, 0);
+    v2 = 0;
+L7fd5:
+    f_0aed(v2 + 5, 10 * v2 + vc + 12, v6 + 20, 10 * v2 + vc + 19, v6 + 27, (char)(v2 + 49), 0);
+    v2++;
+    if (v2 < 7) goto L7fd5;
+    f_0aed(12, 70, 116, 82, 135, 70, 0);
+    f_0aed(13, 50, 144, 75, 157, 87, 0);
+    f_0aed(14, 67, 165, 95, 187, 65, 0);
+    f_0aed(15, 108, 119, 135, 137, 69, 0);
+    f_0aed(16, 127, 145, 142, 156, 77, 0);
+    f_0aed(17, 113, 166, 129, 185, 68, 0);
+    AX = 7;
+    if (v44 >= 7) goto L80f9;
+    AX = v44;
+L80f9:
+    v20 = AX;
+    v2 = 0;
+L8101:
+    f_0aed(v2 + 18, vc + 6, 6 * v2 + v6 + 34, vc + 98, 6 * v2 + v6 + 40, 0, 0);
+    v2++;
+    if (v2 < 7) goto L8101;
+    f_0aed(25, -1, 0, 0, 0, 0, 0);
+    f_3921(v4 - 1, v6 - 1, v8 + 1, va + 1);
+    g_9562 = 7;
+    g_908c = W(far:g_0002 + 2);
+    g_908a = W(far:g_0002);
+    v1c = 1;
+L8193:
+    f_7c3a(a4, v42);
+    v1a = f_0954(0x59fe) - 1;
+    if (g_59fc == 0) goto L81f4;
+    if (v22 < v18) goto L81bd;
+    v22++;
+L81bd:
+    if (v22 == -1) goto L81dc;
+    if (v22 < v18) goto L81dc;
+    if (v18 + v20 - 1 >= v22) goto L81e2;
+L81dc:
+    v22 = v18;
+L81e2:
+    g_5b3e = 1;
+    v1a = v22 - v18 + 18;
+L81f4:
+    if (g_5b3e == 1) goto L81fe;
+    goto L893e;
+L81fe:
+    AX = v1a;
+    goto L892e;
+L8204:
+    f_409a(&ve, &v10);
+    v16 = clamp(v10 - (v6 + v12 + 42), 0, 4);
+L8232:
+    v1e = f_409a(&ve, &v10);
+    v12 = clamp(v10 - (v6 + 42) - v16, 0, v14);
+    if (v44 <= 7) goto L8288;
+    v18 = (v12 * 100) / ((v14 * 100 + 100) / (v44 - 6));
+L8288:
+    f_0fde(vc + 6, v6 + 34, 15, 7, v18, v22, v24);
+    f_101f(vc + 106, v6 + 34, 8, 7, v12);
+    f_0aed(0, vc + 106, v6 + v12 + 42, vc + 114, v6 + v12 + 46, 0, 0);
+    f_3921(vc + 6, v6 + 34, vc + 114, v6 + 76);
+    if (v1e == 0) goto L8328;
+    goto L8232;
+L8328:
+    goto L893e;
+L832b:
+    if (v1a != 1) goto L8362;
+    f_0eff(vc + 106, v6 + 34, vc + 114, v6 + 40, 1);
+    if (v18 <= 0) goto L8360;
+    v18--;
+L8360:
+    goto L8396;
+L8362:
+    f_0eff(vc + 106, v6 + 70, vc + 114, v6 + 76, 1);
+    if (v44 - 7 <= v18) goto L8396;
+    v18++;
+L8396:
+    if (v44 <= 7) goto L83c8;
+    v12 = clamp((((100 * v14 + 100) / (v44 - 7)) * v18) / 100, 0, v14);
+L83c8:
+    f_0fde(vc + 6, v6 + 34, 15, 7, v18, v22, v24);
+    f_101f(vc + 106, v6 + 34, 8, 7, v12);
+    f_0aed(0, vc + 106, v6 + v12 + 42, vc + 114, v6 + v12 + 46, 0, 0);
+    f_3921(vc + 6, v6 + 34, vc + 114, v6 + 76);
+    goto L893e;
+L8462:
+    if (a8 != 0) goto L846b;
+    goto L850c;
+L846b:
+    if (v3c >= 0) goto L8474;
+    goto L84fe;
+L8474:
+    if (aa == 0) goto L84b6;
+    if (v3e <= v40) goto L8485;
+    goto L84fe;
+L8485:
+    if (uB(6 * v3c + g_0622) * (v3e + 1) > W(584 * a4 + (v42 * 4) + g_5c1c)) goto L84fe;
+L84b6:
+    f_0ea6(vc + 6, v6 + 6, 8, 1, 1);
+    f_0ea6(vc + 6, v6 + 6, 8, 1, 0);
+    g_9050 = 0;
+    v1c = 0;
+L84fe:
+    if (v1c == 0) goto L850c;
+    f_0827(0);
+L850c:
+    goto L893e;
+L850f:
+    f_0ea6(vc + 66, v6 + 6, 8, 1, 1);
+    f_0ea6(vc + 66, v6 + 6, 8, 1, 0);
+    g_9050 = 1;
+    v1c = 0;
+    goto L893e;
+L855a:
+    if (v1a >= 5) goto L8563;
+    goto L86b9;
+L8563:
+    if (v1a <= 11) goto L856c;
+    goto L86b9;
+L856c:
+    f_7a74(vc + 12, v6 + 20, v3e, 0);
+    v3e = v1a - 5;
+    f_7a74(vc + 12, v6 + 20, v3e, 1);
+    if (v3c >= 0) goto L85b4;
+    goto L8656;
+L85b4:
+    v40 = clamp(W(584 * a4 + g_5c18) - uB(6 * v3c + g_0621), 0, 6);
+    v2 = uB(6 * v3c + g_0622) * (v40 + 1);
+    if (aa != 0) goto L8608;
+    AX = 999;
+    goto L8627;
+L8608:
+    if (W(584 * a4 + (v42 * 4) + g_5c1c) >= v2) goto L8624;
+    AX = W(584 * a4 + (v42 * 4) + g_5c1c);
+    goto L8627;
+L8624:
+    AX = v2;
+L8627:
+    f_7b00(vc + 94, v6 + 21, v42, uB(6 * v3c + g_0622) * (v3e + 1), AX);
+    goto L8672;
+L8656:
+    f_7b00(vc + 94, v6 + 21, v42, 0, 0);
+L8672:
+    f_3921(vc + 11, v6 + 20, vc + 86, v6 + 28);
+    f_3921(vc + 94, v6 + 21, vc + 114, v6 + 27);
+    goto L8922;
+L86b9:
+    if (v1a >= 12) goto L86c2;
+    goto L87eb;
+L86c2:
+    if (v1a <= 17) goto L86cb;
+    goto L87eb;
+L86cb:
+    v42 = v1a - 12;
+    v3c = -1;
+    v44 = f_79c5(a4, v42);
+    AX = 7;
+    if (v44 >= 7) goto L86f2;
+    AX = v44;
+L86f2:
+    v24 = AX;
+    AX = 7;
+    if (v44 >= 7) goto L8701;
+    AX = v44;
+L8701:
+    v20 = AX;
+    v18 = 0;
+    v22 = -1;
+    f_0fde(vc + 6, v6 + 34, 15, 7, v18, v22, v24);
+    v12 = 0;
+    f_101f(vc + 106, v6 + 34, 8, 7, v12);
+    f_0aed(0, vc + 106, v6 + v12 + 42, vc + 114, v6 + v12 + 46, 0, 0);
+    f_7b00(vc + 94, v6 + 21, v42, 0, 0);
+    f_3921(vc + 6, v6 + 34, vc + 114, v6 + 76);
+    f_3921(vc + 94, v6 + 21, vc + 114, v6 + 27);
+    goto L8922;
+L87eb:
+    if (v1a >= 18) goto L87f4;
+    goto L8922;
+L87f4:
+    if (v20 + 18 > v1a) goto L8802;
+    goto L8922;
+L8802:
+    v22 = v18 + v1a - 18;
+    v3c = W(v22 * 2 + g_9512);
+    f_0fde(vc + 6, v6 + 34, 15, 7, v18, v22, v24);
+    v40 = clamp(W(584 * a4 + g_5c18) - uB(6 * v3c + g_0621), 0, 6);
+    v2 = uB(6 * v3c + g_0622) * (v40 + 1);
+    if (aa != 0) goto L8892;
+    AX = 999;
+    goto L88b1;
+L8892:
+    if (W(584 * a4 + (v42 * 4) + g_5c1c) >= v2) goto L88ae;
+    AX = W(584 * a4 + (v42 * 4) + g_5c1c);
+    goto L88b1;
+L88ae:
+    AX = v2;
+L88b1:
+    f_7b00(vc + 94, v6 + 21, v42, uB(6 * v3c + g_0622) * (v3e + 1), AX);
+    f_3921(vc + 6, v6 + 34, vc + 114, v6 + 76);
+    f_3921(vc + 94, v6 + 21, vc + 114, v6 + 27);
+L8922:
+    goto L893e;
+L892e:
+    if (AX u>= 5) goto L893b;
+    SWITCH AX * 2  0:L8204 1:L832b 2:L832b 3:L8462 4:L850f
+L893b:
+    goto L855a;
+L893e:
+    if (v1c == 0) goto L8947;
+    goto L8193;
+L8947:
+    f_14a0(v3a, 1);
+    f_3921(v4 - 1, v6 - 1, v8 + 1, va + 1);
+    v2 = 0;
+L8973:
+    W(v2 * 2 + g_830e) = W(v2 * 2 + bp + -80);
+    v2++;
+    if (v2 < 6) goto L8973;
+    g_908c = W(far:g_0002 + 2);
+    g_908a = W(far:g_0002);
+    g_904e = 0 + v3c + 256;
+    return [g_9050];
+
+== f_89bb @ 89bb  frame 0x4
+    AX = 0x07f1;
+    if (a6 == 0) goto L89d3;
+    AX = 0x07ea;
+L89d3:
+    if (f_7ccb(a4, AX, a6, a6) == 0) goto L89e4;
+    goto L8ab0;
+L89e4:
+    v4 = g_904e / 256;
+    v2 = g_904e % 256;
+    if (B(6 * v2 + g_0624) != 1) goto L8a11;
+    g_9564 = f_5568();
+    if (g_9564 != -1) goto L8a11;
+    v2 = -1;
+L8a11:
+    if (v2 >= 0) goto L8a1a;
+    goto L8ab0;
+L8a1a:
+    W(584 * a4 + (uB(6 * v2 + g_0620) * 4) + g_5c1c) -= uB(6 * v2 + g_0622) * v4;
+    W(584 * a4 + g_5c10) -= random(v4) + uB(6 * v2 + g_0621) + v4;
+    if (W(584 * a4 + g_5c10) >= 0) goto L8a9d;
+    W(584 * a4 + g_5c10) = 0;
+    B(584 * a4 + g_5d5c) = random(6) + 6;
+L8a9d:
+    f_7244(a4, v2, v4, g_9564);
+L8ab0:
+    return [AX];
+
+== f_8ab1 @ 8ab1  frame 0x0
+    f_3921(1, 112, 171, 187);
+    f_3c5e();
+L8ad0:
+    if (f_0b36() != 0) goto L8ad9;
+    goto L8ad0;
+L8ad9:
+    f_3989(g_93f6, g_93f8, 0, 0);
+    g_9566 = 0;
+    return [f_3989(g_93f6, g_93f8, 0, 0)];
+
+== f_8af3 @ 8af3  frame 0x4
+    if (g_9566 <= 5) goto L8b03;
+    f_8ab1();
+L8b03:
+    BX = a4;
+    if (B(a4) != 0) goto L8b10;
+    g_9566++;
+    return [AX];
+L8b10:
+    v2 = 84 - ((f_38ca(BX, 2) + 1) / 2);
+    v4 = strlen(a4) - 1;
+    AX = uB(a4 + v4);
+    goto L8b63;
+L8b42:
+    B(a4 + v4) = 0;
+    v2 = 4;
+    goto L8b6d;
+L8b52:
+    B(a4 + v4) = 0;
+    v2 = g_9568;
+    goto L8b6d;
+L8b63:
+    if (AX == 36) goto L8b42;
+    if (AX == 94) goto L8b52;
+L8b6d:
+    f_3850(v2, 12 * g_9566 + 112);
+    f_386a(85, 0);
+    f_3895(a4, 2);
+    B(a4) = 0;
+    g_9568 = v2;
+    g_9566++;
+    return [g_9568];
+
+== f_8bad @ 8bad  frame 0x84
+    if (B(a4) != 33) goto L8bc8;
+    a4++;
+    f_8af3(0x956a);
+    goto L8bde;
+L8bc8:
+    if (B(a4) != 64) goto L8bde;
+    a4++;
+    f_8af3(0x956a);
+    f_8ab1();
+L8bde:
+    if (b_956a == 0) goto L8c13;
+    strcpy(&v84, 0x956a);
+    strcat(&v84, 0x90b1);
+    strcat(&v84, a4);
+    goto L8c21;
+L8c13:
+    strcpy(&v84, a4);
+L8c21:
+    v2 = f_38ca(&v84, 2);
+    if (v2 <= 168) goto L8c4f;
+    f_8af3(0x956a);
+    strcpy(0x956a, a4);
+    goto L8c5e;
+L8c4f:
+    strcpy(0x956a, &v84);
+L8c5e:
+    return [AX];
+
+== f_8c5f @ 8c5f  frame 0x4
+L8c65:
+    v2 = f_3e91(a4, 32);
+    if (v2 == -1) goto L8cb4;
+    B(a4 + v2) = 0;
+L8c82:
+    v4 = f_3e91(a4, 95);
+    if (v4 == -1) goto L8ca1;
+    B(a4 + v4) = 32;
+    goto L8c82;
+L8ca1:
+    f_8bad(a4);
+    a4 += v2;
+    a4 += 1;
+    goto L8c65;
+L8cb4:
+    if (B(a4) == 0) goto L8cc1;
+    f_8bad(a4);
+L8cc1:
+    return [AX];
+
+== f_8cc2 @ 8cc2  frame 0x56
+    f_3989(g_93f6, g_93f8, 0, 0);
+    g_9568 = 4;
+    g_9566 = 0;
+    b_956a = 0;
+L8cec:
+    f_0582(a4, &v56);
+    if (g_5216 != 0) goto L8d0b;
+    f_8c5f(&v56);
+    a4++;
+L8d0b:
+    if (g_5216 == 0) goto L8cec;
+    if (b_956a == 0) goto L8d21;
+    f_8af3(0x956a);
+L8d21:
+    return [f_8ab1()];
+
+== f_8d25 @ 8d25  frame 0x0
+    if (B(a4 + 6) u<= 0) goto L8d44;
+    B(a4 + 6)--;
+    if (B(a4 + 6) != 0) goto L8d44;
+    W(a4) = 0;
+L8d44:
+    return [AX];
+
+== f_8d45 @ 8d45  frame 0x9e
+    f_0683(1, &v4a, W(a6), 0);
+    if (vb.b u> 0) goto L8d6b;
+    goto L9004;
+L8d6b:
+    AX = uvb.b;
+    goto L8ff5;
+L8d73:
+    g_8aee = f_57c8();
+    if (g_8aee == -1) goto L8db0;
+    if (W(584 * a4 + (120 * g_9434) + (12 * g_8aee) + g_5c34) != 471) goto L8db0;
+    f_8cc2(0x4c18);
+L8db0:
+    goto L9002;
+L8db3:
+    f_8cc2(v24);
+    goto L9002;
+L8dbd:
+    if (f_3cbb(&v18, uB(584 * a4 + g_5e2d)) == 0) goto L8e6b;
+    v4c = v28 % 256;
+    if (uB(6 * v4c + g_0621) * 2 u> W(584 * a4 + g_5c18)) goto L8e6a;
+    f_3c88(584 * a4 + 0x5e12, v4c, 1);
+    W(a6) = 0;
+    DX = 0;
+    BX = 584 * a4 + (0 << 0x2);
+    CX = W(584 * a4 + (0 << 0x2) + g_5c1e) + 0;
+    if (W(584 * a4 + (0 << 0x2) + g_5c1e) + 0 <= 999) goto L8e4f;
+    DX = 0;
+    BX = 584 * a4 + (0 << 0x2);
+    CX = 999;
+L8e4f:
+    W(BX + g_5c1e) = CX;
+    CX = W(BX + g_5c1c) + DX;
+    if (W(BX + g_5c1c) + DX <= 999) goto L8e62;
+    CX = 999;
+L8e62:
+    W(BX + g_5c1c) = CX;
+L8e6a:
+L8e6b:
+    f_0582(CX, &v9e);
+    f_530e(&v9e, 1);
+    goto L9002;
+L8e89:
+    if (g_830c != v2c) goto L8f08;
+    f_3c88(v2c << CL:4 + 0x8d14, uv2a.b, 0);
+    f_3c88(v2c << CL:4 + 0x5642, uv2a.b, 0);
+    f_3c88(v2c << CL:4 + 0x8d14, uv29.b, 1);
+    f_3c88(v2c << CL:4 + 0x5642, uv29.b, 1);
+    f_8d25(a6);
+L8f08:
+    goto L9002;
+L8f0b:
+    BX = 584 * a4;
+    if (B(584 * a4 + g_5e32) u>= 3) goto L8f1f;
+    B(584 * a4 + g_5e32) = 3;
+    BX = 584 * a4;
+L8f1f:
+    B(584 * a4 + g_5d5f) = clamp(uB(BX + g_5d5f) + 200, 0, 250);
+    B(584 * a4 + g_5d62) = clamp(uB(584 * a4 + g_5d62) + 200, 0, 250);
+    f_8d25(a6);
+    f_0827(uB(584 * a4 + g_5e2c) + 8);
+    goto L9002;
+L8f8b:
+    v2 = 0;
+L8f90:
+    if (B(584 * a4 + g_5d6b) u<= 0) goto L8fb6;
+    if (v2 != 0) goto L8fb6;
+    B(584 * a4 + g_5d6b)--;
+    v2 = random(3);
+    goto L8f90;
+L8fb6:
+    f_8d25(a6);
+    goto L9002;
+L8fbf:
+    f_a04d(a4, 20, 3, 4);
+    f_8d25(a6);
+    goto L9002;
+L8ff5:
+    if (AX u>= 12) goto L9002;
+    SWITCH AX * 2  0:L9002 1:L8d73 2:L8db3 3:L8dbd 4:L8e89 5:L9002 6:L8f0b 7:L9002 8:L9002 9:L9002 10:L8f8b 11:L8fbf
+L9002:
+    goto L9057;
+L9004:
+    if (v28 == 0) goto L904f;
+    v4e = v28 / 256;
+    v4c = v28 % 256;
+    if (B(6 * v4c + g_0624) != 1) goto L9033;
+    g_9564 = f_5568();
+    if (g_9564 != -1) goto L9033;
+    return [g_9564];
+L9033:
+    f_7244(a4, v4c, v4e, g_9564);
+    f_8d25(a6);
+    goto L9057;
+L904f:
+    f_0827(0);
+L9057:
+    return [AX];
+
+== f_9058 @ 9058  frame 0x0
+    g_9090 = W(far:g_0002 + 2);
+    g_908e = W(far:g_0002);
+    g_9094 = g_9090 -c g_908c;
+    g_9092 = g_908e - g_908a;
+    if (sign(g_9562) > g_9094) goto L909f;
+    if (sign(g_9562) != g_9094) goto L90a1;
+    if (g_9562 u<= g_9092) goto L90a1;
+L909f:
+    goto L90fd;
+L90a1:
+    g_908c = g_9090;
+    g_908a = g_908e;
+    g_9432 = (g_9432 + 1) % 3;
+    f_5fe5(g_9432);
+    f_3921(90, 25, 101, 65);
+    f_5e4c(-1);
+    f_5d9c(a4);
+    f_3921(184, 126, 319, 191);
+L90fd:
+    return [AX];
+
+== f_90fe @ 90fe  frame 0x0
+    f_608d(a4);
+    f_ba67(a4);
+    if (a6 != 0) goto L9135;
+    f_bd5a(a4);
+    f_59e8();
+    f_3921(0, 0, 319, 199);
+L9135:
+    return [AX];
+
+== f_9136 @ 9136  frame 0x84
+    v4 = 0;
+    v8 = 0;
+    v2 = g_0040;
+    goto L9168;
+L914e:
+    if (B(584 * a4 + v2 + g_5d6c) u<= 0) goto L9165;
+    v8 = 1;
+L9165:
+    v2++;
+L9168:
+    if (v2 <= g_0042) goto L914e;
+    va = 0;
+    vc = 0;
+L917b:
+    v6 = f_d468(a4, v4, &v34);
+    f_d6bd(a4, v4, v6, &v34);
+    v2 = 0;
+L91a6:
+    W(v2 * 2 + bp + -32) = 1;
+    v2++;
+    if (v2 <= 4) goto L91a6;
+    v1c = v8;
+    v16 = -1;
+    v4 = f_6ce7(600, 0, 4, 188, 9, 58, 9, 1, 5, 1, v4, 0, &v20);
+    f_0582(v4 + 600, &v84);
+    f_6b5e(&v84, g_9052, 4, 188, 9, 58, 9, 1, 26);
+    if (va == v4) goto L9284;
+    f_0582(va + 600, &v84);
+    f_6b5e(&v84, vc, 4, 188, 9, 58, 9, 1, 1);
+L9284:
+    va = v4;
+    vc = g_9052;
+    if (v4 == 4) goto L9299;
+    goto L917b;
+L9299:
+    return [AX];
+
+== f_929a @ 929a  frame 0x48
+    f_0683(1, &v48, a4, 0);
+    strcpy(aa, &v48);
+    W(a6) = a4;
+    B(a6 + 5) = vf.b;
+    B(a6 + 4) = v10.b;
+    W(a6 + 2) = v24;
+    B(a6 + 7) = 128;
+    B(a6 + 6) = f_2105(v2e, v2c);
+    B(a6 + 8) = v20.b;
+    B(a6 + 9) = v1f.b;
+    B(a6 + 10) = vc.b;
+    B(a6 + 11) = v8.b;
+    W(a8) = 0;
+    return [B(a6 + 11)];
+
+== f_932a @ 932a  frame 0x4e
+    f_0683(1, &v4a, W(a4), 0);
+    if (uB(a6 + 6) + uB(a4 + 6) >= v24) goto L9364;
+    AX = uB(a6 + 6) + uB(a4 + 6);
+    BX = a4;
+    goto L9367;
+L9364:
+    AX = v24;
+L9367:
+    v4c = AX;
+    v4e = v4c - uB(BX + 6);
+    B(BX + 6) = uB(BX + 6) + v4e;
+    B(a6 + 6) = uB(a6 + 6) - v4e;
+    if (B(a6 + 6) u> 0) goto L93a1;
+    W(a6) = 0;
+L93a1:
+    return [AX];
+
+== f_93a2 @ 93a2  frame 0x2
+    v2 = 0;
+L93ad:
+    if (W(6 * v2 + g_0b1a) != W(a4)) goto L93d7;
+    if (W(6 * v2 + g_0b1c) == W(a6)) goto L9401;
+L93d7:
+    if (W(6 * v2 + g_0b1c) != W(a4)) goto L9456;
+    if (W(6 * v2 + g_0b1a) != W(a6)) goto L9456;
+L9401:
+    if ((uB(a4 + 7) & 32) == 0) goto L941c;
+    f_932a(a4, a6);
+    return [1];
+L941c:
+    if ((uB(a6 + 7) & 32) == 0) goto L9437;
+    f_932a(a6, a4);
+    return [1];
+L9437:
+    f_929a(W(6 * v2 + g_0b1e), a4, a6, a8);
+    return [1];
+L9456:
+    v2++;
+    if (v2 >= 15) goto L9464;
+    goto L93ad;
+L9464:
+    return [0];
+
+== f_9468 @ 9468  frame 0x2
+    if (W(a4) == W(a6)) goto L947f;
+    goto L9530;
+L947f:
+    if (B(uB(a4 + 4) + g_060e) == 1) goto L9493;
+    goto L9530;
+L9493:
+    v2 = uB(a4 + 6) + uB(a6 + 6);
+    if ((uB(a4 + 7) & 128) == 0) goto L94d3;
+    B(a6 + 7) = uB(a6 + 7) | 128;
+    strcpy(aa, a8);
+L94d3:
+    if ((uB(a6 + 7) & 128) == 0) goto L94fa;
+    B(a4 + 7) = uB(a4 + 7) | 128;
+    strcpy(a8, aa);
+L94fa:
+    if (v2 > 250) goto L9513;
+    B(a4 + 6) = v2.b;
+    W(a6) = 0;
+    goto L9526;
+L9513:
+    B(a4 + 6) = 250;
+    B(a6 + 6) = v2 - 250;
+L9526:
+    f_0827(0);
+    goto L954b;
+L9530:
+    if (f_93a2(a4, a6, a8) == 0) goto L954b;
+    f_0827(0);
+L954b:
+    return [AX];
+
+== f_954c @ 954c  frame 0xe
+    if (B(uB(a4 + 4) + g_060e) != 1) goto L95b9;
+    if (B(a4 + 6) u<= 1) goto L95b9;
+    movmem(a4, a6, 12);
+    strcpy(aa, a8);
+    v2 = uB(a4 + 6) / 2;
+    B(a4 + 6) = uB(a4 + 6) - v2;
+    B(a6 + 6) = v2.b;
+    f_0827(0);
+L95b9:
+    return [AX];
+
+== f_95ba @ 95ba  frame 0x2
+    v2 = -1;
+    AX = uB(a6 + 56);
+    goto L9659;
+L95d0:
+    v2 = 0;
+    if ((uB(a6 + 55) & 8) == 0) goto L95e7;
+    v2 = -2;
+L95e7:
+    goto L9666;
+L95ea:
+    v2 = 1;
+    goto L9666;
+L95f2:
+    v2 = 2;
+    goto L9666;
+L95f9:
+    v2 = 3;
+    goto L9666;
+L9600:
+    v2 = 4;
+    goto L9666;
+L9607:
+    v2 = 5;
+    goto L9666;
+L960e:
+    v2 = 6;
+    goto L9666;
+L9615:
+    v2 = 7;
+    goto L9666;
+L961c:
+    v2 = 1;
+    goto L9666;
+L9623:
+    if ((uB(a6 + 55) & 8) == 0) goto L9635;
+    v2 = 1;
+L9635:
+    goto L9666;
+L9659:
+    if (AX u>= 17) goto L9666;
+    SWITCH AX * 2  0:L95d0 1:L95d0 2:L95d0 3:L95d0 4:L95ea 5:L95f2 6:L95f9 7:L9600 8:L9607 9:L960e 10:L9615 11:L961c 12:L95d0 13:L9623 14:L9623 15:L9623 16:L95d0
+L9666:
+    if (B(584 * a4 + g_5e2b) != 0) goto L9681;
+    AX = B(584 * a4 + g_5e2b);
+    SI = a6 + 56;
+    if (B(a6 + 56) <= 4) goto L96ce;
+    AX = B(584 * a4 + g_5e2b);
+    SI = a6 + 56;
+L9681:
+    if (AX != 3) goto L968a;
+    if (B(SI) == 5) goto L96ce;
+L968a:
+    if ((W(SI + -2) u>> CL:B(BX + g_5e2c) & 1) == 0) goto L96c9;
+    if ((W(SI + -4) u>> CL:B(BX + g_5e2b) & 1) == 0) goto L96c9;
+    if ((W(SI + -6) u>> CL:B(BX + g_5e2d) & 1) != 0) goto L96ce;
+    goto L96c9;
+L96c9:
+    v2 = -1;
+L96ce:
+    return [v2];
+
+== f_96d2 @ 96d2  frame 0x56
+    f_0582(356, &v56);
+    v2 = 271 - ((strlen(&v56) * 6) / 2);
+    v4 = hi(f_396f(v2, 57, 319, 62));
+    v6 = f_396f(v2, 57, 319, 62);
+    f_3850(v2, 57);
+    f_386a(85, 0);
+    f_3895(&v56, 0);
+    f_3921(v2, 57, 319, 62);
+    f_0827(0);
+    f_07a5(g_905a);
+    f_3996(v6, v4, 1);
+    return [f_3921(v2, 57, 319, 62)];
+
+== f_9792 @ 9792  frame 0x0
+    if (uB(584 * a4 + a6 + g_5d48) == 255) goto L97d6;
+    if ((uB(584 * a4 + (uB(584 * a4 + a6 + g_5d48) * 12) + g_5c3b) & 2) == 0) goto L97d6;
+    return [1];
+L97d6:
+    return [0];
+
+== f_97da @ 97da  frame 0x4
+    B(584 * a4 + (18 * a6) + g_5d31) = B(a8 + 68);
+    v4 = 0;
+L9805:
+    B(584 * a4 + (18 * a6) + v4 + g_5d28) = B(a8 + v4 + 42);
+    v4++;
+    if (v4 < 8) goto L9805;
+    v4 = uB(584 * a4 + g_5d8d) / 5;
+    BX = 584 * a4;
+    if (B(584 * a4 + g_5e2d) == 12) goto L985a;
+    BX = 584 * a4;
+    if (B(584 * a4 + g_5e2d) != 13) goto L987a;
+    BX = 584 * a4;
+L985a:
+    B(BX + (18 * a6) + g_5d2e) = uB(BX + (18 * a6) + g_5d2e) + v4 + 5;
+    goto L98a1;
+L987a:
+    if (v4 <= 0) goto L98a1;
+    B(584 * a4 + (18 * a6) + g_5d2e) = uB(584 * a4 + (18 * a6) + g_5d2e) + v4;
+L98a1:
+    B(584 * a4 + (18 * a6) + g_5d30) = B(a8 + 69);
+    if (B(a8 + 56) != 4) goto L9919;
+    B(584 * a4 + (18 * a6) + g_5d32) = 0 - (sB(a8 + 65) * 5);
+    if (B(584 * a4 + g_5e2d) != 4) goto L9916;
+    B(584 * a4 + (18 * a6) + g_5d32) += 241;
+    B(584 * a4 + (18 * a6) + g_5d2e) = (uB(584 * a4 + (18 * a6) + g_5d2e)) * 2;
+L9916:
+    goto L99d3;
+L9919:
+    B(584 * a4 + (18 * a6) + g_5d32) = 0;
+    if (a6 != 0) goto L996e;
+    AX = sB(584 * a4 + g_5d32);
+    CX = 0;
+    BX = 584 * a4;
+    if (B(584 * a4 + g_5d68) u<= 15) goto L9952;
+    AX = sB(584 * a4 + g_5d32);
+    CX = 5;
+    BX = 584 * a4;
+L9952:
+    B(BX + g_5d32) = AX - CX;
+    AX = sB(BX + g_5d32);
+    CX = 0;
+    if (B(BX + g_5d68) u<= 17) goto L9966;
+    AX = sB(BX + g_5d32);
+    CX = 5;
+L9966:
+    B(BX + g_5d32) = AX - CX;
+    goto L998e;
+L996e:
+    AX = sB(584 * a4 + g_5d44);
+    BX = 584 * a4;
+    CX = 0;
+    if (B(584 * a4 + g_5d68) u<= 17) goto L9988;
+    AX = sB(584 * a4 + g_5d44);
+    BX = 584 * a4;
+    CX = 5;
+L9988:
+    B(BX + g_5d44) = AX - CX;
+L998e:
+    B(584 * a4 + (18 * a6) + g_5d32) = sB(584 * a4 + (18 * a6) + g_5d32) - (sB(a8 + 65) * 5);
+L99d3:
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    ASM movs WORD PTR es:[di],WORD PTR ds:[si]
+    if (a6 != 0) goto L9a2a;
+    if (B(584 * a4 + g_5d64) u<= 15) goto L9a12;
+    AX = 1;
+    BX = 584 * a4;
+    goto L9a15;
+L9a12:
+    AX = 0;
+L9a15:
+    W(BX + g_5d24) += AX;
+    AX = 0;
+    if (B(BX + g_5d64) u<= 17) goto L9a26;
+    AX = 1;
+L9a26:
+    W(BX + g_5d24) += AX;
+L9a2a:
+    B(584 * a4 + (18 * a6) + g_5d33) = B(a8 + 70);
+    B(584 * a4 + (18 * a6) + g_5d34) = B(a8 + 66);
+    B(584 * a4 + (18 * a6) + g_5d35) = B(a8 + 67);
+    return [B(584 * a4 + (18 * a6) + g_5d35)];
+
+== f_9a63 @ 9a63  frame 0x48
+    f_0683(1, &v48, W(a6), 0);
+    return [uva.b];
+
+== f_9a86 @ 9a86  frame 0x72
+    g_95ea = 0;
+    vc = 0;
+    ve = 0;
+L9a9c:
+    if (vc >= 2) goto L9af2;
+    if (W(584 * a4 + (120 * vc) + (12 * ve) + g_5c34) <= 0) goto L9af2;
+    ve++;
+    if (ve != 10) goto L9af0;
+    ve = 0;
+    vc++;
+    if (vc != 2) goto L9af0;
+    f_0827(0);
+    return [-1];
+L9af0:
+    goto L9a9c;
+L9af2:
+    f_0683(1, &v66, W(a6), 0);
+    v6 = f_95ba(a4, &v66);
+    if (v6 != -1) goto L9b2a;
+    f_0827(0);
+    return [-1];
+L9b2a:
+    if (v6 != -2) goto L9b5c;
+    if (f_9792(a4, 0) == 0) goto L9b46;
+    v6 = 1;
+L9b46:
+    if (f_9792(a4, 1) == 0) goto L9b5c;
+    v6 = 0;
+L9b5c:
+    if ((uv2f.b & 4) == 0) goto L9b7e;
+    if (f_9792(a4, 1) == 0) goto L9b7e;
+    f_96d2();
+    return [-1];
+L9b7e:
+    if (f_9792(a4, v6) == 0) goto L9b95;
+    f_96d2();
+    return [-1];
+L9b95:
+    if (v6 != 1) goto L9bd8;
+    if (uB(584 * a4 + g_5d48) == 255) goto L9bd8;
+    if ((uB(584 * a4 + (uB(584 * a4 + g_5d48) * 12) + g_5c3b) & 8) == 0) goto L9bd8;
+    if (f_9792(a4, 0) == 0) goto L9bd8;
+    f_96d2();
+    return [-1];
+L9bd8:
+    if (v6 != -2) goto L9c40;
+    f_3921(3, 187, 189, 198);
+    v1e = 1;
+    v1c = 1;
+    v1a = -1;
+    v6 = f_6ce7(351, 350, 74, 112, 11, 106, 12, 1, 2, 1, -1, 0, &v1e);
+L9c40:
+    if (v6 != 0) goto L9c72;
+    if ((uv2f.b & 4) == 0) goto L9c70;
+    va = uB(584 * a4 + g_5d49);
+    if (va == 255) goto L9c70;
+    f_1823(a4, va);
+L9c70:
+    goto L9cac;
+L9c72:
+    if (v6 != 1) goto L9cac;
+    va = uB(584 * a4 + g_5d48);
+    if (va == 255) goto L9cac;
+    if ((uB(584 * a4 + (va * 12) + g_5c3b) & 8) == 0) goto L9cac;
+    f_1823(a4, va);
+L9cac:
+    va = uB(584 * a4 + v6 + g_5d48);
+    if (va == 255) goto L9ccf;
+    f_1823(a4, va);
+L9ccf:
+    if (vc == 0) goto L9d1a;
+    REP movs di=584 * a4 + (120 * vc) + (12 * ve) + 0x5c34 si=584 * a4 + 0x5ca0 cx=6
+    vc = 0;
+    ve = 9;
+L9d1a:
+    g_95ea = ve;
+    REP movs di=584 * a4 + (120 * vc) + (12 * ve) + 0x5c34 si=a6 cx=6
+    B(584 * a4 + (120 * vc) + (12 * ve) + g_5c3b) |= 1;
+    B(584 * a4 + v6 + g_5d48) = ve.b;
+    if (v29.b u<= 0) goto L9db2;
+    B(584 * a4 + (120 * vc) + (12 * ve) + g_5c3b) |= 2;
+    f_96d2();
+L9db2:
+    v2 = 0;
+    va = 0;
+L9dbc:
+    if (v2 < 8) goto L9dc5;
+    goto L9ec6;
+L9dc5:
+    ve = uB(584 * a4 + v2 + g_5d48);
+    if (ve != 255) goto L9de1;
+    goto L9ec0;
+L9de1:
+    REP movs di=&v72 si=584 * a4 + (12 * ve) + 0x5c34 cx=6
+L9e06:
+    if (ve <= va) goto L9e74;
+    REP movs di=584 * a4 + (12 * ve) + 0x5c34 si=584 * a4 + (12 * ve) + 0x5c28 cx=6
+    v4 = 0;
+L9e44:
+    if (uB(584 * a4 + v4 + g_5d48) != ve - 1) goto L9e64;
+    B(584 * a4 + v4 + g_5d48) = ve.b;
+L9e64:
+    v4++;
+    if (v4 < 8) goto L9e44;
+    ve--;
+    goto L9e06;
+L9e74:
+    REP movs di=584 * a4 + (12 * va) + 0x5c34 si=&v72 cx=6
+    B(584 * a4 + v2 + g_5d48) = va.b;
+    if (v6 != v2) goto L9ebd;
+    g_95ea = va;
+L9ebd:
+    va++;
+L9ec0:
+    v2++;
+    goto L9dbc;
+L9ec6:
+    if (v6 == 0) goto L9ed4;
+    if (v6 != 1) goto L9ef7;
+L9ed4:
+    B(584 * a4 + g_5dab) -= v26.b;
+    f_97da(a4, v6, &v66);
+    goto L9f1c;
+L9ef7:
+    BX = 584 * a4;
+    CX = v26.b;
+    SI = v6;
+    if (B(584 * a4 + g_5e2d) != 100) goto L9f18;
+    BX = 584 * a4;
+    CX = v26.b;
+    SI = v6;
+    if (v6 < 3) goto L9f18;
+    BX = 584 * a4;
+    CX = v26.b + (v26.b >> 0x2);
+    SI = v6;
+L9f18:
+    B(BX + SI + g_5daa) -= CX;
+L9f1c:
+    BX = 584 * a4;
+    SI = SI ^ SI;
+L9f26:
+    B(BX + SI + g_5d9c) = B(BX + SI + g_5d8e);
+    SI = SI + 1;
+    if (SI + 1 < 14) goto L9f26;
+    W(BX + g_5e30) = B(BX + SI + g_5d9c) ^ B(BX + SI + g_5d9c);
+    v2 = W(BX + g_5e30);
+    AX = v2;
+L9f3d:
+    ASM movzx ax,BYTE PTR [bx+0x5d48]
+    if (AX != 255) goto L9f4e;
+    goto La039;
+L9f4e:
+    ASM movzx ax,BYTE PTR [bx+si+0x5d48]
+    AX = (584 * a4) * 12 ^ ((584 * a4) * 12);
+    BX = 584 * a4;
+    DI = (584 * a4) * 12;
+L9f67:
+    AX = 10 * (B(BX + DI + g_5c3c) % 16);
+    SI = B(BX + DI + g_5c3c) / 16;
+    if (B(BX + g_5e2b) != 3) goto L9f87;
+    AX = 10 * (B(BX + DI + g_5c3c) % 16);
+    SI = B(BX + DI + g_5c3c) / 16;
+    if (v2 != 2) goto L9f87;
+    AX = (10 * (B(BX + DI + g_5c3c) % 16)) * 2;
+    SI = B(BX + DI + g_5c3c) / 16;
+L9f87:
+    if (AX + B(BX + SI + g_5d9c) <= 125) goto L9f95;
+    AX = 125;
+L9f95:
+    if (AX >= 0) goto L9f9c;
+L9f9c:
+    B(BX + SI + g_5d9c) = AX;
+    if (AX + 1 < 2) goto L9f67;
+    goto L9fcc;
+L9fcc:
+    AX = (uB(584 * a4 + (uB(584 * a4 + v2 + g_5d48) * 12) + g_5c3e)) / 16;
+    DX = (uB(584 * a4 + (uB(584 * a4 + v2 + g_5d48) * 12) + g_5c3e)) % 16;
+    BX = 584 * a4;
+    if (B(584 * a4 + g_5e2d) != 10) goto La012;
+    AX = (uB(584 * a4 + (uB(584 * a4 + v2 + g_5d48) * 12) + g_5c3e)) / 16;
+    DX = (uB(584 * a4 + (uB(584 * a4 + v2 + g_5d48) * 12) + g_5c3e)) % 16;
+    BX = 584 * a4;
+    if (B(584 * a4 + g_5e30) != 0) goto La012;
+    AX = (uB(584 * a4 + (uB(584 * a4 + v2 + g_5d48) * 12) + g_5c3e)) / 16;
+    DX = (uB(584 * a4 + (uB(584 * a4 + v2 + g_5d48) * 12) + g_5c3e)) % 16 + 1;
+    BX = 584 * a4;
+La012:
+    B(BX + g_5e30) += DX;
+    B(BX + g_5e31) += AX;
+    if (B(BX + g_5e2b) != 3) goto La032;
+    if (v2 != 2) goto La032;
+    if (B(BX + g_5dac) != 0) goto La032;
+    B(BX + g_5dac)--;
+La032:
+    goto La039;
+La039:
+    v2++;
+    if (v2 >= 8) goto La047;
+    goto L9f3d;
+La047:
+    return [uv28.b];
+
+== f_a04d @ a04d  frame 0x2
+    v2 = random(aa) + a8;
+    B(584 * a4 + a6 + g_5d6c) = clamp(uB(584 * a4 + a6 + g_5d6c) + v2, 0, 100);
+    return [B(584 * a4 + a6 + g_5d6c)];
+Traceback (most recent call last):
+  File "rebuild/lift.py", line 192, in <module>
+    run(sys.argv[1], int(sys.argv[2], 16), min(e, en))       # never past the last compiled function (OVBGN follows it)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "rebuild/lift.py", line 131, in run
+    t = mem(ar[0], z); flush(); emit(f'    {t} {c}= {v};'); flags = (t, '0')
+  File "rebuild/lift.py", line 72, in mem
+    far, regs, d = ea(m); k = 'B' if sz == 1 else 'W'
+                   ~~^^^
+  File "rebuild/lift.py", line 68, in ea
+    if not s.startswith('['): return far, None, num(s) & MASK
+                                                ~~~^^^
+  File "rebuild/lift.py", line 37, in <lambda>
+    num = lambda s: int(s, 16) if s.startswith(('0x', '-0x')) else int(s)
+                                                                   ~~~^^^
+ValueError: invalid literal for int() with base 10: 'ah'
+
+== f_a3e5 @ a3e5  frame 0x8
+    v6 = -1;
+    v8 = -1;
+    v4 = g_0e0e;
+    v2 = 0;
+    goto La450;
+La402:
+    if (uB(v4) != 255) goto La412;
+    return [v2];
+La412:
+    if ((uB(BX + 1) & 64) != 0) goto La449;
+    if (v6 == -1) goto La42e;
+    if (random(7) != 0) goto La449;
+La42e:
+    if (uB(v4) != g_830c) goto La443;
+    v8 = v2;
+    goto La449;
+La443:
+    v6 = v2;
+La449:
+    v4 += 8;
+    v2++;
+La450:
+    if (v2 < g_5910) goto La402;
+    if (a4 == 0) goto La46d;
+    if (v6 != -1) goto La469;
+    return [v8];
+La469:
+    return [v6];
+La46d:
+    return [-1];
+
+== f_a471 @ a471  frame 0x4
+    v2 = f_a3e5(0);
+    if (v2 != -1) goto La4b4;
+    if (g_5910 < 127) goto La4aa;
+    v2 = f_a3e5(1);
+    if (v2 != -1) goto La4a8;
+La49e:
+    f_0827(0);
+    goto La49e;
+La4a8:
+    goto La4b4;
+La4aa:
+    v2 = g_5910;
+    g_5910++;
+La4b4:
+    v4 = g_0e0e + (v2 * 8);
+    B(v4) = b_830c;
+    B(v4 + 1) = B(a4 + 7);
+    W(v4 + 2) = 0 + (g_8f42 << CL:4) + g_8f40;
+    W(v4 + 4) = W(a4);
+    B(v4 + 7) = B(a4 + 5);
+    B(v4 + 6) = B(a4 + 6);
+    return [f_3c88(0x8bfe, g_8f3e << CL:6 + (g_8f40 * 8) + g_8f42, 1)];
+
+== f_a542 @ a542  frame 0xc2
+    if ((uB(584 * a4 + (120 * g_9434) + (12 * a6) + g_5c3b) & 2) == 0) goto La5be;
+    f_96d2();
+    v14 = f_9a63(a4, 584 * a4 + (120 * g_9434) + (12 * a6) + 0x5c34);
+    if (v14 == 0) goto La5bd;
+    f_a097(a4, g_9434, a6, v14);
+La5bd:
+    return [AX];
+La5be:
+    B(584 * a4 + (120 * g_9434) + (12 * a6) + g_5c3b) = uB(584 * a4 + (120 * g_9434) + (12 * a6) + g_5c3b) & (-2);
+    REP movs di=&v2c si=584 * a4 + (120 * g_9434) + (12 * a6) + 0x5c34 cx=6
+    strcpy(&v4e, 22 * a6 + 0x9436);
+    v66 = W(a6 * 2 + g_95ec);
+    v6a = W(a6 * 2 + g_9600);
+    f_1a2f(a4, g_9434, a6);
+    g_9614 = 1;
+    f_bd5a(a4);
+    f_5add(a4, a6, &v2c, &v4e, v66, 0, 0);
+    va = 4;
+    vc = 188;
+    ve = 7;
+    v10 = 6 * ve + 4;
+    v12 = 4;
+    v1e = hi(f_396f(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10));
+    v20 = f_396f(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10);
+    v1a = 1;
+    v1c = 0;
+La6b2:
+    v2 = 0;
+La6b7:
+    f_0aed(v2, (v2 / 5) * 79 + 1 + 1, (v2 % 5) * 14 + 113, (v2 / 5) * 79 + 78, (v2 % 5) * 14 + 125, (char)((v2 + 1) % 10 + 48), 0);
+    v2++;
+    if (v2 < 10) goto La6b7;
+    f_0aed(10, 12, 17, 38, 74, 11, 0);
+    f_0aed(11, 39, 17, 67, 74, 9, 0);
+    f_0aed(12, 219, 83, 242, 110, 66, 0);
+    f_0aed(13, 248, 41, 314, 126, 69, 0);
+    v16 = v6a;
+    v2 = 0;
+La7be:
+    W(v2 * 2 + bp + -152) = 1;
+    v2++;
+    if (v2 < 4) goto La7be;
+    if (g_905e == 4) goto La7e6;
+    if (g_905e != 13) goto La7f2;
+La7e6:
+    v98 = 0;
+    v92 = 0;
+La7f2:
+    if (f_1acc(a4) != 0) goto La809;
+    v98 = 0;
+    v96 = 0;
+La809:
+    v90 = -1;
+    f_3996(v20, v1e, 0);
+    v70 = 0;
+    v2 = 0;
+La829:
+    BX = v2 * 2 + bp;
+    if (W(v2 * 2 + bp + -152) != -1) goto La83c;
+    goto La93d;
+La83c:
+    if (W(BX + -152) == 1) goto La846;
+    goto La937;
+La846:
+    if (v2 != 0) goto La852;
+    AX = v16;
+La852:
+    v18 = AX;
+    f_0d2a(v10 * v70 + va, vc, v10 * v70 + (6 * ve) + va, vc + 8, 0);
+    f_386a(1, 192);
+    f_3850(((ve - strlen(10 * v18 + 0x9616)) * 6) / 2 + (v10 * v70) + va + 1, vc + 1 + 1);
+    f_3895(10 * v18 + 0x9616, 0);
+    f_0aed(v70 + 14, v10 * v70 + va, vc, v10 * v70 + (6 * ve) + va, vc + 8, 0, 0);
+    W(v70 * 2 + bp + -132) = v2;
+    v70++;
+La937:
+    v2++;
+    goto La829;
+La93d:
+    f_0aed(v70 + 14, -1, 0, 0, 0, 0, 0);
+    f_3921(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10);
+    v1a = 1;
+    v1c = 0;
+La982:
+    if (g_0e32 == 0) goto La99f;
+La989:
+    v4 = f_0954(0x59fe) - 1;
+    if (g_5b3e == 0) goto La989;
+    goto Lab6e;
+La99f:
+    if (v1c == 0) goto La9a8;
+    goto Lab0d;
+La9a8:
+    v4 = -1;
+    v2 = 0;
+La9b2:
+    f_6c6c(v10 * v2 + va, vc, v10 * v2 + (6 * ve) + va, vc + 8, 22);
+    f_3921(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10);
+    f_6c6c(v10 * v2 + va, vc, v10 * v2 + (6 * ve) + va, vc + 8, 0);
+Laa3c:
+    if (f_3a97(1) != 0) goto Laa4a;
+    goto Laa3c;
+Laa4a:
+    v9a = (uchar)f_3b79(1);
+    if (v9a < 48) goto Laa73;
+    if (v9a > 57) goto Laa73;
+    v4 = v9a - 49;
+    if (v4 >= 0) goto Laa71;
+    v4 += 10;
+Laa71:
+    goto Laae0;
+Laa73:
+    AX = v9a;
+    goto Laabd;
+Laa79:
+    v4 = 10;
+    goto Laae0;
+Laa80:
+    v4 = 11;
+    goto Laae0;
+Laa87:
+    v4 = 12;
+    goto Laae0;
+Laa8e:
+    v4 = 13;
+    goto Laae0;
+Laa95:
+    v2 = (v2 + v70 - 1) % v70;
+    goto Laae0;
+Laaa5:
+    v2 = (v2 + 1) % v70;
+    goto Laae0;
+Laab2:
+    v4 = v2 + 14;
+    goto Laae0;
+Laabd:
+    if (AX == 8) goto Laa95;
+    if (AX == 9) goto Laa80;
+    if (AX == 10) goto Laaa5;
+    if (AX == 11) goto Laa79;
+    if (AX == 13) goto Laab2;
+    if (AX == 66) goto Laa87;
+    if (AX == 69) goto Laa8e;
+Laae0:
+    if (v4 != -1) goto Laae9;
+    goto La9b2;
+Laae9:
+    f_3921(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10);
+    goto Lab6e;
+Lab0d:
+    v4 = -1;
+Lab12:
+    if (f_3a97(1) != 0) goto Lab20;
+    goto Lab12;
+Lab20:
+    v9a = (uchar)f_3b79(1);
+    if (v9a < 48) goto Lab47;
+    if (v9a > 57) goto Lab47;
+    v4 = v9a - 49;
+    if (v4 >= 0) goto Lab47;
+    v4 += 10;
+Lab47:
+    if (v9a == 13) goto Lab55;
+    if (v9a != 27) goto Lab5a;
+Lab55:
+    v1c = 0;
+Lab5a:
+    if (v9a == 13) goto Lab6e;
+    if (v9a == 27) goto Lab6e;
+    if (v4 == -1) goto Lab12;
+Lab6e:
+    if (v4 >= 0) goto Lab77;
+    goto Lad7c;
+Lab77:
+    if (v4 < 10) goto Lab80;
+    goto Lad7c;
+Lab80:
+    if (W(584 * a4 + (120 * g_9434) + (12 * v4) + g_5c34) <= 0) goto Labbe;
+    if ((uB(584 * a4 + (120 * g_9434) + (12 * v4) + g_5c3b) & 2) == 0) goto Labbe;
+    f_96d2();
+    v1a = 2;
+    goto Lad79;
+Labbe:
+    a6 = v4;
+    B(584 * a4 + (120 * g_9434) + (12 * a6) + g_5c3b) = uB(584 * a4 + (120 * g_9434) + (12 * a6) + g_5c3b) & (-2);
+    REP movs di=&v38 si=584 * a4 + (120 * g_9434) + (12 * a6) + 0x5c34 cx=6
+    strcpy(&v64, 22 * a6 + 0x9436);
+    v68 = W(a6 * 2 + g_95ec);
+    v6c = W(a6 * 2 + g_9600);
+    f_1a2f(a4, g_9434, a6);
+    if (v1c == 0) goto Lac88;
+    if (v38 <= 0) goto Lac61;
+    f_9468(&v2c, &v38, &v4e, &v64);
+    goto Lac83;
+Lac61:
+    f_954c(&v2c, &v38, &v4e, &v64);
+    v68 = v66;
+    v6c = v6a;
+Lac83:
+    v1c = 0;
+Lac88:
+    REP movs di=584 * a4 + (120 * g_9434) + (12 * a6) + 0x5c34 si=&v2c cx=6
+    strcpy(22 * a6 + 0x9436, &v4e);
+    W(a6 * 2 + g_95ec) = v66;
+    W(a6 * 2 + g_9600) = v6a;
+    REP movs di=&v2c si=&v38 cx=6
+    strcpy(&v4e, &v64);
+    v66 = v68;
+    v6a = v6c;
+    if (v38 != 0) goto Lad48;
+    g_9614 = 0;
+    f_bd5a(a4);
+    f_5add(a4, 0 - a6 - 1, 0, 0, 0, 36, 6);
+    v1a = 0;
+    goto Lad79;
+Lad48:
+    g_9614 = 1;
+    f_bd5a(a4);
+    f_5add(a4, a6, &v2c, &v4e, v66, 36, 6);
+    v1a = 2;
+Lad79:
+    goto Lb16e;
+Lad7c:
+    if (v4 >= 14) goto Lad85;
+    goto Laff7;
+Lad85:
+    if (v70 + 14 > v4) goto Lad93;
+    goto Laff7;
+Lad93:
+    v1c = 0;
+    v4 -= 14;
+    f_0ea6(v4 * v10 + va, vc, ve, 1, 1);
+    f_0ea6(v4 * v10 + va, vc, ve, 1, 0);
+    BX = v4 * 2 + bp;
+    if (W(v4 * 2 + bp + -132) != 0) goto Ladea;
+    AX = v16;
+    goto Ladee;
+Ladea:
+    AX = W(BX + -132);
+Ladee:
+    v18 = AX;
+    f_6b5e(10 * v18 + 0x9616, v4, va, vc, ve, v10, 9, 1, 26);
+    AX = W(v4 * 2 + bp + -132);
+    goto Lafda;
+Lae2c:
+    f_34d0(300);
+    f_3996(v20, v1e, 0);
+    f_3921(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10);
+    f_8d45(a4, &v2c);
+    f_bd5a(a4);
+    if (v2c != 0) goto Laeaf;
+    g_9614 = 0;
+    f_5add(a4, 0 - a6 - 1, 0, 0, 0, 36, 6);
+    v1a = 0;
+    goto Laed3;
+Laeaf:
+    f_5add(a4, a6, &v2c, &v4e, v66, 36, 6);
+    v1a = 2;
+Laed3:
+    f_3921(1, 112, 171, 187);
+    goto Laff4;
+Laeec:
+    if (f_c111(a4, &v2c, &v4e, 0) != -1) goto Laf5e;
+    f_34d0(300);
+    f_3996(v20, v1e, 0);
+    f_3921(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10);
+    f_0582(465, &vc2);
+    f_530e(&vc2, 1);
+Laf5e:
+    f_bd5a(a4);
+    f_5add(a4, a6, &v2c, &v4e, v66, 36, 6);
+    v1a = 2;
+    goto Laff4;
+Laf8b:
+    v1c = 1;
+    goto Laff4;
+Laf92:
+    if (v2c != 553) goto Lafa3;
+    f_0827(0);
+    goto Lafd8;
+Lafa3:
+    f_a471(&v2c);
+    g_9614 = 0;
+    f_5add(a4, 0 - a6 - 1, 0, 0, 0, 36, 6);
+    v1a = 0;
+Lafd8:
+    goto Laff4;
+Lafda:
+    if (AX != 0) goto Lafe2;
+    goto Lae2c;
+Lafe2:
+    if (AX != 1) goto Lafea;
+    goto Laeec;
+Lafea:
+    if (AX == 2) goto Laf8b;
+    if (AX == 3) goto Laf92;
+Laff4:
+    goto Lb16e;
+Laff7:
+    v1c = 0;
+    AX = v4;
+    goto Lb14e;
+Lb002:
+    if (g_905e == 13) goto Lb03a;
+    if (g_905e == 4) goto Lb03a;
+    g_8af0 = (a4 + g_69c8 - 1) % g_69c8;
+    a4 = g_8af0;
+    g_967a = 0;
+    f_90fe(a4, 0);
+    v1a = 2;
+Lb03a:
+    goto Lb16e;
+Lb03d:
+    if (g_905e == 13) goto Lb071;
+    if (g_905e == 4) goto Lb071;
+    g_8af0 = (a4 + 1) % g_69c8;
+    a4 = g_8af0;
+    g_967a = 0;
+    f_90fe(a4, 0);
+    v1a = 2;
+Lb071:
+    goto Lb16e;
+Lb074:
+    g_9434 = (g_9434 + 1) % 2;
+    g_967a = 0;
+    f_bd5a(a4);
+    f_59e8();
+    f_3921(1, 112, 171, 182);
+    goto Lb16e;
+Lb0ab:
+    f_3996(v20, v1e, 0);
+    v14 = f_9a86(a4, &v2c);
+    if (v14 == -1) goto Lb147;
+    g_9434 = 0;
+    g_967a = 0;
+    g_9614 = 0;
+    f_ba67(a4);
+    f_bd5a(a4);
+    f_3921(0, 0, 319, 199);
+    f_5add(a4, 0 - g_95ea - 1, 0, 0, 0, 36, 6);
+    v1a = 0;
+    if (v14 <= 0) goto Lb145;
+    f_a097(a4, 0, g_95ea, v14);
+Lb145:
+    goto Lb14c;
+Lb147:
+    v1a = 2;
+Lb14c:
+    goto Lb16e;
+Lb14e:
+    if (AX != 10) goto Lb156;
+    goto Lb002;
+Lb156:
+    if (AX != 11) goto Lb15e;
+    goto Lb03d;
+Lb15e:
+    if (AX != 12) goto Lb166;
+    goto Lb074;
+Lb166:
+    if (AX != 13) goto Lb16e;
+    goto Lb0ab;
+Lb16e:
+    if (v1a != 1) goto Lb177;
+    goto La982;
+Lb177:
+    if (v1a != 2) goto Lb180;
+    goto La6b2;
+Lb180:
+    f_3996(v20, v1e, 1);
+    return [f_3921(va - 1, vc - 1, v10 * v12 + va + 1, vc + 10)];
+
+== f_b1b3 @ b1b3  frame 0x14
+    g_830a = g_905e;
+    g_942e = 20;
+    g_9430 = 0;
+    g_9432 = 0;
+    g_940e = -1;
+    if (g_830a == 13) goto Lb1fd;
+    f_118c();
+    f_2663(2, 1);
+    f_2663(3, 2);
+    goto Lb249;
+Lb1fd:
+    v2 = 15;
+Lb202:
+    W(v2 * 2 + bp + -42) = uB(v2 + g_5b48);
+    if (W(v2 * 2 + bp + -42) == 255) goto Lb21e;
+    f_1171(v2);
+Lb21e:
+    v2++;
+    if (v2 < 18) goto Lb202;
+    f_1171(7);
+    f_270d(10);
+    f_270d(11);
+    f_270d(12);
+Lb249:
+    v12 = hi(f_397c(0, 0, 319, 199, 2, 0));
+    v14 = f_397c(0, 0, 319, 199, 2, 0);
+    f_506e("PCVWSCRN.VGA", 0);
+    g_93f0 = hi(f_397c(6, 6, 162, 103, 2, 0));
+    g_93ee = f_397c(6, 6, 162, 103, 2, 0);
+    g_93f4 = hi(f_397c(228, 6, 310, 22, 2, 0));
+    g_93f2 = f_397c(228, 6, 310, 22, 2, 0);
+    g_93f8 = hi(f_397c(1, 112, 171, 187, 2, 0));
+    g_93f6 = f_397c(1, 112, 171, 187, 2, 0);
+    g_93fc = hi(f_397c(220, 30, 319, 35, 2, 0));
+    g_93fa = f_397c(220, 30, 319, 35, 2, 0);
+    g_9400 = hi(f_397c(276, 46, 310, 116, 2, 0));
+    g_93fe = f_397c(276, 46, 310, 116, 2, 0);
+    g_9404 = hi(f_397c(184, 126, 319, 191, 2, 0));
+    g_9402 = f_397c(184, 126, 319, 191, 2, 0);
+    g_940c = hi(f_397c(90, 25, 101, 65, 2, 0));
+    g_940a = f_397c(90, 25, 101, 65, 2, 0);
+    f_2663(11, 15);
+    g_8450 = f_29ed();
+    if (g_8450 == 0) goto Lb3b9;
+    f_282e(2, 0);
+    g_844e = g_0110;
+    g_844c = f_29ab(0, g_844e, 1);
+Lb3b9:
+    g_967a = 0;
+    g_9614 = 0;
+    g_9434 = 0;
+    v2 = 0;
+Lb3d0:
+    f_0582(v2 + 300, 10 * v2 + 0x9616);
+    v2++;
+    if (v2 < 9) goto Lb3d0;
+    v2 = 0;
+Lb3f7:
+    W(v2 * 2 + g_830e) = 0;
+    v2++;
+    if (v2 < 6) goto Lb3f7;
+    g_9562 = 7;
+    g_908c = W(far:g_0002 + 2);
+    g_908a = W(far:g_0002);
+    if (g_905e == 4) goto Lb435;
+    if (g_905e != 13) goto Lb43a;
+Lb435:
+    AX = 0;
+    goto Lb43d;
+Lb43a:
+    AX = 1;
+Lb43d:
+    v6 = AX;
+Lb440:
+    f_90fe(a4, 0);
+    f_0aed(0, 19, 77, 61, 83, 69, 0);
+    f_0aed(1, 12, 17, 38, 74, 11, 0);
+    f_0aed(2, 39, 17, 67, 74, 9, 0);
+    f_0aed(3, 90, 31, 102, 75, 67, 0);
+    f_0aed(4, 90, 92, 150, 98, 0, 0);
+    f_0aed(5, 179, 85, 217, 110, 0, 0);
+    f_0aed(6, 219, 83, 242, 110, 66, 0);
+    f_0aed(7, 175, 12, 213, 47, 83, 0);
+    f_0aed(8, 239, 29, 312, 35, 0, 0);
+    f_0aed(9, 262, 41, 278, 57, 0, 0);
+    f_0aed(10, 258, 58, 283, 78, 0, 0);
+    f_0aed(11, 260, 79, 280, 105, 0, 0);
+    f_0aed(12, 286, 65, 301, 79, 0, 0);
+    f_0aed(13, 260, 106, 287, 126, 0, 0);
+    f_0aed(14, 302, 43, 314, 72, 0, 0);
+    v2 = 0;
+Lb635:
+    f_0aed(v2 + 15, (v2 / 5) * 79 + 1 + 1, (v2 % 5) * 14 + 113, (v2 / 5) * 79 + 78, (v2 % 5) * 14 + 125, (char)((v2 + 1) % 10 + 48), 0);
+    v2++;
+    if (v2 < 10) goto Lb635;
+    f_0aed(25, 182, 131, 319, 194, 77, 0);
+    f_0aed(26, 315, 30, 319, 120, 88, 27);
+    f_0aed(27, -1, 0, 0, 0, 0, 0);
+Lb707:
+    f_9058(a4);
+    v4 = f_0954(0x59fe) - 1;
+    if (g_5b3e == 0) goto Lb707;
+    if (v4 < 15) goto Lb76e;
+    if (v4 >= 25) goto Lb76e;
+    if (W(584 * a4 + (120 * g_9434) + (12 * v4) + g_5b80) <= 0) goto Lb76b;
+    f_a542(a4, v4 - 15);
+    a4 = g_8af0;
+Lb76b:
+    goto Lb84b;
+Lb76e:
+    AX = v4;
+    goto Lb83e;
+Lb774:
+    f_e787(a4);
+    goto Lb84b;
+Lb77e:
+    if (v6 == 0) goto Lb79e;
+    g_8af0 = (a4 + g_69c8 - 1) % g_69c8;
+    a4 = g_8af0;
+    g_967a = 0;
+Lb79e:
+    goto Lb84b;
+Lb7a1:
+    if (v6 == 0) goto Lb7bd;
+    g_8af0 = (a4 + 1) % g_69c8;
+    a4 = g_8af0;
+    g_967a = 0;
+Lb7bd:
+    goto Lb84b;
+Lb7c0:
+    f_68db(a4);
+    goto Lb84b;
+Lb7ca:
+    goto Lb84b;
+Lb7cd:
+    goto Lb84b;
+Lb7d0:
+    g_9434 = (g_9434 + 1) % 2;
+    g_967a = 0;
+    goto Lb84b;
+Lb7e6:
+    f_9136(a4);
+    goto Lb84b;
+Lb7ef:
+    goto Lb84b;
+Lb7f1:
+    if (f_1acc(a4) == 0) goto Lb808;
+    f_89bb(a4, v6);
+Lb808:
+    goto Lb84b;
+Lb83e:
+    if (AX u>= 26) goto Lb84b;
+    SWITCH AX * 2  0:Lb774 1:Lb77e 2:Lb7a1 3:Lb7c0 4:Lb7ca 5:Lb7cd 6:Lb7d0 7:Lb7e6 8:Lb7ef 9:Lb7ef 10:Lb7ef 11:Lb7ef 12:Lb7ef 13:Lb7ef 14:Lb7ef 15:Lb84b 16:Lb84b 17:Lb84b 18:Lb84b 19:Lb84b 20:Lb84b 21:Lb84b 22:Lb84b 23:Lb84b 24:Lb84b 25:Lb7f1
+Lb84b:
+    if (v4 == 26) goto Lb854;
+    goto Lb440;
+Lb854:
+    if (g_8450 == 0) goto Lb871;
+    f_2962(g_844e, g_844c);
+    f_294e(0);
+Lb871:
+    f_1171(15);
+    f_3989(g_940a, g_940c, 1, 0);
+    f_3989(g_9402, g_9404, 1, 0);
+    f_3989(g_93fe, g_9400, 1, 0);
+    f_3989(g_93fa, g_93fc, 1, 0);
+    f_3989(g_93f6, g_93f8, 1, 0);
+    f_3989(g_93f2, g_93f4, 1, 0);
+    f_3989(g_93ee, g_93f0, 1, 0);
+    f_3989(v14, v12, 1, 0);
+    f_50d2();
+    if (g_905e != 13) goto Lb99a;
+    f_2723(10, 10, 1);
+    f_2723(11, 11, 1);
+    f_2723(12, 12, 1);
+    f_2663(9, 7);
+    v2 = 15;
+Lb971:
+    if (W(v2 * 2 + bp + -42) == 255) goto Lb98d;
+    f_2663(W(v2 * 2 + bp + -42), v2);
+Lb98d:
+    v2++;
+    if (v2 < 18) goto Lb971;
+    goto Lb9aa;
+Lb99a:
+    f_1171(1);
+    f_1171(2);
+Lb9aa:
+    return [f_3921(0, 0, 319, 199)];
+
+== f_b9be @ b9be  frame 0x2a
+    setmem(&v2a, 40, 0);
+    strcpy(&v2a, a4);
+    v2 = f_3e91(&v2a, 47);
+    if (v2 != -1) goto Lba04;
+    v2 = strlen(&v2a);
+Lba04:
+    if (v2 <= 10) goto Lba0f;
+    v2 = 10;
+Lba0f:
+    B(v2 + bp + -42) = 0;
+    B(v2 + bp + -31) = 0;
+    f_386a(aa, 0);
+    f_3850(a6, a8);
+    f_3895(&v2a, 0);
+    f_3850(a6, a8 + 6);
+    return [f_3895(v2 + (&v29), 0)];
+
+== f_ba67 @ ba67  frame 0x80
+    f_3989(g_93fa, g_93fc, 0, 0);
+    f_3989(g_93fe, g_9400, 0, 0);
+    REP movs di=&v18 si=f_5192(a4) cx=7
+    va = sB(584 * a4 + g_5dab) + v18;
+    v8 = sB(584 * a4 + g_5dac) + va;
+    v6 = sB(584 * a4 + g_5daa) + v8;
+    f_0582(216, &v68);
+    v4 = strlen(&v68);
+    v4++;
+    B(v4 + bp + -104) = 32;
+    if (v6 <= 0) goto Lbb0a;
+    v4++;
+    B(v4 + bp + -104) = 43;
+Lbb0a:
+    f_02c4(v6, v4 + (&v68));
+    v4 = strlen(&v68);
+    v4++;
+    B(v4 + bp + -104) = 32;
+    v4++;
+    B(v4 + bp + -104) = 40;
+    if (v8 < 0) goto Lbb50;
+    v4++;
+    B(v4 + bp + -104) = 43;
+Lbb50:
+    f_02c4(v8, v4 + (&v68));
+    v4 = strlen(&v68);
+    v4++;
+    B(v4 + bp + -104) = 41;
+    B(v4 + bp + -104) = 0;
+    f_386a(235, 0);
+    f_3850(270 - ((strlen(&v68) * 6) / 2), 30);
+    f_3895(&v68, 0);
+    v74 = 276;
+    v80 = 46;
+    v72 = 276;
+    v7e = 68;
+    v70 = 276;
+    v7c = 90;
+    v6e = 294;
+    v7a = 79;
+    v6c = 276;
+    v78 = 112;
+    v2 = 0;
+Lbbf9:
+    f_3850(W(v2 * 2 + bp + -116), W(v2 * 2 + bp + -128));
+    if (uB(584 * a4 + v2 + g_5d4b) == 255) goto Lbc31;
+    AX = 95;
+    goto Lbc34;
+Lbc31:
+    AX = 235;
+Lbc34:
+    f_386a(AX, 0);
+    v6 = sB(584 * a4 + v2 + g_5dad) + v8;
+    if (v6 < 0) goto Lbc64;
+    f_3877(43, 0);
+Lbc64:
+    f_02c4(v6, &v68);
+    f_3895(&v68, 0);
+    v2++;
+    if (v2 >= 5) goto Lbc8d;
+    goto Lbbf9;
+Lbc8d:
+    return [AX];
+
+== f_bc8e @ bc8e  frame 0x4
+    v2 = ((a6 / 5) * 13) * 6 + (a6 / 5) + 4;
+    v4 = ((a6 % 5) * 2) * 6 + ((a6 % 5) * 2) + 114;
+    f_3850(v2, v4);
+    f_3877(uB(a8 + 5), 4);
+    f_b9be(aa, v2 + 14, v4, ac);
+    if (B(uB(a8 + 4) + g_060e) != 1) goto Lbd59;
+    f_3850(v2 + 56, v4 + 6);
+    f_386a(2, 0);
+    f_032e(uB(a8 + 6), 3, 0);
+Lbd59:
+    return [AX];
+
+== f_bd5a @ bd5a  frame 0x4c
+    f_3989(g_93f6, g_93f8, 0, 0);
+    if (g_9434 == 0) goto Lbd96;
+    f_3850(160, 172);
+    f_3877(99, 4);
+Lbd96:
+    if (g_9614 != 0) goto Lbda4;
+    if (g_9434 == 0) goto Lbe0c;
+Lbda4:
+    v2 = 0;
+Lbda9:
+    f_3948(1, 14 * v2 + 112, 159, 14 * v2 + 112, 24);
+    v2++;
+    if (v2 < 6) goto Lbda9;
+    v2 = 0;
+Lbddf:
+    f_3948(79 * v2 + 1, 112, 79 * v2 + 1, 182, 24);
+    v2++;
+    if (v2 < 3) goto Lbddf;
+Lbe0c:
+    v2 = 0;
+Lbe11:
+    if (W(584 * a4 + (120 * g_9434) + (12 * v2) + g_5c34) > 0) goto Lbe3c;
+    goto Lbf94;
+Lbe3c:
+    if (g_967a == 0) goto Lbe46;
+    goto Lbec7;
+Lbe46:
+    f_0683(1, &v4c, W(BX + g_5c34), 0);
+    if ((uB(584 * a4 + (120 * g_9434) + (12 * v2) + g_5c3b) & 128) == 0) goto Lbe9e;
+    strcpy(22 * v2 + 0x9436, &v4c);
+    goto Lbeb7;
+Lbe9e:
+    f_0582(uv13.b + 0x1770, 22 * v2 + 0x9436);
+Lbeb7:
+    W(v2 * 2 + g_9600) = uv12.b;
+Lbec7:
+    W(v2 * 2 + g_95ec) = 105;
+    if (g_9434 != 0) goto Lbf17;
+    v4 = 0;
+Lbee0:
+    if (uB(584 * a4 + v4 + g_5d48) != v2) goto Lbf0c;
+    W(v2 * 2 + g_95ec) = W(v4 * 2 + 30);
+Lbf0c:
+    v4++;
+    if (v4 < 8) goto Lbee0;
+Lbf17:
+    if ((uB(584 * a4 + (120 * g_9434) + (12 * v2) + g_5c3b) & 2) == 0) goto Lbf50;
+    W(v2 * 2 + g_95ec) = 85;
+Lbf50:
+    f_bc8e(a4, v2, 584 * a4 + (120 * g_9434) + (12 * v2) + 0x5c34, 22 * v2 + 0x9436, W(v2 * 2 + g_95ec));
+Lbf94:
+    v2++;
+    if (v2 >= 10) goto Lbfa2;
+    goto Lbe11;
+Lbfa2:
+    g_967a = 1;
+    return [AX];
+
+== f_bfa9 @ bfa9  frame 0x9a
+    f_0683(1, &v4a, W(a6), 0);
+    if (B(a6 + 6) == 0) goto Lc018;
+    if (B(a6 + 6) u> 99) goto Lc018;
+    if (a8 * 2 < uvf.b) goto Lc018;
+    if (v28 == 0) goto Lc018;
+    if (vc.b != 0) goto Lc018;
+    if (vb.b != 0) goto Lc018;
+    if ((uv13.b & 2) != 0) goto Lc018;
+    if (B(uv12.b + g_060e) == 1) goto Lc018;
+    if (v12.b != 13) goto Lc037;
+Lc018:
+    f_0582(465, &v9a);
+    return [f_530e(&v9a, 1)];
+Lc037:
+    v2 = random(a8 * 2 - uvf.b) + 1;
+    if (uB(a6 + 6) + v2 >= 100) goto Lc073;
+    B(a6 + 6) = uB(a6 + 6) + v2;
+    goto Lc077;
+Lc073:
+    B(BX + 6) = 99;
+Lc077:
+    if (random(100) >= uvf.b) goto Lc0b2;
+    W(a6) = 0;
+    f_0582(465, &v9a);
+    return [f_530e(&v9a, 1)];
+Lc0b2:
+    return [AX];
+
+== f_c0b3 @ c0b3  frame 0x1a
+    f_0582(471, &v1a);
+    v2 = 0;
+Lc0cc:
+    v4 = a6 % 10;
+    a6 = a6 / 10;
+    v6 += v4;
+    v4 = (v2 * v6 + v4) % 10;
+    B(a4 + v2) = B(v4 + bp + -26);
+    v2++;
+    if (v2 < 4) goto Lc0cc;
+    B(a4 + 4) = 0;
+    return [v2];
+
+== f_c111 @ c111  frame 0x194
+    v194 = 0;
+    if (g_0e32 == 0) goto Lc136;
+    v194 = f_409a(&va, &vc);
+Lc136:
+    f_0683(1, &v7a, W(a6), 0);
+    if (aa == 0) goto Lc19a;
+    if (3 * aa < uv3f.b) goto Lc176;
+    B(a6 + 7) = uB(a6 + 7) | 128;
+    goto Lc198;
+Lc176:
+    f_0582(465, &vf2);
+    f_530e(&vf2, 1);
+    return [0];
+Lc198:
+    goto Lc1c9;
+Lc19a:
+    if (uB(584 * a4 + g_5d84) / 5 < uv3f.b) goto Lc1c9;
+    B(a6 + 7) = uB(a6 + 7) | 128;
+Lc1c9:
+    if ((uB(a6 + 7) & 128) != 0) goto Lc1da;
+    return [-1];
+Lc1da:
+    strcpy(a8, &v7a);
+    f_3989(g_93f6, g_93f8, 0, 0);
+    vc = 114;
+    va = 26;
+    f_3850(va, vc);
+    f_3877(uv41.b, 4);
+    va += 96;
+    f_3850(va, vc);
+    f_3877(uv41.b, 4);
+    va = 80;
+    f_386a(1, 0);
+    setmem(&va2, 40, 0);
+    strcpy(&va2, &v7a);
+    v4 = strlen(&va2) - 1;
+    v6 = f_3e91(&va2, 47);
+    if (v6 != -1) goto Lc2a5;
+    v6 = strlen(&va2);
+Lc2a5:
+    if (v6 <= 10) goto Lc2b0;
+    v6 = 10;
+Lc2b0:
+    B(v6 + bp + -162) = 0;
+    B(v6 + bp + -151) = 0;
+Lc2bf:
+    if (v4 <= v6) goto Lc2d7;
+    if (B(v4 + bp + -162) != 32) goto Lc2d7;
+    v4--;
+    goto Lc2bf;
+Lc2d7:
+    v4 -= v6;
+    f_3850(va - ((v6 * 6) / 2), vc);
+    f_3895(&va2, 0);
+    f_3850(va - ((6 * v4) / 2), vc + 6);
+    f_3895(v6 + (&va1), 0);
+    vc += 18;
+    v10 = 0;
+    v12 = 0;
+    v14 = 0;
+    v16 = 0;
+    v18 = 0;
+    v1a = 0;
+    v1c = 0;
+    v1e = 0;
+    v20 = 0;
+    v26 = 0;
+    v2a = 0;
+    v28 = 0;
+    v22 = 1;
+    v24 = g_0024;
+    AX = uv42.b;
+    goto Lc494;
+Lc390:
+    v10 = 1;
+    v16 = 1;
+    v1a = 1;
+    v1c = 1;
+    v26 = 1;
+    v2a = 1;
+    v28 = 1;
+    v32 = g_001e;
+    goto Lc4a1;
+Lc3bc:
+    v12 = 1;
+    v26 = 1;
+    v2a = 1;
+    v32 = g_001e;
+    goto Lc4a1;
+Lc3d4:
+    v14 = 1;
+    v24 = g_0022;
+    v1e = 1;
+    v28 = 1;
+    v32 = v24;
+    goto Lc4a1;
+Lc3ef:
+    v14 = 1;
+    v18 = 1;
+    v1e = 1;
+    v28 = 1;
+    v32 = g_0024;
+    goto Lc4a1;
+Lc40c:
+    v14 = 1;
+    v1e = 1;
+    v28 = 1;
+    v32 = g_0024;
+    goto Lc4a1;
+Lc424:
+    v22 = 0;
+    v10 = 1;
+    v20 = 1;
+    v1c = 1;
+    v32 = g_0022;
+    goto Lc4a1;
+Lc440:
+    v22 = 0;
+    v12 = 1;
+    v20 = 1;
+    v32 = g_0022;
+    goto Lc4a1;
+Lc457:
+    v1e = 1;
+Lc45c:
+    v12 = 1;
+    v1c = 1;
+    v28 = 1;
+    v32 = 192;
+    goto Lc4a1;
+Lc494:
+    if (AX u>= 17) goto Lc4a1;
+    SWITCH AX * 2  0:Lc390 1:Lc390 2:Lc390 3:Lc390 4:Lc3bc 5:Lc3d4 6:Lc3ef 7:Lc3ef 8:Lc3ef 9:Lc3ef 10:Lc3ef 11:Lc40c 12:Lc424 13:Lc440 14:Lc457 15:Lc45c 16:Lc424
+Lc4a1:
+    if (aa == 0) goto Lc4aa;
+    goto Lcbd8;
+Lc4aa:
+    f_0582(uv42.b + 0x060e, &vf2);
+    f_386a(v32, 0);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+    vc += 6;
+    if (v22 != 0) goto Lc50c;
+    goto Lc64b;
+Lc50c:
+    f_3850(38, vc);
+    f_0582(454, &vf2);
+    v2 = 0;
+Lc52d:
+    if (f_3cbb(&v46, v2) != 1) goto Lc548;
+    AX = 169;
+    goto Lc54b;
+Lc548:
+    AX = 173;
+Lc54b:
+    f_386a(AX, 0);
+    f_3877(uB(v2 + bp + -242), 0);
+    v2++;
+    if (v2 < 11) goto Lc52d;
+    f_3850(110, vc);
+    f_0582(455, &vf2);
+    v2 = 0;
+Lc594:
+    if (f_3cbb(&v44, v2) != 1) goto Lc5af;
+    AX = 169;
+    goto Lc5b2;
+Lc5af:
+    AX = 173;
+Lc5b2:
+    f_386a(AX, 0);
+    f_3877(uB(v2 + bp + -242), 0);
+    v2++;
+    if (v2 < 2) goto Lc594;
+    f_3850(38, vc + 6);
+    f_0582(456, &vf2);
+    v2 = 0;
+Lc5ff:
+    if (f_3cbb(&v48, v2) != 1) goto Lc61a;
+    AX = 169;
+    goto Lc61d;
+Lc61a:
+    AX = 173;
+Lc61d:
+    f_386a(AX, 0);
+    f_3877(uB(v2 + bp + -242), 0);
+    v2++;
+    if (v2 < 14) goto Lc5ff;
+    vc += 12;
+    goto Lc6bb;
+Lc64b:
+    if (v20 == 0) goto Lc6bb;
+    if (v58 == 0) goto Lc6bb;
+    v2e = v58 % 256;
+    f_0582(v2e + 0x0fa0, &vf2);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_386a(22, 0);
+    f_3895(&vf2, 0);
+    vc += 6;
+Lc6bb:
+    if (v1a != 0) goto Lc6c4;
+    goto Lc8c7;
+Lc6c4:
+    goto Lc723;
+Lc6cb:
+    v2c = 0;
+    goto Lc7d7;
+Lc6d3:
+    v2c = 1;
+    goto Lc7d7;
+Lc6db:
+    v2c = 2;
+    goto Lc7d7;
+Lc6e3:
+    v2c = 3;
+    goto Lc7d7;
+Lc6eb:
+    v2c = 4;
+    goto Lc7d7;
+Lc6f3:
+    v2c = 7;
+    goto Lc7d7;
+Lc6fb:
+    v2c = 6;
+    goto Lc7d7;
+Lc703:
+    v2c = 8;
+    goto Lc7d7;
+Lc70b:
+    v2c = 18;
+    goto Lc7d7;
+Lc713:
+    v2c = 5;
+    goto Lc7d7;
+Lc71b:
+    v2c = 9;
+    goto Lc7d7;
+Lc723:
+    SPARSE AX  0:Lc6cb 1:Lc6d3 2:Lc6db 3:Lc6db 4:Lc6e3 5:Lc6e3 6:Lc6e3 7:Lc6eb 8:Lc6eb 9:Lc6eb 10:Lc6eb 11:Lc6f3 12:Lc6f3 13:Lc6fb 14:Lc6d3 15:Lc6d3 16:Lc6d3 17:Lc6eb 18:Lc6cb 19:Lc6eb 20:Lc6db 21:Lc713 24:Lc703 37:Lc6f3 38:Lc703 51:Lc6d3 52:Lc6e3 53:Lc6d3 54:Lc6e3 55:Lc6d3 56:Lc6e3 57:Lc6eb 58:Lc6d3 59:Lc6d3 88:Lc6cb 90:Lc6eb 104:Lc70b 105:Lc6eb 106:Lc6eb 108:Lc6d3 110:Lc70b 112:Lc713 114:Lc70b default:Lc71b
+Lc7d7:
+    if (B(584 * a4 + g_5e2b) != 0) goto Lc7f2;
+    AX = B(584 * a4 + g_5e2b);
+    SI = &v7a + 56;
+    if (B(&v7a + 56) <= 4) goto Lc850;
+    AX = B(584 * a4 + g_5e2b);
+    SI = &v7a + 56;
+Lc7f2:
+    if (AX != 3) goto Lc7fb;
+    if (B(SI) == 5) goto Lc850;
+Lc7fb:
+    if ((W(SI + -2) u>> CL:B(BX + g_5e2c) & 1) == 0) goto Lc831;
+    if ((W(SI + -4) u>> CL:B(BX + g_5e2b) & 1) == 0) goto Lc831;
+    if ((W(SI + -6) u>> CL:B(BX + g_5e2d) & 1) != 0) goto Lc850;
+    goto Lc831;
+Lc831:
+    f_0582(0x061f, &vf2);
+    f_386a(105, 0);
+    goto Lc88f;
+Lc850:
+    f_0582(450, &va2);
+    f_0582(v2c + 0x157c, &vf2);
+    strcat(&vf2, &va2);
+    f_386a(g_0030, 0);
+Lc88f:
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+    vc += 6;
+Lc8c7:
+    vc = 162;
+    if (v1c != 0) goto Lc8d5;
+    goto Lc98d;
+Lc8d5:
+    f_386a(85, 0);
+    if (v42.b != 3) goto Lc916;
+    f_0582(0x0bf2, &vf2);
+    f_3850(14, vc);
+    f_3895(&vf2, 0);
+    goto Lc98d;
+Lc916:
+    v8 = 0;
+    v2 = 0;
+Lc920:
+    if (f_3cbb(&v34, v2) != 1) goto Lc982;
+    f_3850((v8 % 3) * 48 + 14, (v8 / 3) * 6 + vc);
+    f_0582(v2 + 0x0bea, &vf2);
+    f_3895(&vf2, 0);
+    v8++;
+Lc982:
+    v2++;
+    if (v2 < 8) goto Lc920;
+Lc98d:
+    vc = 174;
+    f_3850(14, vc);
+    if (v10 != 0) goto Lc9ae;
+    if (v12 != 0) goto Lc9ae;
+    goto Lca31;
+Lc9ae:
+    f_0582(451, &vf2);
+    AX = 55;
+    if (v10 == 0) goto Lc9cd;
+    AX = 51;
+Lc9cd:
+    f_386a(AX, 0);
+    f_3877(uvf2.b, 0);
+    f_386a(55, 0);
+    f_3877(47, 0);
+    if ((uv43.b & 8) == 0) goto Lca14;
+    AX = 51;
+    goto Lca17;
+Lca14:
+    AX = 55;
+Lca17:
+    f_386a(AX, 0);
+    f_3877(uvf1.b, 0);
+    goto Lca98;
+Lca31:
+    if (v14 == 0) goto Lca98;
+    f_0582(452, &vf2);
+    f_386a(v24, 0);
+    f_3895(&vf2, 0);
+    f_3877(32, 0);
+    f_02c4(0 - sv3a.b, &vf2);
+    f_3895(&vf2, 0);
+Lca98:
+    if (v16 == 0) goto Lcb00;
+    if ((uv43.b & 4) == 0) goto Lcab2;
+    AX = 458;
+    goto Lcab5;
+Lcab2:
+    AX = 457;
+Lcab5:
+    f_0582(AX, &vf2);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_386a(22, 0);
+    f_3895(&vf2, 0);
+    goto Lcb5c;
+Lcb00:
+    if (v18 == 0) goto Lcb5c;
+    f_0582(uv42.b + 454, &vf2);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_386a(22, 0);
+    f_3895(&vf2, 0);
+Lcb5c:
+    f_3850(104, vc);
+    f_386a(9, 0);
+    f_032e(v56 / 10, 3, 0);
+    f_3877(46, 0);
+    f_032e(v56 % 10, 1, 0);
+    f_0582(453, &vf2);
+    f_3895(&vf2, 0);
+    goto Ld2b6;
+Lcbd8:
+    if (v26 != 0) goto Lcbe1;
+    goto Lcd1d;
+Lcbe1:
+    f_386a(51, 0);
+    f_0582(466, &vf2);
+    f_02c4(uv5a.b + v5c, &v142);
+    f_02c4(uv5a.b * uv59.b + v5c, &v192);
+    strcat(&vf2, &v142);
+    f_0582(467, &v142);
+    strcat(&vf2, &v142);
+    strcat(&vf2, &v192);
+    f_3850(14, vc);
+    f_3895(&vf2, 0);
+    if (v39.b != 0) goto Lcc95;
+    goto Lcd19;
+Lcc95:
+    strcpy(&vf2, 0x90c0);
+    if (v39.b < 0) goto Lccb9;
+    strcat(&vf2, 0x90c2);
+Lccb9:
+    f_02c4(sv39.b, &v142);
+    strcat(&vf2, &v142);
+    strcat(&vf2, 0x90c4);
+    f_3850((22 - strlen(&vf2)) * 6 + 14, vc);
+    f_3895(&vf2, 0);
+Lcd19:
+    vc += 6;
+Lcd1d:
+    v8 = uv3e.b % 16;
+    v4 = uv3e.b / 16;
+    AX = v4;
+    DX = v8;
+    if (v28 != 0) goto Lcd37;
+    goto Lcdaf;
+Lcd37:
+    if (DX - AX == 0) goto Lcdaf;
+    f_386a(94, 0);
+    f_0582(468, &vf2);
+    if (v8 - v4 <= 0) goto Lcd71;
+    strcat(&vf2, 0x90c6);
+Lcd71:
+    f_02c4(v8 - v4, &v142);
+    strcat(&vf2, &v142);
+    f_3850(14, vc);
+    f_3895(&vf2, 0);
+Lcdaf:
+    if (v3d.b == 0) goto Lcdee;
+    f_386a(85, 0);
+    f_0582(469, &vf2);
+    f_3850(110, vc);
+    f_3895(&vf2, 0);
+Lcdee:
+    vc += 6;
+    if (v3c.b == 0) goto Lce56;
+    f_386a(164, 0);
+    f_0582(470, &vf2);
+    f_c0b3(&v142, uv3c.b);
+    strcat(&vf2, &v142);
+    f_3850(14, vc);
+    f_3895(&vf2, 0);
+    vc += 6;
+Lce56:
+    if (v58 != 0) goto Lce5f;
+    goto Lcf48;
+Lce5f:
+    f_386a(22, 0);
+    v30 = v58 / 256;
+    v2e = v58 % 256;
+    f_0582(v2e + 0x0fa0, &vf2);
+    f_3850(14, vc);
+    f_3895(&vf2, 0);
+    f_386a(1, 0);
+    f_02c4(v30, &vf2);
+    strcat(&vf2, 0x90c8);
+    if (B(a6 + 6) != 0) goto Lceef;
+    f_0582(474, &v142);
+    goto Lcf03;
+Lceef:
+    f_02c4(uB(a6 + 6), &v142);
+Lcf03:
+    strcat(&vf2, &v142);
+    f_3850((22 - strlen(&vf2)) * 6 + 14, vc);
+    f_3895(&vf2, 0);
+    vc += 6;
+Lcf48:
+    vc += 6;
+    if (v2a != 0) goto Lcf55;
+    goto Ld140;
+Lcf55:
+    f_386a(1, 0);
+    f_0582(472, &vf2);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+    vc += 6;
+    f_386a(46, 0);
+    f_3850(14, vc);
+    vf2.b = 0;
+    v6 = 0;
+    v2 = 0;
+Lcfd4:
+    if (B(v2 + bp + -80) u> 0) goto Lcfe2;
+    goto Ld084;
+Lcfe2:
+    v6 = 1;
+    f_0582(v2 + 475, &v142);
+    if (strlen(&vf2) + strlen(&v142) <= 22) goto Ld065;
+    B(strlen(&vf2) + bp + -243) = 0;
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+    vf2.b = 0;
+    vc += 6;
+Ld065:
+    strcat(&vf2, &v142);
+    strcat(&vf2, 0x90ca);
+Ld084:
+    v2++;
+    if (v2 >= 8) goto Ld092;
+    goto Lcfd4;
+Ld092:
+    if (strlen(&vf2) <= 0) goto Ld0e6;
+    B(strlen(&vf2) + bp + -243) = 0;
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+Ld0e6:
+    if (v6 != 0) goto Ld13d;
+    if (W(a6) != 469) goto Ld0ff;
+    AX = 484;
+    goto Ld102;
+Ld0ff:
+    AX = 483;
+Ld102:
+    f_0582(AX, &vf2);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+Ld13d:
+    goto Ld2b6;
+Ld140:
+    if (v1e != 0) goto Ld149;
+    goto Ld2b6;
+Ld149:
+    f_386a(1, 0);
+    f_0582(473, &vf2);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+    vc += 6;
+    f_386a(169, 0);
+    v6 = 0;
+    v4 = 0;
+Ld1b6:
+    v2 = uB(v4 + bp + -82) / 16;
+    v8 = 10 * (uB(v4 + bp + -82) % 16);
+    if (v2 > 0) goto Ld1da;
+    goto Ld25f;
+Ld1da:
+    v6 = 1;
+    f_0582(v2 + 400, &vf2);
+    f_3850(38, vc);
+    f_3895(&vf2, 0);
+    f_02c4(v8, &vf2);
+    strcat(&vf2, 0x90cc);
+    f_3850((14 - strlen(&vf2)) * 6 + 38, vc);
+    f_3895(&vf2, 0);
+    vc += 6;
+Ld25f:
+    v4++;
+    if (v4 >= 2) goto Ld26d;
+    goto Ld1b6;
+Ld26d:
+    if (v6 != 0) goto Ld2b6;
+    f_0582(483, &vf2);
+    f_3850(80 - ((strlen(&vf2) * 6) / 2), vc);
+    f_3895(&vf2, 0);
+Ld2b6:
+    f_3921(1, 112, 171, 182);
+    if (g_0e32 == 0) goto Ld304;
+    if (aa != 0) goto Ld2f6;
+Ld2d9:
+    if (v194 == 0) goto Ld2f4;
+    if (f_409a(&va, &vc) == 0) goto Ld2f4;
+    goto Ld2d9;
+Ld2f4:
+    goto Ld302;
+Ld2f6:
+    f_3c5e();
+Ld2f9:
+    if (f_0b36() != 0) goto Ld302;
+    goto Ld2f9;
+Ld302:
+    goto Ld31d;
+Ld304:
+    v8 = (uchar)f_3b79(1);
+    if (v8 == 13) goto Ld31d;
+    if (v8 != 27) goto Ld304;
+Ld31d:
+    return [0];
+
+== f_d321 @ d321  frame 0x4
+    v4 = g_0038;
+    v2 = 0;
+    goto Ld36b;
+Ld334:
+    if (B(a6 + v2) == 49) goto Ld353;
+    if (B(584 * a4 + v4 + v2 + g_5d6c) u<= 0) goto Ld358;
+Ld353:
+    AX = 1;
+    goto Ld35b;
+Ld358:
+    AX = 0;
+Ld35b:
+    W((SI + v4) * 2 + g_9698) = AX;
+    v2++;
+Ld36b:
+    if (strlen(a6) > v2) goto Ld334;
+    v4 = g_003c;
+    v2 = 0;
+    goto Ld3bb;
+Ld384:
+    if (B(a8 + v2) == 49) goto Ld3a3;
+    if (B(584 * a4 + v4 + v2 + g_5d6c) u<= 0) goto Ld3a8;
+Ld3a3:
+    AX = 1;
+    goto Ld3ab;
+Ld3a8:
+    AX = 0;
+Ld3ab:
+    W((SI + v4) * 2 + g_9698) = AX;
+    v2++;
+Ld3bb:
+    if (strlen(a8) > v2) goto Ld384;
+    v4 = g_0040;
+    v2 = 0;
+    goto Ld40b;
+Ld3d4:
+    if (B(aa + v2) == 49) goto Ld3f3;
+    if (B(584 * a4 + v4 + v2 + g_5d6c) u<= 0) goto Ld3f8;
+Ld3f3:
+    AX = 1;
+    goto Ld3fb;
+Ld3f8:
+    AX = 0;
+Ld3fb:
+    W((SI + v4) * 2 + g_9698) = AX;
+    v2++;
+Ld40b:
+    if (strlen(aa) > v2) goto Ld3d4;
+    v4 = g_0044;
+    v2 = 0;
+    goto Ld45b;
+Ld424:
+    if (B(ac + v2) == 49) goto Ld443;
+    if (B(584 * a4 + v4 + v2 + g_5d6c) u<= 0) goto Ld448;
+Ld443:
+    AX = 1;
+    goto Ld44b;
+Ld448:
+    AX = 0;
+Ld44b:
+    W((SI + v4) * 2 + g_9698) = AX;
+    v2++;
+Ld45b:
+    if (strlen(ac) > v2) goto Ld424;
+    return [strlen(ac)];
+
+== f_d468 @ d468  frame 0x4
+    AX = uB(584 * a4 + g_5e2d);
+    goto Ld61f;
+Ld47f:
+    f_d321(a4, "1111111110", "11100000", "000000", "1111000000");
+    goto Ld62c;
+Ld49b:
+    f_d321(a4, "1000111100", "11101000", "000000", "1111000010");
+    goto Ld62c;
+Ld4b7:
+    f_d321(a4, "0001101010", "11101000", "000000", "1111101000");
+    goto Ld62c;
+Ld4d3:
+    f_d321(a4, "1111111110", "11101111", "000000", "1111000000");
+    goto Ld62c;
+Ld4ef:
+    f_d321(a4, "1111111110", "11100111", "000000", "1111010000");
+    goto Ld62c;
+Ld50b:
+    f_d321(a4, "1001110000", "11100000", "000000", "1111010000");
+    goto Ld62c;
+Ld527:
+    f_d321(a4, "1111111110", "11111111", "000000", "1111000010");
+    goto Ld62c;
+Ld543:
+    f_d321(a4, "1001111000", "11101000", "000000", "1111000100");
+    goto Ld62c;
+Ld55f:
+    f_d321(a4, "1111111110", "11101000", "000000", "1111001000");
+    goto Ld62c;
+Ld57b:
+    f_d321(a4, "0001101010", "11101000", "000000", "1111101010");
+    goto Ld62c;
+Ld597:
+    f_d321(a4, "1111111110", "11101000", "000000", "1111101000");
+    goto Ld62c;
+Ld5b2:
+    f_d321(a4, "1111111110", "11101000", "000000", "1111000011");
+    goto Ld62c;
+Ld5cd:
+    f_d321(a4, "1001111101", "11101001", "000000", "1111000101");
+    goto Ld62c;
+Ld5e8:
+    f_d321(a4, "1111111111", "11100111", "000000", "1111010001");
+    goto Ld62c;
+Ld61f:
+    if (AX u>= 14) goto Ld62c;
+    SWITCH AX * 2  0:Ld47f 1:Ld49b 2:Ld4b7 3:Ld4d3 4:Ld4ef 5:Ld50b 6:Ld527 7:Ld543 8:Ld55f 9:Ld57b 10:Ld597 11:Ld5b2 12:Ld5cd 13:Ld5e8
+Ld62c:
+    if (B(584 * a4 + g_5d65) u<= 13) goto Ld648;
+    if (B(584 * a4 + g_5d6a) u<= 13) goto Ld648;
+    g_96d0 = 1;
+Ld648:
+    v4 = 0;
+    v2 = W(a6 * 4 + 56);
+    goto Ld699;
+Ld65f:
+    if (W(v2 * 2 + g_9698) != 1) goto Ld696;
+    f_0582(v2 + 0x157c, 20 * v4 + 0x0e38);
+    W(a8 + v4 * 2) = v2;
+    v4++;
+Ld696:
+    v2++;
+Ld699:
+    if (W(a6 * 4 + 58) >= v2) goto Ld65f;
+    f_0582(0x159e, 0x96dc);
+    return [v4];
+
+== f_d6bd @ d6bd  frame 0x2
+    f_3989(g_93f6, g_93f8, 0, 0);
+    v2 = 0;
+    goto Ld76b;
+Ld6de:
+    f_386a(W(a6 * 2 + 48), 0);
+    f_3850(6, 6 * v2 + 114);
+    f_3895(20 * v2 + 0x0e38, 0);
+    f_3850(133, 6 * v2 + 114);
+    f_386a(1, 0);
+    f_032e(uB(584 * a4 + W(aa + v2 * 2) + g_5d6c), 3, 0);
+    v2++;
+Ld76b:
+    if (v2 >= a8) goto Ld776;
+    goto Ld6de;
+Ld776:
+    return [AX];
+
+== f_d777 @ d777  frame 0x58
+    v2 = 6 * aa + a6;
+    v4 = a8 + 9;
+    v56 = hi(f_396f(a6 - 25, a8 - 21, v2 + 25, v4 + 6));
+    v58 = f_396f(a6 - 25, a8 - 21, v2 + 25, v4 + 6);
+    f_0ce1(a6 - 24, a8 - 20, v2 + 24, v4 + 5);
+    f_0582(a4, &v54);
+    f_386a(1, 194);
+    f_3850(161 - ((strlen(&v54) * 6) / 2), a8 - 13);
+    f_3895(&v54, 0);
+    f_0582(a4 + 1, &v54);
+    f_0d2a(a6, a8, 6 * aa + a6, a8 + 8, 0);
+    f_386a(26, 192);
+    f_3850(((aa - strlen(&v54)) * 6) / 2 + a6 + 1, a8 + 1 + 1);
+    f_3895(&v54, 0);
+    f_0aed(ae, a6, a8, 6 * aa + a6, a8 + 8, 13, 0);
+    f_0aed(ae + 1, -1, 0, 0, 0, 0, 0);
+    f_3921(0, 0, 319, 199);
+    return [v58];
+
+== f_d8fd @ d8fd  frame 0x8
+    f_386a(ac, ae);
+    v4 = strlen(a4);
+    a6 += v4 * 6;
+Ld921:
+    v6 = 0;
+    v8 = 0;
+Ld92b:
+    if (f_3a97(1) == 0) goto Ld93a;
+    goto Ld9b9;
+Ld93a:
+    if (v8 != 0) goto Ld9ab;
+    f_3948(a6, a8, a6 + 5, a8 + 5, ae);
+    if (v6 == 0) goto Ld97d;
+    f_3850(a6, a8);
+    f_3877(3, 0);
+Ld97d:
+    f_3921(a6, a8, a6 + 5, a8 + 5);
+    v6 = (v6 + 1) % 2;
+    v8 = 10;
+    goto Ld9b6;
+Ld9ab:
+    f_34d0(10);
+    v8--;
+Ld9b6:
+    goto Ld92b;
+Ld9b9:
+    v2 = (uchar)f_3b79(1);
+    f_3948(a6, a8, a6 + 5, a8 + 5, ae);
+    f_3921(a6, a8, a6 + 5, a8 + 5);
+    if (v2 != 13) goto Lda10;
+    B(a4 + v4) = 0;
+    return [f_3c5e()];
+Lda10:
+    if (v2 != 8) goto Lda30;
+    if (v4 <= 0) goto Lda25;
+    v4--;
+    a6 -= 6;
+    goto Lda2d;
+Lda25:
+    f_0827(0);
+Lda2d:
+    goto Ldab1;
+Lda30:
+    if (v4 < aa) goto Lda43;
+    f_0827(0);
+    goto Ldab1;
+Lda43:
+    if (a10 != 0) goto Lda56;
+    if (v2 < 32) goto Lda56;
+    if (v2 <= 127) goto Lda69;
+Lda56:
+    if (a10 != 1) goto Ldab1;
+    if (v2 < 48) goto Ldab1;
+    if (v2 > 57) goto Ldab1;
+Lda69:
+    B(a4 + v4) = v2.b;
+    v4++;
+    f_3850(a6, a8);
+    f_3877(uv2.b, 0);
+    f_3921(a6, a8, a6 + 5, a8 + 5);
+    a6 += 6;
+Ldab1:
+    goto Ld921;
+    return [AX];
+
+== f_dab5 @ dab5  frame 0x26
+    g_904e = -1;
+    v2 = 55;
+    v4 = 143;
+    v6 = 264;
+    v8 = 197;
+    v26 = f_12ca(v2 - 1, v4 - 1, v6 + 1, v8 + 1, "V.$$$");
+    f_0ce1(v2, v4, v6, v8);
+    f_0582(a4, &v24);
+    f_1108(v2 + 8, v4 + 7, 32, 1, a6, &v24);
+    f_0582(a4 + 1, &v24);
+    f_1108(v2 + 8, v4 + 23, 12, 1, a8, &v24);
+    f_0582(a4 + 1 + 1, &v24);
+    f_1108(v2 + 8, v4 + 39, 12, 1, aa, &v24);
+    f_0582(a4 + 1 + 1 + 1, &v24);
+    f_386a(155, 194);
+    f_3850(((17 - strlen(&v24)) * 6 + 1 + 1) / 2 + v2 + 93, v4 + 22);
+    f_3895(&v24, 0);
+    strcpy(0x0e38, ac);
+    f_0fde(v2 + 93, v4 + 31, 17, 1, 0, 0, 1);
+    f_0aed(0, v2 + 93, v4 + 31, v2 + 197, v4 + 37, 32, 0);
+    f_0aed(1, v2 + 8, v4 + 7, v2 + 80, v4 + 15, 0, 0);
+    f_0aed(2, v2 + 8, v4 + 23, v2 + 80, v4 + 31, 13, 0);
+    f_0aed(3, v2 + 8, v4 + 39, v2 + 80, v4 + 47, 27, 0);
+    f_0aed(4, -1, 0, 0, 0, 0, 0);
+    f_3921(v2 - 1, v4 - 1, v6 + 1, v8 + 1);
+    f_3c5e();
+    f_d8fd(0x0e38, v2 + 95, v4 + 32, 7, 0, 1, 0);
+    strcpy(ac, 0x0e38);
+    f_0fde(v2 + 93, v4 + 31, 17, 1, 0, -1, 1);
+    f_3921(v2 + 93, v4 + 31, v2 + 197, v4 + 38);
+    v10 = 1;
+Ldd98:
+    ve = f_0954(0x59fe) - 1;
+    if (g_5b3e == 1) goto Lddae;
+    goto Ldf8b;
+Lddae:
+    goto Ldf6e;
+Lddb1:
+    f_3c5e();
+    f_0fde(v2 + 93, v4 + 31, 17, 1, 0, 0, 1);
+    f_3921(v2 + 93, v4 + 31, v2 + 197, v4 + 38);
+    f_d8fd(0x0e38, v2 + 95, v4 + 32, 7, 0, 1, 0);
+    strcpy(ac, 0x0e38);
+    f_0fde(v2 + 93, v4 + 31, 17, 1, 0, -1, 1);
+    f_3921(v2 + 93, v4 + 31, v2 + 197, v4 + 38);
+    goto Ldf8b;
+Lde7d:
+    if (a6 == 0) goto Ldecb;
+    f_0ea6(v2 + 8, v4 + 7, 12, 1, 1);
+    f_0ea6(v2 + 8, v4 + 7, 12, 1, 0);
+    g_9050 = 0;
+    v10 = 0;
+Ldecb:
+    goto Ldf8b;
+Ldece:
+    if (a8 == 0) goto Ldf1c;
+    f_0ea6(v2 + 8, v4 + 23, 12, 1, 1);
+    f_0ea6(v2 + 8, v4 + 23, 12, 1, 0);
+    g_9050 = 1;
+    v10 = 0;
+Ldf1c:
+    goto Ldf8b;
+Ldf1e:
+    if (aa == 0) goto Ldf6c;
+    f_0ea6(v2 + 8, v4 + 39, 12, 1, 1);
+    f_0ea6(v2 + 8, v4 + 39, 12, 1, 0);
+    g_9050 = 2;
+    v10 = 0;
+Ldf6c:
+    goto Ldf8b;
+Ldf6e:
+    if (AX != 0) goto Ldf76;
+    goto Lddb1;
+Ldf76:
+    if (AX != 1) goto Ldf7e;
+    goto Lde7d;
+Ldf7e:
+    if (AX != 2) goto Ldf86;
+    goto Ldece;
+Ldf86:
+    if (AX == 3) goto Ldf1e;
+Ldf8b:
+    if (v10 == 0) goto Ldf94;
+    goto Ldd98;
+Ldf94:
+    f_14a0(v26, 1);
+    g_904e = -1;
+    return [g_9050];
+
+== f_dfab @ dfab  frame 0x2
+    v2 = 0;
+Ldfb6:
+    if (uB(584 * a4 + v2 + g_5d64) <= sB(a6 + v2) - 65) goto Ldff3;
+    B(584 * a4 + v2 + g_5d64) = B(a6 + v2) + 191;
+Ldff3:
+    v2++;
+    if (v2 < 7) goto Ldfb6;
+    return [v2];
+
+== f_dfff @ dfff  frame 0x2
+    W(a6 * 2 + g_967c) = 1;
+    v2 = 0;
+Le017:
+    if (uB(584 * a4 + v2 + g_5d64) >= sB(a8 + v2) - 65) goto Le069;
+    if (aa == 0) goto Le05c;
+    B(584 * a4 + v2 + g_5d64) = B(a8 + v2) + 191;
+    goto Le069;
+Le05c:
+    W(a6 * 2 + g_967c) = 0;
+Le069:
+    v2++;
+    if (v2 < 7) goto Le017;
+    return [v2];
+
+== f_e075 @ e075  frame 0x0
+    AX = a6;
+    goto Le1eb;
+Le081:
+    f_dfff(a4, a6, "MAAAAAAA", a8);
+    goto Le1f8;
+Le097:
+    f_dfff(a4, a6, "AMAAAAAA", a8);
+    goto Le1f8;
+Le0ad:
+    f_dfff(a4, a6, "AAMAAAIA", a8);
+    goto Le1f8;
+Le0c3:
+    f_dfff(a4, a6, "AAAAMIAA", a8);
+    goto Le1f8;
+Le0d9:
+    f_dfff(a4, a6, "KIILKIIA", a8);
+    goto Le1f8;
+Le0ef:
+    f_dfff(a4, a6, "ANAANAAA", a8);
+    goto Le1f8;
+Le105:
+    f_dfff(a4, a6, "AKAAMIMA", a8);
+    goto Le1f8;
+Le11b:
+    f_dfff(a4, a6, "KOAOAAKA", a8);
+    goto Le1f8;
+Le131:
+    if (B(584 * a4 + g_5e2c) != 1) goto Le155;
+    f_dfff(a4, a6, "KALLKLIA", a8);
+    goto Le162;
+Le155:
+    W(a6 * 2 + g_967c) = 0;
+Le162:
+    goto Le1f8;
+Le165:
+    f_dfff(a4, a6, "APPAAAIA", a8);
+    goto Le1f8;
+Le17b:
+    f_dfff(a4, a6, "MJMMJJOA", a8);
+    goto Le1f8;
+Le190:
+    f_dfff(a4, a6, "MLAJMOIA", a8);
+    goto Le1f8;
+Le1a5:
+    f_dfff(a4, a6, "NINAKNIA", a8);
+    goto Le1f8;
+Le1ba:
+    f_dfff(a4, a6, "MKKMMMAA", a8);
+    goto Le1f8;
+Le1eb:
+    if (AX u>= 14) goto Le1f8;
+    SWITCH AX * 2  0:Le081 1:Le097 2:Le0ad 3:Le0c3 4:Le0d9 5:Le0ef 6:Le105 7:Le11b 8:Le131 9:Le165 10:Le17b 11:Le190 12:Le1a5 13:Le1ba
+Le1f8:
+    return [AX];
+
+== f_e1f9 @ e1f9  frame 0x2
+    v2 = 0;
+Le204:
+    f_e075(a4, v2, 0);
+    v2++;
+    if (v2 <= 13) goto Le204;
+    return [v2];
+
+== f_e220 @ e220  frame 0x0
+    AX = a6;
+    goto Le2ec;
+Le22c:
+    f_dfab(a4, "JIIJJIIA");
+    goto Le2f9;
+Le23c:
+    f_dfab(a4, "HKKHJJIA");
+    goto Le2f9;
+Le24c:
+    f_dfab(a4, "LGKMHHHA");
+    goto Le2f9;
+Le25c:
+    f_dfab(a4, "KHNKIGGA");
+    goto Le2f9;
+Le26c:
+    f_dfab(a4, "IHGJKHNA");
+    goto Le2f9;
+Le27c:
+    f_dfab(a4, "FLGGKOMA");
+    goto Le2f9;
+Le28b:
+    f_dfab(a4, "MFFOIKDA");
+    goto Le2f9;
+Le29a:
+    f_dfab(a4, "KHGMKIGA");
+    goto Le2f9;
+Le2a9:
+    f_dfab(a4, "HKHHKMKA");
+    goto Le2f9;
+Le2b8:
+    f_dfab(a4, "IGMKIIKA");
+    goto Le2f9;
+Le2c7:
+    f_dfab(a4, "KKGKHHJA");
+    goto Le2f9;
+Le2ec:
+    if (AX u>= 11) goto Le2f9;
+    SWITCH AX * 2  0:Le22c 1:Le23c 2:Le24c 3:Le25c 4:Le26c 5:Le27c 6:Le28b 7:Le29a 8:Le2a9 9:Le2b8 10:Le2c7
+Le2f9:
+    return [AX];
+
+== f_e2fa @ e2fa  frame 0x30
+    f_e1f9(a4);
+    W(uB(584 * a4 + g_5e2d) * 2 + g_967c) = 0;
+    v6 = 1;
+    v2 = 0;
+Le329:
+    if (W(v2 * 2 + g_967c) != 1) goto Le33c;
+    AX = 1;
+    BX = v2 * 2;
+    goto Le33f;
+Le33c:
+    AX = 0;
+Le33f:
+    W(BX + bp + -48) = AX;
+    if (W(BX + bp + -48) == 0) goto Le34d;
+    v6++;
+Le34d:
+    v2++;
+    if (v2 <= 13) goto Le329;
+    v14 = 1;
+    v12 = -1;
+    v4 = f_6ce7(120, 0x0452, 57, 134, 11, 70, 12, (v6 + 1 + 1) / 3, ((v6 + 1 + 1) / 3) * 3, 1, -1, 0, &v30);
+    if (v4 <= 13) goto Le3b6;
+    goto Le47a;
+Le3b6:
+    B(584 * a4 + g_5e2d) = v4.b;
+    BX = 584 * a4;
+    if (W(584 * a4 + g_5c18) >= 250) goto Le3e5;
+    if (uB(584 * a4 + g_5e3b) >= W(584 * a4 + g_5c18)) goto Le3e3;
+    B(584 * a4 + g_5e3b) = B(584 * a4 + g_5c18);
+Le3e3:
+    goto Le3ea;
+Le3e5:
+    B(BX + g_5e3b) = 0;
+Le3ea:
+    W(BX + g_5c18) = 1;
+    B(BX + g_5e2e) = 0;
+    W(BX + g_5c02) = 0;
+    W(BX + g_5c00) = 0;
+    f_e220(a4, uB(BX + g_5e2b));
+    f_e075(a4, uB(584 * a4 + g_5e2d), 1);
+    v8 = 0;
+Le432:
+    if ((uB(584 * a4 + (12 * v8) + g_5c3b) & 1) == 0) goto Le462;
+    if ((uB(584 * a4 + (12 * v8) + g_5c3b) & 2) != 0) goto Le462;
+    f_1823(a4, v8);
+Le462:
+    v8++;
+    if (v8 < 10) goto Le432;
+    f_90fe(a4, 0);
+Le47a:
+    return [AX];
+
+== f_e47b @ e47b  frame 0x16
+    strcpy(&v16, "PORTDATA.VGA");
+    f_3f5b(0);
+    v2 = open(mkname(&v16, 0), 0);
+    if (v2 != -1) goto Le4bd;
+    fatal(19);
+Le4bd:
+    f_378a(v2, 5, a4, a6);
+    return [close(v2)];
+
+== f_e4d8 @ e4d8  frame 0x22
+    vc = 0;
+    ve = g_5218;
+    if (b_5987 != 5) goto Le4f9;
+    if (ve <= 0) goto Le4f9;
+    AX = ve + 1 + 1;
+    goto Le4fc;
+Le4f9:
+    AX = ve;
+Le4fc:
+    ve = AX;
+    f_2159(&v22, 0x5912, 58);
+    if (ve == 0) goto Le52f;
+    vc = 1;
+    f_21ef(&v22, 0, 1, 1);
+Le52f:
+    f_3989(g_93ee, g_93f0, 0, 0);
+    v8 = hi(f_396f(14, 18, 66, 74));
+    va = f_396f(14, 18, 66, 74);
+    f_608d(a4);
+    f_0aed(0, 12, 17, 38, 74, 11, 8);
+    f_0aed(1, 39, 17, 67, 74, 9, 10);
+    v4 = hi(f_d777(0x0454, 88, 151, 24, 1, 2));
+    v6 = f_d777(0x0454, 88, 151, 24, 1, 2);
+    f_3c5e();
+Le5d0:
+    f_3996(va, v8, 0);
+    f_e47b(uB(584 * a4 + g_5e2a), W(a4 * 2 + g_69bc));
+    f_5ee8(a4, 14, 18);
+    f_3921(14, 18, 66, 74);
+Le627:
+    v2 = f_0954(0x59fe) - 1;
+    if (g_5b3e == 0) goto Le627;
+    AX = v2;
+    goto Le67b;
+Le63f:
+    B(584 * a4 + g_5e2a) = (uB(584 * a4 + g_5e2a) + 32) % 33;
+    goto Le685;
+Le65e:
+    B(584 * a4 + g_5e2a) = (uB(584 * a4 + g_5e2a) + 1) % 33;
+    goto Le685;
+Le67b:
+    if (AX == 0) goto Le63f;
+    if (AX == 1) goto Le65e;
+Le685:
+    if (v2 == 2) goto Le68e;
+    goto Le5d0;
+Le68e:
+    f_0ea6(88, 151, 24, 1, 1);
+    f_0ea6(88, 151, 24, 1, 0);
+    f_3996(v6, v4, 1);
+    f_3996(va, v8, 1);
+    f_5ee8(a4, 14, 18);
+    f_3921(0, 0, 319, 199);
+    if (vc != 1) goto Le71b;
+    f_21ef(&v22, ve, 1, 1);
+Le71b:
+    return [AX];
+
+== f_e71c @ e71c  frame 0xe
+    f_3921(0, 0, 319, 199);
+    strcpy(&va, 584 * a4 + 0x5bf4);
+    if (f_dab5(0x048e, 0, 1, 1, &va) != 2) goto Le766;
+    return [f_dab5(0x048e, 0, 1, 1, &va)];
+Le766:
+    if (strlen(&va) == 0) goto Le786;
+    strcpy(584 * a4 + 0x5bf4, &va);
+Le786:
+    return [AX];
+
+== f_e787 @ e787  frame 0x18
+Le78d:
+    v2 = 0;
+Le792:
+    W(v2 * 2 + bp + -24) = 1;
+    v2++;
+    if (v2 <= 4) goto Le792;
+    v12 = 0;
+    ve = -1;
+    v4 = f_6ce7(0x0474, 0, 4, 188, 11, 70, 12, 1, 6, 1, -1, 0, &v18);
+    AX = v4;
+    goto Le80f;
+Le7f4:
+    f_e71c(a4);
+    goto Le81e;
+Le7fd:
+    f_e4d8(a4);
+    goto Le81e;
+Le806:
+    f_e2fa(a4);
+    goto Le81e;
+Le80f:
+    if (AX == 0) goto Le7f4;
+    if (AX == 1) goto Le7fd;
+    if (AX == 2) goto Le806;
+Le81e:
+    f_90fe(a4, 0);
+    if (v4 == 4) goto Le834;
+    goto Le78d;
+Le834:
+    return [AX];

@@ -1,0 +1,214 @@
+WIZARDRY VII - CLASS CHANGE  (overlay VPCVW e2fa; level-up VPCLV 9ee5)
+==============================================================================
+
+WHERE: character view -> Modify menu (e787): Rename / (e4d8) / Change Class / Exit.
+       No location or level requirement; any time the character view is open.
+
+WHO MAY CHANGE (e1f9 -> e075 -> dfff, check mode)
+  Every one of the 7 stats (not KAR) must already be >= the new class's minimum.
+  There are no bonus points: unlike creation, nothing is spent to qualify.
+  Valkyrie: female only.  The current class is never offered.
+
+WHAT HAPPENS (e2fa)
+  1. Class := new class.
+  2. Old-level marker (char+0x247, one byte):
+        if level < 250: marker = max(marker, level)      (several changes keep the highest)
+        else          : marker = 0
+  3. Level := 1, rank title := 0, experience := 0  (XP table of the new class from scratch).
+  4. Stats are cut down to the RACE BASE (dfab: any stat above base is set to base; KAR untouched),
+     then raised to the new CLASS MINIMUM (dfff, set mode).  Every point earned from level-ups
+     or bonus points is lost.  Quirk: the race base has no gender adjustment, so a female's
+     PER bonus (+1) is lost, and her STR (-2) is restored to the male base if it had risen above it.
+  5. Every equipped item that is not cursed is unequipped (1823).  Cursed items stay on.
+  6. Kept unchanged: HP, stamina, all spell points, all known spells, all skills, age, gold,
+     resistances, attack counts, AC.  Nothing is recomputed until the next level-up.
+
+RELEVELLING (while level < marker)            ...the marker clears when level reaches it.
+  HP (9627)      +1 max HP and +1 max stamina only, instead of the class die.
+  To-hit (98cb)  no improvement to the base miss value.
+  SP (999c)      +1 per realm the character has spells in, instead of the growth roll.
+  Unchanged:     stat gains (9d0c), skill points (9357), learning a new spell each level (6e78),
+                 the rank title.
+  Combat stats and resistances use L = max(level, marker), so attacks per round, initiative and
+  class resistances never drop; at the first level-up they switch to the NEW class's formulas
+  and resistance letters.
+  Spell school after the change is the new class's (e.g. Fighter->Mage starts learning
+  Thaumaturgy spells at level 1; known spells of other schools stay castable).
+
+STATS RIGHT AFTER A CLASS CHANGE  = max(race base, class minimum) per stat
+
+  HUMAN      base   9   8   8   9   9   8   8    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12   8   8   9   9   8   8   total  62
+    -> MAGE         9  12   8   9   9   8   8   total  63
+    -> PRIEST       9   8  12   9   9   8   8   total  63
+    -> THIEF        9   8   8   9  12   8   8   total  62
+    -> RANGER      10   8   8  11  10   8   8   total  63
+    -> ALCHEMIST    9  13   8   9  13   8   8   total  68
+    -> BARD         9  10   8   9  12   8  12   total  68
+    -> PSIONIC     10  14   8  14   9   8  10   total  73
+    -> VALKYRIE    10   8  11  11  10  11   8   total  69  female only
+    -> BISHOP       9  15  15   9   9   8   8   total  73
+    -> LORD        12   9  12  12   9   9  14   total  77
+    -> SAMURAI     12  11   8   9  12  14   8   total  74
+    -> MONK        13   8  13   9  10  13   8   total  74
+    -> NINJA       12  10  10  12  12  12   8   total  76
+
+  ELF        base   7  10  10   7   9   9   8    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12  10  10   7   9   9   8   total  65
+    -> MAGE         7  12  10   7   9   9   8   total  62
+    -> PRIEST       7  10  12   7   9   9   8   total  62
+    -> THIEF        7  10  10   7  12   9   8   total  63
+    -> RANGER      10  10  10  11  10   9   8   total  68
+    -> ALCHEMIST    7  13  10   7  13   9   8   total  67
+    -> BARD         7  10  10   7  12   9  12   total  67
+    -> PSIONIC     10  14  10  14   9   9  10   total  76
+    -> VALKYRIE    10  10  11  11  10  11   8   total  71  female only
+    -> BISHOP       7  15  15   7   9   9   8   total  70
+    -> LORD        12  10  12  12   9   9  14   total  78
+    -> SAMURAI     12  11  10   9  12  14   8   total  76
+    -> MONK        13  10  13   7  10  13   8   total  74
+    -> NINJA       12  10  10  12  12  12   8   total  76
+
+  DWARF      base  11   6  10  12   7   7   7    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12   6  10  12   7   7   7   total  61
+    -> MAGE        11  12  10  12   7   7   7   total  66
+    -> PRIEST      11   6  12  12   7   7   8   total  63
+    -> THIEF       11   6  10  12  12   8   7   total  66
+    -> RANGER      11   8  10  12  10   8   8   total  67
+    -> ALCHEMIST   11  13  10  12  13   7   7   total  73
+    -> BARD        11  10  10  12  12   8  12   total  75
+    -> PSIONIC     11  14  10  14   7   7  10   total  73
+    -> VALKYRIE    11   6  11  12  10  11   8   total  69  female only
+    -> BISHOP      11  15  15  12   7   7   8   total  75
+    -> LORD        12   9  12  12   9   9  14   total  77
+    -> SAMURAI     12  11  10  12  12  14   8   total  79
+    -> MONK        13   8  13  12  10  13   8   total  77
+    -> NINJA       12  10  10  12  12  12   7   total  75
+
+  GNOME      base  10   7  13  10   8   6   6    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12   7  13  10   8   6   6   total  62
+    -> MAGE        10  12  13  10   8   6   6   total  65
+    -> PRIEST      10   7  13  10   8   6   8   total  62
+    -> THIEF       10   7  13  10  12   8   6   total  66
+    -> RANGER      10   8  13  11  10   8   8   total  68
+    -> ALCHEMIST   10  13  13  10  13   6   6   total  71
+    -> BARD        10  10  13  10  12   8  12   total  75
+    -> PSIONIC     10  14  13  14   8   6  10   total  75
+    -> VALKYRIE    10   7  13  11  10  11   8   total  70  female only
+    -> BISHOP      10  15  15  10   8   6   8   total  72
+    -> LORD        12   9  13  12   9   9  14   total  78
+    -> SAMURAI     12  11  13  10  12  14   8   total  80
+    -> MONK        13   8  13  10  10  13   8   total  75
+    -> NINJA       12  10  13  12  12  12   6   total  77
+
+  HOBBIT     base   8   7   6   9  10   7  13    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12   7   6   9  10   7  13   total  64
+    -> MAGE         8  12   6   9  10   7  13   total  65
+    -> PRIEST       8   7  12   9  10   7  13   total  66
+    -> THIEF        8   7   6   9  12   8  13   total  63
+    -> RANGER      10   8   8  11  10   8  13   total  68
+    -> ALCHEMIST    8  13   6   9  13   7  13   total  69
+    -> BARD         8  10   6   9  12   8  13   total  66
+    -> PSIONIC     10  14   6  14  10   7  13   total  74
+    -> VALKYRIE    10   7  11  11  10  11  13   total  73  female only
+    -> BISHOP       8  15  15   9  10   7  13   total  77
+    -> LORD        12   9  12  12  10   9  14   total  78
+    -> SAMURAI     12  11   6   9  12  14  13   total  77
+    -> MONK        13   8  13   9  10  13  13   total  79
+    -> NINJA       12  10  10  12  12  12  13   total  81
+
+  FAERIE     base   5  11   6   6  10  14  12    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12  11   6   6  10  14  12   total  71
+    -> MAGE         5  12   6   6  10  14  12   total  65
+    -> PRIEST       5  11  12   6  10  14  12   total  70
+    -> THIEF        5  11   6   6  12  14  12   total  66
+    -> RANGER      10  11   8  11  10  14  12   total  76
+    -> ALCHEMIST    5  13   6   6  13  14  12   total  69
+    -> BARD         5  11   6   6  12  14  12   total  66
+    -> PSIONIC     10  14   6  14  10  14  12   total  80
+    -> VALKYRIE    10  11  11  11  10  14  12   total  79  female only
+    -> BISHOP       5  15  15   6  10  14  12   total  77
+    -> LORD        12  11  12  12  10  14  14   total  85
+    -> SAMURAI     12  11   6   9  12  14  12   total  76
+    -> MONK        13  11  13   6  10  14  12   total  79
+    -> NINJA       12  11  10  12  12  14  12   total  83
+
+  LIZARDMAN  base  12   5   5  14   8  10   3    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12   5   5  14   8  10   3   total  57
+    -> MAGE        12  12   5  14   8  10   3   total  64
+    -> PRIEST      12   5  12  14   8  10   8   total  69
+    -> THIEF       12   5   5  14  12  10   3   total  61
+    -> RANGER      12   8   8  14  10  10   8   total  70
+    -> ALCHEMIST   12  13   5  14  13  10   3   total  70
+    -> BARD        12  10   5  14  12  10  12   total  75
+    -> PSIONIC     12  14   5  14   8  10  10   total  73
+    -> VALKYRIE    12   5  11  14  10  11   8   total  71  female only
+    -> BISHOP      12  15  15  14   8  10   8   total  82
+    -> LORD        12   9  12  14   9  10  14   total  80
+    -> SAMURAI     12  11   5  14  12  14   8   total  76
+    -> MONK        13   8  13  14  10  13   8   total  79
+    -> NINJA       12  10  10  14  12  12   3   total  73
+
+  DRACON     base  10   7   6  12  10   8   6    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12   7   6  12  10   8   6   total  61
+    -> MAGE        10  12   6  12  10   8   6   total  64
+    -> PRIEST      10   7  12  12  10   8   8   total  67
+    -> THIEF       10   7   6  12  12   8   6   total  61
+    -> RANGER      10   8   8  12  10   8   8   total  64
+    -> ALCHEMIST   10  13   6  12  13   8   6   total  68
+    -> BARD        10  10   6  12  12   8  12   total  70
+    -> PSIONIC     10  14   6  14  10   8  10   total  72
+    -> VALKYRIE    10   7  11  12  10  11   8   total  69  female only
+    -> BISHOP      10  15  15  12  10   8   8   total  78
+    -> LORD        12   9  12  12  10   9  14   total  78
+    -> SAMURAI     12  11   6  12  12  14   8   total  75
+    -> MONK        13   8  13  12  10  13   8   total  77
+    -> NINJA       12  10  10  12  12  12   6   total  74
+
+  FELPURR    base   7  10   7   7  10  12  10    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12  10   7   7  10  12  10   total  68
+    -> MAGE         7  12   7   7  10  12  10   total  65
+    -> PRIEST       7  10  12   7  10  12  10   total  68
+    -> THIEF        7  10   7   7  12  12  10   total  65
+    -> RANGER      10  10   8  11  10  12  10   total  71
+    -> ALCHEMIST    7  13   7   7  13  12  10   total  69
+    -> BARD         7  10   7   7  12  12  12   total  67
+    -> PSIONIC     10  14   7  14  10  12  10   total  77
+    -> VALKYRIE    10  10  11  11  10  12  10   total  74  female only
+    -> BISHOP       7  15  15   7  10  12  10   total  76
+    -> LORD        12  10  12  12  10  12  14   total  82
+    -> SAMURAI     12  11   7   9  12  14  10   total  75
+    -> MONK        13  10  13   7  10  13  10   total  76
+    -> NINJA       12  10  10  12  12  12  10   total  78
+
+  RAWULF     base   8   6  12  10   8   8  10    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12   6  12  10   8   8  10   total  66
+    -> MAGE         8  12  12  10   8   8  10   total  68
+    -> PRIEST       8   6  12  10   8   8  10   total  62
+    -> THIEF        8   6  12  10  12   8  10   total  66
+    -> RANGER      10   8  12  11  10   8  10   total  69
+    -> ALCHEMIST    8  13  12  10  13   8  10   total  74
+    -> BARD         8  10  12  10  12   8  12   total  72
+    -> PSIONIC     10  14  12  14   8   8  10   total  76
+    -> VALKYRIE    10   6  12  11  10  11  10   total  70  female only
+    -> BISHOP       8  15  15  10   8   8  10   total  74
+    -> LORD        12   9  12  12   9   9  14   total  77
+    -> SAMURAI     12  11  12  10  12  14  10   total  81
+    -> MONK        13   8  13  10  10  13  10   total  77
+    -> NINJA       12  10  12  12  12  12  10   total  80
+
+  MOOK       base  10  10   6  10   7   7   9    (STR INT PIE VIT DEX SPD PER)
+    -> FIGHTER     12  10   6  10   7   7   9   total  61
+    -> MAGE        10  12   6  10   7   7   9   total  61
+    -> PRIEST      10  10  12  10   7   7   9   total  65
+    -> THIEF       10  10   6  10  12   8   9   total  65
+    -> RANGER      10  10   8  11  10   8   9   total  66
+    -> ALCHEMIST   10  13   6  10  13   7   9   total  68
+    -> BARD        10  10   6  10  12   8  12   total  68
+    -> PSIONIC     10  14   6  14   7   7  10   total  68
+    -> VALKYRIE    10  10  11  11  10  11   9   total  72  female only
+    -> BISHOP      10  15  15  10   7   7   9   total  73
+    -> LORD        12  10  12  12   9   9  14   total  78
+    -> SAMURAI     12  11   6  10  12  14   9   total  74
+    -> MONK        13  10  13  10  10  13   9   total  78
+    -> NINJA       12  10  10  12  12  12   9   total  77

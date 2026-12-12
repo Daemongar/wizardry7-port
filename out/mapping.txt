@@ -1,0 +1,41 @@
+MAPPING / AUTOMAP RULES
+Code: VDOPT 601a (overhead viewer), 5a07 (one square), 5f25 (fill enclosed squares), 5f99 (object marker);
+      spell dispatch VDOPT ~1520 (Wizard Eye 0x48, Locate Object 0x4b) and ~1600 (MAP, spell 99);
+      VMAZE ~1197 / ~1868 (mark square explored); VMAZE 452 / VBASE 5a12 (swap per-map bitmap); VBASE ~2330 (save).
+
+THERE IS NO FREE AUTOMAP
+  The only overhead views are:
+    JOURNEY MAP KIT (#411, 2500 gp, verb READ, casts spell 99 MAP, 0 charges = never runs out)
+    WIZARD EYE spell (72) / its scrolls and items       LOCATE OBJECT spell (75)
+  All three draw the same viewer, a square window centred on the party (party marker blinks).
+
+EXPLORED SQUARES
+  Each map keeps a 1024-bit explored bitmap (128 bytes; bit = block*64 + y*8 + x, LSB first;
+  16 blocks of 8x8 squares). The live copy is at DS 0x8AFE; it is swapped with the per-map store
+  when the map changes and saved with the game.
+  A square is marked only when the party ends a move on it (VMAZE: after each step, also on the
+  path that checks random encounters). Looking down a corridor, Wizard Eye, teleporting over squares
+  or reading the map never marks anything. Rooms you only see into stay blank.
+  Save file layout (VBASE ~2305): 0x34C-byte header (u16 @0x2CC = n6, u16 @0x2CE = floor items),
+  n6 x 6 bytes, floor items x 8, then 32 maps x (128 bytes map flags + 128 bytes explored).
+  scripts/asciimaps.py GAMEDIR OUT SAVEFILE -> out/asciimaps_explored.txt draws exactly the walked squares.
+
+WINDOW AND MODE
+  MAP KIT: 15 wide x 13 high, walked squares only.
+  WIZARD EYE / power p: p < 5: (2p+3) wide (5/7/9/11), walked squares only.
+                        p >= 5: (2p-7) wide (3/5/7) but shows UNWALKED squares too (as coded; the
+                        window shrinks at high power).
+  Height = width, capped at 13.
+  LOCATE OBJECT: Wizard Eye window at detail 1, unwalked squares shown, and a dot on every square with
+  a treasure chest (feature type 3) or a hidden-object spot (type 8: message / SCOUTING find).
+  Dropped items on the floor are NOT shown.
+
+DETAIL LEVEL (MAP KIT: 1 + (MAPPING >= 10) + (MAPPING >= 30) + (MAPPING >= 70); WIZARD EYE: = power)
+  1  floor squares only, no walls (Locate Object always uses this)
+  2  walls; doors and gates drawn as plain walls
+  3  doors and gates get their own icons
+  4  feature icons for special floor graphics (stairs/pits/etc., square graphic codes 8, 9, 13, 14, 15)
+  Graphic codes 1 and 2 (directional floor pieces) are drawn at every level.
+  Squares fully boxed in by walls are filled solid. Terrain flags (map-dependent: water, sky, dark
+  areas) colour the square; on the type-1 tileset the 0x8B0 terrain squares are left blank.
+  Mapping skill is only READ by the map kit. It doesn't train while mapping (no practice call here).

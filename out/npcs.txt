@@ -1,0 +1,518 @@
+NPC AND RIVAL-PARTY RULES
+
+SIMULATION (VMAZE fbe2): every 60 game turns (time % 60 == 0; while resting, every 6 rest ticks) each of the
+22 roaming NPCs takes one action, in random order. NPCs with strength < 1 do nothing (-1 = not yet in play, 0 = dead).
+  0 deciding (e715): go for the next map in the chain. If it has had a map but not solved it, travel to the map's
+    study location (state 4). If it knows where a map is: travel there, or chase the carrier (state 5). Otherwise
+    wander (e536): random location it may visit, weighted by its faction's relation with the owner (> -35 needed).
+    2 in 3 chance to head home first when strength < half of max.
+  1 stationary leader: only heals.
+  2 exploring a location (f326): each tick meets other NPCs there, 1/4 chance to learn a map's location from the
+    place's hint; may flee from a hostile owner's place. Leaves after 25 ticks.
+  3 travelling (f7f9): walks the route; each link takes 'steps' ticks. Routes are found by search over the links;
+    a gated link opens only when some faction has studied the map that unlocks that gate.
+  4 studying a map (f9eb): each tick, random(ticks so far) > 24 -> solved (rumour 'solved the mystery').
+  5 chasing the holder of a map. 6 resting at home (full heal 1 in 10). 7 fleeing (moves twice per tick).
+  Healing (f2d3): 1/3 chance per tick of +2..4 strength (+5..9 for leaders); full heal at home.
+
+MEETINGS between NPCs at the same location (f326/f601), r = relation of my faction to theirs (-100..100):
+  r >= 25 + random(10): friendly (eac7). Share what maps are where; same faction share everything.
+     Both relations rise 0..4. A map the other has not had is handed over: swapped if
+     each has one for the other, else paid for with max/10+1 points of own maximum strength, and then only if
+     r >= 50 - (max/10+1) and random(10)+1 <= max/10+1.
+  else if r > (myStr - theirStr) - 35 - random(25): uneasy truce (f25c), 1/3 chance relations change -5..+9
+     ('formed an alliance').
+  else fight (ef3e), 2 in 3 if I am more than half as strong (at a place only: on the road f601 compares my
+     strength with half of my own by mistake, so the odds do not matter there). Relations fall 15..29 both ways. Rounds trade
+     random(str/4)+1 damage. Winner takes all maps and map knowledge of the loser ('has defeated').
+     If the weaker side gives in during a fight (1 in 3 per round), they end up friends as in eac7.
+     Loser at 0 dies, except leaders and Brother TShober, who come back with 10..19.
+  Locate Person (VDOPT 6aa4) shows each NPC's location ('Is Dead' when strength 0).
+
+MEETING THE PARTY (VMAZE 725c): a roaming NPC in the party's map, whose block number equals its tick counter
+  (random 0..15 after each move), triggers an encounter unless the NPC is a stationary leader.
+
+PARTY OPTIONS (VMNPC): TALK, LORE, TRADE, TRUCE, STEAL, SPELL, USE, FIGHT, LEAVE, RUN.
+  LORE (78e8): the party and the NPC swap knowledge of map locations; the NPC tells where each known map is
+     (1880-1883) and gives rumours from its log at 1 in 3 per map.
+  TRUCE (b365): PEACE = PER + DIPLOMACY/2 + level/2 (Lord and Bishop add PER again);
+     BRIBE = pay (20/30/40/50) x NPC level gold, worth gold/10/NPC level points; FORCE = sum of party levels
+     - 5 x NPC level. Chance = KAR + bonus - 10 + (your disposition + mood)/3 + (party's faction standing + mood)/3,
+     capped 0..95. Roll random(100) + 10..14 per earlier attempt.
+     Success: pleased, disposition and faction standing +5..14. Roll > chance x (3 peace / 2 bribe / 1 force)
+     or > 94: angry, -10..19 both. Otherwise reserved, -5..+4.
+     The factor stays what the last BRIBE or FORCE made it: PEACE is 3 only if neither was used before in this meeting.
+     If FORCE was used last, faction standing also drops 5..9 when the meeting ends.
+  STEAL (b017): chance = (your level - NPC level) x 5 + LEGERDEMAIN/2 + PER - 10 + (disposition + mood)/4,
+     + 2 x DEX for Thieves, + DEX for Rangers, Bards, Ninjas; capped 0..95; same growing roll penalty.
+     Success steals a sale item, mostly one near the top of the list (or gold, 1 in 3 or if no item: up to random(100) x (NPC level+1)/2).
+     Caught if roll > 2 x chance or > 94: disposition -25..49, faction standing -15..29, and the NPC's
+     'caught' trigger runs.  NPC 48: the chance is always 0, and being caught changes no disposition.
+  FIGHT: every disposition and the faction standing are first cut to 1/5 if above 0, then -15..29.
+  After every choice one character is looked at (the one chosen, or a random one if none, and always in 1 of 4 cases).
+     If disposition + PER + mood or standing + mood is below -10, a number from -100..-1 is drawn; if it is below EITHER
+     value the NPC attacks or leaves (1 in 2 each). So one bad value together with one of 0 or more ends the meeting for sure.
+  Each character keeps a disposition toward each NPC record (character record +0x1BE + NPC id).
+  Giving or selling a map item (items 400..410) to an NPC hands that map to its roaming party.
+
+NPC RECORD TRIGGERS (8 per record at +0x10, VMNPC 87ba): {value u16, a, b, type, event}
+  type 1 give item / 2 gold paid in bribes >= value / 3 sell item / 4 buy item / 6 after a fight /
+  7 at the end of a meeting / 9 use item on the NPC / 10 caught stealing. A match runs scripted event 'event'.
+
+##### NEW GAME (NEWGAME.DBS)
+
+ROAMING NPCS (22 x 0x26 bytes at DS 0x84e8)
+ 0 H'Jenn-Ra T'Rang     the T'Rang             home Nyctalinth      at Nyctalinth      strength 100/100  stationary (leader)
+      visited Nyctalinth
+ 1 Shritis T'Rang       the T'Rang             home Nyctalinth      at Nyctalinth      strength -1/75  DORMANT (strength -1)
+      visited Nyctalinth
+ 2 K'Borra T'Rang       the T'Rang             home Nyctalinth      at Tramontaine     strength -1/40  DORMANT (strength -1)
+      visited Nyctalinth
+ 3 D'Rang T'Rang        the T'Rang             home Nyctalinth      at Nyctalinth      strength 25/30  deciding
+      visited Nyctalinth
+ 4 General Yamo         the Umpani             home Ukpyr           at Ukpyr           strength -1/100  DORMANT (strength -1)
+      visited Ukpyr
+ 5 Rodan Lewarx         the Umpani             home Ukpyr           at New City        strength -1/75  DORMANT (strength -1)
+      visited Ukpyr
+ 6 Tracker Rhallick     the Umpani             home Ukpyr           at Ukpyr           strength 35/45  deciding
+      visited Ukpyr
+ 7 Lt. Gruntwrapper     the Umpani             home Ukpyr           at Ukpyr           strength 35/35  resting
+      visited Ukpyr
+ 8 King Ulgar           the Gorn               home Orkogre Castle  at Orkogre Castle  strength 55/55  stationary (leader)
+      knows where Temple
+      has had Temple
+      visited Orkogre Castle
+ 9 Lord Galiere         the Gorn               home Orkogre Castle  at Orkogre Forest  strength -1/45  DORMANT (strength -1)
+      has had Temple
+      visited Orkogre Castle
+10 Capt. Boerigard      the Gorn               home Orkogre Castle  at New City        strength -1/25  DORMANT (strength -1)
+      has had Temple
+      visited Orkogre Castle
+11 Barlone'             the Rattkin            home Old Funhouse    at Old Funhouse    strength 65/65  stationary (leader)
+      knows where Dragon
+      visited Rattkin Ruins, Old Funhouse
+12 Ratsputin            the Rattkin            home Rattkin Ruins   at Rattkin Ruins   strength 45/50  deciding
+      holds Fools
+      knows where Fools
+      visited Rattkin Ruins, Old Funhouse
+13 Mick the Pick        the Rattkin            home Rattkin Ruins   at Rattkin Ruins   strength 20/20  resting
+      visited Rattkin Ruins, Old Funhouse
+14 Dame Ke-Li           the Helazoid           home City of Sky     at City of Sky     strength 90/90  stationary (leader)
+      visited City of Sky
+15 Jan-Ette             the Helazoid           home City of Sky     at New City        strength -1/65  DORMANT (strength -1)
+      visited City of Sky
+16 Magna Dane           the Dane               home Dionysceus      at Dionysceus      strength 85/85  stationary (leader)
+      visited Dionysceus
+17 Kymas Turan          the Dane               home Dionysceus      at Dionysceus      strength 35/40  resting
+      knows where Crystal
+      visited Dionysceus
+18 Xen Xheng            the Munk               home Munkharama      at Munkharama      strength 85/85  stationary (leader)
+      knows where Legend
+      visited Munkharama
+19 Brother TShober      the Munk               home Munkharama      at Eyrn River      strength -1/25  DORMANT (strength -1)
+      knows where Crypt
+      visited Munkharama
+20 Bela                 unholy terrors         home Ukpyr           at Ukpyr           strength -1/50  DORMANT (strength -1)
+21 Your Party           you                    home New City        at New City        strength -1/0  DORMANT (strength -1)
+
+MAPS (11 x 6 bytes at DS 0x84a6)
+ 0 Temple   lies at Orkogre Castle             studied at Munkharama      opens gate 0, then heads to Lost Temple
+ 1 Boat     lies at Old Funhouse               studied at New City        opens gate 1, then heads to Wilderness
+ 2 Serpent  lies at Old Cemetery               studied at Wilderness      opens gate 2, then heads to Dragon Mtns.
+ 3 Dragon   lies at Old City                   studied at Dragon Mtns.    opens gate 3, then heads to Isle of Crypts
+ 4 Sphinx   lies at Witch Mtns.                studied at Isle of Crypts 
+ 5 Crypt    lies at Lost Temple                studied at Isle of Crypts 
+ 6 Legend   lies at Old City                   studied at Isle of Crypts  opens gate 4, then heads to Ancient Tombs
+ 7 Crystal  lies at Dionysceus                 studied at Ancient Tombs  
+ 8 Star     lies at Ancient Tombs              studied at City of Sky    
+ 9 Globe    lies at City of Sky                studied at Ancient Tombs  , then heads to Wilderness
+10 Fools    carried by Ratsputin               studied at Wilderness     
+
+LOCATIONS (26 x 4 bytes at DS 0x8976)
+ 0 New City        map 14  owner -                      reveals Orkogre Castle
+ 1 Dionysceus      map 15  owner the Dane              
+ 2 Nyctalinth      map 16  owner the T'Rang            
+ 3 Orkogre Castle  map 17  owner the Gorn               reveals Old Cemetery
+ 4 Rattkin Ruins   map 18  owner the Rattkin            reveals Old Funhouse
+ 5 Munkharama      map 19  owner the Munk              
+ 6 City of Sky     map 20  owner the Helazoid          
+ 7 Ukpyr           map 21  owner the Umpani            
+ 8 Witch Mtns.     map 27  owner -                     
+ 9 Lost Temple     map 23  owner the Munk              
+10 Giantlands      map  7  owner -                      reveals Witch Mtns.
+11 Isle of Crypts  map 24  owner -                     
+12 Tramontaine     map  6  owner -                     
+13 Dragon Mtns.    map 25  owner -                      reveals City of Sky
+14 Old Funhouse    map 29  owner the Rattkin            reveals Old City
+15 Old Cemetery    map 28  owner -                      reveals Rattkin Ruins
+16 Old City        map 30  owner -                     
+17 Myrmideon Road  map  0  owner -                     
+18 Red Forest      map  1  owner -                     
+19 Orkogre Forest  map  3  owner -                     
+20 River Road      map  4  owner -                     
+21 Eyrn River      map  8  owner -                      reveals Giantlands
+22 Wilderness      map 13  owner -                     
+23 Wilderness      map  5  owner -                     
+24 North Forest    map  2  owner -                     
+25 Ancient Tombs   map 26  owner -                      hint: Star map
+
+TRAVEL LINKS (32 x 4 bytes at DS 0x8a6e): from - to, steps, gate
+   New City        - Isle of Crypts   12 steps  needs gate 3
+   New City        - Old City          1 steps
+   New City        - Myrmideon Road   14 steps
+   New City        - River Road        4 steps
+   New City        - Wilderness       24 steps  needs gate 1
+   Dionysceus      - Myrmideon Road    4 steps
+   Nyctalinth      - Old Cemetery      4 steps
+   Nyctalinth      - Red Forest        1 steps
+   Nyctalinth      - North Forest      9 steps
+   Orkogre Castle  - Orkogre Forest    5 steps
+   Rattkin Ruins   - Old Funhouse      1 steps
+   Rattkin Ruins   - North Forest      8 steps
+   Munkharama      - Lost Temple       1 steps  needs gate 0
+   Munkharama      - Eyrn River        5 steps
+   Munkharama      - Wilderness        9 steps
+   City of Sky     - Dragon Mtns.     12 steps
+   Ukpyr           - Tramontaine      12 steps
+   Ukpyr           - Wilderness        8 steps
+   Witch Mtns.     - Giantlands       10 steps
+   Lost Temple     - Wilderness        5 steps  needs gate 0
+   Giantlands      - Tramontaine      12 steps
+   Giantlands      - Old Funhouse      8 steps  needs gate 5
+   Giantlands      - Eyrn River       12 steps
+   Isle of Crypts  - Dragon Mtns.     12 steps  needs gate 3
+   Isle of Crypts  - Wilderness       24 steps  needs gate 3
+   Isle of Crypts  - Ancient Tombs    24 steps  needs gate 4
+   Dragon Mtns.    - Wilderness       24 steps  needs gate 2
+   Myrmideon Road  - Red Forest       14 steps
+   Red Forest      - North Forest     12 steps
+   Orkogre Forest  - River Road        8 steps
+   Orkogre Forest  - North Forest      8 steps
+   River Road      - Eyrn River        6 steps
+
+RELATIONS (12 x 12 signed at DS 0x89de): row = opinion held by, column = opinion of. Row 0 = your party's standing
+                                you Savant Kui     T'Rang     Umpani       Dane       Munk       Gorn    Rattkin   Helazoid Cosmic For unholy ter faction 11
+you                             100          0          0          0          0          0          0          0          0          0          0          0
+the Savant Kui'Sa-Ka              0        100         80        -70         65        -85        -25         50          0       -100        -80          0
+the T'Rang                        0         90        100       -100         75        -75        -20         35       -100       -100        -35        -20
+the Umpani                        0        -90       -100        100        -55         75        -10        -35         20          0         30         20
+the Dane                          0        100         90        -35        100       -100        -20        -25        -15        -45        -45          0
+the Munk                          0       -100        -75         80       -100        100         35        -45         55        100         65         20
+the Gorn                          0        -20        -75        -35        -45         65        100        -85        -35          0         20          0
+the Rattkin                       0         55         45        -35        -25        -95         20        100       -100        -35        -70        -20
+the Helazoid                      0        -90        -85         35        -35         65        -15       -100        100        100         35          0
+the Cosmic Forces                 0       -100        -45         20        -20         70          0        -45        100        100        -20         35
+unholy terrors                    0        -20        -80         55        -45         35         35       -100         20        -20        100          0
+faction 11                        0          0          0          0          0          0          0          0          0          0          0          0
+
+##### CURRENT STATE (SAVEGAME.DBS)
+
+ROAMING NPCS (22 x 0x26 bytes at DS 0x84e8)
+ 0 H'Jenn-Ra T'Rang     the T'Rang             home Nyctalinth      at Nyctalinth      strength 94/94  stationary (leader)
+      knows where Temple, Dragon, Legend
+      has had Temple, Crystal, Fools
+      visited Nyctalinth
+      rumours: H'Jenn-Ra T'Rang has aquired the Fools map from D'Rang T'Rang
+ 1 Shritis T'Rang       the T'Rang             home Nyctalinth      at Nyctalinth      strength -1/75  DORMANT (strength -1)
+      visited Nyctalinth
+ 2 K'Borra T'Rang       the T'Rang             home Nyctalinth      at Tramontaine     strength -1/40  DORMANT (strength -1)
+      visited Nyctalinth
+ 3 D'Rang T'Rang        the T'Rang             home Nyctalinth      at Eyrn River      strength 50/50  travelling -> Old Funhouse
+      knows where Temple, Dragon, Crypt, Legend
+      has had Temple, Crypt, Crystal, Fools
+      visited New City, Dionysceus, Nyctalinth, Orkogre Castle, Rattkin Ruins, Munkharama, Old Funhouse, Old Cemetery, Old City
+      route Giantlands > Old Funhouse
+      rumours: D'Rang T'Rang has been sighted at Old Funhouse | D'Rang T'Rang has been sighted at Munkharama | D'Rang T'Rang has been fighting Xen Xheng at Munkharama | D'Rang T'Rang has been sighted at New City | D'Rang T'Rang has been sighted at Old City
+ 4 General Yamo         the Umpani             home Ukpyr           at Ukpyr           strength -1/100  DORMANT (strength -1)
+      visited Ukpyr
+ 5 Rodan Lewarx         the Umpani             home Ukpyr           at New City        strength -1/75  DORMANT (strength -1)
+      visited Ukpyr
+ 6 Tracker Rhallick     the Umpani             home Ukpyr           at New City        strength 0/38  DEAD
+      knows where Temple, Dragon, Legend
+      has had Temple, Crystal, Fools
+      solved Temple
+      visited New City, Dionysceus, Nyctalinth, Orkogre Castle, Munkharama, Ukpyr, Lost Temple, Old Cemetery
+      route River Road > Eyrn River > Munkharama > Wilderness > Ukpyr
+      rumours: Tracker Rhallick has been fighting Kymas Turan at Myrmideon Road | Tracker Rhallick has been fighting Kymas Turan at New City | Tracker Rhallick has been fighting Kymas Turan at River Road | Tracker Rhallick has been fighting D'Rang T'Rang at River Road | Tracker Rhallick has been sighted at Old Cemetery
+ 7 Lt. Gruntwrapper     the Umpani             home Ukpyr           at River Road      strength 0/37  DEAD
+      knows where Temple, Dragon, Legend
+      has had Temple, Crystal, Fools
+      solved Temple
+      visited New City, Nyctalinth, Orkogre Castle, Munkharama, Ukpyr, Lost Temple
+      route Eyrn River > Munkharama > Wilderness > Ukpyr
+      rumours: Lt. Gruntwrapper has been sighted at Munkharama | Lt. Gruntwrapper has been fighting Kymas Turan at Orkogre Forest | Lt. Gruntwrapper has been fighting Kymas Turan at River Road | Lt. Gruntwrapper has been sighted at New City | Lt. Gruntwrapper has been sighted at Orkogre Castle
+ 8 King Ulgar           the Gorn               home Orkogre Castle  at New City        strength 0/44  DEAD
+      knows where Temple, Dragon, Legend
+      has had Temple, Crypt, Crystal, Fools
+      solved Temple
+      visited New City, Nyctalinth, Orkogre Castle, Ukpyr, Old Cemetery
+      route River Road > Eyrn River > Munkharama
+      rumours: King Ulgar has been sighted at New City | King Ulgar has been fighting Kymas Turan at New City | King Ulgar has been sighted at Orkogre Castle | King Ulgar has been fighting Magna Dane at Dionysceus | King Ulgar has been fighting Kymas Turan at Myrmideon Road
+ 9 Lord Galiere         the Gorn               home Orkogre Castle  at Orkogre Forest  strength 41/41  travelling -> Lost Temple
+      holds Crystal, Fools
+      knows where Temple, Dragon, Crypt, Legend, Crystal, Fools
+      has had Temple, Crypt, Crystal, Fools
+      solved Temple
+      visited New City, Dionysceus, Nyctalinth, Orkogre Castle, Rattkin Ruins, Munkharama, Ukpyr, Lost Temple, Old Cemetery
+      route River Road > Eyrn River > Munkharama > Lost Temple
+      rumours: Lord Galiere has aquired the Crystal map from Ratsputin | Lord Galiere has aquired the Fools map from Ratsputin | Lord Galiere has defeated Ratsputin at River Road | Lord Galiere has been sighted at Munkharama | Lord Galiere has been sighted at Rattkin Ruins
+10 Capt. Boerigard      the Gorn               home Orkogre Castle  at Orkogre Forest  strength 0/25  DEAD
+      knows where Dragon, Legend
+      has had Temple
+      visited New City, Nyctalinth, Orkogre Castle, Old Cemetery
+      route River Road > Eyrn River > Munkharama
+      rumours: Capt. Boerigard has been sighted at Old Cemetery | Capt. Boerigard has been fighting D'Rang T'Rang at Orkogre Forest | Capt. Boerigard has been fighting Ratsputin at River Road | Capt. Boerigard has been fighting Lt. Gruntwrapper at River Road | Capt. Boerigard has been sighted at Nyctalinth
+11 Barlone'             the Rattkin            home Old Funhouse    at Old Funhouse    strength 65/65  stationary (leader)
+      knows where Dragon, Legend
+      visited Rattkin Ruins, Old Funhouse
+12 Ratsputin            the Rattkin            home Rattkin Ruins   at River Road      strength 0/53  DEAD
+      knows where Temple, Dragon, Crypt, Legend, Crystal, Fools
+      has had Temple, Crypt, Crystal, Fools
+      visited New City, Dionysceus, Nyctalinth, Orkogre Castle, Rattkin Ruins, Munkharama, Ukpyr, Old Funhouse, Old Cemetery, Old City
+      route Orkogre Forest > North Forest > Rattkin Ruins
+      rumours: Ratsputin has been fighting Kymas Turan at River Road | Ratsputin has been fighting Lord Galiere at River Road | Ratsputin has aquired the Crystal map from King Ulgar | Ratsputin has aquired the Fools map from King Ulgar | Ratsputin has defeated King Ulgar at New City
+13 Mick the Pick        the Rattkin            home Rattkin Ruins   at Eyrn River      strength 0/20  DEAD
+      visited Rattkin Ruins, Old Funhouse
+      route River Road > Orkogre Forest > North Forest > Nyctalinth
+      rumours: Mick the Pick has been sighted at Rattkin Ruins | Mick the Pick has been sighted at Munkharama | Mick the Pick has formed an alliance with Xen Xheng
+14 Dame Ke-Li           the Helazoid           home City of Sky     at City of Sky     strength 90/90  stationary (leader)
+      visited City of Sky
+15 Jan-Ette             the Helazoid           home City of Sky     at New City        strength -1/65  DORMANT (strength -1)
+      visited City of Sky
+16 Magna Dane           the Dane               home Dionysceus      at Dionysceus      strength 80/80  stationary (leader)
+      knows where Temple, Dragon, Legend
+      has had Temple, Crystal, Fools
+      visited Dionysceus
+      rumours: Magna Dane has aquired the Crystal map from Kymas Turan
+17 Kymas Turan          the Dane               home Dionysceus      at Red Forest      strength 27/45  travelling -> Dionysceus
+      holds Temple, Crypt
+      knows where Temple, Dragon, Crypt, Legend
+      has had Temple, Crypt, Crystal, Fools
+      visited New City, Dionysceus, Nyctalinth, Orkogre Castle, Munkharama, Ukpyr, Old Cemetery
+      route Myrmideon Road > Dionysceus
+      rumours: Kymas Turan has been fighting Brother TShober at River Road | Kymas Turan has been sighted at Old Cemetery | Kymas Turan has been fighting Brother TShober at Nyctalinth | Kymas Turan has aquired the Crypt map from Ratsputin | Kymas Turan has been fighting Brother TShober at Orkogre Forest
+18 Xen Xheng            the Munk               home Munkharama      at Munkharama      strength 81/81  stationary (leader)
+      knows where Temple, Dragon, Crypt, Legend, Crystal, Fools
+      has had Temple, Crypt, Crystal, Fools
+      solved Temple
+      visited Munkharama
+      rumours: Xen Xheng has aquired the Crystal map from Brother TShober | Xen Xheng has aquired the Fools map from Lt. Gruntwrapper
+19 Brother TShober      the Munk               home Munkharama      at North Forest    strength 40/45  travelling -> Munkharama
+      knows where Temple, Dragon, Crypt, Legend
+      has had Temple, Crypt, Crystal, Fools
+      solved Temple
+      visited New City, Nyctalinth, Orkogre Castle, Rattkin Ruins, Munkharama, Ukpyr, Lost Temple, Old Cemetery
+      route Orkogre Forest > River Road > Eyrn River > Munkharama
+      rumours: Brother TShober has been sighted at Old Funhouse | Brother TShober has been fighting Kymas Turan at Nyctalinth | Brother TShober has been sighted at Rattkin Ruins | Brother TShober has been sighted at Orkogre Castle | Brother TShober has been fighting Kymas Turan at Orkogre Forest
+20 Bela                 unholy terrors         home Ukpyr           at Ukpyr           strength -1/50  DORMANT (strength -1)
+21 Your Party           you                    home New City        at Munkharama      strength -1/0  DORMANT (strength -1)
+      holds Dragon, Legend
+      knows where Temple, Dragon, Legend
+      has had Dragon, Legend
+
+MAPS (11 x 6 bytes at DS 0x84a6)
+ 0 Temple   carried by Kymas Turan             studied at Munkharama      opens gate 0, then heads to Lost Temple
+ 1 Boat     lies at Old Funhouse               studied at New City        opens gate 1, then heads to Wilderness
+ 2 Serpent  lies at Old Cemetery               studied at Wilderness      opens gate 2, then heads to Dragon Mtns.
+ 3 Dragon   carried by Your Party              studied at Dragon Mtns.    opens gate 3, then heads to Isle of Crypts
+ 4 Sphinx   lies at Witch Mtns.                studied at Isle of Crypts 
+ 5 Crypt    carried by Kymas Turan             studied at Isle of Crypts 
+ 6 Legend   carried by Your Party              studied at Isle of Crypts  opens gate 4, then heads to Ancient Tombs
+ 7 Crystal  carried by Lord Galiere            studied at Ancient Tombs  
+ 8 Star     lies at Ancient Tombs              studied at City of Sky    
+ 9 Globe    lies at City of Sky                studied at Ancient Tombs  , then heads to Wilderness
+10 Fools    carried by Lord Galiere            studied at Wilderness     
+
+LOCATIONS (26 x 4 bytes at DS 0x8976)
+ 0 New City        map 14  owner -                      reveals Orkogre Castle
+ 1 Dionysceus      map 15  owner the Dane              
+ 2 Nyctalinth      map 16  owner the T'Rang            
+ 3 Orkogre Castle  map 17  owner the Gorn               reveals Old Cemetery
+ 4 Rattkin Ruins   map 18  owner the Rattkin            reveals Old Funhouse
+ 5 Munkharama      map 19  owner the Munk              
+ 6 City of Sky     map 20  owner the Helazoid          
+ 7 Ukpyr           map 21  owner the Umpani            
+ 8 Witch Mtns.     map 27  owner -                     
+ 9 Lost Temple     map 23  owner the Munk              
+10 Giantlands      map  7  owner -                      reveals Witch Mtns.
+11 Isle of Crypts  map 24  owner -                     
+12 Tramontaine     map  6  owner -                     
+13 Dragon Mtns.    map 25  owner -                      reveals City of Sky
+14 Old Funhouse    map 29  owner the Rattkin            reveals Old City
+15 Old Cemetery    map 28  owner -                      reveals Rattkin Ruins
+16 Old City        map 30  owner -                     
+17 Myrmideon Road  map  0  owner -                     
+18 Red Forest      map  1  owner -                     
+19 Orkogre Forest  map  3  owner -                     
+20 River Road      map  4  owner -                     
+21 Eyrn River      map  8  owner -                      reveals Giantlands
+22 Wilderness      map 13  owner -                     
+23 Wilderness      map  5  owner -                     
+24 North Forest    map  2  owner -                     
+25 Ancient Tombs   map 26  owner -                      hint: Star map
+
+TRAVEL LINKS (32 x 4 bytes at DS 0x8a6e): from - to, steps, gate
+   New City        - Isle of Crypts   12 steps  needs gate 3
+   New City        - Old City          1 steps
+   New City        - Myrmideon Road   14 steps
+   New City        - River Road        4 steps
+   New City        - Wilderness       24 steps  needs gate 1
+   Dionysceus      - Myrmideon Road    4 steps
+   Nyctalinth      - Old Cemetery      4 steps
+   Nyctalinth      - Red Forest        1 steps
+   Nyctalinth      - North Forest      9 steps
+   Orkogre Castle  - Orkogre Forest    5 steps
+   Rattkin Ruins   - Old Funhouse      1 steps
+   Rattkin Ruins   - North Forest      8 steps
+   Munkharama      - Lost Temple       1 steps  needs gate 0
+   Munkharama      - Eyrn River        5 steps
+   Munkharama      - Wilderness        9 steps
+   City of Sky     - Dragon Mtns.     12 steps  needs gate 6
+   Ukpyr           - Tramontaine      12 steps
+   Ukpyr           - Wilderness        8 steps
+   Witch Mtns.     - Giantlands       10 steps
+   Lost Temple     - Wilderness        5 steps  needs gate 0
+   Giantlands      - Tramontaine      12 steps
+   Giantlands      - Old Funhouse      8 steps  needs gate 5
+   Giantlands      - Eyrn River       12 steps
+   Isle of Crypts  - Dragon Mtns.     12 steps  needs gate 3
+   Isle of Crypts  - Wilderness       24 steps  needs gate 3
+   Isle of Crypts  - Ancient Tombs    24 steps  needs gate 4
+   Dragon Mtns.    - Wilderness       24 steps  needs gate 2
+   Myrmideon Road  - Red Forest       14 steps
+   Red Forest      - North Forest     12 steps
+   Orkogre Forest  - River Road        8 steps
+   Orkogre Forest  - North Forest      8 steps
+   River Road      - Eyrn River        6 steps
+
+RELATIONS (12 x 12 signed at DS 0x89de): row = opinion held by, column = opinion of. Row 0 = your party's standing
+                                you Savant Kui     T'Rang     Umpani       Dane       Munk       Gorn    Rattkin   Helazoid Cosmic For unholy ter faction 11
+you                             100          0         26        -22         -7         -1         31         32          0          0          0          0
+the Savant Kui'Sa-Ka              0        100         80        -70         65        -85        -25         50          0       -100        -80          0
+the T'Rang                        0         90        100       -100        100       -100       -100        100       -100       -100        -35        -20
+the Umpani                        0        -90        -96        100       -100        100       -100       -100         20          0         30         20
+the Dane                          0        100        100       -100        100       -100        -96        -97        -15        -45        -45          0
+the Munk                          0       -100       -100        100       -100        100         84       -100         55        100         65         20
+the Gorn                          0        -20        -86       -100        -99        100        100       -100        -35          0         20          0
+the Rattkin                       0         55        100       -100       -100       -100       -100        100       -100        -35        -70        -20
+the Helazoid                      0        -90        -85         35        -35         65        -15       -100        100        100         35          0
+the Cosmic Forces                 0       -100        -45         20        -20         70          0        -45        100        100        -20         35
+unholy terrors                    0        -20        -80         55        -45         35         35       -100         20        -20        100          0
+faction 11                        0          0          0          0          0          0          0          0          0          0          0          0
+
+NPC RECORDS (SCENARIO.DBS section 5, 96 x 148 bytes; sizes from MASTER.HDR)
+ 0 H'JENN-RA            level  18  faction the T'Rang             roaming #0 H'Jenn-Ra T'Rang  gold 0
+ 1 SHRITIS T'RANG       level  14  faction the T'Rang             roaming #1 Shritis T'Rang  gold 15000
+      give item GOLDEN MEDALLION -> event 2
+ 2 K'BORRA T'RANG       level   6  faction the T'Rang             roaming #2 K'Borra T'Rang  gold 500
+ 3 D'RANG T'RANG        level  12  faction the T'Rang             roaming #3 D'Rang T'Rang  gold 5000
+ 4 GENERAL YAMO         level  15  faction the Umpani             roaming #4 General Yamo  gold 0
+ 5 RODAN LEWARX         level  15  faction the Umpani             roaming #5 Rodan Lewarx  gold 15000
+ 6 TRK. RHALLICK        level  12  faction the Umpani             roaming #6 Tracker Rhallick  gold 7500
+ 7 LT.GRUNTWRAPPER      level  10  faction the Umpani             roaming #7 Lt. Gruntwrapper  gold 2500
+ 8 KING ULGAR           level  16  faction the Gorn               roaming #8 King Ulgar  gold 12000
+ 9 LORD GALIERE         level  14  faction the Gorn               roaming #9 Lord Galiere  gold 7000
+10 CAPT. BOERIGARD      level   9  faction the Gorn               roaming #10 Capt. Boerigard  gold 500
+11 BARLONE'             level  15  faction the Rattkin            roaming #11 Barlone'  gold 0
+12 RATSPUTIN            level  10  faction the Rattkin            roaming #12 Ratsputin  gold 12500
+      after fight 0 -> event 6
+13 MICK THE PICK        level   7  faction the Rattkin            roaming #13 Mick the Pick  gold 2500
+14 DAME KE-LI           level  20  faction the Helazoid           roaming #14 Dame Ke-Li  gold 20000
+      give item HELAZOID'S BANNER -> event 3
+      buy item CREDIT CARD -> event 4
+15 JAN-ETTE             level  16  faction the Helazoid           roaming #15 Jan-Ette  gold 8500
+      end of meeting 0 -> event 3
+16 MAGNA DANE           level  18  faction the Dane               roaming #16 Magna Dane  gold 0
+17 KYMAS TURAN          level  10  faction the Dane               roaming #17 Kymas Turan  gold 10000
+18 XEN XHENG            level  14  faction the Munk               roaming #18 Xen Xheng  gold 12000
+19 BROTHER TSHOBER      level   6  faction the Munk               roaming #19 Brother TShober  gold 1000
+20 BELA                 level  21  faction unholy terrors         roaming #20 Bela  gold 5000
+24 DUNGORE              level   6  faction the Munk                gold 200
+      end of meeting 0 -> event 7
+25 PALUKE               level   9  faction the Gorn                gold 5000
+26 ROSSARIAN            level  10  faction the Umpani              gold 10000
+27 BELCANZOR            level  10  faction the Dane                gold 5000
+28 SAVANT TROOPER       level   7  faction the Savant Kui'Sa-Ka    gold 0
+29 FATHER RULAE         level  14  faction the Munk                gold 500
+      end of meeting 0 -> event 10
+30 SOGHEIM              level   6  faction the Munk                gold 200
+      end of meeting 0 -> event 7
+31 CAPT. BOERIGARD      level   9  faction the Gorn               roaming #10 Capt. Boerigard  gold 500
+32 PROF.WUNDERLAND      level  15  faction the Rattkin             gold 100
+      end of meeting 0 -> event 10
+33 COIN WELL            level   0  faction you                     gold 0
+34 BROTHER MOSER        level   8  faction the Munk                gold 7500
+      end of meeting 0 -> event 3
+35 KING ULGAR           level  16  faction the Gorn               roaming #8 King Ulgar  gold 0
+36 THE PALACE MUNK      level  14  faction the Munk                gold 0
+37 NIRVANNA             level  50  faction you                     gold 0
+38 DREAM MUNK           level   5  faction the Munk                gold 0
+39 BROTHER TSHOBER      level   6  faction the Munk               roaming #19 Brother TShober  gold 1000
+40 XEN XHENG            level  14  faction the Munk               roaming #18 Xen Xheng  gold 12000
+41 LORD GALIERE         level  14  faction the Gorn               roaming #9 Lord Galiere  gold 7000
+42 GHOST=MURKATOS       level  12  faction the Gorn                gold 0
+43 T'RANG GUARD         level  10  faction the T'Rang              gold 0
+44 H'JENN-RA            level  18  faction the T'Rang             roaming #0 H'Jenn-Ra T'Rang  gold 0
+45 SV. ?GUARD?          level  10  faction you                     gold 0
+      use item MYSTERY RAY -> event 3
+      end of meeting 0 -> event 6
+46 SHRITIS T'RANG       level  14  faction the T'Rang             roaming #1 Shritis T'Rang  gold 0
+47 BERTIE               level  14  faction the Rattkin             gold 6000
+      buy item FEATHER WEIGHT -> event 8
+48 BLIENMEIS            level  36  faction the Rattkin             gold 10000
+      caught stealing 0 -> event 5
+49 BARLONE'             level  15  faction the Rattkin            roaming #11 Barlone'  gold 0
+50 MAA-GOGG             level  32  faction you                     gold 0
+51 BLIENMEIS            level  36  faction the Rattkin             gold 10000
+      caught stealing 0 -> event 5
+52 GHOSTY VISAGE        level  10  faction you                     gold 0
+53 GHOST IN CHAINS      level  10  faction you                     gold 0
+54 THE VISION           level  10  faction you                     gold 0
+55 HILYNDA              level  10  faction you                     gold 0
+56 SPHINX               level  50  faction you                     gold 0
+57 THE COLOSSUS         level  20  faction you                     gold 0
+58 UMPANI GUARDS        level   8  faction the Umpani              gold 0
+59 SGT. BALBRAK         level  10  faction the Umpani              gold 0
+60 FUNHOUSE GADGET      level  10  faction you                     gold 0
+      end of meeting 0 -> event 19
+61 FUNHOUSE GADGET      level  10  faction you                     gold 0
+      end of meeting 0 -> event 19
+      use item PAINTED BALL -> event 3
+      use item BLACK BALL -> event 8
+62 FUNHOUSE GADGET      level  10  faction you                     gold 0
+      end of meeting 0 -> event 19
+      use item RUBBER BAND -> event 4
+      use item SPOOL HANDLE -> event 7
+      use item BLACK PYRAMID -> event 11
+63 TERMINALCONSOLE      level  10  faction you                     gold 0
+64 SGT. KABOMM          level  32  faction the Umpani              gold 10000
+65 LT. GROMO            level  15  faction the Umpani              gold 0
+66 K'BORRA T'RANG       level   6  faction the T'Rang             roaming #2 K'Borra T'Rang  gold 0
+67 RODAN LEWARX         level  15  faction the Umpani             roaming #5 Rodan Lewarx  gold 0
+68 UMPANI ARMSMAN       level  12  faction the Umpani              gold 0
+69 ALMAGORTE            level   6  faction the Dane                gold 2000
+      buy item JONGA POWDER -> event 13
+70 SPIRIT OF DANE       level   6  faction the Dane                gold 0
+71 TOLLEN DANE          level  12  faction the Dane                gold 0
+72 MYNTOR               level  14  faction the Dane                gold 0
+73 ASTRAL VISION        level  10  faction you                     gold 0
+74 DEMON SPAWN          level  18  faction the Dane                gold 0
+75 PHOONZANG            level  50  faction you                     gold 0
+76 * BROMBADEG *        level  24  faction you                     gold 0
+77 THE SPACESHIP        level  50  faction you                     gold 0
+      use item LOCKET = THE TOMB -> event 16
+      end of meeting 0 -> event 18
+78 THE SPHINX           level  50  faction you                     gold 0
+79 GHOSTLY HAG          level  12  faction you                     gold 0
+80 DK. S A V A N T      level  24  faction you                     gold 0
+81 STRANGE MACHINE      level  10  faction you                     gold 0
+      use item COMM-LINK DEVICE -> event 2
+82 VI DOMINA            level  24  faction you                     gold 0
+83 SPACESHIP            level  50  faction you                     gold 0
+      use item VITALIA'S DEVICE -> event 2
+84 THE ENEMY            level  50  faction you                     gold 0
+85 TSHOBER'S GHOST      level  18  faction the Munk                gold 0
+86 JAN-ETTE BATTLE      level  16  faction the Helazoid            gold 0
+87 JAN-ETTE             level  16  faction the Helazoid           roaming #15 Jan-Ette  gold 0
+88 JAN-ETTE             level  16  faction the Helazoid           roaming #15 Jan-Ette  gold 0
+89 HELAZOID GUARD       level  14  faction the Helazoid            gold 0

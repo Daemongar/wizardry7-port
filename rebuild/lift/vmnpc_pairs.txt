@@ -1,0 +1,91 @@
+5674 VPOPS.OVR 5a6e ratio 0.96: 5 diffs  
+       -if (v2 < 12) goto #;
+       -#:
+       -#(0);
+       -goto #;
+       -#:
+59a8 VPOPS.OVR 5dbe ratio 1.00: 0 diffs  f_5a6e=f_5674
+5a9d VPOPS.OVR 5eb3 ratio 1.00: 0 diffs  
+5af9 VPOPS.OVR 5112 ratio 1.00: 0 diffs  
+5b77 VPOPS.OVR 5190 ratio 1.00: 0 diffs  
+5bbb VPOPS.OVR 51d4 ratio 1.00: 0 diffs  f_5112=f_5af9
+5cdd VPOPS.OVR 52f6 ratio 1.00: 0 diffs  
+5f38 VPOPS.OVR 5f0f ratio 1.00: 0 diffs  g_90d6=g_93d6
+5f97 VPOPS.OVR 5f6e ratio 0.99: 2 diffs  
+       -#(72, 32, 247, 143);
+       +#(72, 32, 247, #);
+60e6 VPOPS.OVR 60bd ratio 1.00: 0 diffs  f_5f6e=f_5f97
+60fd VPOPS.OVR 60d4 ratio 1.00: 0 diffs  f_5f6e=f_5f97
+61e5 VDOPT.OVR 530a ratio 0.90: 4 diffs  
+       +if (a6 == 0) goto #;
+       +if (# == 0) goto #;
+       +return [#()];
+       +#:
+67ed VTREA.OVR d40d ratio 1.00: 0 diffs  
+6868 VPOPS.OVR 6162 ratio 0.84: 72 diffs  
+       -if (a16 != 1) goto #;
+       -ve = 0;
+       -goto #;
+       -#:
+       -#(v2 + ve, 98, 6 * ve + 164, 221, 6 * ve + 168, (char)(ve + 49), 0);
+       -ve++;
+       -#:
+       -if (ve < #) goto #;
+       -#(v2 + #, -1, 0, 0, 0, 0, 0);
+       -#:
+       -if (v1ae != 13) goto #;
+       -v4 = W(v4 * 2 + bp + -462);
+       -goto #;
+       -#:
+7219 VTREA.OVR a21e ratio 1.00: 0 diffs  
+8add VTREA.OVR 9b1f ratio 0.97: 3 diffs  
+       +#(0);
+       +#();
+       +v2 = -1;
+8be1 VTREA.OVR 87fd ratio 1.00: 0 diffs  
+8cde VTREA.OVR 88fa ratio 1.00: 0 diffs  0x93fe=0x96a2 f_d247=f_d597 g_93ae=g_9652 g_93d6=g_967a g_95b6=g_985a
+8e40 VTREA.OVR 8a5c ratio 1.00: 0 diffs  f_88fa=f_8cde
+8e81 VPOPS.OVR 7cd9 ratio 0.95: 18 diffs  
+       -#(4, v4 + 8, v6 + 23, v4 + 80, v6 + 31, 85, 13);
+       +#(4, v4 + 8, v6 + 23, v4 + 80, v6 + 31, 13, 0);
+       -if (v20 < v16) goto #;
+       -v20++;
+       -#:
+       -if (v20 == -1) goto #;
+       -if (v20 < v16) goto #;
+       -if (v16 + v1e - 1 >= v20) goto #;
+       -#:
+       -v20 = v16;
+       -#:
+       +v20 = #(v20, v16, v1e);
+       -if (a6 == 0) goto #;
+       -#(v4 + 8, v6 + 7, 12, 1, 1);
+9800 VBASE.OVR bc86 ratio 0.81: 3 diffs  
+       -return [#(12, 146, 318, 198)];
+       +#();
+       +return [#(34, 142, 285, 198)];
+a4de VTREA.OVR a6f6 ratio 1.00: 0 diffs  
+a4fb VTREA.OVR a713 ratio 1.00: 0 diffs  
+a802 VTREA.OVR a6d0 ratio 1.00: 0 diffs  
+c499 VTREA.OVR d985 ratio 1.00: 0 diffs  
+c518 VTREA.OVR da04 ratio 1.00: 0 diffs  
+c573 VTREA.OVR da5f ratio 1.00: 0 diffs  g_966a=g_9df2
+c5e4 VTREA.OVR dad0 ratio 1.00: 0 diffs  
+c622 VTREA.OVR db0e ratio 1.00: 0 diffs  
+c6ae VTREA.OVR db9a ratio 1.00: 0 diffs  
+c74f VTREA.OVR dc3b ratio 1.00: 0 diffs  
+c7e8 VTREA.OVR dcd4 ratio 1.00: 0 diffs  f_d985=f_c499 f_da04=f_c518 f_dad0=f_c5e4 f_dc3b=f_c74f g_9124=g_93d6
+c8b3 VPOPS.OVR 6ce9 ratio 0.99: 10 diffs  
+       -if (v22 < v18) goto #;
+       -v22++;
+       -#:
+       -if (v22 == -1) goto #;
+       -if (v22 < v18) goto #;
+       -if (v18 + v20 - 1 >= v22) goto #;
+       -#:
+       -v22 = v18;
+       -#:
+       +v22 = #(v22, v18, v20);
+d597 VTREA.OVR d247 ratio 1.00: 0 diffs  
+d6a9 VTREA.OVR 5f9b ratio 1.00: 0 diffs  
+dc71 VMELE.OVR 5309 ratio 1.00: 0 diffs  

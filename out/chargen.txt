@@ -1,0 +1,284 @@
+WIZARDRY VII - CHARACTER CREATION  (overlay VPCMK; driver b342)
+==============================================================================
+
+CREATION SEQUENCE (b342)
+  1. Clear the 0x248-byte record, copy the name.
+  2. Race (9402): stats start at the race base values below (9074).
+  3. Gender (94df): female = STR -2, PER +1, KAR +1 (93d9). Male = no change.
+  4. Bonus points: random(6)+5; two separate 1-in-20 chances of +8 each;
+     if the result is < 9 it is re-rolled as random(4)+8.  (g_978a==1 -> random(10)+21:
+     a debug/cheat path; nothing in VPCMK ever sets g_978a to 1.)
+  5. Class (95cc): a class is offered if the bonus points can lift every stat to that
+     class's minimum (90c8/92d8). Picking it spends exactly those points automatically.
+     Valkyrie also requires female.
+  6. Spend the remaining points (96de): any stat up to 18, can be taken back; all must be spent.
+  7. b2b5: base miss value 100 (+class modifier), HP/stamina/carry/age (aad1),
+     spell-point dice (ae3c), level 1, empty equip slots, resistances + combat stats (a0ce).
+  8. Starting gear (9cc9), character sheet (6b87), portrait (b127).
+  9. Skill points (a74d/a5c7), allocation screen (7c5c), spell picks (8da0).
+ 10. Karma spin (997b): KAR = random(19), +1 if female; the player stops the wheel.
+ 11. Starting disposition of all 96 NPCs toward the character (9b25/9ae8) = 40 - 4 x |KAR - 9|:
+     KAR 9 is best (40); KAR 0 gives 4, KAR 18 gives 4, KAR 19 gives 0.  Confirm; write to PCFILE.DBS.
+
+RACE BASE STATS (minimums; female adjust STR-2 PER+1 KAR+1 applied after)
+  race        STR  INT  PIE  VIT  DEX  SPD  PER  KAR   total
+  HUMAN         9    8    8    9    9    8    8    0    59
+  ELF           7   10   10    7    9    9    8    0    60
+  DWARF        11    6   10   12    7    7    7    0    60
+  GNOME        10    7   13   10    8    6    6    0    60
+  HOBBIT        8    7    6    9   10    7   13    0    60
+  FAERIE        5   11    6    6   10   14   12    0    64
+  LIZARDMAN    12    5    5   14    8   10    3    0    57
+  DRACON       10    7    6   12   10    8    6    0    59
+  FELPURR       7   10    7    7   10   12   10    0    63
+  RAWULF        8    6   12   10    8    8   10    0    62
+  MOOK         10   10    6   10    7    7    9    0    59
+  (KAR base is always 0 - it is set later by the karma spin.)
+
+CLASS STAT MINIMUMS
+  class       STR  INT  PIE  VIT  DEX  SPD  PER
+  FIGHTER      12    .    .    .    .    .    .
+  MAGE          .   12    .    .    .    .    .
+  PRIEST        .    .   12    .    .    .    8
+  THIEF         .    .    .    .   12    8    .
+  RANGER       10    8    8   11   10    8    8
+  ALCHEMIST     .   13    .    .   13    .    .
+  BARD          .   10    .    .   12    8   12
+  PSIONIC      10   14    .   14    .    .   10
+  VALKYRIE     10    .   11   11   10   11    8   female only
+  BISHOP        .   15   15    .    .    .    8
+  LORD         12    9   12   12    9    9   14
+  SAMURAI      12   11    .    9   12   14    8
+  MONK         13    8   13    .   10   13    8
+  NINJA        12   10   10   12   12   12    .
+
+BONUS POINTS - exact distribution
+   8   15.04%  ##############################
+   9   30.08%  ############################################################
+  10   30.08%  ############################################################
+  11   15.04%  ##############################
+  13    1.58%  ###
+  14    1.58%  ###
+  15    1.58%  ###
+  16    1.58%  ###
+  17    1.58%  ###
+  18    1.58%  ###
+  21    0.04%  
+  22    0.04%  
+  23    0.04%  
+  24    0.04%  
+  25    0.04%  
+  26    0.04%  
+  mean 10.11;  P(>=13) = 9.75%;  P(>=18) = 1.833%
+
+POINTS NEEDED TO QUALIFY  (race x class; M/F where gender changes it; "-" = impossible, e.g. a stat over 18)
+             FIGHTE MAGE   PRIEST THIEF  RANGER ALCHEM BARD   PSIONI VALKYR BISHOP LORD   SAMURA MONK   NINJA 
+  HUMAN      3/5    4      4      3      4/6    9      9/8    14/15  F12    14     18/19  15/17  15/17  17/19 
+  ELF        5/7    2      2      3      8/10   7      7/6    16/17  F13    10     18/19  16/18  14/16  16/18 
+  DWARF      1/3    6      3/2    6      7      13     15/14  13     F9     15/14  17/18  19/20  17/18  15/17 
+  GNOME      2/4    5      2/1    6      8/9    11     15/14  15/16  F11    12/11  18/19  20/21  15/16  17/19 
+  HOBBIT     4/6    5      6      3      8/10   9      6      14/16  F15    17     18/19  17/19  19/21  21/23 
+  FAERIE     7/9    1      6      2      12/14  5      2      16/18  F17    13     21/22  12/14  15/17  19/21 
+  LIZARDMAN  0/2    7      12/11  4      13/12  13     18/17  16/15  F13    25/24  23/24  19/20  22/23  16/18 
+  DRACON     2/4    5      8/7    2      5/6    9      11/10  13/14  F11    19/18  19/20  16/17  18/19  15/17 
+  FELPURR    5/7    2      5      2      8/10   6      4/3    14/16  F13    13     19/20  12/14  13/15  15/17 
+  RAWULF     4/6    6      0      4      7/9    12     10/9   14/16  F10    12     15/16  19/21  15/17  18/20 
+  MOOK       2/4    2      6      6      7/9    9      9/8    9/10   F15    14     19/20  15/17  19/21  18/20 
+  Minimum roll is 8 (when the re-roll gives 8); a class needing more than the roll is greyed out.
+
+STARTING HP / STAMINA / CARRY / AGE (aad1)
+  Age      = random(1000) + 6570 days   (18.0 - 20.7 years)
+  HP       = class roll + 4  (+3 instead of +4 if VIT < 8), +1 if VIT >= 16, +1 more if VIT >= 18
+  Stamina  = (2*VIT + STR) * 3,  + VIT if VIT >= 16, + VIT again if VIT >= 18
+  Carry    = ((2*STR + VIT) * 3, + STR if STR >= 16, + STR again if >= 18) * 15   (Faerie: * 10)
+  Base miss value = 100 + class modifier (lower = hits more often)
+  class      HP roll  miss mod
+  FIGHTER    6-10     -3
+  MAGE       2-4      +0
+  PRIEST     4-7      +0
+  THIEF      3-6      -1
+  RANGER     2d4+6    -2
+  ALCHEMIST  3-6      +0
+  BARD       2-5      +0
+  PSIONIC    3-5      +0
+  VALKYRIE   5-9      -4
+  BISHOP     3-6      +0
+  LORD       8-14     -4
+  SAMURAI    2d4+6    -5
+  MONK       4-7      -2
+  NINJA      4-8      -2
+
+SKILL POINTS (a74d -> a5c7)
+  Four pools: n = (statA + statB)/6 + classParam - 3, at least 1; pool = random(n/2 .. n).
+     weapons   STR+SPD    param = class value 1
+     physical  VIT+DEX    param = class value 2
+     personal  PER+KAR    param = 5 for every class (but see note)
+     academia  INT+PIE    param = class value 3
+  Note: KAR is still 0 here (the karma spin comes later), so the personal pool is PER-only.
+  No class may train a personal skill at creation (all class flags are 000000), so that pool
+  is hidden and its points are lost.
+  Signature skills are pre-set from a pool before allocation (a6f7):
+     value = pool/divisor - (level-1)/2, clamped 0..pool, then subtracted from the pool.
+  Allocation (7738): 1 point = 1 skill point, cap 100, can't go below the starting value,
+  only skills flagged '1' for the class are listed. All points must be spent.
+  class       weapons physical academia   signature skills (pool/divisor)
+  FIGHTER          10        6        3   -
+  MAGE              3        4       12   THAUMATURGY (academia/2)
+  PRIEST            3        4       12   THEOLOGY (academia/2)
+  THIEF             5       10        4   SKULDUGGERY (physical/2)
+  RANGER            7        7        5   BOWS (weapons/3), SCOUTING (physical/3)
+  ALCHEMIST         3        4       12   ALCHEMY (academia/2)
+  BARD              6        7        6   MUSIC (physical/2)
+  PSIONIC           3        4       12   THEOSOPHY (academia/2)
+  VALKYRIE          9        5        5   POLE&STAFF (weapons/3)
+  BISHOP            3        3       13   THAUMATURGY (academia/3), THEOLOGY (academia/2)
+  LORD              9        5        5   DIPLOMACY (academia/3)
+  SAMURAI           9        5        5   SWORD (weapons/2)
+  MONK              7        6        6   HANDS&FEET (weapons/3), THEOSOPHY (academia/3)
+  NINJA             8        7        4   HANDS&FEET (weapons/3), NINJUTSU (physical/3)
+
+TRAINABLE SKILLS BY CLASS (class flag strings; X = may raise at creation / level-up)
+                    FIG MAG PRI THI RAN ALC BAR PSI VAL BIS LOR SAM MON NIN
+  -- weapons
+  WAND&DAGGER        X   X   .   X   X   X   X   X   X   .   X   X   X   X 
+  SWORD              X   .   .   X   X   .   X   .   X   .   X   X   .   X 
+  AXE                X   .   .   X   X   .   X   .   X   .   X   X   .   X 
+  MACE&FLAIL         X   .   X   X   X   X   X   X   X   X   X   X   X   X 
+  POLE&STAFF         X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  THROWING           X   X   .   X   X   X   X   X   X   .   X   X   X   X 
+  SLING              X   X   X   X   X   .   X   X   X   X   X   X   X   X 
+  BOWS               X   X   .   X   X   .   X   .   X   .   X   X   X   X 
+  SHIELD             X   .   X   X   X   .   X   .   X   X   X   X   .   X 
+  HANDS&FEET         .   .   .   .   .   .   .   .   .   .   .   .   X   X 
+  -- physical
+  SWIMMING           X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  CLIMBING           X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  SCOUTING           X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  MUSIC              .   .   .   .   .   .   X   .   .   .   .   .   .   . 
+  ORATORY            .   X   X   X   .   .   X   X   X   X   X   X   X   . 
+  LEGERDEMAIN        .   .   .   X   X   .   X   .   .   .   .   .   .   X 
+  SKULDUGGERY        .   .   .   X   X   .   X   .   .   .   .   .   .   X 
+  NINJUTSU           .   .   .   X   X   .   X   .   .   .   .   .   X   X 
+  -- personal
+  FIREARMS           .   .   .   .   .   .   .   .   .   .   .   .   .   . 
+  REFLEXTION         .   .   .   .   .   .   .   .   .   .   .   .   .   . 
+  SNAKE SPEED        .   .   .   .   .   .   .   .   .   .   .   .   .   . 
+  EAGLE EYE          .   .   .   .   .   .   .   .   .   .   .   .   .   . 
+  POWER STRIKE       .   .   .   .   .   .   .   .   .   .   .   .   .   . 
+  MIND CONTROL       .   .   .   .   .   .   .   .   .   .   .   .   .   . 
+  -- academia
+  ARTIFACTS          X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  MYTHOLOGY          X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  MAPPING            X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  SCRIBE             X   X   X   X   X   X   X   X   X   X   X   X   X   X 
+  DIPLOMACY          .   .   X   .   .   .   .   .   .   X   X   .   .   . 
+  ALCHEMY            .   .   .   .   X   X   .   .   .   .   .   .   .   X 
+  THEOLOGY           .   .   X   .   .   .   .   .   X   X   X   .   .   . 
+  THEOSOPHY          .   .   .   .   .   .   .   X   .   .   .   .   X   . 
+  THAUMATURGY        .   X   .   .   .   .   X   .   .   X   .   X   .   . 
+  KIRIJUTSU          .   .   .   .   .   .   .   .   .   .   .   X   X   X 
+
+SPELLS AT CREATION (ae3c, 8da0)
+  Picks: Mage, Priest, Alchemist, Psionic = 2 spells of their school; Bishop = 1 Mage + 1 Priest.
+  Only level-1 spells of the school are offered. Each pick adds SP to the spell's realm:
+     spellLevel * (PIE/6) + 1, raised if needed so the realm has at least the spell's cost.
+  Hybrid classes (Bard, Ranger, Valkyrie, Lord, Samurai, Monk, Ninja) start with no spells.
+
+  Spell-point growth die per realm (char+0x160, used at level-up and for SP regen):
+     b = [ (VIT + 2*PIE)/3 > 13 ] + [ > 16 ]  + 1 if Faerie, - 1 if Lizardman
+     die = b + class offset, minimum 1
+  class         FIRE   WATER     AIR   EARTH  MENTAL  DIVINE
+  FIGHTER        b+1     b+1     b+1     b+1     b+1     b+1
+  MAGE           b+3     b+3     b+2     b+2     b+2     b+3
+  PRIEST         b+2     b+3     b+2     b+2     b+3     b+3
+  THIEF          b+1     b+1     b+1     b+1     b+1     b+1
+  RANGER         b+1     b+1     b+2     b+2     b+2     b+1
+  ALCHEMIST      b+3     b+2     b+3     b+3     b+2     b+2
+  BARD           b+2     b+2     b+1     b+1     b+2     b+1
+  PSIONIC        b+3     b+2     b+2     b+2     b+4     b+2
+  VALKYRIE       b+1     b+2     b+2     b+1     b+1     b+2
+  BISHOP         b+2     b+2     b+2     b+2     b+2     b+3
+  LORD           b+1     b+2     b+2     b+1     b+1     b+2
+  SAMURAI        b+2     b+2     b+1     b+1     b+1     b+2
+  MONK           b+2     b+1     b+1     b+1     b+3     b+1
+  NINJA          b+2     b+1     b+2     b+2     b+1     b+1
+
+RESISTANCES (a0ce -> 9f47, 9ef4)
+  Class: resist[i] = 4*(letter_i - 'A') + digit_i * (min(level,17) - 1); each change clamped 0..125.
+  Then race bonuses, then stat bonuses:
+     VIT > 15: POISON +5, LIFEFORCE +5     INT > 15: HYPNOSIS +5
+     SPD > 15: MISSILES +5, PARALYSIS +5
+  class      SPECI  FIRE LIGHT  COLD PARAL   AIR POISO MISSI  ACID HYPNO PSION LIFEF MAGIC DEATH   (level 1 values / +per level)
+  FIGHTER        0     8     4     8     4     8     8     8     8    28     8    28     4     0
+                 .    +2    +2    +2    +2    +2    +3    +2    +1    +1    +2    +2    +3     .
+  MAGE           0     8     4     8     8    12    16     8     8    16    16    16    24     0
+                 .    +2    +1    +2    +1    +2    +1    +2    +1    +1    +1    +3    +3     .
+  PRIEST         0     8    16     8     8    16    24     8     8    32    20    40    20     0
+                 .    +2    +2    +2    +2    +2    +2    +2    +1    +2    +2    +2    +2     .
+  THIEF          0     8    28     8    28    28    24     8     8     8    16     8    28     0
+                 .    +2    +3    +2    +2    +3    +2    +2    +1    +1    +2    +2    +3     .
+  RANGER         0     8     8     8     8    12     8     8     8    28    28    40    12     0
+                 .    +2    +2    +2    +2    +2    +3    +2    +1    +2    +3    +2    +3     .
+  ALCHEMIST      0     8     4     8     8    12    16     8     8    16    16    16    24     0
+                 .    +2    +1    +2    +1    +2    +1    +2    +1    +1    +1    +3    +3     .
+  BARD           0     8    28     8    28    28    24     8     8     8    16     8    28     0
+                 .    +2    +3    +2    +2    +3    +2    +2    +1    +1    +2    +2    +3     .
+  PSIONIC        0     8    32     8    32     4    28     8     8    20    40    20    20     0
+                 .    +2    +3    +2    +3    +1    +1    +2    +1    +1    +3    +3    +3     .
+  VALKYRIE       0     8     8     8     8    12     8     8     8    28    28    40    12     0
+                 .    +2    +2    +2    +2    +2    +3    +2    +1    +2    +3    +2    +3     .
+  BISHOP         0     8    16     8     8    16    24     8     8    32    20    40    20     0
+                 .    +2    +2    +2    +2    +2    +2    +2    +1    +2    +2    +2    +2     .
+  LORD           0     8     8     8     8    12     8     8     8    32    20    40    16     0
+                 .    +2    +2    +2    +2    +2    +3    +2    +1    +2    +1    +2    +3     .
+  SAMURAI        0     8    28     8    28    12     8     8     8    28    20    32    12     0
+                 .    +2    +3    +2    +3    +2    +3    +2    +1    +1    +1    +2    +3     .
+  MONK           0     8    40     8    24    12    28     8     8    20    40    32    12     0
+                 .    +2    +3    +2    +2    +2    +1    +2    +1    +1    +2    +3    +2     .
+  NINJA          0     8    40     8    28    28    24     8     8    32    16     8     4     0
+                 .    +2    +3    +2    +2    +3    +2    +2    +1    +2    +1    +2    +2     .
+  race bonuses:
+    HUMAN      LIFEFORCE +20
+    ELF        HYPNOSIS +20
+    DWARF      POISON +VIT/5*5, MAGIC +VIT/5*5
+    GNOME      MAGIC +VIT/5*5
+    HOBBIT     POISON +VIT/5*5, MAGIC +VIT/5*5
+    FAERIE     MAGIC +25, PARALYSIS +25, MISSILES +25, PSIONIC +25, LIFEFORCE +25
+    LIZARDMAN  PSIONIC +25, ACID +10, COLD -20
+    DRACON     PSIONIC +25, ACID +10, COLD -20
+    FELPURR    MISSILES +15, PARALYSIS +20, COLD +20
+    RAWULF     COLD +20
+    MOOK       MAGIC +25, COLD +15
+
+COMBAT STATS (a0ce -> 9fdc), recomputed on level-up; creation then resets them
+  L = max(level, previous-class level), capped 20; cap = min(A, L/3 + 1)
+     attacks (DEX) = clamp(DEX/6 + (L + B - C)/B - 1, 1, cap)        char+0x243
+     attacks (SPD) = clamp(SPD/6 + (L + D - E)/D - 1, 1, cap)        char+0x244
+     initiative    = min(L, 15) + SPD                                char+0x245
+  At creation b2b5 overrides these to 1, 1 and SPD+1.
+  Heavy load (over 50/66/75/90% of carry) drops both attack counts to 1 in combat.
+  A,B,C,D,E = 4,7,5,6,3          Fighter Ranger Valkyrie Lord Samurai Monk Ninja
+  A,B,C,D,E = 2,12,12,7,7        Mage Alchemist Psionic Bishop
+  A,B,C,D,E = 3,10,8,7,5         Priest Thief Bard
+
+  Base AC (char+0x1B6) = 10, -1 if SPD > 15, -1 more if SPD > 17, -2 Faerie,
+     Monk/Ninja: -(level/2, or 10 at level 21+) - Ninjutsu/10. Copied to 5 body-location slots.
+  Bare-hand attack (164f): damage dice from Hands&Feet/5; Monk/Ninja get extra and a crit chance
+     from Kirijutsu/5.
+
+STARTING EQUIPMENT (9cc9)
+  FIGHTER    LONGSWORD, LEATHER CUIRASS, FUR LEGGING, SANDALS, BUCKLER SHIELD
+  MAGE       STAFF, ROBES (U), ROBES (L), SANDALS, MAGIC MISSILE
+  PRIEST     QUARTER STAFF, ROBES (U), ROBES (L), SANDALS, LT. HEAL
+  THIEF      CUTLASS, CLOTH SHIRT, CLOTH PANTS, BUSKINS, BITE DAGGER
+  RANGER     SHORT BOW, WILLOW ARROW, SUEDE DOUBLET, SUEDE PANTS, BUSKINS
+  ALCHEMIST  STAFF, ROBES (U), ROBES (L), SANDALS, CHERRY BOMB
+  BARD       SLING, BULLET STONE, CLOTH SHIRT, CLOTH PANTS, POET'S LUTE
+  PSIONIC    DAGGER, ROBES (U), ROBES (L), SANDALS, SHADOW CLOAK
+  VALKYRIE   SPEAR, FUR HALTER, CHAMOIS SKIRT, SANDALS, LEATHER HELM
+  BISHOP     QUARTER STAFF, ROBES (U), ROBES (L), SANDALS, MITRE
+  LORD       BROADSWORD, QUILT TUNIC, QUILT LEGGING, BUSKINS, STEEL HELM
+  SAMURAI    KATANA, WAKIZASHI, ROBES (U), ROBES (L), SANDALS
+  MONK       BO, SHURIKEN, ROBES (U), ROBES (L), SANDALS
+  NINJA      SHURIKEN, NINJA COWL, NINJA GARB (U), NINJA GARB (L), TABI BOOTS
+  Faerie     FAERIE STICK, GOSSAMER GOWN (U), GOSSAMER GOWN (L), LT. HEAL, FAERIE DUST   (replaces the class kit)

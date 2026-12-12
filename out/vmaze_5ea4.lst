@@ -1,0 +1,22 @@
+0000:5ea4  MOV AX,0xfffe
+0000:5ea7  CALL 0x0000:4452
+0000:5eaa  MOV AX,[0x8f1c]
+0000:5ead  MOV DX,word ptr [0x8f1e]
+0000:5eb1  MOV CX,0x5a0
+0000:5eb4  MOV BX,0x0
+0000:5eb7  CALL 0x0000:4a14
+0000:5eba  MOV CX,0x3c
+0000:5ebd  MOV BX,0x0
+0000:5ec0  CALL 0x0000:49e6
+0000:5ec3  MOV word ptr [BP + -0x2],AX
+0000:5ec6  MOV CX,0x3
+0000:5ec9  IMUL CX
+0000:5ecb  MOV BX,AX
+0000:5ecd  MOV AL,byte ptr [BX + 0xc6]
+0000:5ed1  SUB AH,AH
+0000:5ed3  PUSH AX
+0000:5ed4  MOV AL,byte ptr [BX + 0xc5]
+0000:5ed8  SUB AH,AH
+0000:5eda  PUSH AX
+0000:5edb  MOV AL,byte ptr [BX + 0xc4]
+0000:5edf  SUB AH,AH

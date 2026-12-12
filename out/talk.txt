@@ -1,0 +1,2904 @@
+TALK RULES (VMNPC)
+  Input is split into words. Each word is classed by the vocabulary lists (messages 7000-7197):
+    verbs TELL IS ARE AM HAVE WANT GIVE TAKE USE GET (+ synonyms 7160-7197)
+    question words WHO WHAT WHEN WHERE WHICH WHY HOW
+    social words HI BYE YES NO MAYBE THANK (insult) FORGET HELP HA
+    pronouns IT THIS THAT THERE HE SHE ... refer back to the last topic; YOU/ME/WE swap speaker
+    filler OF THE ABOUT FOR A AN SOME; NOT; TO.
+  Topics are matched against this NPC's own list first (message id in NPC record +0x68, 5 messages per
+  topic), then the shared list at message 8000+. Each topic: header, then WHO, WHAT, HOW, WHERE answers.
+  WHY uses the WHAT answer; a topic of kind 'person' answers WHO, others reply "I don't know anyone named".
+  Answer codes: '$n' runs NPC event n (record +0x40 table -> event script in SCENARIO section 6),
+    '&n' gives this faction's opinion of faction n-1 (messages 1900 + 3 x faction + band; band by
+    relation: <= -26 hostile, -25..24 neutral, >= 25 friendly; own faction says 'We shall be victorious!'),
+    '-n' repeats the answer n slots earlier, empty = "I don't know ^".
+  Social words: HI -> greeting (record +0x6c), BYE -> farewell (+0x6e) and ends the talk,
+    insult -> disposition -1..5 and 50% the NPC ends the talk, HA -> 50% once: disposition +1..3 (if < 50),
+    FORGET clears the topic, YES after "Are you asking about X?" accepts the guess.
+  Asking about rumours/news with no topic: the NPC offers a rumour for 50 GP (pooled gold is used if needed);
+    the first one is about a map (once per meeting), later ones come from the roaming-NPC rumour logs.
+  Typing PHOONZANG matters for NPC 0x4d; NPCs 0x2d, 0x51, 0x53 ignore everything typed.
+
+
+NPC CONVERSATIONS
+
+=== 0 H'JENN-RA   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 1 SHRITIS T'RANG   (topics at message 11400)
+  HELLO: Hsssst!
+  BYE:   Hsst!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Shritis T'Rang...
+        WHAT/WHY           I am master of T'Rang assassins...
+        HOW (also default) My plans are not for you to know...
+        WHERE              My plans are not for you to know...
+    SHRITIS (exact)              = same as the topic above
+    H'JENN-RA (exact)            (person: answers WHO)
+        WHO                The great H'Jenn-Ra, Lord of T'Rang, is very wise...
+        WHAT/WHY           The great H'Jenn-Ra, Lord of T'Rang, is very wise...
+        HOW (also default) H'Jenn-Ra is safely guarded in the northern lands...
+        WHERE              H'Jenn-Ra is safely guarded in the northern lands...
+    K'BORRA (exact)              (person: answers WHO)
+        WHO                K'Borra T'Rang is the cunning lacky of H'Jenn-Ra...
+        WHAT/WHY           K'Borra T'Rang is the cunning lacky of H'Jenn-Ra...
+        HOW (also default) That is not my concern...
+        WHERE              That is not my concern...
+    D'RANG (exact)               (person: answers WHO)
+        WHO                D'Rang T'Rang is the reckless young nephew of K'Borra T'Rang...
+        WHAT/WHY           D'Rang T'Rang is the reckless young nephew of K'Borra T'Rang...
+        HOW (also default) That is not my concern...
+        WHERE              That is not my concern...
+    NARGISST (exact)             (thing)
+        WHAT/WHY           Hsssst! You would do well to keep silent about this...
+        HOW (also default) Hsssst! You would do well to keep silent about this...
+        WHERE              Hsssst! You would do well to keep silent about this...
+    EGG (prefix)                 (thing)
+        WHAT/WHY           Hsssst! You would do well to keep silent about this...
+        HOW (also default) Hsssst! You would do well to keep silent about this...
+        WHERE              Hsssst! You would do well to keep silent about this...
+    NYCTALINTH (exact)           (place)
+        WHAT/WHY           The northern ruins of Nyctalinth serves as our temporary base...
+        HOW (also default) Nyctalinth lies north of the Red Forest...
+        WHERE              Nyctalinth lies north of the Red Forest...
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo is the fat-bellied commander of the Umpani toads!
+        WHAT/WHY           General Yamo is the fat-bellied commander of the Umpani toads!
+        HOW (also default) He cowers in the jungles of the east, in the Ukpyr Mountains...
+        WHERE              He cowers in the jungles of the east, in the Ukpyr Mountains...
+    LEWARX (exact)               (single answer)
+        HOW (also default) [runs event 12 = script 781]
+    DARK SAVANT (exact)          (person: answers WHO)
+        WHO                Do not mention this name again...
+        WHAT/WHY           Do not mention this name again...
+        HOW (also default) Do not mention this name again...
+        WHERE              Do not mention this name again...
+    ASTRAL DOMINAE (exact)       (person: answers WHO)
+        WHO                If you know of the legendary globe, tell me more...
+        WHAT/WHY           If you know of the legendary globe, tell me more...
+        HOW (also default) If you know of the legendary globe, tell me more...
+        WHERE              If you know of the legendary globe, tell me more...
+    HECTOR (exact)               (person: answers WHO)
+        WHO                Hssst-Heh heh... &It gave me great pleasure to watch him suffer!
+        WHAT/WHY           Hssst-Heh heh... &It gave me great pleasure to watch him suffer!
+        HOW (also default) Hssst-Heh heh... &It gave me great pleasure to watch him suffer!
+        WHERE              Hssst-Heh heh... &It gave me great pleasure to watch him suffer!
+
+=== 2 K'BORRA T'RANG   (topics at message 11500)
+  HELLO: Hsssst!
+  BYE:   Hsst!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am K'Borra T'Rang, mighty claw of the great H'Jenn-Ra...
+        WHAT/WHY           I am K'Borra T'Rang, mighty claw of the great H'Jenn-Ra...
+        HOW (also default) My plans are not for you to know...
+        WHERE              My plans are not for you to know...
+    K'BORRA (exact)              = same as the topic above
+    H'JENN-RA (exact)            (person: answers WHO)
+        WHO                K'Borra T'Rang does not presume to speak for the great H'Jenn-Ra...
+        WHAT/WHY           K'Borra T'Rang does not presume to speak for the great H'Jenn-Ra...
+        HOW (also default) H'Jenn-Ra commands from our outpost in the northern lands...
+        WHERE              H'Jenn-Ra commands from our outpost in the northern lands...
+    SHRITIS (exact)              (person: answers WHO)
+        WHO                The mighty Shritis T'Rang, leader of assasins!
+        WHAT/WHY           The great T'Rang assassin leads a special mission for the Empire...
+        HOW (also default) Shritis does as Shritis pleases...
+        WHERE              Shritis does as Shritis pleases...
+    D'RANG (exact)               (person: answers WHO)
+        WHO                D'Rang T'Rang is my strong and clever young nephew...
+        WHAT/WHY           D'Rang T'Rang is my strong and clever young nephew...
+        HOW (also default) D'Rang is no doubt sending the Umpani toads fleeing, even as we speak!
+        WHERE              D'Rang is no doubt sending the Umpani toads fleeing, even as we speak!
+    NARGISST (exact)             (thing)
+        WHAT/WHY           Hsssst! You would do well to keep silent about this...
+        HOW (also default) Hsssst! You would do well to keep silent about this...
+        WHERE              Hsssst! You would do well to keep silent about this...
+    EGG (prefix)                 (thing)
+        WHAT/WHY           Hsssst! You would do well to keep silent about this...
+        HOW (also default) Hsssst! You would do well to keep silent about this...
+        WHERE              Hsssst! You would do well to keep silent about this...
+    NYCTALINTH (exact)           (place)
+        WHAT/WHY           The northern ruins of Nyctalinth serves as our temporary base...
+        HOW (also default) Nyctalinth lies north of the Red Forest...
+        WHERE              Nyctalinth lies north of the Red Forest...
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo is the fat-bellied commander of the Umpani toads!
+        WHAT/WHY           General Yamo is the fat-bellied commander of the Umpani toads!
+        HOW (also default) He cowers in the jungles of the east, in the Ukpyr Mountains...
+        WHERE              He cowers in the jungles of the east, in the Ukpyr Mountains...
+    LEWARX (exact)               (person: answers WHO)
+        WHO                Rodan Lewarx is the master tracker for the blubbering Umpani cows!
+        WHAT/WHY           Rodan Lewarx is the master tracker for the blubbering Umpani cows!
+        HOW (also default) If I could find him, I would destroy him!
+        WHERE              If I could find him, I would destroy him!
+    DARK SAVANT (exact)          (person: answers WHO)
+        WHO                Do not mention this name again...
+        WHAT/WHY           Do not mention this name again...
+        HOW (also default) Do not mention this name again...
+        WHERE              Do not mention this name again...
+    ASTRAL DOMINAE (exact)       (person: answers WHO)
+        WHO                If you know of the legendary globe, tell me more...
+        WHAT/WHY           If you know of the legendary globe, tell me more...
+        HOW (also default) If you know of the legendary globe, tell me more...
+        WHERE              If you know of the legendary globe, tell me more...
+    HORATHA (exact)              (thing)
+        WHAT/WHY           I do not know of what you speak... &Let us not talk of this further...
+        HOW (also default) I do not know of what you speak... &Let us not talk of this further...
+        WHERE              I do not know of what you speak... &Let us not talk of this further...
+    SHIP (prefix)                = same as the topic above
+    GOLD (exact)                 = same as the topic above
+    10000 (exact)                = same as the topic above
+
+=== 3 D'RANG T'RANG   (topics at message 11600)
+  HELLO: Hsssst!
+  BYE:   Hsst!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am D'Rang T'Rang, important leader in the T'Rang Empire...
+        WHAT/WHY           I am D'Rang T'Rang, important leader in the T'Rang Empire...
+        HOW (also default) I seek out the whimpering Umpani hogs, to destroy them!
+        WHERE              I seek out the whimpering Umpani hogs, to destroy them!
+    D'RANG (exact)               = same as the topic above
+    H'JENN-RA (exact)            (person: answers WHO)
+        WHO                The great H'Jenn-Ra, Lord of T'Rang, is very wise...
+        WHAT/WHY           The great H'Jenn-Ra, Lord of T'Rang, is very wise...
+        HOW (also default) H'Jenn-Ra is safely guarded in the northern lands...
+        WHERE              H'Jenn-Ra is safely guarded in the northern lands...
+    SHRITIS (exact)              (person: answers WHO)
+        WHO                The mighty Shritis T'Rang, leader of assassins!
+        WHAT/WHY           The great T'Rang assassin leads a special mission for the Empire...
+        HOW (also default) Shritis does as Shritis pleases...
+        WHERE              Shritis does as Shritis pleases...
+    K'BORRA (exact)              (person: answers WHO)
+        WHO                K'Borra T'Rang is my uncle, second only to the great H'Jenn-Ra...
+        WHAT/WHY           K'Borra T'Rang is my uncle, second only to the great H'Jenn-Ra...
+        HOW (also default) K'Borra T'Rang is laying a trap for the blundering Umpani cows!
+        WHERE              K'Borra T'Rang is laying a trap for the blundering Umpani cows!
+    NARGISST (exact)             (thing)
+        WHAT/WHY           That is our space shuttle... &Hssst! How do you know of this?
+        HOW (also default) That is our space shuttle... &Hssst! How do you know of this?
+        WHERE              That is our space shuttle... &Hssst! How do you know of this?
+    EGG (prefix)                 (thing)
+        WHAT/WHY           Hsssst! You would do well to keep silent about this...
+        HOW (also default) Hsssst! You would do well to keep silent about this...
+        WHERE              Hsssst! You would do well to keep silent about this...
+    NYCTALINTH (exact)           (place)
+        WHAT/WHY           The northern ruins of Nyctalinth serves as our temporary base...
+        HOW (also default) Nyctalinth lies north of the Red Forest...
+        WHERE              Nyctalinth lies north of the Red Forest...
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo is the fat-bellied commander of the Umpani toads!
+        WHAT/WHY           General Yamo is the fat-bellied commander of the Umpani toads!
+        HOW (also default) He cowers in the jungles of the east, in the Ukpyr Mountains...
+        WHERE              He cowers in the jungles of the east, in the Ukpyr Mountains...
+    LEWARX (exact)               (person: answers WHO)
+        WHO                Rodan Lewarx is the master tracker for the blubbering Umpani cows!
+        WHAT/WHY           Rodan Lewarx is the master tracker for the blubbering Umpani cows!
+        HOW (also default) If I could find him, I would destroy him!
+        WHERE              If I could find him, I would destroy him!
+    DARK SAVANT (exact)          (person: answers WHO)
+        WHO                I am not afraid of this Dark Savant, let him show his face to D'Rang!
+        WHAT/WHY           I am not afraid of this Dark Savant, let him show his face to D'Rang!
+        HOW (also default) I have not seen him... &They say he rides upon his black ship...
+        WHERE              I have not seen him... &They say he rides upon his black ship...
+    ASTRAL DOMINAE (exact)       (person: answers WHO)
+        WHO                If you know of the legendary globe, tell me more...
+        WHAT/WHY           If you know of the legendary globe, tell me more...
+        HOW (also default) If you know of the legendary globe, tell me more...
+        WHERE              If you know of the legendary globe, tell me more...
+    BLACK SHIP (exact)           (thing)
+        WHAT/WHY           The Black Ship, vessel of the Dark Savant, known as the Dedaelis...
+        HOW (also default) Up there somewhere, I am told...
+        WHERE              Up there somewhere, I am told...
+    DEDAELIS (exact)             = same as the topic above
+
+=== 4 GENERAL YAMO   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 5 RODAN LEWARX   (topics at message 11700)
+  HELLO: At ease, soldier!
+  BYE:   Dismissed!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Rodan Lewarx, son of Hector, Master of all Umpani Trackers...
+        WHAT/WHY           I seek the head of Shritis T'Rang, vengeance shall be mine!!
+        HOW (also default) I seek the head of Shritis T'Rang, vengeance shall be mine!!
+        WHERE              I seek the head of Shritis T'Rang, vengeance shall be mine!!
+    LEWARX (exact)               = same as the topic above
+    HECTOR (exact)               (person: answers WHO)
+        WHO                Hector was my father...
+        WHAT/WHY           He is dead by the claw of an assassin, the claw of Shritis T'Rang!
+        HOW (also default) He is dead by the claw of an assassin, the claw of Shritis T'Rang!
+        WHERE              He is dead by the claw of an assassin, the claw of Shritis T'Rang!
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo is the current Commander-In-Chief of the I.U.F....
+        WHAT/WHY           General Yamo is the current Commander-In-Chief of the I.U.F....
+        HOW (also default) Command headquarters, at the base in Ukpyr...
+        WHERE              Command headquarters, at the base in Ukpyr...
+    RHALLICK (exact)             (person: answers WHO)
+        WHO                Tracker Rhallick is a scout for the I.U.F...
+        WHAT/WHY           Tracker Rhallick is a scout for the I.U.F...
+        HOW (also default) Laying a trap for the wretched T'Rang insects, I hope!
+        WHERE              Laying a trap for the wretched T'Rang insects, I hope!
+    GRUNTWRAPPER (exact)         (person: answers WHO)
+        WHO                Lt. Gruntwrapper is under special orders from General Yamo...
+        WHAT/WHY           I cannot reveal that information...
+        HOW (also default) I have not seen him...
+        WHERE              I have not seen him...
+    ROSSARIAN (exact)            (person: answers WHO)
+        WHO                Rossarian is a swarthy trader, who came here for his own reasons...
+        WHAT/WHY           Rossarian is a swarthy trader, who came here for his own reasons...
+        HOW (also default) Rumors have it that he is running a Black Market out of New City...
+        WHERE              Rumors have it that he is running a Black Market out of New City...
+    GROMO (exact)                (person: answers WHO)
+        WHO                He's an officer in the I.U.F...
+        WHAT/WHY           He's an officer in the I.U.F...
+        HOW (also default) He was at our base in Ukpyr, the last time I saw him...
+        WHERE              He was at our base in Ukpyr, the last time I saw him...
+    KABOMM (exact)               = same as the topic above
+    BALBRAK (exact)              = same as the topic above
+    I.U.F. (exact)               (thing)
+        WHAT/WHY           I.U.F., that stands for Imperial Umpani Forces!
+        HOW (also default) The I.U.F. Command Headquarters is at our base in Ukpyr...
+        WHERE              The I.U.F. Command Headquarters is at our base in Ukpyr...
+    HORATHA (exact)              (thing)
+        WHAT/WHY           That information is classified!
+        HOW (also default) That information is classified!
+        WHERE              That information is classified!
+    UKPYR (exact)                (place)
+        WHAT/WHY           Ukpyr is the location of our Command Headquarters...
+        HOW (also default) Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+        WHERE              Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+    HEADQUARTER (prefix)         = same as the topic above
+    MUSKET (prefix)              (thing)
+        WHAT/WHY           If you don't know, I can't help you...
+        HOW (also default) Travel to our base in Ukpyr, they can direct you from there...
+        WHERE              Travel to our base in Ukpyr, they can direct you from there...
+    BLUNDERBUSS/BLUNDERBUSSES    = same as the topic above
+    ORDER (prefix)               = same as the topic above
+    BLACK MARKET (prefix)        (thing)
+        WHAT/WHY           I've heard there's a Black Market operating in New City somewhere...
+        HOW (also default) I've heard there's a Black Market operating in New City somewhere...
+        WHERE              I've heard there's a Black Market operating in New City somewhere...
+    T'RANG (exact)               (person: answers WHO)
+        WHO                I shall not rest until all T'Rang are eliminated!
+        WHAT/WHY           I shall not rest until all T'Rang are eliminated!
+        HOW (also default) Everywhere, but one day we shall rid the universe of their kind!
+        WHERE              Everywhere, but one day we shall rid the universe of their kind!
+    H'JENN-RA (exact)            (person: answers WHO)
+        WHO                H'Jenn-Ra is the diseased head of the T'Rang...
+        WHAT/WHY           H'Jenn-Ra spreads the T'Rang filth throughout the galaxy!
+        HOW (also default) The disgusting T'Rang bugs are burrowed up north somewhere...
+        WHERE              The disgusting T'Rang bugs are burrowed up north somewhere...
+    SHRITIS (exact)              (single answer)
+        HOW (also default) [runs event 3 = script 788]
+    VENGEANCE (exact)            = same as the topic above
+    DARK SAVANT (exact)          (person: answers WHO)
+        WHO                This is a name to beware, he is more powerful than any suspect!
+        WHAT/WHY           This is a name to beware, he is more powerful than any suspect!
+        HOW (also default) They say his black ship looms behind every dark cloud of the sky...
+        WHERE              They say his black ship looms behind every dark cloud of the sky...
+    BLACK SHIP (exact)           (thing)
+        WHAT/WHY           The Black Ship, dreadnaught vessel of the Dark Savant!
+        HOW (also default) I've heard that the Black Ship is close, very close...
+        WHERE              I've heard that the Black Ship is close, very close...
+    ASTRAL DOMINAE (exact)       (person: answers WHO)
+        WHO                If you know of the legendary globe, tell me more...
+        WHAT/WHY           If you know of the legendary globe, tell me more...
+        HOW (also default) If you know of the legendary globe, tell me more...
+        WHERE              If you know of the legendary globe, tell me more...
+
+=== 6 TRK. RHALLICK   (topics at message 11900)
+  HELLO: At ease, soldier!
+  BYE:   Dismissed!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Tracker Rhallick, master scout for the I.U.F....
+        WHAT/WHY           I search for the T'Rang fortifications, to exterminate them!
+        HOW (also default) I search for the T'Rang fortifications, to exterminate them!
+        WHERE              I search for the T'Rang fortifications, to exterminate them!
+    RHALLICK (exact)             = same as the topic above
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        WHAT/WHY           General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        HOW (also default) He commands the I.U.F. from our base in the jungles of Ukpyr...
+        WHERE              He commands the I.U.F. from our base in the jungles of Ukpyr...
+    LEWARX (exact)               (person: answers WHO)
+        WHO                Rodan Lewarx, Master Tracker under the command of General Yamo...
+        WHAT/WHY           Rodan searches for the fierce T'Rang called Shritis...
+        HOW (also default) Laying a trap for the wretched T'Rang insects, I hope!
+        WHERE              Laying a trap for the wretched T'Rang insects, I hope!
+    GRUNTWRAPPER (exact)         (person: answers WHO)
+        WHO                Lt. Gruntwrapper is under special orders from General Yamo...
+        WHAT/WHY           I cannot reveal that information...
+        HOW (also default) I have not seen him...
+        WHERE              I have not seen him...
+    ROSSARIAN (exact)            (person: answers WHO)
+        WHO                Rossarian is a swarthy trader, who came here for his own reasons...
+        WHAT/WHY           Rossarian is a swarthy trader, who came here for his own reasons...
+        HOW (also default) I heard he has been seen around New City...
+        WHERE              I heard he has been seen around New City...
+    GROMO (exact)                (person: answers WHO)
+        WHO                He's an officer in the I.U.F...
+        WHAT/WHY           He's an officer in the I.U.F...
+        HOW (also default) He was at our base in Ukpyr, the last time I saw him...
+        WHERE              He was at our base in Ukpyr, the last time I saw him...
+    KABOMM (exact)               = same as the topic above
+    BALBRAK (exact)              = same as the topic above
+    I.U.F. (exact)               (thing)
+        WHAT/WHY           I.U.F., that stands for Imperial Umpani Forces!
+        HOW (also default) The I.U.F. Command Headquarters is at our base in Ukpyr...
+        WHERE              The I.U.F. Command Headquarters is at our base in Ukpyr...
+    HORATHA (exact)              (thing)
+        WHAT/WHY           That information is classified!
+        HOW (also default) That information is classified!
+        WHERE              That information is classified!
+    UKPYR (exact)                (place)
+        WHAT/WHY           Ukpyr is the location of our Command Headquarters...
+        HOW (also default) Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+        WHERE              Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+    HEADQUARTER (prefix)         = same as the topic above
+    MUSKET (prefix)              (thing)
+        WHAT/WHY           If you don't know, I can't help you...
+        HOW (also default) Travel to our base in Ukpyr, they can direct you from there...
+        WHERE              Travel to our base in Ukpyr, they can direct you from there...
+    BLUNDERBUSS/BLUNDERBUSSES    = same as the topic above
+    ORDER (prefix)               = same as the topic above
+    BLACK MARKET (prefix)        (thing)
+        WHAT/WHY           I've heard there's a Black Market operating in New City somewhere...
+        HOW (also default) I've heard there's a Black Market operating in New City somewhere...
+        WHERE              I've heard there's a Black Market operating in New City somewhere...
+    T'RANG (exact)               (person: answers WHO)
+        WHO                Death to the T'Rang vermin, destroyer of worlds!
+        WHAT/WHY           Death to the T'Rang vermin, destroyer of worlds!
+        HOW (also default) Everywhere, but one day we shall rid the universe of their kind!
+        WHERE              Everywhere, but one day we shall rid the universe of their kind!
+    H'JENN-RA (exact)            (person: answers WHO)
+        WHO                H'Jenn-Ra is the diseased head of the T'Rang...
+        WHAT/WHY           H'Jenn-Ra spreads the T'Rang filth throughout the galaxy!
+        HOW (also default) The disgusting T'Rang bugs are burrowed up north somewhere...
+        WHERE              The disgusting T'Rang bugs are burrowed up north somewhere...
+    SHRITIS (exact)              (person: answers WHO)
+        WHO                Shritis T'Rang, the leader of all T'Rang assassins!
+        WHAT/WHY           Shritis T'Rang is likely cowering in fear from the vengeance of Lewarx!
+        HOW (also default) If we can find Shritis, we will destroy him and all his kind!
+        WHERE              If we can find Shritis, we will destroy him and all his kind!
+    DARK SAVANT (exact)          (person: answers WHO)
+        WHO                The name sends shivers down the backs of all!
+        WHAT/WHY           The dread Savant knows no mercy, and spares none!
+        HOW (also default) They say his black ship looms behind every dark cloud of the sky...
+        WHERE              They say his black ship looms behind every dark cloud of the sky...
+    BLACK SHIP (exact)           (thing)
+        WHAT/WHY           The Black Ship, dreadnaught vessel of the Dark Savant!
+        HOW (also default) I've heard that the Black Ship looms nearby...
+        WHERE              I've heard that the Black Ship looms nearby...
+    ASTRAL DOMINAE (exact)       (person: answers WHO)
+        WHO                If you know of the legendary globe, tell me more...
+        WHAT/WHY           If you know of the legendary globe, tell me more...
+        HOW (also default) If you know of the legendary globe, tell me more...
+        WHERE              If you know of the legendary globe, tell me more...
+
+=== 7 LT.GRUNTWRAPPER   (topics at message 12100)
+  HELLO: At ease, soldier!
+  BYE:   Dismissed!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Lt. Gruntwrapper, special operations officer for the I.U.F....
+        WHAT/WHY           I am Lt. Gruntwrapper, special operations officer for the I.U.F....
+        HOW (also default) That's classified information, son!
+        WHERE              That's classified information, son!
+    GRUNTWRAPPER (exact)         = same as the topic above
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        WHAT/WHY           General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        HOW (also default) He commands the I.U.F. from our base in the jungles of Ukpyr...
+        WHERE              He commands the I.U.F. from our base in the jungles of Ukpyr...
+    LEWARX (exact)               (person: answers WHO)
+        WHO                Rodan Lewarx, Master Tracker under the command of General Yamo...
+        WHAT/WHY           Rodan searches for the fierce T'Rang called Shritis...
+        HOW (also default) Laying a trap for the wretched T'Rang insects, I hope!
+        WHERE              Laying a trap for the wretched T'Rang insects, I hope!
+    RHALLICK (exact)             (person: answers WHO)
+        WHO                Tracker Rhallick, master scout for the I.U.F...
+        WHAT/WHY           Tracker Rhallick, master scout for the I.U.F...
+        HOW (also default) Laying a trap for the wretched T'Rang insects, I hope!
+        WHERE              Laying a trap for the wretched T'Rang insects, I hope!
+    ROSSARIAN (exact)            (person: answers WHO)
+        WHO                Rossarian is a swarthy trader, who came here for his own reasons...
+        WHAT/WHY           Rossarian is a swarthy trader, who came here for his own reasons...
+        HOW (also default) I heard he has been seen around New City...
+        WHERE              I heard he has been seen around New City...
+    GROMO (exact)                (person: answers WHO)
+        WHO                He's an officer in the I.U.F...
+        WHAT/WHY           He's an officer in the I.U.F...
+        HOW (also default) He was at our base in Ukpyr, the last time I saw him...
+        WHERE              He was at our base in Ukpyr, the last time I saw him...
+    KABOMM (exact)               = same as the topic above
+    BALBRAK (exact)              = same as the topic above
+    I.U.F. (exact)               (thing)
+        WHAT/WHY           I.U.F., that stands for Imperial Umpani Forces!
+        HOW (also default) The I.U.F. Command Headquarters is at our base in Ukpyr...
+        WHERE              The I.U.F. Command Headquarters is at our base in Ukpyr...
+    HORATHA (exact)              (thing)
+        WHAT/WHY           That information is classified!
+        HOW (also default) That information is classified!
+        WHERE              That information is classified!
+    UKPYR (exact)                (place)
+        WHAT/WHY           Ukpyr is the location of our Command Headquarters...
+        HOW (also default) Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+        WHERE              Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+    HEADQUARTER (prefix)         = same as the topic above
+    MUSKET (prefix)              (thing)
+        WHAT/WHY           If you don't know, I can't help you...
+        HOW (also default) Travel to our base in Ukpyr, they can direct you from there...
+        WHERE              Travel to our base in Ukpyr, they can direct you from there...
+    BLUNDERBUSS/BLUNDERBUSSES    = same as the topic above
+    ORDER (prefix)               = same as the topic above
+    BLACK MARKET (prefix)        (thing)
+        WHAT/WHY           I've heard there's a Black Market operating in New City somewhere...
+        HOW (also default) I've heard there's a Black Market operating in New City somewhere...
+        WHERE              I've heard there's a Black Market operating in New City somewhere...
+    T'RANG (exact)               (person: answers WHO)
+        WHO                Death to the T'Rang vermin, destroyer of worlds!
+        WHAT/WHY           Death to the T'Rang vermin, destroyer of worlds!
+        HOW (also default) Everywhere, but one day we shall rid the universe of their kind!
+        WHERE              Everywhere, but one day we shall rid the universe of their kind!
+    H'JENN-RA (exact)            (person: answers WHO)
+        WHO                H'Jenn-Ra is the diseased head of the T'Rang...
+        WHAT/WHY           H'Jenn-Ra spreads the T'Rang filth throughout the galaxy!
+        HOW (also default) The disgusting T'Rang bugs are burrowed up north somewhere...
+        WHERE              The disgusting T'Rang bugs are burrowed up north somewhere...
+    SHRITIS (exact)              (person: answers WHO)
+        WHO                Shritis T'Rang, the leader of all T'Rang assassins!
+        WHAT/WHY           Shritis T'Rang is likely cowering in fear from the vengeance of Lewarx!
+        HOW (also default) If we can find Shritis, we will destroy him and all his kind!
+        WHERE              If we can find Shritis, we will destroy him and all his kind!
+    DARK SAVANT (exact)          (person: answers WHO)
+        WHO                The name sends shivers down the backs of all!
+        WHAT/WHY           The dread Savant knows no mercy, and spares none!
+        HOW (also default) They say his black ship looms behind every dark cloud of the sky...
+        WHERE              They say his black ship looms behind every dark cloud of the sky...
+    BLACK SHIP (exact)           (thing)
+        WHAT/WHY           The Black Ship, dreadnaught vessel of the Dark Savant!
+        HOW (also default) I've heard that the Black Ship looms nearby...
+        WHERE              I've heard that the Black Ship looms nearby...
+    ASTRAL DOMINAE (exact)       (person: answers WHO)
+        WHO                If you know of the legendary globe, tell me more...
+        WHAT/WHY           If you know of the legendary globe, tell me more...
+        HOW (also default) If you know of the legendary globe, tell me more...
+        WHERE              If you know of the legendary globe, tell me more...
+
+=== 8 KING ULGAR   (topics at message 12300)
+  HELLO: Ort!
+  BYE:   Chalu!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am King Ulgar, ruler of the Gorn Empire!
+        WHAT/WHY           I seek to save our Empire from the tragedy of Civil War!
+        HOW (also default) I shall travel the lands, and weave my own plans!
+        WHERE              I shall travel the lands, and weave my own plans!
+    ULGAR (exact)                = same as the topic above
+    GALIERE (exact)              (person: answers WHO)
+        WHO                Lord Galiere, the regal vassal, loyal to my throne!
+        WHAT/WHY           He gives his sword to preserve the kingdom of Gorn!
+        HOW (also default) He gives his sword to preserve the kingdom of Gorn!
+        WHERE              He is attempting to thwart the Civil War that plagues the land of Gorn!
+    BOERIGARD (exact)            (person: answers WHO)
+        WHO                He disappeared not long ago, and we fear for the worst!
+        WHAT/WHY           He disappeared not long ago, and we fear for the worst!
+        HOW (also default) He disappeared not long ago, and we fear for the worst!
+        WHERE              He disappeared not long ago, and we fear for the worst!
+    MURKATOS (exact)             (person: answers WHO)
+        WHO                Alas, poor wizard Murkatos, the betrayer betrayed!
+        WHAT/WHY           Poor Murkatos, once the great Wizard of Gorn, now a pile of bones...
+        HOW (also default) Murkatos is dead!
+        WHERE              Murkatos is dead!
+    WIZARD (exact)               = same as the topic above
+    ORKOGRE (exact)              (place)
+        WHAT/WHY           Orkogre Castle, now lying steeped in the blood of Gorn!
+        HOW (also default) Orkogre Castle, now lying steeped in the blood of Gorn!
+        WHERE              Orkogre Castle, now lying steeped in the blood of Gorn!
+    CASTLE (exact)               = same as the topic above
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           Damn the prophecies, I will have my kingdom restored!
+        HOW (also default) Damn the prophecies, I will have my kingdom restored!
+        WHERE              Damn the prophecies, I will have my kingdom restored!
+    WAR (prefix)                 (place)
+        WHAT/WHY           Civil War now ravages our land and army, the fall of the Gorn Empire!
+        HOW (also default) The Civil War that tears our lands, and rips the kingdom apart!
+        WHERE              The Civil War that tears our lands, and rips the kingdom apart!
+    PLAN (prefix)                (person: answers WHO)
+        WHO                T'would destory the plan, should I let it pass my lips!
+        WHAT/WHY           T'would destory the plan, should I let it pass my lips!
+        HOW (also default) T'would destory the plan, should I let it pass my lips!
+        WHERE              T'would destory the plan, should I let it pass my lips!
+
+=== 9 LORD GALIERE   (topics at message 12400)
+  HELLO: Ort!
+  BYE:   Chalu!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Lord Galiere, loyal servant to the throne of Gorn!
+        WHAT/WHY           I seek to save our Empire from the tragedy of Civil War!
+        HOW (also default) I shall fight unto the death to restore my liege's kingdom!
+        WHERE              I shall fight unto the death to restore my liege's kingdom!
+    GALIERE (exact)              = same as the topic above
+    ULGAR (exact)                (person: answers WHO)
+        WHO                King Ulgar, ruler of the mighty Gorn Empire!
+        WHAT/WHY           King Ulgar, ruler of the mighty Gorn Empire!
+        HOW (also default) He contemplates the fate of our nation!
+        WHERE              He contemplates the fate of our nation!
+    BOERIGARD (exact)            (person: answers WHO)
+        WHO                He disappeared not long ago, and we fear for the worst!
+        WHAT/WHY           He disappeared not long ago, and we fear for the worst!
+        HOW (also default) He disappeared not long ago, and we fear for the worst!
+        WHERE              He disappeared not long ago, and we fear for the worst!
+    MURKATOS (exact)             (person: answers WHO)
+        WHO                Alas, poor wizard Murkatos, the betrayer betrayed!
+        WHAT/WHY           Poor Murkatos, once the great Wizard of Gorn, now a pile of bones...
+        HOW (also default) Murkatos is dead!
+        WHERE              Murkatos is dead!
+    WIZARD (exact)               = same as the topic above
+    ORKOGRE (exact)              (place)
+        WHAT/WHY           Orkogre Castle, now lying steeped in the blood of Gorn!
+        HOW (also default) Orkogre Castle, now lying steeped in the blood of Gorn!
+        WHERE              Orkogre Castle, now lying steeped in the blood of Gorn!
+    CASTLE (exact)               = same as the topic above
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           All that unfolds is but the prophecy fulfilled!
+        HOW (also default) All that unfolds is but the prophecy fulfilled!
+        WHERE              All that unfolds is but the prophecy fulfilled!
+    WAR (prefix)                 (place)
+        WHAT/WHY           Civil War now ravages our land and army, the fall of the Gorn Empire!
+        HOW (also default) The Civil War that tears our lands, and rips the kingdom apart!
+        WHERE              The Civil War that tears our lands, and rips the kingdom apart!
+
+=== 10 CAPT. BOERIGARD   (topics at message 12500)
+  HELLO: Ort!
+  BYE:   Chalu!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Capt. Boerigard, a commander in the great Gorn Army!
+        WHAT/WHY           I seek to save our Empire from the tragedy of Civil War!
+        HOW (also default) I embark upon the trail of our betrayers!
+        WHERE              I embark upon the trail of our betrayers!
+    BOERIGARD (exact)            = same as the topic above
+    ULGAR (exact)                (person: answers WHO)
+        WHO                King Ulgar, Ruler of the mighty Gorn Empire!
+        WHAT/WHY           King Ulgar, Ruler of the mighty Gorn Empire!
+        HOW (also default) He contemplates the fate of our nation!
+        WHERE              He contemplates the fate of our nation!
+    GALIERE (exact)              (person: answers WHO)
+        WHO                Lord Galiere, the regal knight, loyal to the throne of King Ulgar!
+        WHAT/WHY           He gives his sword to preserve the kingdom of Gorn!
+        HOW (also default) He gives his sword to preserve the kingdom of Gorn!
+        WHERE              He is attempting to thwart the Civil War that plagues the land of Gorn!
+    MURKATOS (exact)             (person: answers WHO)
+        WHO                Alas, poor wizard Murkatos, the betrayer betrayed!
+        WHAT/WHY           Poor Murkatos, once the great Wizard of Gorn, now a pile of bones...
+        HOW (also default) Murkatos is dead!
+        WHERE              Murkatos is dead!
+    WIZARD (exact)               = same as the topic above
+    ORKOGRE (exact)              (place)
+        WHAT/WHY           Orkogre Castle, now lying steeped in the blood of Gorn!
+        HOW (also default) Orkogre Castle, now lying steeped in the blood of Gorn!
+        WHERE              Orkogre Castle, now lying steeped in the blood of Gorn!
+    CASTLE (exact)               = same as the topic above
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           All that unfolds is but the prophecy fulfilled!
+        HOW (also default) All that unfolds is but the prophecy fulfilled!
+        WHERE              All that unfolds is but the prophecy fulfilled!
+    WAR (prefix)                 (place)
+        WHAT/WHY           Civil War now ravages our land and army, the fall of the Gorn Empire!
+        HOW (also default) The Civil War that tears our lands, and rips the kingdom apart!
+        WHERE              The Civil War that tears our lands, and rips the kingdom apart!
+    BETRAYER (prefix)            (person: answers WHO)
+        WHO                Those who would strive to destroy the Gorn Nation!
+        WHAT/WHY           All were deceived, and now all do suffer!
+        HOW (also default) Out there, somewhere, and I shall find them!
+        WHERE              BETRAY^0ED
+                                 (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (missing)
+
+=== 11 BARLONE'   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 12 RATSPUTIN   (topics at message 12900)
+  HELLO: Eee-cha!
+  BYE:   Rheent-rheent!
+    YOU (exact)                  (person: answers WHO)
+        WHO                My name is Ratsputin, and I enforce the will of the Razuka!
+        WHAT/WHY           My name is Ratsputin, and I enforce the will of the Razuka!
+        HOW (also default) That is my business...
+        WHERE              That is my business...
+    RATSPUTIN (exact)            = same as the topic above
+    BARLONE/BARLONE'             (person: answers WHO)
+        WHO                Don Barlone' is head of the family...
+        WHAT/WHY           Don Barlone' is head of the family...
+        HOW (also default) That is not for me to say...
+        WHERE              That is not for me to say...
+    MICK THE PICK (exact)        (person: answers WHO)
+        WHO                Mick the Pick, fleetest of them all!
+        WHAT/WHY           Mick the Pick, fleetest of them all!
+        HOW (also default) Who knows?!
+        WHERE              Who knows?!
+    BLINDMEIS (exact)            (person: answers WHO)
+        WHO                Ah! Old Blindmeis... &heh heh heh...
+        WHAT/WHY           Ah! Old Blindmeis... &heh heh heh...
+        HOW (also default) I'm sure you'll bump into him sooner or later...
+        WHERE              I'm sure you'll bump into him sooner or later...
+    RATTKIN RUINS (exact)        (place)
+        WHAT/WHY           Our forest home in the northern lands...
+        HOW (also default) In the woods, down the valley, through the vale, over the mountains!
+        WHERE              In the woods, down the valley, through the vale, over the mountains!
+    FOREST HOME (exact)          = same as the topic above
+    FUNHOUSE (exact)             (place)
+        WHAT/WHY           The old Funhouse, perhaps best to stay away from there...
+        HOW (also default) The old Funhouse, perhaps best to stay away from there...
+        WHERE              The old Funhouse, perhaps best to stay away from there...
+    RATSKELL/RATSKELL'S          (place)
+        WHAT/WHY           Ratskell's has many unusual items for the fleet of hand!
+        HOW (also default) Ratskell's shoppe is in our forest home...
+        WHERE              Ratskell's shoppe is in our forest home...
+    GUILD (prefix)               (thing)
+        WHAT/WHY           Old Blindmeis might be able to help you, heh heh...
+        HOW (also default) Old Blindmeis might be able to help you, heh heh...
+        WHERE              Old Blindmeis might be able to help you, heh heh...
+    RAZUKA (exact)               (person: answers WHO)
+        WHO                The Razuka, the mighty paw of the land!
+        WHAT/WHY           The Razuka, the mighty paw of the land!
+        HOW (also default) The Razuka are everywhere!
+        WHERE              The Razuka are everywhere!
+    THIEF/THIEVES                (thing)
+        WHAT/WHY           Masters of the trade belong to the Guild...
+        HOW (also default) Masters of the trade belong to the Guild...
+        WHERE              Masters of the trade belong to the Guild...
+
+=== 13 MICK THE PICK   (topics at message 13000)
+  HELLO: Eee-cha!
+  BYE:   Rheent-rheent!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I'm Mick the Pick, baddest Rattkin in the land!
+        WHAT/WHY           I'm Mick the Pick, baddest Rattkin in the land!
+        HOW (also default) I go where I please!
+        WHERE              I go where I please!
+    MICK THE PICK (exact)        = same as the topic above
+    BARLONE/BARLONE'             (person: answers WHO)
+        WHO                Don Barlone' is head of the family of Razuka!
+        WHAT/WHY           Don Barlone' is head of the family of Razuka!
+        HOW (also default) His eyes are everywhere!
+        WHERE              His eyes are everywhere!
+    RATSPUTIN (exact)            (person: answers WHO)
+        WHO                Ratsputin, the gathering paw of the Razuka!
+        WHAT/WHY           Ratsputin, the gathering paw of the Razuka!
+        HOW (also default) He's making the rounds, I'm sure!
+        WHERE              He's making the rounds, I'm sure!
+    BERTIE/BERTIE'S              (person: answers WHO)
+        WHO                Bertie has lots of sharp goodies for sale...
+        WHAT/WHY           Bertie has lots of sharp goodies for sale...
+        HOW (also default) Bertie's shoppe, in our forest home...
+        WHERE              Bertie's shoppe, in our forest home...
+    BLINDMEIS (exact)            (person: answers WHO)
+        WHO                Don't be fooled by Old Blindmeis, he's fastest Rattkin in the land!
+        WHAT/WHY           Don't be fooled by Old Blindmeis, he's fastest Rattkin in the land!
+        HOW (also default) Not around me, I hope!
+        WHERE              Not around me, I hope!
+    RATTKIN RUINS (exact)        (place)
+        WHAT/WHY           Our forest home in the northern lands...
+        HOW (also default) In the woods, down the valley, through the vale, over the mountains!
+        WHERE              In the woods, down the valley, through the vale, over the mountains!
+    FOREST HOME (exact)          = same as the topic above
+    FUNHOUSE (exact)             (place)
+        WHAT/WHY           The old Funhouse, it's been closed since I can remember...
+        HOW (also default) The old Funhouse, on the south side of our forest home...
+        WHERE              The old Funhouse, on the south side of our forest home...
+    RATSKELL/RATSKELL'S          (place)
+        WHAT/WHY           Ratskell's has many unusual items for the fleet of hand!
+        HOW (also default) Ratskell's shoppe is in our forest home...
+        WHERE              Ratskell's shoppe is in our forest home...
+    GUILD (prefix)               (thing)
+        WHAT/WHY           Old Blindmeis might be able to help you, heh heh...
+        HOW (also default) Old Blindmeis might be able to help you, heh heh...
+        WHERE              Old Blindmeis might be able to help you, heh heh...
+    RAZUKA (exact)               (person: answers WHO)
+        WHO                The Razuka, the mighty paw of the land!
+        WHAT/WHY           The Razuka, the mighty paw of the land!
+        HOW (also default) The Razuka are everywhere!
+        WHERE              The Razuka are everywhere!
+    THIEF/THIEVES                (thing)
+        WHAT/WHY           Masters of the trade belong to the Guild...
+        HOW (also default) Masters of the trade belong to the Guild...
+        WHERE              Masters of the trade belong to the Guild...
+
+=== 14 DAME KE-LI   (topics at message 10600)
+  HELLO: Welcome!
+  BYE:   Let destiny prevail!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Ke-Li, Dame Queen of the Helazoid!
+        WHAT/WHY           I am Ke-Li, Dame Queen of the Helazoid!
+        HOW (also default) I am the Defender of the City of Sky, Higardia!
+        WHERE              I am the Defender of the City of Sky, Higardia!
+    KE-LI (exact)                = same as the topic above
+    QUEEN (exact)                = same as the topic above
+    HIGARDIA (exact)             (place)
+        WHAT/WHY           Higardia, City of Sky, home of the Helazoid, Defenders of the Higardi!
+        HOW (also default) High atop the Dragon Mountains lies the City of Sky!
+        WHERE              High atop the Dragon Mountains lies the City of Sky!
+    CITY OF SKY (exact)          = same as the topic above
+    GREAT MAKER (exact)          (person: answers WHO)
+        WHO                Blessed be his name!
+        WHAT/WHY           Blessed be his name!
+        HOW (also default) He rules the heavens on high!
+        WHERE              He rules the heavens on high!
+    HIGARDI (exact)              (single answer)
+        HOW (also default) [runs event 5 = script 614]
+    ANCESTOR (prefix)            (single answer)
+        HOW (also default) [runs event 5 = script 614]
+    DIVINE PLAN (exact)          (single answer)
+        HOW (also default) [runs event 6 = script 615]
+    PROPHECY/PROPHECIES          (single answer)
+        HOW (also default) [runs event 6 = script 615]
+    CREDIT (prefix)              (single answer)
+        HOW (also default) [runs event 9 = script 618]
+    GREAT TEST (exact)           (single answer)
+        HOW (also default) [runs event 7 = script 616]
+    OTHERS (exact)               (person: answers WHO)
+        WHO                Like yourself, but different!
+        WHAT/WHY           Like yourself, but different!
+        HOW (also default) Like yourself, but different!
+        WHERE              Like yourself, but different!
+    PHOONZANG (exact)            (person: answers WHO)
+        WHO                By his name, surely you be the heralds of the prophecy!
+        WHAT/WHY           By his name, surely you be the heralds of the prophecy!
+        HOW (also default) By his name, surely you be the heralds of the prophecy!
+        WHERE              By his name, surely you be the heralds of the prophecy!
+    PRESERVATION (exact)         (single answer)
+        HOW (also default) [runs event 8 = script 617]
+    TEMPLE (exact)               = same as the topic above
+    LEGACY (exact)               = same as the topic above
+    DESTINY (exact)              (thing)
+        WHAT/WHY           Let destiny prevail!
+        HOW (also default) Let destiny prevail!
+        WHERE              Let destiny prevail!
+    CRUSADER (prefix)            (person: answers WHO)
+        WHO                Only the fates may decide upon the Crusaders!
+        WHAT/WHY           Only the fates may decide upon the Crusaders!
+        HOW (also default) Only the fates may decide upon the Crusaders!
+        WHERE              Only the fates may decide upon the Crusaders!
+    JAN-ETTE (exact)             (person: answers WHO)
+        WHO                Jan-Ette has been sent to the northlands, in search of the Crusaders!
+        WHAT/WHY           Jan-Ette has been sent to the northlands, in search of the Crusaders!
+        HOW (also default) Jan-Ette has been sent to the northlands, in search of the Crusaders!
+        WHERE              Jan-Ette has been sent to the northlands, in search of the Crusaders!
+    ROCKET (prefix)              (thing)
+        WHAT/WHY           Only we of the Helazoid Legion may ride upon the flying steeds...
+        HOW (also default) We have many flying machines in the City of Sky!
+        WHERE              We have many flying machines in the City of Sky!
+    SLED (prefix)                = same as the topic above
+    MACHINE (prefix)             (thing)
+        WHAT/WHY           In the City of Sky there are many machines...
+        HOW (also default) In the City of Sky there are many machines...
+        WHERE              In the City of Sky there are many machines...
+    BANNER (prefix)              (single answer)
+        HOW (also default) Let me see this banner that you speak of...
+    FOREFATHER (prefix)          (single answer)
+        HOW (also default) [runs event 5 = script 614]
+
+=== 15 JAN-ETTE   (topics at message 13300)
+  HELLO: "O'Haio!
+  BYE:   Let destiny prevail!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Jan-Ette, of the Helazoid Legions...
+        WHAT/WHY           I am Jan-Ette, of the Helazoid Legions...
+        HOW (also default) I am searching for the sign of the coming of the Crusaders!
+        WHERE              I am searching for the sign of the coming of the Crusaders!
+    JAN-ETTE (exact)             = same as the topic above
+    KE-LI (exact)                (person: answers WHO)
+        WHO                Dame Ke-Li, the Queen of the City of Sky!
+        WHAT/WHY           Dame Ke-Li, the Queen of the City of Sky!
+        HOW (also default) Dame Ke-Li reigns over the City of Sky!
+        WHERE              Dame Ke-Li reigns over the City of Sky!
+    HELAZOID (exact)             (person: answers WHO)
+        WHO                We are the Helazoid Legions, Defenders of the City of Sky!
+        WHAT/WHY           We are the Helazoid Legions, Defenders of the City of Sky!
+        HOW (also default) We are the Helazoid Legions, Defenders of the City of Sky!
+        WHERE              We are the Helazoid Legions, Defenders of the City of Sky!
+    HIGARDI (exact)              (person: answers WHO)
+        WHO                The Higardi were our distant ancestors, long ago disappeared...
+        WHAT/WHY           The Higardi were our distant ancestors, long ago disappeared...
+        HOW (also default) The Higardi left our world many years ago...
+        WHERE              The Higardi left our world many years ago...
+    CITY OF SKY (exact)          (place)
+        WHAT/WHY           The City of Sky is the home of our Helazoid Legions...
+        HOW (also default) The City of Sky lies far to the south, across the great sea...
+        WHERE              The City of Sky lies far to the south, across the great sea...
+    HIGARDIA (exact)             = same as the topic above
+    ROCKET (prefix)              (thing)
+        WHAT/WHY           Only we of the Helazoid Legion may ride upon the flying steeds...
+        HOW (also default) We have many flying machines in the City of Sky!
+        WHERE              We have many flying machines in the City of Sky!
+    SLED (prefix)                = same as the topic above
+    MACHINE (prefix)             (thing)
+        WHAT/WHY           In the City of Sky there are many machines...
+        HOW (also default) In the City of Sky there are many machines...
+        WHERE              In the City of Sky there are many machines...
+    CRUSADER (prefix)            (person: answers WHO)
+        WHO                We await the coming of the Crusaders!
+        WHAT/WHY           We await the coming of the Crusaders!
+        HOW (also default) We await the coming of the Crusaders!
+        WHERE              We await the coming of the Crusaders!
+    PHOONZANG (exact)            (person: answers WHO)
+        WHO                By his name, surely you be the heralds of the prophecy!
+        WHAT/WHY           By his name, surely you be the heralds of the prophecy!
+        HOW (also default) By his name, surely you be the heralds of the prophecy!
+        WHERE              By his name, surely you be the heralds of the prophecy!
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           When the prophecy is complete, we shall sail into the heavens forever!
+        HOW (also default) When the prophecy is complete, we shall sail into the heavens forever!
+        WHERE              When the prophecy is complete, we shall sail into the heavens forever!
+    SIGN (prefix)                = same as the topic above
+    DESTINY (exact)              (thing)
+        WHAT/WHY           Let destiny prevail!
+        HOW (also default) Let destiny prevail!
+        WHERE              Let destiny prevail!
+
+=== 16 MAGNA DANE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 17 KYMAS TURAN   (topics at message 13100)
+  HELLO: Greetings, brethren...
+  BYE:   May the guiding light protect thee!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am he called Kymas Turan, deliverer of the holy word of Dane!
+        WHAT/WHY           I am he called Kymas Turan, deliverer of the holy word of Dane!
+        HOW (also default) I travel the lands to help the wicked and sinful see the divine light!
+        WHERE              I travel the lands to help the wicked and sinful see the divine light!
+    KYMAS TURAN (exact)          = same as the topic above
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The Magna Dane, ruler of the House of Dane!
+        WHAT/WHY           The Magna Dane, ruler of the House of Dane!
+        HOW (also default) The Magna Dane rules from atop the Great Tower of Dane!
+        WHERE              The Magna Dane rules from atop the Great Tower of Dane!
+    TORQUESADE (exact)           = same as the topic above
+    ALMAGORTE (exact)            (person: answers WHO)
+        WHO                Brother Almagorte, welcomes new initiates into the House of Dane!
+        WHAT/WHY           Brother Almagorte, welcomes new initiates into the House of Dane!
+        HOW (also default) Brother Almagorte may be found in the Great Tower of Dane!
+        WHERE              Brother Almagorte may be found in the Great Tower of Dane!
+    TOLLEN DANE (exact)          (person: answers WHO)
+        WHO                Speak kindly of the brother that helps all arise in the House of Dane!
+        WHAT/WHY           Speak kindly of the brother that helps all arise in the House of Dane!
+        HOW (also default) He travels the sacred halls of the Tower of Dane!
+        WHERE              He travels the sacred halls of the Tower of Dane!
+    BELCANZOR (exact)            (person: answers WHO)
+        WHO                Brother Belcanzor helps those in need of special assistance...
+        WHAT/WHY           Brother Belcanzor helps those in need of special assistance...
+        HOW (also default) The good brother Belcanzor is here and there, as he pleases...
+        WHERE              The good brother Belcanzor is here and there, as he pleases...
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Great Tower, the House of Dane!
+        HOW (also default) Dionysceus, the Great Tower which shadows the Myrmideon Forest...
+        WHERE              Dionysceus, the Great Tower which shadows the Myrmideon Forest...
+    TOWER (exact)                = same as the topic above
+    HOUSE OF DANE (exact)        (thing)
+        WHAT/WHY           The holy House of Dane, the Great Tower of the Righteous!
+        HOW (also default) The House of Dane, the Great Tower of Dionysceus!
+        WHERE              The House of Dane, the Great Tower of Dionysceus!
+    HIGH FATHER (prefix)         (person: answers WHO)
+        WHO                Only the most deserved may hope to join the ranks of the High Fathers!
+        WHAT/WHY           Only the most deserved may hope to join the ranks of the High Fathers!
+        HOW (also default) The High Fathers sit by the throne of the holy Magna Dane!
+        WHERE              The High Fathers sit by the throne of the holy Magna Dane!
+    4}MAGIC (exact)              (kind 19)
+        WHAT/WHY           Those rising high in the House of Dane shall know great power!
+        HOW (also default) Those rising high in the House of Dane shall know great power!
+        WHERE              Those rising high in the House of Dane shall know great power!
+    XHENG (exact)                (person: answers WHO)
+        WHO                Speak not that sinful name, lest thee summon the Magna Dane!
+        WHAT/WHY           Speak not that sinful name, lest thee summon the Magna Dane!
+        HOW (also default) Speak not that sinful name, lest thee summon the Magna Dane!
+        WHERE              Speak not that sinful name, lest thee summon the Magna Dane!
+    TSHOBER (exact)              (person: answers WHO)
+        WHO                We seek to still the tongue of that drunken evil cur!
+        WHAT/WHY           We seek to still the tongue of that drunken evil cur!
+        HOW (also default) We seek to still the tongue of that drunken evil cur!
+        WHERE              We seek to still the tongue of that drunken evil cur!
+    RULAE (exact)                (person: answers WHO)
+        WHO                Father Rulae, the unfortunate fool of the blaspheming Munk!
+        WHAT/WHY           Father Rulae, the unfortunate fool of the blaspheming Munk!
+        HOW (also default) They say he spreads the lies of Munk in the heart of New City...
+        WHERE              They say he spreads the lies of Munk in the heart of New City...
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           Let not the righteous set foot within that place of evil!
+        HOW (also default) Let not the righteous set foot within that place of evil!
+        WHERE              Let not the righteous set foot within that place of evil!
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           By prophecy the world shall end and shallow the unrighteous!
+        HOW (also default) By prophecy the world shall end and shallow the unrighteous!
+        WHERE              By prophecy the world shall end and shallow the unrighteous!
+    WORD (prefix)                (thing)
+        WHAT/WHY           Repent, O ye sinners! &Repent thy evil and wicked ways before the end!
+        HOW (also default) Repent, O ye sinners! &Repent thy evil and wicked ways before the end!
+        WHERE              Repent, O ye sinners! &Repent thy evil and wicked ways before the end!
+    DIVINE LIGHT (exact)         (thing)
+        WHAT/WHY           May the divine light guide thee!
+        HOW (also default) May the divine light guide thee!
+        WHERE              May the divine light guide thee!
+
+=== 18 XEN XHENG   (topics at message 12600)
+  HELLO: Hoyo...
+  BYE:   Bodendoi...
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Master Xheng, Lord of the 5 Flowers...
+        WHAT/WHY           I teach the school of 5 Flowers, and the way of the Holy Work...
+        HOW (also default) I walk the lands to teach the way of the Holy Work!
+        WHERE              I walk the lands to teach the way of the Holy Work!
+    XHENG (exact)                = same as the topic above
+    TSHOBER (exact)              (person: answers WHO)
+        WHO                Brother TShober guards the Bridge to Munkharama...
+        WHAT/WHY           Brother TShober guards the Bridge to Munkharama...
+        HOW (also default) Brother TShober guards the Bridge to Munkharama...
+        WHERE              Brother TShober guards the Bridge to Munkharama...
+    RULAE (exact)                (person: answers WHO)
+        WHO                Father Rulae leads those who would walk the holy path!
+        WHAT/WHY           Father Rulae leads those who would walk the holy path!
+        HOW (also default) He spends his days at Thesminster Abbey, in New City...
+        WHERE              He spends his days at Thesminster Abbey, in New City...
+    MOSER (exact)                (person: answers WHO)
+        WHO                I heard he makes very bad tea!
+        WHAT/WHY           I heard he makes very bad tea!
+        HOW (also default) He attends the Apothecary in Munkharama...
+        WHERE              He attends the Apothecary in Munkharama...
+    PALACE (exact)               (place)
+        WHAT/WHY           To walk the land of dreams seek the Palace of Munkharama...
+        HOW (also default) To walk the land of dreams seek the Palace of Munkharama...
+        WHERE              To walk the land of dreams seek the Palace of Munkharama...
+    DREAM (prefix)               = same as the topic above
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           The Holy City of Munkharama, the city of the Holy Work...
+        HOW (also default) The Holy City of Munkharama lies east of the Eyrn River...
+        WHERE              The Holy City of Munkharama lies east of the Eyrn River...
+    HOLY PATH (exact)            (thing)
+        WHAT/WHY           Those who would live the Holy Work, walk the holy path!
+        HOW (also default) Father Rulae of Thesminster Abbey shows the way of the holy path...
+        WHERE              Father Rulae of Thesminster Abbey shows the way of the holy path...
+    HOLY WORK (prefix)           (thing)
+        WHAT/WHY           We walk the path of the Holy Work, teachings of the divine Munkharam!
+        HOW (also default) Those who walk the holy path live the Holy Work!
+        WHERE              Those who walk the holy path live the Holy Work!
+    HOLY COVENANT (exact)        = same as the topic above
+    MUNKHARAM (exact)            (person: answers WHO)
+        WHO                The divine prophet of all Munk, the holy Munkharam!
+        WHAT/WHY           The divine prophet of all Munk, the holy Munkharam!
+        HOW (also default) The divine Munkharam leads all who walk the holy path...
+        WHERE              The divine Munkharam leads all who walk the holy path...
+    DANE (prefix)                (person: answers WHO)
+        WHO                The misguided Brothers of Dane, may we purge the lands of their filth!
+        WHAT/WHY           The misguided Brothers of Dane, may we purge the lands of their filth!
+        HOW (also default) They spread their wickedness from the unholy Tower of Dionysceus...
+        WHERE              They spread their wickedness from the unholy Tower of Dionysceus...
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The diseased Lord of the House of Dane, defiler of the Holy Work!
+        WHAT/WHY           The diseased Lord of the House of Dane, defiler of the Holy Work!
+        HOW (also default) He practices his unholy rituals from atop the Tower of Dionysceus...
+        WHERE              He practices his unholy rituals from atop the Tower of Dionysceus...
+    TORQUESADE (exact)           = same as the topic above
+    KYMAS TURAN (exact)          (person: answers WHO)
+        WHO                Beware the lying deceit and treachery of Kymas Turan!
+        WHAT/WHY           Beware the lying deceit and treachery of Kymas Turan!
+        HOW (also default) Kymas Turan flings his iniquitous filth upon all who come near...
+        WHERE              Kymas Turan flings his iniquitous filth upon all who come near...
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Unholy Tower, and House of the blaspheming Danes!
+        HOW (also default) Beware, only the wicked walk through the unholy lands of Dane!
+        WHERE              Beware, only the wicked walk through the unholy lands of Dane!
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           The prophecy shall cleanse the evil from our lands!
+        HOW (also default) The prophecy shall cleanse the evil from our lands!
+        WHERE              The prophecy shall cleanse the evil from our lands!
+    FLOWER (prefix)              (single answer)
+        HOW (also default) [runs event 5 = script 736]
+    DAHLIA (exact)               (single answer)
+        HOW (also default) [runs event 8 = script 739]
+
+=== 19 BROTHER TSHOBER   (topics at message 12800)
+  HELLO: Hoyo...
+  BYE:   Bodendoi...
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Brother TShober, guardian of the Bridge to Munkharama...
+        WHAT/WHY           I shall trounce the heads of the unholy blasphemous Dane!
+        HOW (also default) I shall trounce the heads of the unholy blasphemous Dane!
+        WHERE              I shall trounce the heads of the unholy blasphemous Dane!
+    TSHOBER (exact)              = same as the topic above
+    XHENG (exact)                (person: answers WHO)
+        WHO                Master Xheng, Lord of the 5 Flowers...
+        WHAT/WHY           Master Xheng keeps safe the Holy Work, and walks the rightful path...
+        HOW (also default) He is master of a secret school in Munkharama...
+        WHERE              He is master of a secret school in Munkharama...
+    RULAE (exact)                (person: answers WHO)
+        WHO                Father Rulae teaches how to walk the holy path!
+        WHAT/WHY           Father Rulae teaches how to walk the holy path!
+        HOW (also default) He spends his days at Thesminster Abbey, in New City...
+        WHERE              He spends his days at Thesminster Abbey, in New City...
+    MOSER (exact)                (person: answers WHO)
+        WHO                I heard he makes very bad tea!
+        WHAT/WHY           I heard he makes very bad tea!
+        HOW (also default) He attends the Apothecary in Munkharama...
+        WHERE              He attends the Apothecary in Munkharama...
+    PALACE (exact)               (place)
+        WHAT/WHY           To walk the land of dreams seek the Palace of Munkharama...
+        HOW (also default) To walk the land of dreams seek the Palace of Munkharama...
+        WHERE              To walk the land of dreams seek the Palace of Munkharama...
+    DREAM (prefix)               = same as the topic above
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           The Holy City of Munkharama, the city of the Holy Work...
+        HOW (also default) The Holy City of Munkharama lies east of the Eyrn River...
+        WHERE              The Holy City of Munkharama lies east of the Eyrn River...
+    HOLY PATH (exact)            (thing)
+        WHAT/WHY           Those who would live the Holy Work, walk the holy path!
+        HOW (also default) Father Rulae of Thesminster Abbey shows the way of the holy path...
+        WHERE              Father Rulae of Thesminster Abbey shows the way of the holy path...
+    HOLY WORK (prefix)           (single answer)
+        HOW (also default) [runs event 6 = script 59]
+    HOLY COVENANT (exact)        (single answer)
+        HOW (also default) [runs event 6 = script 59]
+    MUNKHARAM (exact)            (person: answers WHO)
+        WHO                The divine prophet of all Munk, the holy Munkharam!
+        WHAT/WHY           The divine prophet of all Munk, the holy Munkharam!
+        HOW (also default) The divine Munkharam leads all who walk the holy path...
+        WHERE              The divine Munkharam leads all who walk the holy path...
+    DANE (prefix)                (person: answers WHO)
+        WHO                The blasphemous scorn of Dane, may their souls burn forever!
+        WHAT/WHY           The blasphemous scorn of Dane, may their souls burn forever!
+        HOW (also default) They spread their wickedness from the unholy Tower of Dionysceus...
+        WHERE              They spread their wickedness from the unholy Tower of Dionysceus...
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The diseased Lord of the House of Dane, defiler of the Holy Work!
+        WHAT/WHY           The diseased Lord of the House of Dane, defiler of the Holy Work!
+        HOW (also default) Tis said he practices unholy rituals atop the Tower of Dionysceus...
+        WHERE              Tis said he practices unholy rituals atop the Tower of Dionysceus...
+    TORQUESADE (exact)           = same as the topic above
+    KYMAS TURAN (exact)          (person: answers WHO)
+        WHO                Beware the lying deceit and treachery of Kymas Turan!
+        WHAT/WHY           Beware the lying deceit and treachery of Kymas Turan!
+        HOW (also default) Kymas Turan flings his iniquitous filth upon all who come near...
+        WHERE              Kymas Turan flings his iniquitous filth upon all who come near...
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Unholy Tower, and House of the blaspheming Danes!
+        HOW (also default) Beware, only the wicked walk through the unholy lands of Dane!
+        WHERE              Beware, only the wicked walk through the unholy lands of Dane!
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           The prophecy shall purge the unholy, and leads us to salvation!
+        HOW (also default) The prophecy shall purge the unholy, and leads us to salvation!
+        WHERE              The prophecy shall purge the unholy, and leads us to salvation!
+
+=== 20 BELA   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 24 DUNGORE   (topics at message 9000)
+  HELLO: Aneur!
+  BYE:   Utbaght!
+    YOU (exact)                  (person: answers WHO)
+        WHO                My name is Dungore...
+        WHAT/WHY           I'm Innkeeper, Barkeeper and Broomsweeper!
+        HOW (also default) Our rooms are the pride of the city!
+        WHERE              Our rooms are the pride of the city!
+    DUNGORE (exact)              = same as the topic above
+    ROOM (prefix)                (single answer)
+        HOW (also default) [runs event 1 = script 10]
+    STAY/REST                    (single answer)
+        HOW (also default) [runs event 1 = script 10]
+    SLEEP/INN                    (single answer)
+        HOW (also default) [runs event 1 = script 10]
+    DRINK (prefix)               (single answer)
+        HOW (also default) [runs event 4 = script 13]
+    ALE (exact)                  (single answer)
+        HOW (also default) [runs event 4 = script 13]
+    ARMS OF ARGUS (exact)        (thing)
+        WHAT/WHY           I've heard the Black Market operates from the Arms of Argus!
+        HOW (also default) I've heard the Black Market operates from the Arms of Argus!
+        WHERE              I've heard the Black Market operates from the Arms of Argus!
+    BLACK MARKET (prefix)        = same as the topic above
+    T'RANG (prefix)              (person: answers WHO)
+        WHO                Nasty creatures, nasty... &%Leaves that icky stuff everywhere...
+        WHAT/WHY           Nasty creatures, nasty... &%Leaves that icky stuff everywhere...
+        HOW (also default) Since they've been coming around business has been bad...
+        WHERE              Since they've been coming around business has been bad...
+
+=== 25 PALUKE   (topics at message 9200)
+  HELLO: Ort!
+  BYE:   Chalu!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Paluke, maker of fine armors!
+        WHAT/WHY           I make the finest armor in all New City!
+        HOW (also default) I make the finest armor in all New City!
+        WHERE              I make the finest armor in all New City!
+    PALUKE (exact)               = same as the topic above
+    ARMOR (prefix)               (thing)
+        WHAT/WHY           I make the finest armor in all New City!
+        HOW (also default) I make the finest armor in all New City!
+        WHERE              I make the finest armor in all New City!
+    WAR (prefix)                 (person: answers WHO)
+        WHO                There is war in the air, make no mistake!
+        WHAT/WHY           There is war in the air, make no mistake!
+        HOW (also default) There is war in the air, make no mistake!
+        WHERE              There is war in the air, make no mistake!
+    PRISONER (prefix)            (person: answers WHO)
+        WHO                The Savant Kui'Sa-Ka have captured a Gorn Officer!
+        WHAT/WHY           The Savant Kui'Sa-Ka have captured a Gorn Officer!
+        HOW (also default) The Savant Kui'Sa-Ka have captured a Gorn Officer!
+        WHERE              The Savant Kui'Sa-Ka have captured a Gorn Officer!
+    SAVANT (prefix)              (person: answers WHO)
+        WHO                The Savant Kui'Sa-Ka, the Legions of the Dark Savant!
+        WHAT/WHY           The Savant Kui'Sa-Ka, the Legions of the Dark Savant!
+        HOW (also default) They have taken control of the Constabulary...
+        WHERE              They have taken control of the Constabulary...
+    KUI'SA-KA (exact)            = same as the topic above
+    ORKOGRE (exact)              (place)
+        WHAT/WHY           It's a secret!
+        HOW (also default) It's a secret!
+        WHERE              It's a secret!
+    CASTLE (exact)               = same as the topic above
+    CONSTABULARY (exact)         (place)
+        WHAT/WHY           The Constabulary is where prisoners are taken!
+        HOW (also default) The Constabulary is here in New City...
+        WHERE              The Constabulary is here in New City...
+    ULGAR (exact)                (person: answers WHO)
+        WHO                King Ulgar, Ruler of the mighty Gorn Empire!
+        WHAT/WHY           King Ulgar, Ruler of the mighty Gorn Empire!
+        HOW (also default) He rules upon the throne of Orkogre Castle!
+        WHERE              He rules upon the throne of Orkogre Castle!
+    GALIERE (exact)              (person: answers WHO)
+        WHO                Lord Galiere, the regal knight, loyal to the throne of King Ulgar!
+        WHAT/WHY           He gives his sword to preserve the kingdom of Gorn!
+        HOW (also default) He gives his sword to preserve the kingdom of Gorn!
+        WHERE              He is the protector of the Gorn domain, all of Orkogre Forest!
+
+=== 26 ROSSARIAN   (topics at message 9100)
+  HELLO: Haut!
+  BYE:   Gutenzeblag!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Rossarian!
+        WHAT/WHY           I sell contraband to those willing to pay the price!
+        HOW (also default) I sell contraband to those willing to pay the price!
+        WHERE              My network covers all of New City!
+    ROSSARIAN (exact)            = same as the topic above
+    WEAPON (prefix)              (thing)
+        WHAT/WHY           I might have what you need, for a price!
+        HOW (also default) I might have what you need, for a price!
+        WHERE              I might have what you need, for a price!
+    ARM (prefix)                 = same as the topic above
+    MUSKET (prefix)              = same as the topic above
+    BLUNDERBUSS/BLUNDERBUSSES    = same as the topic above
+    OLD CITY (exact)             (place)
+        WHAT/WHY           There is a secret access rumored to be in the Condemned Area!
+        HOW (also default) There is a secret access rumored to be in the Condemned Area!
+        WHERE              There is a secret access rumored to be in the Condemned Area!
+    CONTRABAND (exact)           (thing)
+        WHAT/WHY           If you want to deal, you'll have to make an offer...
+        HOW (also default) If you want to deal, you'll have to make an offer...
+        WHERE              If you want to deal, you'll have to make an offer...
+    BLACK MARKET (exact)         = same as the topic above
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        WHAT/WHY           General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        HOW (also default) He commands the I.U.F. from our base in the jungles of Ukpyr...
+        WHERE              He commands the I.U.F. from our base in the jungles of Ukpyr...
+    LEWARX (exact)               (person: answers WHO)
+        WHO                Rodan Lewarx, Master Tracker under the command of General Yamo...
+        WHAT/WHY           Rodan searches for the fierce T'Rang called Shritis...
+        HOW (also default) Laying a trap for the wretched T'Rang insects, I suspect!
+        WHERE              Laying a trap for the wretched T'Rang insects, I suspect!
+    I.U.F. (exact)               (thing)
+        WHAT/WHY           I.U.F., that stands for Imperial Umpani Forces!
+        HOW (also default) The I.U.F. Command Headquarters is at our base in Ukpyr...
+        WHERE              The I.U.F. Command Headquarters is at our base in Ukpyr...
+    UKPYR (exact)                (place)
+        WHAT/WHY           Ukpyr is the location of our Command Headquarters...
+        HOW (also default) Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+        WHERE              Ukpyr is east through the jungles, this side of the Ukpyr Mountains...
+    HEADQUARTER (prefix)         = same as the topic above
+
+=== 27 BELCANZOR   (topics at message 9300)
+  HELLO: Greetings...
+  BYE:   Farewell...
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Belcanzor!
+        WHAT/WHY           I offer mystical enchantments of all kinds...
+        HOW (also default) Those that need me, find me!
+        WHERE              Those that need me, find me!
+    BELCANZOR (exact)            = same as the topic above
+    MAGIC (prefix)               (thing)
+        WHAT/WHY           I have mystical enchantments of all kinds...
+        HOW (also default) I have mystical enchantments of all kinds...
+        WHERE              I have mystical enchantments of all kinds...
+    MAGIK (prefix)               = same as the topic above
+    POTION (prefix)              = same as the topic above
+    SCROLL (prefix)              = same as the topic above
+    POWDER (prefix)              = same as the topic above
+    BOOK (prefix)                = same as the topic above
+    SPELL (prefix)               = same as the topic above
+    STRANGER (prefix)            (person: answers WHO)
+        WHO                Many strangers from beyond now walk upon our world!
+        WHAT/WHY           Many strangers from beyond now walk upon our world!
+        HOW (also default) Many strangers from beyond now walk upon our world!
+        WHERE              Many strangers from beyond now walk upon our world!
+    KYMAS TURAN (exact)          = same as the topic above
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The Magna Dane, ruler of the House of Dane!
+        WHAT/WHY           The Magna Dane, ruler of the House of Dane!
+        HOW (also default) The Magna Dane rules from atop the Great Tower of Dane!
+        WHERE              The Magna Dane rules from atop the Great Tower of Dane!
+    TORQUESADE (exact)           = same as the topic above
+    ALMAGORTE (exact)            (person: answers WHO)
+        WHO                Brother Almagorte, welcomes new initiates into the House of Dane!
+        WHAT/WHY           Brother Almagorte, welcomes new initiates into the House of Dane!
+        HOW (also default) Brother Almagorte may be found in the Great Tower of Dane!
+        WHERE              Brother Almagorte may be found in the Great Tower of Dane!
+    TOLLEN DANE (exact)          (person: answers WHO)
+        WHO                Speak kindly of the brother that helps all arise in the House of Dane!
+        WHAT/WHY           Speak kindly of the brother that helps all arise in the House of Dane!
+        HOW (also default) He travels the sacred halls of the Tower of Dane!
+        WHERE              He travels the sacred halls of the Tower of Dane!
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Great Tower, the House of Dane!
+        HOW (also default) Dionysceus, the Great Tower which shadows the Myrmideon Forest...
+        WHERE              Dionysceus, the Great Tower which shadows the Myrmideon Forest...
+    TOWER (exact)                = same as the topic above
+    HOUSE OF DANE (exact)        (thing)
+        WHAT/WHY           The holy House of Dane, the Great Tower of the Righteous!
+        HOW (also default) The House of Dane, the Great Tower of Dionysceus!
+        WHERE              The House of Dane, the Great Tower of Dionysceus!
+    DIVINE LIGHT (exact)         (thing)
+        WHAT/WHY           May the divine light guide thee!
+        HOW (also default) May the divine light guide thee!
+        WHERE              May the divine light guide thee!
+
+=== 28 SAVANT TROOPER   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 29 FATHER RULAE   (topics at message 9500)
+  HELLO: Welcome my children!
+  BYE:   May the heavens watch over you!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Father Rulae
+        WHAT/WHY           I heal the mortal wounds and mend the broken spirit...
+        HOW (also default) I reside here in the hallowed halls of Thesminster Abbey...
+        WHERE              I reside here in the hallowed halls of Thesminster Abbey...
+    RULAE (exact)                = same as the topic above
+    HEAL/HEALING                 (single answer)
+        HOW (also default) [runs event 2 = script 61]
+    HELP (exact)                 (single answer)
+        HOW (also default) [runs event 1 = script 60]
+    GUIDANCE (exact)             (single answer)
+        HOW (also default) [runs event 3 = script 62]
+    SPIRIT (prefix)              (single answer)
+        HOW (also default) [runs event 3 = script 62]
+    SPIRITUAL (exact)            (single answer)
+        HOW (also default) [runs event 3 = script 62]
+    SACRAMENT (prefix)           (single answer)
+        HOW (also default) [runs event 4 = script 63]
+    HOLY PATH (exact)            (single answer)
+        HOW (also default) [runs event 3 = script 62]
+    HOLY WORK (prefix)           (single answer)
+        HOW (also default) [runs event 3 = script 62]
+    STATUE (prefix)              (person: answers WHO)
+        WHO                The statue has been here since the beginning of time!
+        WHAT/WHY           The statue has been here since the beginning of time!
+        HOW (also default) The statue has been here since the beginning of time!
+        WHERE              The statue has been here since the beginning of time!
+    PALACE (exact)               (place)
+        WHAT/WHY           To walk the land of dreams seek the Palace of Munkharama...
+        HOW (also default) To walk the land of dreams seek the Palace of Munkharama...
+        WHERE              To walk the land of dreams seek the Palace of Munkharama...
+    DREAM (prefix)               = same as the topic above
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           The Holy City of Munkharama, the city of the Holy Work...
+        HOW (also default) The Holy City of Munkharama lies east of the Eyrn River...
+        WHERE              The Holy City of Munkharama lies east of the Eyrn River...
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The diseased Lord of the House of Dane, defiler of the Holy Work!
+        WHAT/WHY           The diseased Lord of the House of Dane, defiler of the Holy Work!
+        HOW (also default) He practices his unholy rituals from atop the Tower of Dionysceus...
+        WHERE              He practices his unholy rituals from atop the Tower of Dionysceus...
+    DANE (prefix)                (person: answers WHO)
+        WHO                The blasphemous scorn of Dane, may their souls burn forever!
+        WHAT/WHY           The blasphemous scorn of Dane, may their souls burn forever!
+        HOW (also default) They spread their wickedness from the unholy Tower of Dionysceus...
+        WHERE              They spread their wickedness from the unholy Tower of Dionysceus...
+    KYMAS TURAN (exact)          (person: answers WHO)
+        WHO                Beware the lying deceit and treachery of Kymas Turan!
+        WHAT/WHY           Beware the lying deceit and treachery of Kymas Turan!
+        HOW (also default) Beware the lying deceit and treachery of Kymas Turan!
+        WHERE              Beware the lying deceit and treachery of Kymas Turan!
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Unholy Tower, and House of the blaspheming Danes!
+        HOW (also default) Beware, only the wicked walk through the unholy lands of Dane!
+        WHERE              Beware, only the wicked walk through the unholy lands of Dane!
+    TOWER (prefix)               = same as the topic above
+
+=== 30 SOGHEIM   (topics at message 10800)
+  HELLO: Ahoi!
+  BYE:   Hieyie!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Sogheim...
+        WHAT/WHY           I live here, by the sea...
+        HOW (also default) I live here, by the sea...
+        WHERE              I live here, by the sea...
+    SOGHEIM (exact)              = same as the topic above
+    BROMBADEG (exact)            (single answer)
+        HOW (also default) [runs event 4 = script 73]
+    DANGER (prefix)              = same as the topic above
+    SEA MONSTER (prefix)         = same as the topic above
+    BIRD (prefix)                (single answer)
+        HOW (also default) [runs event 5 = script 74]
+    BOAT (prefix)                (single answer)
+        HOW (also default) [runs event 6 = script 75]
+    SHIP (prefix)                = same as the topic above
+    VESSEL (prefix)              = same as the topic above
+    SWIM/SWIMMING                (thing)
+        WHAT/WHY           If you're thinking of swimmming in the sea, you'd better think again!
+        HOW (also default) If you're thinking of swimmming in the sea, you'd better think again!
+        WHERE              If you're thinking of swimmming in the sea, you'd better think again!
+    BEWARE (exact)               (single answer)
+        HOW (also default) [runs event 4 = script 73]
+    TROPHY/TROPHIES              (thing)
+        WHAT/WHY           Those are just a few little tadpoles from the deep sea!
+        HOW (also default) Those are just a few little tadpoles from the deep sea!
+        WHERE              Those are just a few little tadpoles from the deep sea!
+
+=== 31 CAPT. BOERIGARD   (topics at message 9400)
+  HELLO: Ort!
+  BYE:   Chalu!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Boerigard, a Captain of the mighty Gorn Army!
+        WHAT/WHY           I am a Captain of the mighty Gorn Army!
+        HOW (also default) I'm getting out of here!
+        WHERE              I'm getting out of here!
+    BOERIGARD (exact)            = same as the topic above
+    ORKOGRE (exact)              (single answer)
+        HOW (also default) [runs event 1 = script 80]
+    CASTLE (prefix)              (single answer)
+        HOW (also default) [runs event 1 = script 80]
+    ASSASSIN (prefix)            (single answer)
+        HOW (also default) [runs event 1 = script 80]
+    SAVANT (prefix)              (person: answers WHO)
+        WHO                The Legions of the Savant Kui'Sa-Ka plot to destroy our world!
+        WHAT/WHY           The Legions of the Savant Kui'Sa-Ka plot to destroy our world!
+        HOW (also default) The Legions of the Savant Kui'Sa-Ka plot to destroy our world!
+        WHERE              The Legions of the Savant Kui'Sa-Ka plot to destroy our world!
+    KUI'SA-KA (exact)            = same as the topic above
+    DESTROY (exact)              (thing)
+        WHAT/WHY           I know nothing more!
+        HOW (also default) I know nothing more!
+        WHERE              I know nothing more!
+    ULGAR (exact)                (person: answers WHO)
+        WHO                King Ulgar, Ruler of the mighty Gorn Empire!
+        WHAT/WHY           King Ulgar, Ruler of the mighty Gorn Empire!
+        HOW (also default) He rules upon the throne of Orkogre Castle!
+        WHERE              He rules upon the throne of Orkogre Castle!
+    GALIERE (exact)              (person: answers WHO)
+        WHO                Lord Galiere, the regal knight, loyal to the throne of King Ulgar!
+        WHAT/WHY           He gives his sword to preserve the kingdom of Gorn!
+        HOW (also default) He gives his sword to preserve the kingdom of Gorn!
+        WHERE              He is the protector of the Gorn domain, all of Orkogre Forest!
+    MURKATOS (exact)             (person: answers WHO)
+        WHO                Murkatos, the Wizard of Gorn!
+        WHAT/WHY           Murkatos, the Wizard of Gorn!
+        HOW (also default) Murkatos dwells in the halls of Orkogre Castle!
+        WHERE              Murkatos dwells in the halls of Orkogre Castle!
+    WIZARD (exact)               = same as the topic above
+    WAR (prefix)                 (place)
+        WHAT/WHY           I fear that war shall soon ravage our lands!
+        HOW (also default) I fear that war shall soon ravage our lands!
+        WHERE              I fear that war shall soon ravage our lands!
+
+=== 32 PROF.WUNDERLAND   (topics at message 9600)
+  HELLO: Yes?
+  BYE:   Bye!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Professor Wunderland...
+        WHAT/WHY           I am making a record of our history...
+        HOW (also default) I reside here in New City...
+        WHERE              I reside here in New City...
+    WUNDERLAND (exact)           = same as the topic above
+    PROFESSOR (exact)            = same as the topic above
+    BLUEPRINT (prefix)           (thing)
+        WHAT/WHY           The blueprints of the Old City, a part of my records on our history...
+        HOW (also default) I no longer have the blueprints, only my history notes...
+        WHERE              I no longer have the blueprints, only my history notes...
+    HISTORY (exact)              (single answer)
+        HOW (also default) [runs event 8 = script 97]
+    RECORD (prefix)              (single answer)
+        HOW (also default) [runs event 8 = script 97]
+    NOTE (prefix)                (single answer)
+        HOW (also default) [runs event 8 = script 97]
+    OLD CITY (exact)             (single answer)
+        HOW (also default) [runs event 8 = script 97]
+    STUDY (exact)                (single answer)
+        HOW (also default) [runs event 8 = script 97]
+    ARCHIVE (prefix)             (single answer)
+        HOW (also default) [runs event 9 = script 94]
+    LIBRARY (exact)              (place)
+        WHAT/WHY           I come to the library to study, preferably without interruption!
+        HOW (also default) The New City Library is all that remains of our written history...
+        WHERE              The New City Library is all that remains of our written history...
+    HIGARDI (exact)              (person: answers WHO)
+        WHO                They were very mysterious, we know little about them...
+        WHAT/WHY           They were very mysterious, we know little about them...
+        HOW (also default) It is said they came from the mountains beyond the sea...
+        WHERE              It is said they came from the mountains beyond the sea...
+    SACRED STONE (exact)         (thing)
+        WHAT/WHY           It is the sacred law created at the beginning of time!
+        HOW (also default) It was lost centuries ago...
+        WHERE              It was lost centuries ago...
+    STRANGER (prefix)            (person: answers WHO)
+        WHO                They were much like yourself, only different!...
+        WHAT/WHY           They were much like yourself, only different!...
+        HOW (also default) They didn't say...
+        WHERE              They didn't say...
+    RED BOOK (prefix)            (thing)
+        WHAT/WHY           I have little time for such things!
+        HOW (also default) I have little time for such things!
+        WHERE              I have little time for such things!
+    FABLE (prefix)               = same as the topic above
+    BARLONE/BARLONE'             (person: answers WHO)
+        WHO                Don Barlone' is head of the family of Razuka!
+        WHAT/WHY           Don Barlone' is head of the family of Razuka!
+        HOW (also default) His eyes are everywhere!
+        WHERE              His eyes are everywhere!
+    RATSPUTIN (exact)            (person: answers WHO)
+        WHO                Ratsputin, the gathering paw of the Razuka!
+        WHAT/WHY           Ratsputin, the gathering paw of the Razuka!
+        HOW (also default) He's making the rounds, I'm sure!
+        WHERE              He's making the rounds, I'm sure!
+    BLINDMEIS (exact)            (person: answers WHO)
+        WHO                Ah! Old Blindmeis... &heh heh heh...
+        WHAT/WHY           Ah! Old Blindmeis... &heh heh heh...
+        HOW (also default) I'm sure you'll bump into him sooner or later...
+        WHERE              I'm sure you'll bump into him sooner or later...
+    RATTKIN RUINS (exact)        (place)
+        WHAT/WHY           Our forest home in the northern lands...
+        HOW (also default) In the woods, down the valley, through the vale, over the mountains!
+        WHERE              In the woods, down the valley, through the vale, over the mountains!
+    FOREST HOME (exact)          = same as the topic above
+    FUNHOUSE (exact)             (place)
+        WHAT/WHY           The old Funhouse, perhaps best to stay away from there...
+        HOW (also default) The old Funhouse, perhaps best to stay away from there...
+        WHERE              The old Funhouse, perhaps best to stay away from there...
+    RAZUKA (exact)               (person: answers WHO)
+        WHO                The Razuka, the mighty paw of the land!
+        WHAT/WHY           The Razuka, the mighty paw of the land!
+        HOW (also default) The Razuka are everywhere!
+        WHERE              The Razuka are everywhere!
+
+=== 33 COIN WELL   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 34 BROTHER MOSER   (topics at message 9900)
+  HELLO: Hoyo...
+  BYE:   Bodendoi...
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Brother Moser!
+        WHAT/WHY           A maker of magical mixtures!
+        HOW (also default) We are but here in my humble shop...
+        WHERE              We are but here in my humble shop...
+    MOSER (exact)                = same as the topic above
+    SECRET SCHOOL (prefix)       (single answer)
+        HOW (also default) To find it you must pass through the land of dreams!
+    SCHOOL (prefix)              = same as the topic above
+    DREAM (prefix)               (single answer)
+        HOW (also default) [runs event 4 = script 113]
+    GRAN MELANGE (exact)         (single answer)
+        HOW (also default) [runs event 1 = script 110]
+    PALACE (exact)               (single answer)
+        HOW (also default) [runs event 1 = script 110]
+    TEA (prefix)                 (thing)
+        WHAT/WHY           Perhaps you'd like to buy a bottle...
+        HOW (also default) I make it here, from my secret herbs and spices!
+        WHERE              I make it here, from my secret herbs and spices!
+    HERB (prefix)                (thing)
+        WHAT/WHY           A secret I'll never tell!
+        HOW (also default) A secret I'll never tell!
+        WHERE              A secret I'll never tell!
+    SPICE (prefix)               = same as the topic above
+    POTION (prefix)              (thing)
+        WHAT/WHY           Perhaps you'd like to buy a few of my specialties!
+        HOW (also default) Perhaps you'd like to buy a few of my specialties!
+        WHERE              Perhaps you'd like to buy a few of my specialties!
+    SPECIALTY/SPECIALTIES        (thing)
+        WHAT/WHY           From health to havoc, I have what you need!
+        HOW (also default) From health to havoc, I have what you need!
+        WHERE              From health to havoc, I have what you need!
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           The Holy City of Munkharama, where thy dreams come true...
+        HOW (also default) The Holy City of Munkharama lies east of the Eyrn River...
+        WHERE              The Holy City of Munkharama lies east of the Eyrn River...
+    RULAE (exact)                (person: answers WHO)
+        WHO                It's been a long time since I've seen the good Father Rulae...
+        WHAT/WHY           It's been a long time since I've seen the good Father Rulae...
+        HOW (also default) The last time I saw Father Rulae, I was on a journey to New City...
+        WHERE              The last time I saw Father Rulae, I was on a journey to New City...
+
+=== 35 KING ULGAR   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 36 THE PALACE MUNK   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 37 NIRVANNA   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 38 DREAM MUNK   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 39 BROTHER TSHOBER   (topics at message 10000)
+  HELLO: Hoyo...
+  BYE:   Bodendoi...
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Brother TShober, Guardian of Munkharama Bridge...
+        WHAT/WHY           I am Brother TShober, Guardian of Munkharama Bridge...
+        HOW (also default) I guard the Bridge to Munkharama here at the Eyrn River...
+        WHERE              I guard the Bridge to Munkharama here at the Eyrn River...
+    TSHOBER (exact)              = same as the topic above
+    RIVER (prefix)               (single answer)
+        HOW (also default) [runs event 12 = script 171]
+    BRIDGE (prefix)              (single answer)
+        HOW (also default) [runs event 12 = script 171]
+    CABLE (prefix)               (single answer)
+        HOW (also default) [runs event 12 = script 171]
+    MUNKHARAMA (exact)           (single answer)
+        HOW (also default) [runs event 3 = script 162]
+    HOLY PATH (exact)            (thing)
+        WHAT/WHY           The rightful way of the holy work!
+        HOW (also default) Father Rulae of Thesminster Abbey can help you!
+        WHERE              Father Rulae of Thesminster Abbey can help you!
+    HOLY WORK (prefix)           (thing)
+        WHAT/WHY           We serve the way of the Holy Work!
+        HOW (also default) Those who walk the holy path know the way!
+        WHERE              Those who walk the holy path know the way!
+    HOLY COVENANT (exact)        = same as the topic above
+    UNDERWORLD (exact)           (place)
+        WHAT/WHY           The Hidden Temple of Munkharama, underworld of the fallen brothers!
+        HOW (also default) It lies beneath the Holy City of Munkharama...
+        WHERE              It lies beneath the Holy City of Munkharama...
+    TEMPLE (prefix)              = same as the topic above
+    BROTHER MOSER (exact)        (person: answers WHO)
+        WHO                I heard he makes very bad tea!
+        WHAT/WHY           I heard he makes very bad tea!
+        HOW (also default) He attends the Apothecary in Munkharama...
+        WHERE              He attends the Apothecary in Munkharama...
+    XHENG (exact)                (person: answers WHO)
+        WHO                Master Xheng, Lord of the 5 Flowers...
+        WHAT/WHY           Master Xheng, Lord of the 5 Flowers...
+        HOW (also default) He is master of a secret school in Munkharama...
+        WHERE              He is master of a secret school in Munkharama...
+    SECRET SCHOOL (exact)        (place)
+        WHAT/WHY           Seek ye Master Xheng!
+        HOW (also default) Seek ye Master Xheng!
+        WHERE              Seek ye Master Xheng!
+    FATHER RULAE (exact)         (person: answers WHO)
+        WHO                Father Rulae teaches how to walk the holy path!
+        WHAT/WHY           Father Rulae teaches how to walk the holy path!
+        HOW (also default) He spends his days at Thesminster Abbey, in New City...
+        WHERE              He spends his days at Thesminster Abbey, in New City...
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The diseased Lord of the House of Dane, defiler of the Holy Work!
+        WHAT/WHY           The diseased Lord of the House of Dane, defiler of the Holy Work!
+        HOW (also default) Tis said he practices unholy rituals atop the Tower of Dionysceus...
+        WHERE              Tis said he practices unholy rituals atop the Tower of Dionysceus...
+    TORQUESADE (exact)           = same as the topic above
+    DANE (prefix)                (person: answers WHO)
+        WHO                The blasphemous scorn of Dane, may their souls burn forever!
+        WHAT/WHY           The blasphemous scorn of Dane, may their souls burn forever!
+        HOW (also default) They spread their wickedness from the unholy Tower of Dionysceus...
+        WHERE              They spread their wickedness from the unholy Tower of Dionysceus...
+    KYMAS TURAN (exact)          (person: answers WHO)
+        WHO                Beware the lying deceit and treachery of Kymas Turan!
+        WHAT/WHY           Beware the lying deceit and treachery of Kymas Turan!
+        HOW (also default) Kymas Turan flings his iniquitous filth upon all who come near...
+        WHERE              Kymas Turan flings his iniquitous filth upon all who come near...
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Unholy Tower, and House of the blaspheming Danes!
+        HOW (also default) Beware, only the wicked walk through the unholy lands of Dane!
+        WHERE              Beware, only the wicked walk through the unholy lands of Dane!
+    TOWER (prefix)               = same as the topic above
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           The prophecy shall purge the unholy, and leads us to salvation!
+        HOW (also default) The prophecy shall purge the unholy, and leads us to salvation!
+        WHERE              The prophecy shall purge the unholy, and leads us to salvation!
+    PALACE (exact)               (place)
+        WHAT/WHY           To walk the land of dreams seek the Palace of Munkharama...
+        HOW (also default) To walk the land of dreams seek the Palace of Munkharama...
+        WHERE              To walk the land of dreams seek the Palace of Munkharama...
+    DREAM (prefix)               = same as the topic above
+
+=== 40 XEN XHENG   (topics at message 10900)
+  HELLO: Welcome brothers...
+  BYE:   May fortune grant thee thy desevres...
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Master Xen Xheng, teacher of the school of 5 Flowers...
+        WHAT/WHY           I am Master Xen Xheng, teacher of the school of 5 Flowers...
+        HOW (also default) I am Master Xen Xheng, teacher of the school of 5 Flowers...
+        WHERE              I am Master Xen Xheng, teacher of the school of 5 Flowers...
+    XHENG (exact)                = same as the topic above
+    FLOWER (prefix)              (thing)
+        WHAT/WHY           Only the worthy may learn the secrets of the 5 Flowers...
+        HOW (also default) Only the worthy may learn the secrets of the 5 Flowers...
+        WHERE              Only the worthy may learn the secrets of the 5 Flowers...
+    FATHER RULAE (exact)         (person: answers WHO)
+        WHO                Father Rulae teaches how to walk the holy path!
+        WHAT/WHY           Father Rulae teaches how to walk the holy path!
+        HOW (also default) He spends his days at Thesminster Abbey, in New City...
+        WHERE              He spends his days at Thesminster Abbey, in New City...
+    MOSER (exact)                (person: answers WHO)
+        WHO                I heard he makes very bad tea!
+        WHAT/WHY           I heard he makes very bad tea!
+        HOW (also default) He attends the Apothecary in Munkharama...
+        WHERE              He attends the Apothecary in Munkharama...
+    HOLY PATH (exact)            (thing)
+        WHAT/WHY           Those that walk the holy path shall know the way!
+        HOW (also default) Those that walk the holy path shall know the way!
+        WHERE              Those that walk the holy path shall know the way!
+    HOLY WORK (prefix)           (thing)
+        WHAT/WHY           We walk the path of the Holy Work, teachings of the divine Munkharam!
+        HOW (also default) Those who walk the holy path live the Holy Work!
+        WHERE              Those who walk the holy path live the Holy Work!
+    HOLY COVENANT (exact)        = same as the topic above
+    PALACE (exact)               (place)
+        WHAT/WHY           To walk the land of dreams seek the Palace of Munkharama...
+        HOW (also default) To walk the land of dreams seek the Palace of Munkharama...
+        WHERE              To walk the land of dreams seek the Palace of Munkharama...
+    DREAM (prefix)               = same as the topic above
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           The Holy City of Munkharama, the city of the Holy Work...
+        HOW (also default) The Holy City of Munkharama lies east of the Eyrn River...
+        WHERE              The Holy City of Munkharama lies east of the Eyrn River...
+    MUNKHARAM (exact)            (person: answers WHO)
+        WHO                The divine prophet of all Munk, the holy Munkharam!
+        WHAT/WHY           The divine prophet of all Munk, the holy Munkharam!
+        HOW (also default) The divine Munkharam leads all who walk the holy path...
+        WHERE              The divine Munkharam leads all who walk the holy path...
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The insane Lord of the House of Dane, defiler of the Holy Work!
+        WHAT/WHY           The insane Lord of the House of Dane, defiler of the Holy Work!
+        HOW (also default) He performs unholy rituals high atop the Tower of Dionysceus...
+        WHERE              He performs unholy rituals high atop the Tower of Dionysceus...
+    TORQUESADE (exact)           = same as the topic above
+    KYMAS TURAN (exact)          (person: answers WHO)
+        WHO                Beware the lying deceit and treachery of Kymas Turan!
+        WHAT/WHY           Beware the lying deceit and treachery of Kymas Turan!
+        HOW (also default) Kymas Turan flings his iniquitous filth upon all who come near...
+        WHERE              Kymas Turan flings his iniquitous filth upon all who come near...
+    DANE (prefix)                (person: answers WHO)
+        WHO                The misguided Brothers of Dane, may we purge the lands of their evil!
+        WHAT/WHY           The misguided Brothers of Dane, may we purge the lands of their evil!
+        HOW (also default) They spread their evil words from the unholy Tower of Dionysceus...
+        WHERE              They spread their evil words from the unholy Tower of Dionysceus...
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Unholy Tower, and House of the zealot Danes!
+        HOW (also default) Beware, only the evil walk through the unholy lands of Dane!
+        WHERE              Beware, only the evil walk through the unholy lands of Dane!
+    TOWER (prefix)               = same as the topic above
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           The prophecy shall cleanse the evil from our lands!
+        HOW (also default) The prophecy shall cleanse the evil from our lands!
+        WHERE              The prophecy shall cleanse the evil from our lands!
+
+=== 41 LORD GALIERE   (topics at message 9800)
+  HELLO: Ort!
+  BYE:   Chalu!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I am Lord Galiere, Defender of the Gorn Domains!
+        WHAT/WHY           I am Defender of the Gorn Domains!
+        HOW (also default) We stand at the border of the lands of the Gorn Empire!
+        WHERE              We stand at the border of the lands of the Gorn Empire!
+    GALIERE (exact)              = same as the topic above
+    LETTER (exact)               (thing)
+        WHAT/WHY           You'd best hurry with your news to the King!
+        HOW (also default) You'd best hurry with your news to the King!
+        WHERE              You'd best hurry with your news to the King!
+    BOERIGARD (exact)            (single answer)
+        HOW (also default) Capt. Boerigard disappeared not long ago, and we fear for the worst!
+    ORKOGRE (exact)              (place)
+        WHAT/WHY           None but the loyal may walk the halls of Orkogre Castle!
+        HOW (also default) Travel west and a little north through the forest from here...
+        WHERE              Travel west and a little north through the forest from here...
+    CASTLE (exact)               = same as the topic above
+    BORDER (prefix)              (place)
+        WHAT/WHY           The Gorn lands extend throughout all of Orkogre Forest...
+        HOW (also default) The Gorn lands extend throughout all of Orkogre Forest...
+        WHERE              The Gorn lands extend throughout all of Orkogre Forest...
+    DOMAIN (prefix)              = same as the topic above
+    ULGAR (exact)                (person: answers WHO)
+        WHO                King Ulgar, Lord of the mighty Gorn Empire!
+        WHAT/WHY           King Ulgar, Lord of the mighty Gorn Empire!
+        HOW (also default) He rules upon the throne of Orkogre Castle!
+        WHERE              King Ulgar, Lord of the mighty Gorn Empire!
+    KING (exact)                 = same as the topic above
+    MURKATOS (exact)             (person: answers WHO)
+        WHO                Alas, poor wizard Murkatos, the betrayer betrayed!
+        WHAT/WHY           Poor Murkatos, once the great Wizard of Gorn, now a pile of bones...
+        HOW (also default) Murkatos is dead!
+        WHERE              Murkatos is dead!
+    WIZARD (exact)               = same as the topic above
+    WAR (prefix)                 (place)
+        WHAT/WHY           Civil War has befallen the land of Gorn!
+        HOW (also default) Civil War has befallen the land of Gorn!
+        WHERE              Civil War has befallen the land of Gorn!
+
+=== 42 GHOST=MURKATOS   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 43 T'RANG GUARD   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 44 H'JENN-RA   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 45 SV. ?GUARD?   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 46 SHRITIS T'RANG   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 47 BERTIE   (topics at message 10200)
+  HELLO: So get on with it!
+  BYE:   Bring more coins next time!!
+    YOU (exact)                  (person: answers WHO)
+        WHO                Me Bertie!
+        WHAT/WHY           I make flying sticks, sharp and pointy!
+        HOW (also default) You bring me shiney coins!
+        WHERE              Bertie lives at Bertie's!
+    BERTIE (exact)               = same as the topic above
+    COIN (prefix)                (thing)
+        WHAT/WHY           Me like shiney coins, you bring me plenty!
+        HOW (also default) No no no! &Shiney coins be mine!
+        WHERE              No no no! &Shiney coins be mine!
+    BOW (prefix)                 (thing)
+        WHAT/WHY           Me have fine shooters! &You buy some!
+        HOW (also default) You give me shiney coins!
+        WHERE              Me get you what you want, you give me coins!
+    ARROW (prefix)               (thing)
+        WHAT/WHY           Me make best flying sticks with special juice!
+        HOW (also default) You give me shiney coins!
+        WHERE              Me get you what you want, you give me coins!
+    STICK (prefix)               = same as the topic above
+    FEATHER (prefix)             (thing)
+        WHAT/WHY           Magic wing fur make sticks fly!
+        HOW (also default) Me have magic juice for making sticks fly!
+        WHERE              Me get magic wing fur, you give me coins!
+    WING FUR (exact)             = same as the topic above
+    MAGIC (exact)                (thing)
+        WHAT/WHY           Me have special magic juice for making wing fur fly!
+        HOW (also default) You give me coins, I give what you need!
+        WHERE              You give me coins, I give what you need!
+    JUICE (exact)                = same as the topic above
+    RAZUKA (exact)               (person: answers WHO)
+        WHO                The Razuka are fattest, lords of all Rattkin!
+        WHAT/WHY           Razuka big fat, keep many coins, has treasure plenty!
+        HOW (also default) Razuka keeps treasure hidden, you no tell Razuka!
+        WHERE              Razuka has secret place, me no tell you!
+    TREASURE (prefix)            (thing)
+        WHAT/WHY           Many many shiney coins, much more than Bertie!
+        HOW (also default) Razuka keeps treasure hidden, you no tell Razuka!
+        WHERE              Razuka has secret place, me no tell you!
+    BARLONE/BARLONE'             (person: answers WHO)
+        WHO                Don Barlone' is head of the family of Razuka!
+        WHAT/WHY           Don Barlone' is head of the family of Razuka!
+        HOW (also default) His eyes are everywhere!
+        WHERE              His eyes are everywhere!
+    RATSPUTIN (exact)            (person: answers WHO)
+        WHO                Ratsputin, the gathering paw of the Razuka!
+        WHAT/WHY           Ratsputin, the gathering paw of the Razuka!
+        HOW (also default) He's making the rounds, I'm sure!
+        WHERE              He's making the rounds, I'm sure!
+    BLINDMEIS (exact)            (person: answers WHO)
+        WHO                Old Blindmeis... &tee hee hee...
+        WHAT/WHY           Old Blindmeis... &tee hee hee...
+        HOW (also default) I'm sure you find him sooner or later!
+        WHERE              I'm sure you find him sooner or later!
+    MICK THE PICK (exact)        (person: answers WHO)
+        WHO                He's one of my best customers!
+        WHAT/WHY           He's one of my best customers!
+        HOW (also default) He comes in to shop here often!
+        WHERE              He comes in to shop here often!
+    RATTKIN RUINS (exact)        (place)
+        WHAT/WHY           Our home here in the forest...
+        HOW (also default) In the woods, down the valley, through the vale, over the mountains!
+        WHERE              In the woods, down the valley, through the vale, over the mountains!
+    FUNHOUSE (exact)             (place)
+        WHAT/WHY           The old Funhouse, perhaps best to stay away from there...
+        HOW (also default) The old Funhouse, perhaps best to stay away from there...
+        WHERE              The old Funhouse, perhaps best to stay away from there...
+    RATSKELL/RATSKELL'S          (place)
+        WHAT/WHY           Ratskell's has many unusual items for the fleet of hand!
+        HOW (also default) Ratskell's shoppe, around and over, through and up, can't miss it!
+        WHERE              Ratskell's shoppe, around and over, through and up, can't miss it!
+    GUILD (prefix)               (thing)
+        WHAT/WHY           Old Blindmeis might be able to help you!
+        HOW (also default) Old Blindmeis might be able to help you!
+        WHERE              Old Blindmeis might be able to help you!
+    THIEF/THIEVES                (thing)
+        WHAT/WHY           Masters of the trade belong to the Guild...
+        HOW (also default) Masters of the trade belong to the Guild...
+        WHERE              Masters of the trade belong to the Guild...
+
+=== 48 BLIENMEIS   (topics at message 11000)
+  HELLO: Glad to hear you...
+  BYE:   Be hearing you!
+    YOU (exact)                  (person: answers WHO)
+        WHO                They call me Blienmeis...
+        WHAT/WHY           Alas, not much these days...
+        HOW (also default) I get around all right...
+        WHERE              I get around all right...
+    BLIENMEIS (exact)            = same as the topic above
+    COIN (prefix)                (thing)
+        WHAT/WHY           The life of the unfortunate is not easy...
+        HOW (also default) Such a secret is worth keeping!
+        WHERE              Such a secret is worth keeping!
+    SKILL (prefix)               (thing)
+        WHAT/WHY           What you need are some special charms!
+        HOW (also default) Perhaps you should shoppe at Ratskell's!
+        WHERE              Perhaps you should shoppe at Ratskell's!
+    CHARM (prefix)               = same as the topic above
+    RATSKELL/RATSKELL'S          (place)
+        WHAT/WHY           Ratskell's has many unusual items to help supplement your skills...
+        HOW (also default) Seek and ye shall find!
+        WHERE              Seek and ye shall find!
+    BLIND (exact)                (thing)
+        WHAT/WHY           An unfortunate accident...
+        HOW (also default) An unfortunate accident...
+        WHERE              An unfortunate accident...
+    ACCIDENT (exact)             (thing)
+        WHAT/WHY           I'd prefer not to talk about it...
+        HOW (also default) I'd prefer not to talk about it...
+        WHERE              I'd prefer not to talk about it...
+    FOOTSTEP (prefix)            (thing)
+        WHAT/WHY           Blienmeis hears many things...
+        HOW (also default) Blienmeis hears many things...
+        WHERE              Blienmeis hears many things...
+    RAZUKA (exact)               (person: answers WHO)
+        WHO                The Razuka, bosses of the underworld!
+        WHAT/WHY           The Razuka, bosses of the underworld!
+        HOW (also default) It's rumored that the Razuka hole up in the old Funhouse...
+        WHERE              It's rumored that the Razuka hole up in the old Funhouse...
+    BOSS/BOSSES                  = same as the topic above
+    UNDERWORLD (exact)           = same as the topic above
+    BARLONE/BARLONE'             (person: answers WHO)
+        WHO                Don Barlone', ruthless head of the Razuka!
+        WHAT/WHY           Don Barlone', ruthless head of the Razuka!
+        HOW (also default) It's rumored that the Razuka hole up in the old Funhouse...
+        WHERE              It's rumored that the Razuka hole up in the old Funhouse...
+    THIEF/THIEVES                (thing)
+        WHAT/WHY           Masters of the trade belong to the Guild...
+        HOW (also default) Seek and ye shall find!
+        WHERE              Seek and ye shall find!
+    GUILD (exact)                (place)
+        WHAT/WHY           Ratskell's, the guild of all thieves!
+        HOW (also default) Seek and ye shall find!
+        WHERE              Seek and ye shall find!
+    FUNHOUSE (exact)             (single answer)
+        HOW (also default) [runs event 6 = script 265]
+    REFLEXTION (exact)           (single answer)
+        HOW (also default) [runs event 7 = script 266]
+    RATTKIN MAGI (exact)         (person: answers WHO)
+        WHO                He died long ago, I know nothing else...
+        WHAT/WHY           He died long ago, I know nothing else...
+        HOW (also default) He died long ago, I know nothing else...
+        WHERE              He died long ago, I know nothing else...
+    RATSPUTIN (exact)            (person: answers WHO)
+        WHO                Ratsputin, the gathering paw of the Razuka!
+        WHAT/WHY           Ratsputin, the gathering paw of the Razuka!
+        HOW (also default) He's making the rounds, I'm sure!
+        WHERE              He's making the rounds, I'm sure!
+    MICK THE PICK (exact)        (person: answers WHO)
+        WHO                Mick the Pick, fleetest of them all!
+        WHAT/WHY           Mick the Pick, fleetest of them all!
+        HOW (also default) Who knows?!
+        WHERE              Who knows?!
+    BERTIE/BERTIE'S              (person: answers WHO)
+        WHO                Bertie has lots of sharp goodies for sale...
+        WHAT/WHY           Bertie has lots of sharp goodies for sale...
+        HOW (also default) Bertie's shoppe, around and over, through and up, can't miss it!
+        WHERE              Bertie's shoppe, around and over, through and up, can't miss it!
+    RATTKIN RUINS (exact)        (place)
+        WHAT/WHY           Our home here in the forest...
+        HOW (also default) In the woods, down the valley, through the vale, over the mountains!
+        WHERE              In the woods, down the valley, through the vale, over the mountains!
+
+=== 49 BARLONE'   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 50 MAA-GOGG   (topics at message 8990)
+  HELLO: None
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 51 BLIENMEIS   (topics at message 11000)
+  HELLO: Glad to hear you...
+  BYE:   Be hearing you!
+    YOU (exact)                  (person: answers WHO)
+        WHO                They call me Blienmeis...
+        WHAT/WHY           Alas, not much these days...
+        HOW (also default) I get around all right...
+        WHERE              I get around all right...
+    BLIENMEIS (exact)            = same as the topic above
+    COIN (prefix)                (thing)
+        WHAT/WHY           The life of the unfortunate is not easy...
+        HOW (also default) Such a secret is worth keeping!
+        WHERE              Such a secret is worth keeping!
+    SKILL (prefix)               (thing)
+        WHAT/WHY           What you need are some special charms!
+        HOW (also default) Perhaps you should shoppe at Ratskell's!
+        WHERE              Perhaps you should shoppe at Ratskell's!
+    CHARM (prefix)               = same as the topic above
+    RATSKELL/RATSKELL'S          (place)
+        WHAT/WHY           Ratskell's has many unusual items to help supplement your skills...
+        HOW (also default) Seek and ye shall find!
+        WHERE              Seek and ye shall find!
+    BLIND (exact)                (thing)
+        WHAT/WHY           An unfortunate accident...
+        HOW (also default) An unfortunate accident...
+        WHERE              An unfortunate accident...
+    ACCIDENT (exact)             (thing)
+        WHAT/WHY           I'd prefer not to talk about it...
+        HOW (also default) I'd prefer not to talk about it...
+        WHERE              I'd prefer not to talk about it...
+    FOOTSTEP (prefix)            (thing)
+        WHAT/WHY           Blienmeis hears many things...
+        HOW (also default) Blienmeis hears many things...
+        WHERE              Blienmeis hears many things...
+    RAZUKA (exact)               (person: answers WHO)
+        WHO                The Razuka, bosses of the underworld!
+        WHAT/WHY           The Razuka, bosses of the underworld!
+        HOW (also default) It's rumored that the Razuka hole up in the old Funhouse...
+        WHERE              It's rumored that the Razuka hole up in the old Funhouse...
+    BOSS/BOSSES                  = same as the topic above
+    UNDERWORLD (exact)           = same as the topic above
+    BARLONE/BARLONE'             (person: answers WHO)
+        WHO                Don Barlone', ruthless head of the Razuka!
+        WHAT/WHY           Don Barlone', ruthless head of the Razuka!
+        HOW (also default) It's rumored that the Razuka hole up in the old Funhouse...
+        WHERE              It's rumored that the Razuka hole up in the old Funhouse...
+    THIEF/THIEVES                (thing)
+        WHAT/WHY           Masters of the trade belong to the Guild...
+        HOW (also default) Seek and ye shall find!
+        WHERE              Seek and ye shall find!
+    GUILD (exact)                (place)
+        WHAT/WHY           Ratskell's, the guild of all thieves!
+        HOW (also default) Seek and ye shall find!
+        WHERE              Seek and ye shall find!
+    FUNHOUSE (exact)             (single answer)
+        HOW (also default) [runs event 6 = script 291]
+    REFLEXTION (exact)           (single answer)
+        HOW (also default) [runs event 7 = script 296]
+    RATTKIN MAGI (exact)         (person: answers WHO)
+        WHO                He died long ago, I know nothing else...
+        WHAT/WHY           He died long ago, I know nothing else...
+        HOW (also default) He died long ago, I know nothing else...
+        WHERE              He died long ago, I know nothing else...
+    RATSPUTIN (exact)            (person: answers WHO)
+        WHO                Ratsputin, the gathering paw of the Razuka!
+        WHAT/WHY           Ratsputin, the gathering paw of the Razuka!
+        HOW (also default) He's making the rounds, I'm sure!
+        WHERE              He's making the rounds, I'm sure!
+    MICK THE PICK (exact)        (person: answers WHO)
+        WHO                Mick the Pick, fleetest of them all!
+        WHAT/WHY           Mick the Pick, fleetest of them all!
+        HOW (also default) Who knows?!
+        WHERE              Who knows?!
+    BERTIE/BERTIE'S              (person: answers WHO)
+        WHO                Bertie has lots of sharp goodies for sale...
+        WHAT/WHY           Bertie has lots of sharp goodies for sale...
+        HOW (also default) Bertie's shoppe, around and over, through and up, can't miss it!
+        WHERE              Bertie's shoppe, around and over, through and up, can't miss it!
+    RATTKIN RUINS (exact)        (place)
+        WHAT/WHY           Our home here in the forest...
+        HOW (also default) In the woods, down the valley, through the vale, over the mountains!
+        WHERE              In the woods, down the valley, through the vale, over the mountains!
+
+=== 52 GHOSTY VISAGE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 53 GHOST IN CHAINS   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 54 THE VISION   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 55 HILYNDA   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 56 SPHINX   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 57 THE COLOSSUS   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 58 UMPANI GUARDS   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 59 SGT. BALBRAK   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 60 FUNHOUSE GADGET   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 61 FUNHOUSE GADGET   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 62 FUNHOUSE GADGET   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 63 TERMINALCONSOLE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 64 SGT. KABOMM   (topics at message 11200)
+  HELLO: At ease, soldier!
+  BYE:   Dismissed!
+    YOU (exact)                  (person: answers WHO)
+        WHO                I'm Sergeant Kabomm, head of the Supply Depot...
+        WHAT/WHY           I run the Supply Depot...
+        HOW (also default) If you need gear or ammo, you'll find me here at the Supply Depot...
+        WHERE              If you need gear or ammo, you'll find me here at the Supply Depot...
+    KABOMM (exact)               = same as the topic above
+    SUPPLY DEPOT (exact)         (place)
+        WHAT/WHY           The Supply Depot is where all I.U.F.'s requisition gear and ammo...
+        HOW (also default) If you need some additional supplies, just let me know...
+        WHERE              Well protected, that's for sure!
+    SUPPLIES (exact)             (thing)
+        WHAT/WHY           I've got all kinds of gear for the well-equipped soldier!
+        HOW (also default) Take a look at what I've got and let me know if you want something...
+        WHERE              The only supplies I have are kept here at the Depot...
+    GEAR (exact)                 = same as the topic above
+    AMMO (exact)                 = same as the topic above
+    MUSKET (prefix)              (thing)
+        WHAT/WHY           If you want to learn to shoot, go practice at the Firing Range...
+        HOW (also default) If you want to learn to shoot, go practice at the Firing Range...
+        WHERE              If you want to learn to shoot, go practice at the Firing Range...
+    BLUNDERBUSS/BLUNDERBUSSES    = same as the topic above
+    FIRING RANGE (exact)         (place)
+        WHAT/WHY           You need to put in your target practice at the Firing Range...
+        HOW (also default) See Lieutenant Gromo, he'll set you up with targets...
+        WHERE              It's across from the North Barracks, just over that-a-way...
+    GROMO (exact)                (person: answers WHO)
+        WHO                He's at the Firing Range... &Now either buy something or scram...
+        WHAT/WHY           He's at the Firing Range... &Now either buy something or scram...
+        HOW (also default) He's at the Firing Range... &Now either buy something or scram...
+        WHERE              He's at the Firing Range... &Now either buy something or scram...
+    SPY/SPIES                    (person: answers WHO)
+        WHO                I hear our forces are tracking a band of spies in our midst!
+        WHAT/WHY           I hear our forces are tracking a band of spies in our midst!
+        HOW (also default) I hear our forces are tracking a band of spies in our midst!
+        WHERE              I hear our forces are tracking a band of spies in our midst!
+    YAMO (exact)                 (person: answers WHO)
+        WHO                General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        WHAT/WHY           General Yamo, Commander of the I.U.F., Imperial Umpani Forces!
+        HOW (also default) His office is over at the I.U.F. Command Headquarters...
+        WHERE              His office is over at the I.U.F. Command Headquarters...
+    LEWARX (exact)               (person: answers WHO)
+        WHO                Rodan Lewarx, Master Tracker under the command of General Yamo...
+        WHAT/WHY           Rodan Lewarx, Master Tracker under the command of General Yamo...
+        HOW (also default) Laying a trap for the wretched T'Rang insects, I hope!
+        WHERE              Laying a trap for the wretched T'Rang insects, I hope!
+    RHALLICK (exact)             (person: answers WHO)
+        WHO                Tracker Rhallick is a scout for the I.U.F...
+        WHAT/WHY           Tracker Rhallick is a scout for the I.U.F...
+        HOW (also default) Laying a trap for the wretched T'Rang insects, I hope!
+        WHERE              Laying a trap for the wretched T'Rang insects, I hope!
+    GRUNTWRAPPER (exact)         (person: answers WHO)
+        WHO                Lt. Gruntwrapper is under special orders from General Yamo...
+        WHAT/WHY           Lt. Gruntwrapper is under special orders from General Yamo...
+        HOW (also default) I haven't seen him around lately...
+        WHERE              I haven't seen him around lately...
+    ROSSARIAN (exact)            (person: answers WHO)
+        WHO                Rossarian is a swarthy trader, who came here for his own reasons...
+        WHAT/WHY           Rossarian is a swarthy trader, who came here for his own reasons...
+        HOW (also default) I've heard he's been seen around New City...
+        WHERE              I've heard he's been seen around New City...
+    BALBRAK (exact)              (person: answers WHO)
+        WHO                Sgt. Balbrak is the Recruiting Officer, in charge of enlistments...
+        WHAT/WHY           Sgt. Balbrak is the Recruiting Officer, in charge of enlistments...
+        HOW (also default) Why don't you try looking for him down at the Recruiting Station...
+        WHERE              Why don't you try looking for him down at the Recruiting Station...
+    I.U.F. (exact)               (thing)
+        WHAT/WHY           I.U.F., that stands for Imperial Umpani Forces!
+        HOW (also default) The I.U.F. is always looking for a few good snouts!
+        WHERE              The I.U.F. is always looking for a few good snouts!
+    HORATHA (exact)              (thing)
+        WHAT/WHY           That information is classified!
+        HOW (also default) That information is classified!
+        WHERE              That information is classified!
+    UKPYR (exact)                (place)
+        WHAT/WHY           Ukpyr is our temporary Command Headquarters on this planet...
+        HOW (also default) Ukpyr is just this side of the Ukpyr Mountains...
+        WHERE              Ukpyr is just this side of the Ukpyr Mountains...
+    HEADQUARTER (prefix)         = same as the topic above
+    BLACK MARKET (prefix)        (thing)
+        WHAT/WHY           I've heard there's a Black Market operating in New City somewhere...
+        HOW (also default) I've heard there's a Black Market operating in New City somewhere...
+        WHERE              I've heard there's a Black Market operating in New City somewhere...
+    T'RANG (exact)               (person: answers WHO)
+        WHO                Death to the T'Rang vermin, destroyer of worlds!
+        WHAT/WHY           Death to the T'Rang vermin, destroyer of worlds!
+        HOW (also default) Everywhere, but one day we shall rid the universe of their kind!
+        WHERE              Everywhere, but one day we shall rid the universe of their kind!
+
+=== 65 LT. GROMO   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 66 K'BORRA T'RANG   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 67 RODAN LEWARX   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 68 UMPANI ARMSMAN   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 69 ALMAGORTE   (topics at message 10400)
+  HELLO: Greetings, fair brethren...
+  BYE:   May the guiding light protect ye!
+    YOU (exact)                  (person: answers WHO)
+        WHO                My name is Almagorte...
+        WHAT/WHY           I am but a humble brother in the Fellowship of Dane!
+        HOW (also default) I am here, in the House of Dane!
+        WHERE              I am here, in the House of Dane!
+    ALMAGORTE (exact)            = same as the topic above
+    TRIAL (prefix)               (single answer)
+        HOW (also default) [runs event 12 = script 541]
+    FELLOWSHIP (prefix)          (single answer)
+        HOW (also default) [runs event 11 = script 540]
+    JONGA (exact)                (thing)
+        WHAT/WHY           The Jonga spice is a special blessing, use it well!
+        HOW (also default) Pour it into the sacramental urns as a show of thy good faith!
+        WHERE              Pour it into the sacramental urns as a show of thy good faith!
+    SACRAMENT (prefix)           = same as the topic above
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                The Magna Dane, ruler of the House of Dane!
+        WHAT/WHY           The Magna Dane, ruler of the House of Dane!
+        HOW (also default) The Magna Dane rules from atop the Great Tower of Dane!
+        WHERE              The Magna Dane rules from atop the Great Tower of Dane!
+    TORQUESADE (exact)           = same as the topic above
+    KYMAS TURAN (exact)          (person: answers WHO)
+        WHO                The great Kymas Turan, the Deliverer, spreads the word of Dane!
+        WHAT/WHY           The great Kymas Turan, the Deliverer, spreads the word of Dane!
+        HOW (also default) The great Kymas Turan, the Deliverer, spreads the word of Dane!
+        WHERE              The great Kymas Turan, the Deliverer, spreads the word of Dane!
+    TOLLEN DANE (exact)          (person: answers WHO)
+        WHO                Speak kindly of the brother that helps all arise in the House of Dane!
+        WHAT/WHY           Speak kindly of the brother that helps all arise in the House of Dane!
+        HOW (also default) He travels the sacred halls of the Tower of Dane!
+        WHERE              He travels the sacred halls of the Tower of Dane!
+    BELCANZOR (exact)            (person: answers WHO)
+        WHO                Brother Belcanzor helps those in need of special assistance...
+        WHAT/WHY           Brother Belcanzor helps those in need of special assistance...
+        HOW (also default) The good brother Belcanzor is here and there, as he pleases...
+        WHERE              The good brother Belcanzor is here and there, as he pleases...
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           Dionysceus, the Great Tower, the House of Dane!
+        HOW (also default) Dionysceus, the Great Tower which shadows the Myrmideon Forest...
+        WHERE              Dionysceus, the Great Tower which shadows the Myrmideon Forest...
+    TOWER (exact)                = same as the topic above
+    HOUSE OF DANE (exact)        (thing)
+        WHAT/WHY           The holy House of Dane, the Great Tower of the Righteous!
+        HOW (also default) The House of Dane, the Great Tower of Dionysceus!
+        WHERE              The House of Dane, the Great Tower of Dionysceus!
+    HIGH FATHER (prefix)         (person: answers WHO)
+        WHO                Only the most deserved may hope to join the ranks of the High Fathers!
+        WHAT/WHY           Only the most deserved may hope to join the ranks of the High Fathers!
+        HOW (also default) The High Fathers sit by the throne of the holy Magna Dane!
+        WHERE              The High Fathers sit by the throne of the holy Magna Dane!
+    4}MAGIC (exact)              (kind 19)
+        WHAT/WHY           Those rising high in the House of Dane shall know great power!
+        HOW (also default) Those rising high in the House of Dane shall know great power!
+        WHERE              Those rising high in the House of Dane shall know great power!
+    XHENG (exact)                (person: answers WHO)
+        WHO                Speak not that sinful name, lest thee summon the Magna Dane!
+        WHAT/WHY           Speak not that sinful name, lest thee summon the Magna Dane!
+        HOW (also default) Speak not that sinful name, lest thee summon the Magna Dane!
+        WHERE              Speak not that sinful name, lest thee summon the Magna Dane!
+    TSHOBER (exact)              (person: answers WHO)
+        WHO                We seek to still the tongue of that drunken evil cur!
+        WHAT/WHY           We seek to still the tongue of that drunken evil cur!
+        HOW (also default) We seek to still the tongue of that drunken evil cur!
+        WHERE              We seek to still the tongue of that drunken evil cur!
+    RULAE (exact)                (person: answers WHO)
+        WHO                Father Rulae, the unfortunate fool of the blaspheming Munk!
+        WHAT/WHY           Father Rulae, the unfortunate fool of the blaspheming Munk!
+        HOW (also default) They say he spreads the lies of Munk in the heart of New City...
+        WHERE              They say he spreads the lies of Munk in the heart of New City...
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           Let not the righteous set foot within that place of evil!
+        HOW (also default) Let not the righteous set foot within that place of evil!
+        WHERE              Let not the righteous set foot within that place of evil!
+    PROPHECY/PROPHECIES          (thing)
+        WHAT/WHY           By prophecy the world shall end and shallow the unrighteous!
+        HOW (also default) By prophecy the world shall end and shallow the unrighteous!
+        WHERE              By prophecy the world shall end and shallow the unrighteous!
+    WORD (prefix)                (thing)
+        WHAT/WHY           Repent, O ye sinners! &Repent thy evil and wicked ways before the end!
+        HOW (also default) Repent, O ye sinners! &Repent thy evil and wicked ways before the end!
+        WHERE              Repent, O ye sinners! &Repent thy evil and wicked ways before the end!
+    DIVINE LIGHT (exact)         (thing)
+        WHAT/WHY           May the divine light guide thee!
+        HOW (also default) May the divine light guide thee!
+        WHERE              May the divine light guide thee!
+    MUNK (prefix)                (person: answers WHO)
+        WHO                May a thousand diseases plague the lands of Munk!
+        WHAT/WHY           May a thousand diseases plague the lands of Munk!
+        HOW (also default) May a thousand diseases plague the lands of Munk!
+        WHERE              May a thousand diseases plague the lands of Munk!
+    URN (prefix)                 (thing)
+        WHAT/WHY           The sacramental urns, holy vessels for thy humble offerings...
+        HOW (also default) The sacramental urns lie throughout the Great Tower of Dane...
+        WHERE              The sacramental urns lie throughout the Great Tower of Dane...
+
+=== 70 SPIRIT OF DANE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 71 TOLLEN DANE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 72 MYNTOR   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 73 ASTRAL VISION   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 74 DEMON SPAWN   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 75 PHOONZANG   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 76 * BROMBADEG *   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 77 THE SPACESHIP   (topics at message 10750)
+  HELLO: Hi
+  BYE:   Bye
+    PHOONZANG (exact)            (single answer)
+        HOW (also default) [runs event 2 = script 621]
+
+=== 78 THE SPHINX   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 79 GHOSTLY HAG   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 80 DK. S A V A N T   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 81 STRANGE MACHINE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 82 VI DOMINA   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 83 SPACESHIP   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 84 THE ENEMY   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 85 TSHOBER'S GHOST   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 86 JAN-ETTE BATTLE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 87 JAN-ETTE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 88 JAN-ETTE   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== 89 HELAZOID GUARD   (topics at message 8990)
+  HELLO: Hi
+  BYE:   Bye
+    YOU (exact)                  (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           (no answer: "I don't know..." what/why)
+        HOW (also default) (no answer: "I don't know..." how (also default))
+        WHERE              (no answer: "I don't know..." where)
+
+=== SHARED TOPICS (message 8000+, any NPC)
+    US/WE                        (person: answers WHO)
+        WHO                [opinion of you]
+        WHAT/WHY           [opinion of you]
+        HOW (also default) [opinion of you]
+        WHERE              Right here, of course!
+    OUR PARTY (exact)            = same as the topic above
+    NEW CITY (exact)             (place)
+        WHAT/WHY           New City is where everyone eventually ends up!
+        HOW (also default) New City lies at the north edge of the Sea...
+        WHERE              New City lies at the north edge of the Sea...
+    DIONYSCEUS (exact)           (place)
+        WHAT/WHY           The Magna Dane rules high in the Great Tower of Dionysceus!
+        HOW (also default) Dionysceus lies west of the Myrmideon Forest...
+        WHERE              Dionysceus lies west of the Myrmideon Forest...
+    NYCTALINTH (exact)           (place)
+        WHAT/WHY           The fierce T'Rang hordes have occupied the ruins of Nyctalinth!
+        HOW (also default) Nyctalinth lies north of the Red Forest...
+        WHERE              Nyctalinth lies north of the Red Forest...
+    ORKOGRE (exact)              (place)
+        WHAT/WHY           Orkogre Castle lies hidden deep within Orkogre Forest!
+        HOW (also default) Orkogre Castle lies hidden deep within Orkogre Forest!
+        WHERE              Orkogre Castle lies hidden deep within Orkogre Forest!
+    RATTKIN RUINS (exact)        (place)
+        WHAT/WHY           It is said that the Rattkin Ruins is a most dangerous place...
+        HOW (also default) The old Rattkin Ruins lie deep in the northeast forests...
+        WHERE              The old Rattkin Ruins lie deep in the northeast forests...
+    MUNKHARAMA (exact)           (place)
+        WHAT/WHY           The Holy City of the Munk...
+        HOW (also default) Munkharama lies across the Eryn River in Tramontane Forest...
+        WHERE              Munkharama lies across the Eryn River in Tramontane Forest...
+    CITY OF SKY (exact)          (place)
+        WHAT/WHY           Beware the Helazoid Flyers!
+        HOW (also default) They say the legendary city lies high, south of the seas!
+        WHERE              They say the legendary city lies high, south of the seas!
+    UKPYR (exact)                (place)
+        WHAT/WHY           It is rumored the Umpani have built a huge fortress in the jungles...
+        HOW (also default) Ukpyr lies through the Wilderness, along the Ukpyr Mountains...
+        WHERE              Ukpyr lies through the Wilderness, along the Ukpyr Mountains...
+    GIANTLAND (prefix)           (place)
+        WHAT/WHY           Horrible Giants roam the lands in search of tasty humans!
+        HOW (also default) The Giantlands lie north of the Eyrn River...
+        WHERE              The Giantlands lie north of the Eyrn River...
+    WITCH/WITCHES                (person: answers WHO)
+        WHO                It is rumored that horrible Witches roam the dark mountains!
+        WHAT/WHY           It is rumored that horrible Witches roam the dark mountains!
+        HOW (also default) The Witch Mountains are far to the east, north of the Ukpyr...
+        WHERE              The Witch Mountains are far to the east, north of the Ukpyr...
+    TOWER (prefix)               (place)
+        WHAT/WHY           The Magna Dane rules high in the Great Tower of Dionysceus!
+        HOW (also default) Dionysceus lies west of the Myrmideon Forest...
+        WHERE              Dionysceus lies west of the Myrmideon Forest...
+    LOST TEMPLE (exact)          (place)
+        WHAT/WHY           No one knows!
+        HOW (also default) The Temple has remained hidden for centuries!
+        WHERE              The Temple has remained hidden for centuries!
+    SEA OF SORROW (prefix)       (place)
+        WHAT/WHY           It is rumored a great monster guards the secret of the seas!
+        HOW (also default) New City has a harbour upon the Sea of Sorrows...
+        WHERE              New City has a harbour upon the Sea of Sorrows...
+    SEA (prefix)                 = same as the topic above
+    ISLE OF CRYPT (prefix)       (place)
+        WHAT/WHY           The Isle of Crypts holds the long dead and lost secrets!
+        HOW (also default) To get to the Isle of Crypts you must travel across the sea!
+        WHERE              To get to the Isle of Crypts you must travel across the sea!
+    TRAMONTAINE (exact)          (place)
+        WHAT/WHY           The Tramontaine Forest, this side of the great Ukypr Mountains...
+        HOW (also default) The Tramontaine Forest, this side of the great Ukypr Mountains...
+        WHERE              The Tramontaine Forest, this side of the great Ukypr Mountains...
+    FUNHOUSE (exact)             (place)
+        WHAT/WHY           The Razuka have made it their hideout!
+        HOW (also default) The old Funhouse lies in the heart of the Rattkin Ruins...
+        WHERE              The old Funhouse lies in the heart of the Rattkin Ruins...
+    CEMETERY (prefix)            (place)
+        WHAT/WHY           Many of the great ancestors are buried there...
+        HOW (also default) The Cemetery was behind the old church at Nyctalinth...
+    DRAGON (prefix)              (person: answers WHO)
+        WHO                (no answer: "I don't know..." who)
+        WHAT/WHY           It is rumored the Dragon flies at night over the sea!
+        HOW (also default) 'Tis said a giant Dragon lives beyond the south seas!
+        WHERE              'Tis said a giant Dragon lives beyond the south seas!
+    CHURCH (exact)               (place)
+        WHAT/WHY           Many of the great ancestors are buried there...
+        HOW (also default) The ancient church lies in the ruins of Nyctalinth...
+        WHERE              Many of the great ancestors are buried there...
+    OLD CITY (exact)             (place)
+        WHAT/WHY           The ruins of Old City lie underneath New City!
+        HOW (also default) The ruins of Old City lie underneath New City!
+        WHERE              The ruins of Old City lie underneath New City!
+    WILDERNESS (exact)           (place)
+        WHAT/WHY           The Great Wilderness lies east and west of the sea!
+        HOW (also default) The Great Wilderness lies east and west of the sea!
+        WHERE              The Great Wilderness lies east and west of the sea!
+    HIGARDI (exact)              (place)
+        WHAT/WHY           Legend has it the Higardi ruled the sky!
+        HOW (also default) 'Tis only a place of legend!
+        WHERE              'Tis only a place of legend!
+    EYRN (exact)                 (place)
+        WHAT/WHY           The river runs from the haunted mountains down to the great sea...
+        HOW (also default) The river runs from the haunted mountains down to the great sea...
+        WHERE              The river runs from the haunted mountains down to the great sea...
+    RIVER (prefix)               = same as the topic above
+    MYRMIDEON (exact)            (place)
+        WHAT/WHY           The Myrmideon Forest, the lands of the Dane!
+        HOW (also default) The Myrmideon Forest, the lands of the Dane!
+        WHERE              The Myrmideon Forest, the lands of the Dane!
+    H'JENN-RA (exact)            (person: answers WHO)
+        WHO                The Lord of all T'Rang!
+        WHAT/WHY           The Lord of all T'Rang!
+        HOW (also default) He is said to be well guarded in the old ruins of Nyctalinth...
+        WHERE              He is said to be well guarded in the old ruins of Nyctalinth...
+    SHRITIS (exact)              (person: answers WHO)
+        WHO                The feared assassin of the High T'Rang!
+        WHAT/WHY           The feared assassin of the High T'Rang!
+        HOW (also default) Shritis T'Rang seeks to sabotage the Umpani Forces!
+        WHERE              Not around here, I hope!
+    K'BORRA (exact)              (person: answers WHO)
+        WHO                Beware the sting of the horrid T'Rang mercenaries!
+        WHAT/WHY           Beware the sting of the horrid T'Rang mercenaries!
+        HOW (also default) The T'Rang have infested the old ruins of Nyctalinth...
+        WHERE              The T'Rang have infested the old ruins of Nyctalinth...
+    D'RANG (exact)               = same as the topic above
+    YAMO (exact)                 (person: answers WHO)
+        WHO                Military commander of the Umpani!
+        WHAT/WHY           Military commander of the Umpani!
+        HOW (also default) The Umpani have built a fortress in the jungles of Ukpyr...
+        WHERE              The Umpani have built a fortress in the jungles of Ukpyr...
+    LEWARX (exact)               (person: answers WHO)
+        WHO                Rodan Lewarx, the great Umpani Tracker!
+        WHAT/WHY           Rodan Lewarx, the great Umpani Tracker!
+        HOW (also default) Rodan Lewarx is hunting down the T'Rang!
+        WHERE              Where the T'Rang go, Rodan Lewarx is sure to follow!
+    RHALLICK (exact)             (person: answers WHO)
+        WHO                The Umpani want to eliminate the T'Rang!
+        WHAT/WHY           The Umpani want to eliminate the T'Rang!
+        HOW (also default) The Umpani have built a fortress in the jungles of Ukpyr...
+        WHERE              The Umpani have built a fortress in the jungles of Ukpyr...
+    GRUNTWRAPPER (exact)         = same as the topic above
+    ULGAR (exact)                (person: answers WHO)
+        WHO                They say the Gorn King eats his captives alive!
+        WHAT/WHY           They say the Gorn King eats his captives alive!
+        HOW (also default) The Gorn King sits upon his Castle throne!
+        WHERE              The Gorn King sits upon his Castle throne!
+    GALIERE (exact)              (person: answers WHO)
+        WHO                They say the Gorn Lord is a master of all weapons!
+        WHAT/WHY           They say the Gorn Lord is a master of all weapons!
+        HOW (also default) The Gorn Lord serves the King of Orkogre Castle!
+        WHERE              The Gorn Lord serves the King of Orkogre Castle!
+    BOERIGARD (exact)            (person: answers WHO)
+        WHO                I have not seen him...
+        WHAT/WHY           I have not seen him...
+        HOW (also default) The Gorn domain covers all of Orkogre Forest!
+        WHERE              The Gorn domain covers all of Orkogre Forest!
+    BARLONE/BARLONE'             (person: answers WHO)
+        WHO                The fattest Rattkin, head of the Razuka family, king of thieves!
+        WHAT/WHY           The fattest Rattkin, head of the Razuka family, king of thieves!
+        HOW (also default) It is rumored that he sits upon the gnawed bones of men!
+        WHERE              It is rumored that he sits upon the gnawed bones of men!
+    RATSPUTIN (exact)            (person: answers WHO)
+        WHO                The Rattkin bandits lurk behind every tree!
+        WHAT/WHY           The Rattkin bandits lurk behind every tree!
+        HOW (also default) The Rattkin lair is well hidden!
+        WHERE              The Rattkin lair is well hidden!
+    MICK THE PICK (exact)        = same as the topic above
+    KE-LI (exact)                (person: answers WHO)
+        WHO                Ke-Li, the legendary Queen of the Helazoid Flyers!
+        WHAT/WHY           Ke-Li, the legendary Queen of the Helazoid Flyers!
+        HOW (also default) They say she is Queen of the mythical City of Sky!
+        WHERE              They say she is Queen of the mythical City of Sky!
+    JAN-ETTE (exact)             (person: answers WHO)
+        WHO                The feared Helazoid flyers ride upon blazing rockets of fire!
+        WHAT/WHY           The feared Helazoid flyers ride upon blazing rockets of fire!
+        HOW (also default) Where the Helazoid fly, let men beware!
+        WHERE              Where the Helazoid fly, let men beware!
+    MAGNA DANE (exact)           (person: answers WHO)
+        WHO                Lord of the House of Dane!
+        WHAT/WHY           Lord of the House of Dane!
+        HOW (also default) They say strange cries can be heard at night from atop the Great Tower!
+        WHERE              They say strange cries can be heard at night from atop the Great Tower!
+    KYMAS TURAN (exact)          (person: answers WHO)
+        WHO                Beware the mystic power of the Deliverer, Kymas Turan!
+        WHAT/WHY           Beware the mystic power of the Deliverer, Kymas Turan!
+        HOW (also default) The House of Dane lies in the Great Tower of Dionysceus...
+        WHERE              The House of Dane lies in the Great Tower of Dionysceus...
+    XHENG (exact)                (person: answers WHO)
+        WHO                It is said he possesses inhuman powers!
+        WHAT/WHY           It is said he possesses inhuman powers!
+        HOW (also default) It is whispered that he teaches a secret school somewhere...
+        WHERE              It is whispered that he teaches a secret school somewhere...
+    TSHOBER (exact)              (person: answers WHO)
+        WHO                Brother TShober, guardian of Munkharama Bridge...
+        WHAT/WHY           Brother TShober, guardian of Munkharama Bridge...
+        HOW (also default) He guards Munkharama Bridge along the Eryn River...
+        WHERE              He guards Munkharama Bridge along the Eryn River...
+    VI DOMINAE (exact)           (person: answers WHO)
+        WHO                I do not know...
+        WHAT/WHY           I do not know...
+        HOW (also default) I do not know...
+        WHERE              I do not know...
+    DARK SAVANT (exact)          (person: answers WHO)
+        WHO                Dread Ruler of Galaxies!
+        WHAT/WHY           Dread Ruler of Galaxies!
+        HOW (also default) No one knows!
+        WHERE              No one knows!
+    TORQUESADE (exact)           (person: answers WHO)
+        WHO                Lord of the House of Dane!
+        WHAT/WHY           Lord of the House of Dane!
+        HOW (also default) They say strange cries can be heard at night from atop the Great Tower!
+        WHERE              They say strange cries can be heard at night from atop the Great Tower!
+    SAVANT (prefix)              (person: answers WHO)
+        WHO                [opinion of the Savant Kui'Sa-Ka]
+        WHAT/WHY           [opinion of the Savant Kui'Sa-Ka]
+        HOW (also default) Everywhere at once!
+        WHERE              Everywhere at once!
+    KUI'SA-KA (exact)            = same as the topic above
+    T'RANG (exact)               (person: answers WHO)
+        WHO                [opinion of the T'Rang]
+        WHAT/WHY           [opinion of the T'Rang]
+        HOW (also default) The T'Rang are rumored to inhabit the ruins of Nyctalinth...
+        WHERE              The T'Rang are rumored to inhabit the ruins of Nyctalinth...
+    UMPANI (exact)               (person: answers WHO)
+        WHO                [opinion of the Umpani]
+        WHAT/WHY           [opinion of the Umpani]
+        HOW (also default) It is said that the Umpani have a base in the eastern jungles...
+        WHERE              It is said that the Umpani have a base in the eastern jungles...
+    DANE (prefix)                (person: answers WHO)
+        WHO                [opinion of the Dane]
+        WHAT/WHY           [opinion of the Dane]
+        HOW (also default) Dionysceus, where looms the Great Tower of Dane...
+        WHERE              Dionysceus, where looms the Great Tower of Dane...
+    MUNK (prefix)                (person: answers WHO)
+        WHO                [opinion of the Munk]
+        WHAT/WHY           [opinion of the Munk]
+        HOW (also default) The Munk dwell in the Holy City of Munkharama...
+        WHERE              The Munk dwell in the Holy City of Munkharama...
+    GORN (prefix)                (person: answers WHO)
+        WHO                [opinion of the Gorn]
+        WHAT/WHY           [opinion of the Gorn]
+        HOW (also default) The Gorn domain covers all of Orkogre Forest!
+        WHERE              The Gorn domain covers all of Orkogre Forest!
+    RATTKIN (prefix)             (person: answers WHO)
+        WHO                [opinion of the Rattkin]
+        WHAT/WHY           [opinion of the Rattkin]
+        HOW (also default) The Rattkin call everywhere "Home!"
+        WHERE              The Rattkin call everywhere "Home!"
+    HELAZOID (prefix)            (person: answers WHO)
+        WHO                [opinion of the Helazoid]
+        WHAT/WHY           [opinion of the Helazoid]
+        HOW (also default) The Helazoid Legions live high in the mythical City of Sky!
+        WHERE              The Helazoid Legions live high in the mythical City of Sky!
+    MAP (prefix)                 (thing)
+        WHAT/WHY           Perhaps if you give me one of yours for a moment I could help...
+        HOW (also default) Perhaps if you give me one of yours for a moment I could help...
+        WHERE              Perhaps if you give me one of yours for a moment I could help...
+    MAPPIECE (prefix)            = same as the topic above
+    LORE (exact)                 (thing)
+        WHAT/WHY           We may both benefit from the mutual exchange of knowledge...
+        HOW (also default) We may both benefit from the mutual exchange of knowledge...
+        WHERE              We may both benefit from the mutual exchange of knowledge...
+    BIRD (prefix)                (thing)
+        WHAT/WHY           The giant birds of the seas, predators of mortal men!
+        HOW (also default) The giant birds can be seen flying south of the Sea!
+        WHERE              The giant birds can be seen flying south of the Sea!
+    BELA (exact)                 (person: answers WHO)
+        WHO                I do not know...
+        WHAT/WHY           I do not know...
+        HOW (also default) I do not know...
+        WHERE              I do not know...
+    THESMINSTER (exact)          (place)
+        WHAT/WHY           Thesminster Abbey is in New City...
+        HOW (also default) Thesminster Abbey is in New City...
+        WHERE              Thesminster Abbey is in New City...
+    ABBEY (exact)                = same as the topic above

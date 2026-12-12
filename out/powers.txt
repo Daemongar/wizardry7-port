@@ -1,0 +1,143 @@
+SPECIAL ITEM POWERS BY CODE
+
+A. INVOKE POWERS (item +0x3E). Handler VPCVW a097.
+   When asked: every time the item is EQUIPPED, and when a stuck cursed item is clicked. USE never invokes.
+   Answer YES: the power runs, then one charge is used (RESIDENT 1a6e); the item is deleted when charges hit 0.
+   Items whose charges are 0 never run out: unequip and re-equip to invoke again.
+   Items the character can't equip (wrong class/race/gender, or a non-equippable type) can never be invoked.
+   Stat powers (1-8) use the charge even when the stat is already 20.
+   Codes 9/10 are not permanent: level-up recomputes both attack counts (VPCLV 7b61), so the boost is lost
+   at the next level unless re-invoked (Muramasa has unlimited charges).
+
+code   1: STR +1 (only if below 20)
+      #104 FANG                     charges 2              price  25000
+      #111 MAENAD'S LANCE           charges 3              price  40000
+      #279 ANKH = MIGHT             charges 1              price   4000
+code   2: INT +1 (only if below 20)
+      #255 SCARAB NECKLACE          charges 1              price   7500
+code   3: PIE +1 (only if below 20)
+      #283 ANKH = SANCTITY          charges 1              price   5000
+code   4: VIT +1 (only if below 20)
+      #105 ESTOC DE OLIVIA          charges 3              price  40000
+code   5: DEX +1 (only if below 20)
+      #213 MANTIS GLOVES            charges 2              price  20000
+      #240 EMERALD TALISMAN         charges 1              price   7000
+      #282 ANKH = DEXTERITY         charges 1              price   5000
+code   6: SPD +1 (only if below 20)
+      #114 ELVEN BOW                charges 2              price  35000
+      #214 MANTIS BOOTS             charges 2              price  20000
+      #281 ANKH = SPEED             charges 1              price   5000
+code   7: PER +1 (only if below 20)
+      #110 DIAMOND EYES             charges 3              price  32000
+      #204 FAERIE CAP               charges 1              price  25000
+      #246 VALENTINE NECKLACE       charges 1              price   1400
+code   8: KAR +1 (only if below 20)
+      #206 CLOAK = FORTUNE          charges 1              price  15000
+code   9: attacks from DEX raised to at least 4
+      #107 MURAMASA BLADE           charges 0 = unlimited  price 100000
+code  10: attacks from SPD raised to at least 4
+      #112 ZATOICHI BO              charges 10-100         price 100000
+code  11: full cure: all conditions cleared, HP and stamina to max
+      #243 AMULET = HEALING         charges 9              price  20000
+      #260 GARLAND = ROSES          charges 3              price  20000
+      #284 ANKH = LIFE              charges 2-3            price   7500
+code  12: youth: -1 year if older than 18, VIT +1 (max 18)
+      #237 COIF = DIVINEMAIL        charges 1              price  10000
+      #238 GOWN(U) = DIVINEMAIL     charges 1              price  10000
+      #239 GOWN(L) = DIVINEMAIL     charges 1              price  10000
+      #280 ANKH = YOUTH             charges 1              price   5000
+code  13: max HP +2..6
+      #100 SWORD = 4 WINDS          charges 4              price  20000
+      #262 CAMEO LOCKET             charges 3              price  30000
+      #263 DIAMOND RING             charges 3              price  50000
+code  14: all spell points restored
+      #101 STAVE = 12 STARS         charges 12             price  20000
+code  15: DEX and SPD raised to at least 18, KIRIJUTSU +10..14
+      #419 CANE = CORPUS            charges 1              price  80000
+code  16: karma drain: KAR -1, repeating with 2/3 chance
+      #285 ANKH = DEATH             charges 2-3            price   7500
+      #533 RING = DEMONS            charges 8-20           price  25000
+code  17: full cure + youth
+      #292 STONE = NEW LIFE         charges 1              price  10000
+code  40: POWER STRIKE skill +3..6 (cap 100)
+      #444 GEM = POWER              charges 1              price   5000
+code  41: SWIMMING skill +3..6 (cap 100)
+      #248 RUBBER WHITE BEAR        charges 1              price   1250
+code  42: REFLEXTION skill +3..6 (cap 100)
+      #478 RING = REFLEXTION        charges 1              price  12000
+code  43: ARTIFACTS skill +3..6 (cap 100)
+      #412 BOOK = RELICS            charges 3              price  10000
+code  44: LEGERDEMAIN skill +3..6 (cap 100)
+      #413 FILCHER'S BAND           charges 1              price   9000
+code  45: SKULDUGGERY skill +3..6 (cap 100)
+      # 80 THIEVES DAGGER           charges 1              price   8500
+code  46: SCOUTING skill +3..6 (cap 100)
+      #414 FLYNN'S CAP              charges 1              price   5000
+code  47: CLIMBING skill +3..6 (cap 100)
+      #415 GOATFOOT BOOTS           charges 1              price   7000
+code  48: EAGLE EYE skill +3..6 (cap 100)
+      #250 HELAZOID PENDANT         charges 1              price  14000
+
+B. SPECIAL-USE CODES (item +0x3F). Run by USE (camp VPCVW 8d45, combat VMEXE ef96); +0x26 = parameter.
+
+code   1: decoder: use on item #{p} -> message 19480
+      #472 TX-CODER                  (decodes #471 T'RANG PORTBOOK)
+code   2: readable: shows message {p}
+      #400 *TEMPLE*                  "* TEMPLE *"
+      #401 *BOAT*                    "* BOAT *"
+      #402 *SERPENT*                 "* SERPENT *"
+      #403 *DRAGON*                  "* DRAGON *"
+      #404 *SPHINX*                  "* SPHINX *"
+      #405 *CRYPT*                   "* CRYPT *"
+      #406 *LEGEND*                  "* LEGEND *"
+      #407 *CRYSTAL*                 "* CRYSTAL *"
+      #408 *STAR*                    "* STAR *"
+      #409 *GLOBE*                   "* GLOBE *"
+      #410 *FOOLS*                   "- FOOLS -"
+      #421 PARCHMENT                 "The old parchment reads:"
+      #423 BLACK WAFER               "!ETX: BYYR"
+      #425 LETTER = BOERIGARD        "The bearer of this letter keeps urgent news"
+      #432 BOOK = FABLES             "The Witch's Tale"
+      #440 MURKATOS' LAST WORDS      "Upon the old scroll you read this hastily scrawled message:"
+      #461 NOTE = XEN XHENG          "Seek out Father Rulae in the Abbey of New City..."
+      #471 T'RANG PORTBOOK           "The markings in the book are unrecognizable..."
+      #510 HOLY COVENANT             "The book is filled with chants, prayers and liturgies, and many"
+      #514 I.U.F. #1 ORDERS          "OFFICIAL I.U.F."
+      #515 I.U.F. #2 ORDERS          "OFFICIAL I.U.F."
+      #516 I.U.F. #3 ORDERS          "OFFICIAL I.U.F."
+      #517 I.U.F. #4 ORDERS          "OFFICIAL S.T.F."
+      #518 I.U.F. #5 ORDERS          "OFFICIAL S.T.F."
+      #519 I.U.F. #6 ORDERS          "OFFICIAL I.U.F."
+      #520 YAMO'S DISPATCH           "Urgent!"
+      #536 BOOK = IMMORTALS          "Opening the book, you read the following:"
+code   3: spellbook: learn its spell if class can and level >= 2 x spell level
+      #289 BOOK = DEMONS             spell CONJURATION
+      #363 BOOK = SHIELDING          spell ARMOR SHIELD
+      #364 BOOK = AIRS               spell AIR POCKET
+      #365 BOOK = RESTING            spell STAMINA
+      #366 BOOK = BARRIERS           spell MISSILE SHIELD
+      #367 BOOK = KNOCKS             spell KNOCK-KNOCK
+      #368 BOOK = DIRECTION          spell DIRECTION
+      #369 BOOK = DETECTION          spell DETECT SECRET
+      #370 BOOK = HASTE              spell HASTE
+      #371 BOOK = WATCHBELLS         spell WATCHBELLS
+      #372 BOOK = BLESSINGS          spell BLESS
+      #373 BOOK = CHARMING           spell CHARM
+      #374 BOOK = LEVITATION         spell LEVITATE
+      #375 BOOK = FIREWALLS          spell FIRE SHIELD
+      #376 BOOK = SEEING             spell WIZARD EYE
+      #377 BOOK = UNHEXING           spell REMOVE CURSE
+      #378 BOOK = BANISHING          spell ASTRAL GATE
+      #379 BOOK = ANTI-MAGIC         spell ANTI-MAGIC
+      #380 BOOK = ICEWALLS           spell ICE SHIELD
+      #412 BOOK = RELICS             spell IDENTIFY
+code   4: map switch: changes a map flag
+      #477 FEATHER WEIGHT          
+code   6: tainted food: poisons (str 3+) and nauseates
+      #445 SALTED MUNKMEAT         
+code  10: karma drain: KAR -1, repeating with 2/3 chance
+      #315 CASK = ILL REPUTE       
+code  11: SNAKE SPEED skill +3..6
+      #560 SNAKESPEED              
+code  88: endgame: used in combat at the final location
+      #497 ELYSIAD = DIVINITY      

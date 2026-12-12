@@ -1,0 +1,17 @@
+BUG-FIX BUILD (2026-12-12)
+fixes.py applies the corrections to copies of src/ in mods/fix/; buildfix.sh builds VDOPT, VTREA, VPCVW and VMNPC from them
+(against work/ROOT.RSM); testfix.py compares the corrected functions with the game's in small DOS programs.
+Installed only in the test copy (mods/install.sh makes one), never in the original game folder.  Saved games are not affected (no data changed).
+
+1. WATCHBELLS woke only the target character.  Now everybody.  VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.
+   (In combat, VMEXE, it always worked.)
+2. Cancelling "which character?" for a spell still cast it on character -1 (memory before the party) and took the spell
+   points and stamina.  Now nothing happens.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests); same cure as Sir-Tech's own in VMNPC.
+3. A gift never changed the standing with the person's people (a long passed for an int).  Now +5 to +9 per gift, as the
+   original code meant - whatever the gift is worth, so cheap gifts help too.  VMNPC f_abbb.
+4. The same spot: worth / 10 / (level + 1) above 32767 turned negative and made the person hate the giver.  Limited to 200
+   (the scale is -100 to 100).
+
+Checked: testfix.py, all as expected.  In the game: start, load a saved game, dungeon, search, character sheet (VPCVW).
+NOT seen in the running game: casting in the dungeon (VDOPT), chests (VTREA), a meeting (VMNPC).
+VMNPC has only 18 bytes of code left below the room reserved in DS.EXE (link +c af00).

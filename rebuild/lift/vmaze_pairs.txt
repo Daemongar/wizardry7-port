@@ -1,0 +1,89 @@
+5345 VMEXT.OVR 5263 ratio 1.00: 0 diffs  
+5431 VMEXT.OVR 52a9 ratio 0.85: 3 diffs  
+       +#();
+       -return [AX];
+       +return [#()];
+5f64 VMEXT.OVR 5596 ratio 1.00: 0 diffs  g_9180=g_9192
+5faf VMEXT.OVR 55e1 ratio 1.00: 0 diffs  f_5596=f_5f64 f_a242=f_b7b3
+5fd5 VINIT.OVR 59cf ratio 0.94: 3 diffs  
+       +#();
+       -#(10);
+       +#(~#());
+6025 VMEXT.OVR 57ab ratio 1.00: 0 diffs  
+60db VMEXT.OVR 5861 ratio 1.00: 0 diffs  f_57ab=f_6025
+60f7 VTREA.OVR c8d6 ratio 1.00: 0 diffs  
+61ac VMEXT.OVR 570a ratio 1.00: 0 diffs  f_686a=f_7ddb f_68e2=f_7e53
+6287 VMEXT.OVR 567d ratio 0.99: 1 diffs  
+       +# = 1;
+62e9 VMEXT.OVR 56d9 ratio 1.00: 0 diffs  
+631a VMEXT.OVR 5ef3 ratio 0.87: 5 diffs  
+       -#(0);
+       -#(#);
+       +#();
+       +#(a6);
+       +#(a8);
+6407 VMEXT.OVR 58a7 ratio 1.00: 0 diffs  g_918a=g_919e
+654b VMEXT.OVR 58de ratio 0.84: 0 diffs  
+7123 VTREA.OVR 86f6 ratio 1.00: 0 diffs  
+717a VTREA.OVR 874d ratio 1.00: 0 diffs  f_86f6=f_7123
+7ddb VMEXT.OVR 686a ratio 1.00: 0 diffs  f_5137=f_b80d g_9188=g_91a6
+7e53 VMEXT.OVR 68e2 ratio 1.00: 0 diffs  f_5137=f_b80d g_9188=g_91a6
+7ecb VMEXT.OVR 6982 ratio 1.00: 0 diffs  g_91a6=g_91d0
+7edf VMEXT.OVR 6996 ratio 1.00: 0 diffs  g_91a6=g_91d0
+7ef3 VMEXT.OVR 6982 ratio 1.00: 0 diffs  g_91a6=g_91d2
+7f07 VMEXT.OVR 6996 ratio 1.00: 0 diffs  g_91a6=g_91d2
+7f1b VMEXT.OVR 69aa ratio 1.00: 0 diffs  f_5137=f_b80d
+7f9c VMEXT.OVR 6a2b ratio 1.00: 0 diffs  
+7fd5 VMEXT.OVR 6a64 ratio 0.89: 0 diffs  f_686a=f_7ddb f_68e2=f_7e53 f_69aa=f_7f1b f_6a2b=f_7f9c g_9188=g_91a6 g_91a8=g_91d4 g_91aa=g_91d6 g_91ae=g_91da g_91c7=g_91f3 g_91e0=g_920c g_91e5=g_9211 g_91f9=g_9225 g_9214=g_9240 g_9246=g_9272 g_9276=g_92a2 g_9292=g_92be g_92c4=g_92f0
+8407 VMEXT.OVR 6e96 ratio 0.89: 0 diffs  f_686a=f_7ddb f_68e2=f_7e53 f_69aa=f_7f1b f_6a2b=f_7f9c g_9188=g_91a6 g_91a8=g_91d4 g_91aa=g_91d6
+85d3 VMEXT.OVR 7062 ratio 1.00: 0 diffs  g_92f2=g_931e g_92f4=g_9320 g_92f6=g_9322 g_92f8=g_9324 g_92fa=g_9326 g_92fc=g_9328 g_92fd=g_9329 g_92fe=g_932a g_92ff=g_932b g_9300=g_932c g_9301=g_932d g_9302=g_932e g_9303=g_932f g_9304=g_9330
+8849 VMEXT.OVR 72d8 ratio 0.96: 0 diffs  f_695a=f_7ecb f_696e=f_7edf f_7062=f_85d3 g_91a4=g_91d0 g_91a8=g_91d4 g_9aec=g_9b18
+8f9d VMEXT.OVR 7a2c ratio 0.96: 0 diffs  f_695a=f_7ecb f_696e=f_7edf f_6982=f_7ef3 f_6996=f_7f07 f_7062=f_85d3 g_91a8=g_91d4
+96ac VMEXT.OVR 813b ratio 0.99: 0 diffs  f_695a=f_7ecb f_696e=f_7edf f_6982=f_7ef3 f_6996=f_7f07 f_7062=f_85d3 g_91a4=g_91d0 g_91a6=g_91d2 g_91a8=g_91d4 g_91ac=g_91d8 g_91c5=g_91f1 g_91f7=g_9223 g_9210=g_923c g_9242=g_926e g_9274=g_92a0 g_928e=g_92ba g_92c0=g_92ec
+9f9a VMEXT.OVR 8a29 ratio 1.00: 0 diffs  
+a13b VMEXT.OVR 8bca ratio 1.00: 0 diffs  
+a2e1 VMEXT.OVR 8d70 ratio 1.00: 0 diffs  
+a444 VMEXT.OVR 8ed3 ratio 0.99: 0 diffs  0x91ac=0x91d8 0x91c5=0x91f1 0x91de=0x920a 0x91f7=0x9223 0x9210=0x923c 0x9242=0x926e 0x9274=0x92a0 0x928e=0x92ba 0x92c0=0x92ec 0x92f4=0x9320 0x9aee=0x9b1a b_91aa=b_91d6 b_91b8=b_91e4 f_6982=f_7ef3 f_6996=f_7f07 f_69aa=f_7f1b f_6a64=f_7fd5 f_6e96=f_8407 f_72d8=f_8849 f_7a2c=f_8f9d f_813b=f_96ac f_8a29=f_9f9a f_8bca=f_a13b f_8d70=f_a2e1 g_9182=g_91a0 g_9188=g_91a6 g_918c=g_91b6 g_9192=g_91bc g_9198=g_91c2 g_919e=g_91c8 g_91a4=g_91d0 g_91a6=g_91d2 g_91a8=g_91d4 g_91aa=g_91d6 g_91ae=g_91da g_91de=g_920a g_92f2=g_931e g_9aec=g_9b18 g_9b08=g_9b34 g_9b0a=g_9b36 g_9b0c=g_9b38 g_9b0e=g_9b3a g_9b10=g_9b3c g_9b12=g_9b3e g_9b14=g_9b40 g_9b16=g_9b42 g_9b18=g_9b44 g_9b1a=g_9b46
+b7d3 VMEXT.OVR 50fd ratio 1.00: 0 diffs  
+b80d VMEXT.OVR 5137 ratio 1.00: 0 diffs  f_50fd=f_b7d3
+b8c9 VMEXT.OVR 51f3 ratio 1.00: 0 diffs  
+b9a7 VTREA.OVR aecf ratio 1.00: 0 diffs  
+ba1d VTREA.OVR af45 ratio 0.91: 0 diffs  f_aecf=f_b9a7
+bb51 VDOPT.OVR 6952 ratio 1.00: 0 diffs  
+bc51 VTREA.OVR 5ab1 ratio 1.00: 0 diffs  f_5a61=f_bba1 g_9150=g_9b4c g_9152=g_9b4e
+bd10 VTREA.OVR 5b70 ratio 0.87: 24 diffs  
+       +if (# != 0) goto #;
+       +if (# == 0) goto #;
+       +if (# != 0) goto #;
+       +# = 1;
+       +#:
+       +if (# != 0) goto #;
+       +#:
+       -#(0);
+       +#();
+       +#();
+       +#();
+       -if (v6 <= 0) goto #;
+       -if (v6 < 5) goto #;
+       -if (v6 == 8) goto #;
+bef8 VTREA.OVR 5d6b ratio 1.00: 0 diffs  f_5b70=f_bd10
+c006 VTREA.OVR 5f9b ratio 1.00: 0 diffs  
+c289 VTREA.OVR c872 ratio 1.00: 0 diffs  
+d3fa VTREA.OVR c360 ratio 1.00: 0 diffs  
+da17 VTREA.OVR beb0 ratio 1.00: 0 diffs  
+deb1 VDOPT.OVR 56a2 ratio 0.86: 14 diffs  
+       -if (v2 == -1) goto #;
+       +if (v2 != -1) goto #;
+       +goto #;
+       +#:
+       +if (B(# + AX + #) != 3) goto #;
+       +if (#(AX) != 1) goto #;
+       +return [#(AX)];
+       +#:
+       -return [v2];
+       +# = v2;
+       +# = 26;
+       +return [#];
+       -return [-1];
+       +return [AX];
+e967 VTREA.OVR a713 ratio 1.00: 0 diffs  

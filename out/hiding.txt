@@ -1,0 +1,33 @@
+NINJUTSU AND HIDING
+Code: VMEXE e8e2 (HIDE), 6fbf area (~1470, spell/attack immunity check), ~3920/4020 (melee target choice),
+      ~5030-5340 (attacking from hiding), 4165-4210 (Blink), ea76 (RUN, flag 2); VPOPS ~1950 (menu), ~2010 (FIGHT gate);
+      VMELE 945 (end of round), VPCLV 7c53 (Ninjutsu AC).
+
+COMBAT FLAG (combat slot +0x2B)
+  0 visible   1 hidden ('SHADOWS!'; HIDE or the INVISIBILITY spell/potion 'TURNS INVISIBLE!')
+  0xFF hidden but revealed while attacking   2 ran away ('AWAY!')   3 blinked out ('BLINKS OUT!')
+
+WHO CAN HIDE (VPOPS menu): THIEF, RANGER, BARD, MONK, NINJA, or anyone with NINJUTSU > 0; not while already hidden.
+
+HIDE CHANCE (one try per HIDE action)
+  Party member:  level + NINJUTSU + 50 - sum over every monster group of (monsters in group + monster level + INT - 9)
+  Monster:       5 x level + 50 - sum over the first 3 party members of (level + INT - 9)
+  Success: hidden, NINJUTSU practice (level x 1) - only on success. Failure: 'FAILED!'.
+  Example: level 10, NINJUTSU 50 vs one group of 4 level-8 INT-10 monsters: 110 - 13 = 97%.
+           Same vs three such groups: 110 - 39 = 71%.
+
+WHAT HIDING DOES
+  - Monsters never choose a hidden (or dead) character as a melee target; they re-roll the target.
+  - Spells and attacks that do reach a hidden target are ignored 2 times in 3 (always for blinked/fled).
+  - Back-row members (slot 4+) may FIGHT with a melee weapon only while hidden.
+  - Attacking from hiding ('BACKSTAB' / 'SURPRISE'): the target's AC counts as no better than 10
+    (unarmoured) and every damage roll is made twice and added (double damage dice).
+    The first swing reveals you (flag 0xFF). If the target is killed, 2 in 3 chance you slip back into
+    hiding; otherwise you are visible after the attack.
+  - Casting, using items, parrying or being hit do NOT end hiding. It lasts until you attack or combat ends.
+  - Monsters hide with the same rules, so a hidden monster group ignores 2/3 of your spells.
+
+BLINK (flag 3): the caster vanishes at its blink tick and returns 'BLINKS IN!' at its next action tick or at
+  the end of the round; while out it can't be hit at all.
+
+NINJUTSU OTHER USE: MONK/NINJA base AC -(level/2, max 10) - NINJUTSU/10 (see leveling.txt).

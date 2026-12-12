@@ -1,0 +1,103 @@
+id,name,realm,level,sp,fizzle,backfire,target,schools,effect
+0,ENERGY BLAST,Fire,1,2,Y,Y,enemy,Mage,single: p x 1d7 [FIRE]
+1,BLINDING FLASH,Fire,2,3,,Y,enemy,Alch,p+1 targets: BLINDED += p d2 [LIGHT]
+2,PSIONIC FIRES,Fire,2,4,Y,Y,enemy,Psi,p+2 targets: p x 1d8 [FIRE]
+3,FIREBALL,Fire,3,6,Y,Y,enemy,Mage,p+3 targets: p x 2d5 [FIRE]
+4,FIRE SHIELD,Fire,3,8,Y,,none/self,Mage,"party Fire Shield = max(cur, 15p): shrinks dice of incoming FIRE spells"
+5,DAZZLING LIGHTS,Fire,3,6,Y,Y,enemy,Psi,p+1 targets: random prismatic effect (see notes) unless resisted [LIGHT]
+6,FIRE BOMB,Fire,4,8,Y,Y,enemy,Alch,p+4 targets: p x 3d3 [FIRE]
+7,LIGHTNING,Fire,5,8,Y,Y,enemy,Priest,p+3 targets: p x 1d10 [FIRE]
+8,PRISMIC MISSILE,Fire,5,9,Y,Y,enemy,Mage,p+3 targets: random prismatic effect (see notes) unless resisted [LIGHT]
+9,FIRESTORM,Fire,6,12,Y,Y,enemy,Mage,"group: p x 2d4 [FIRE]; leaves a lingering fire cloud (strength max(cur,p)+1)"
+10,NUCLEAR BLAST,Fire,7,16,Y,,none/self,Mage,all enemies: p x 5d4 [FIRE]
+11,CHILLING TOUCH,Water,1,2,Y,Y,enemy,Mage,single: p x 1d6 [COLD]
+12,STAMINA,Water,1,2,Y,,one ally,Priest Alch Psi,one ally: stamina + 2p d8 + p
+13,TERROR,Water,1,3,Y,Y,enemy,Mage Psi,group: AFRAID += p d3 + p [PSIONIC]
+14,WEAKEN,Water,2,4,Y,Y,enemy,Mage Psi,"p+3 targets: reduce level by x, damage bonus -k, to-hit worse +k (x = p after [COLD] reduction, k=(x-1)/2+1)"
+15,SLOW,Water,2,4,Y,Y,enemy,Priest Psi,"p+3 targets: initiative -3x, all action slots halved, extra attacks lost [COLD]"
+16,HASTE,Water,3,5,Y,,none/self,Priest Psi,party: initiative +2p (living members)
+17,CURE PARALYSIS,Water,3,6,Y,,one ally,Priest Alch Psi,one ally: PARALYZED counter -25p
+18,ICE SHIELD,Water,3,8,Y,,none/self,Mage,"party Ice Shield = max(cur, 15p): shrinks dice of incoming COLD spells"
+19,RESTFULL,Water,3,8,Y,,none/self,Priest,party: stamina + p d8 each
+20,ICEBALL,Water,4,8,Y,Y,enemy,Mage,p+4 targets: p x 3d4 [COLD]
+21,PARALYZE,Water,4,5,Y,Y,enemy,Priest Psi,single: PARALYZED += 2p d3 + p [PARALYSIS]
+22,SUPERMAN,Water,4,7,Y,,one ally,Priest,"one ally: damage bonus +p, AC -k, to-hit -k (better), initiative +2p; k=(p-1)/2+1"
+23,DEEP FREEZE,Water,5,6,Y,Y,enemy,Mage,single: p x 3d10 [COLD]
+24,DRAINING CLOUD,Water,5,8,Y,Y,enemy,Alch,group: drains STAMINA p x 2d5 [LIFEFORCE]; lingering cloud
+25,CURE DISEASE,Water,5,12,Y,,one ally,Priest Alch,one ally: cures disease if 3p > 18 - VIT
+26,POISON,Air,1,2,Y,Y,enemy,Alch,"single: p x 1d5 [POISON]; if hurt POISONED += 10p d2 + p, poison strength = p"
+27,MISSILE SHIELD,Air,2,5,Y,,none/self,Mage,"party Missile Shield = max(cur, 15p)"
+28,SHRILL SOUND,Air,2,3,Y,Y,enemy,Mage Psi,group: p x 1d5 [AIR]
+29,STINK BOMB,Air,3,4,Y,Y,enemy,Mage Alch,3 targets: p x 1d6 [AIR]; if hurt NAUSEOUS += p d4 + p
+30,AIR POCKET,Air,3,8,Y,,enemy group?,Mage Alch,"party Air Pocket = max(cur, 15p): shrinks AIR spell dice, deflects Asphyxiation if p < AirPocket/5"
+31,SILENCE,Air,3,4,Y,Y,enemy,Priest Psi,p+3 targets: SILENCED += p d2 [MAGIC]
+32,POISON GAS,Air,4,7,Y,Y,enemy,Alch,group: p x 1d4 [POISON]; if hurt POISONED += 10p d2 + p; lingering cloud
+33,CURE POISON,Air,4,8,Y,,one ally,Priest Alch,"one ally: poison strength -p, POISONED counter -5p"
+34,WHIRLWIND,Air,4,8,Y,Y,enemy,Priest,p+3 targets: p x 1d7 [AIR]
+35,PURIFY AIR,Air,5,10,Y,,none/self,Priest Alch,"caster's side: all lingering clouds -p, Air Pocket -10p"
+36,DEADLY POISON,Air,5,8,Y,Y,enemy,Alch,"single: 5p% instant death (""withers"") [POISON]; else p x 3d5 [POISON], POISONED += 10p d4 + 10p"
+37,LEVITATE,Air,5,12,Y,,none/self,Mage,"levitation duration + 5p: protects from chest traps (""PROTECTED BY LEVITATION"") and floor traps"
+38,TOXIC VAPORS,Air,6,8,Y,Y,enemy,Alch,group: p x 2d3 [AIR]; if hurt NAUSEOUS += p d4 + p; lingering cloud
+39,NOXIOUS FUMES,Air,6,10,Y,Y,enemy,Mage Alch,p+3 targets: p x 1d6 [AIR]; if hurt NAUSEOUS += p d4 + p
+40,ASPHYXIATION,Air,6,12,Y,,none/self,Mage Alch,all enemies: SUFFOCATED (killed) [AIR]; targets above level p+3 immune
+41,DEADLY AIR,Air,7,16,Y,,none/self,Alch,all enemies: p x 4d4 [AIR]
+42,DEATH CLOUD,Air,7,20,Y,Y,enemy,Alch,group: killed (VANISHES) [LIFEFORCE]; targets above level p+4 immune; lingering cloud
+43,ACID SPLASH,Earth,1,2,,Y,enemy,Alch,single: p x 1d7 [ACID]
+44,ITCHING SKIN,Earth,1,2,,Y,enemy,Alch,p+2 targets: IRRITATED += p d2 + p [ACID]
+45,ARMOR SHIELD,Earth,1,2,Y,,one ally,Mage,one ally: AC -p
+46,DIRECTION,Earth,1,3,Y,,none/self,Mage,compass shown: duration + 100p
+47,KNOCK-KNOCK,Earth,2,6,Y,,none/self,Mage Psi,door: opens if (3 x random(2p) + 3)/2 >= lock level (0-5); some doors JAMMED (magic-sealed). chest: opens + disarms with chance 10p+50-5*trapLevel (5-95%); bad miss (top third of failures) sets off the trap
+48,BLADES,Earth,3,6,Y,Y,enemy,Priest Psi,p+3 targets: p x 2d4 [MISSILES]
+49,ARMORPLATE,Earth,3,6,Y,,none/self,Priest,"party armorplate: duration +50p; party AC improved by max(cur, (p-1)/2+1) when attacked"
+50,WEB,Earth,3,7,Y,Y,enemy,Mage Alch,"single: PARALYZED (""captured"") += 2p d1 + p [PARALYSIS]"
+51,WHIPPING ROCKS,Earth,3,6,Y,Y,enemy,Mage Alch,group: p x 1d6 [MISSILES]
+52,ACID BOMB,Earth,4,8,Y,Y,enemy,Alch,group: p x 1d6 [ACID]; lingering cloud
+53,ARMORMELT,Earth,4,8,Y,Y,enemy,Mage Psi,group: AC worsened by p (minus [SPECIAL] resist reduction)
+54,CRUSH,Earth,4,9,Y,Y,enemy,Mage Alch,single: p x 6d5 [MISSILES]
+55,CREATE LIFE,Earth,5,10,Y,,none/self,Alch,"summon (tier ~p-1): Boring Beetle, Gaseous Slime, Dinkle Wisp, Bantari, Bloodwyrm, Godzylli"
+56,CURE STONE,Earth,6,18,Y,,one ally,Priest Alch,"one ally (stoned): cures if 3p > 21 - VIT; VIT -1, age +183..365 days; on failure the character dies"
+57,MENTAL ATTACK,Mental,1,3,Y,,enemy,Psi,single: p x 1d7 [PSIONIC]; if hurt INSANE += p d1 + p
+58,SLEEP,Mental,1,3,Y,Y,enemy,Mage Alch Psi,p+3 targets: ASLEEP += p d2 [HYPNOSIS]
+59,BLESS,Mental,1,4,Y,,none/self,Priest Psi,"party: AC -k and to-hit -k (better), k=(p-1)/2+1"
+60,CHARM,Mental,1,5,Y,Y,enemy,Priest Alch Psi,"combat: ""beholden"" = PARALYZED += 2p d1 + p [HYPNOSIS]. NPC: x = clamp((level - NPClevel)/2 + p, 1, p); unless immune, succeeds unless random(x+1)=0; goodwill + 2x d6 + 2x"
+61,CURE LESSER CND,Mental,2,4,Y,,one ally,Priest Alch Psi,"one ally: AFRAID, ASLEEP, BLINDED, NAUSEOUS, IRRITATED counters each -(p*p+4)"
+62,DIVINE TRAP,Mental,2,4,Y,,none/self,Priest Psi,chest: each of the 8 letters of the trap name revealed with chance 10p + 35 - 2*trapLevel %
+63,DETECT SECRET,Mental,2,5,Y,,none/self,Mage Psi,"duration +50p; while active each move has max(cur, 5p+70)% chance to reveal secrets"
+64,IDENTIFY,Mental,2,8,Y,,none/self,Priest Psi,each monster group identified with chance 10p + 80 - 5*maplevel %
+65,CONFUSION,Mental,2,6,Y,Y,enemy,Alch Psi,"p+1 targets: INSANE (""bewildered"") += p d2 [PSIONIC]"
+66,WATCHBELLS,Mental,2,5,Y,,none/self,Mage Psi,party: ASLEEP counter -(p*p+4) (wakes sleepers)
+67,HOLD MONSTERS,Mental,3,6,Y,Y,enemy,Priest Psi,"p+3 targets: PARALYZED (""held"") += p d2 [HYPNOSIS]"
+68,MINDREAD,Mental,3,8,Y,,enemy,Psi,NPC: reveals a topic unless NPC is immune or random(level + 3p) + p < NPC level
+69,SANE MIND,Mental,3,10,Y,,one ally,Priest Psi,one ally: INSANE counter -25p
+70,PSIONIC BLAST,Mental,4,8,Y,Y,enemy,Psi,p+3 targets: p x 1d7 [PSIONIC]; if hurt INSANE += 2p d2 + p
+71,ILLUSION,Mental,4,10,Y,,none/self,Psi,"summon illusion (tier ~p-1): Spectral Moth, Skeleton, Faerie Witch, Trickertree, Wraith, Fantasmagora"
+72,WIZARD EYE,Mental,4,10,Y,,none/self,Mage Psi,"overhead view around the party (see mapping.txt): p<5 (2p+3) squares wide, walked squares only; p>=5 (2p-7) wide but shows unwalked squares too; detail p: 2 walls, 3 doors, 4 feature icons"
+73,SPOOKS,Mental,4,7,Y,,none/self,Mage Psi,all enemies: AFRAID += p d3 + p [PSIONIC]
+74,DEATH,Mental,5,10,Y,Y,enemy,Priest Psi,"single: killed (""slain"") [LIFEFORCE], resist penalty -35 (easier to resist)"
+75,LOCATE OBJECT,Mental,6,8,Y,,none/self,Priest Psi,"Wizard Eye view (detail 1, unwalked squares shown) with chests and hidden-object spots dotted; floor items not shown"
+76,MIND FLAY,Mental,7,18,Y,,none/self,Psi,all enemies: p x 4d4 [PSIONIC]
+77,LOCATE PERSON,Mental,7,16,Y,,none/self,Priest Psi,"reports where each of 20 key NPCs is: same area/same map/elsewhere chance p1 50/0/0, p2 75/25/0, p3 100/50/0, p4 100/75/25, p5 100/100/50, p6 100/100/75"
+78,HEAL WOUNDS,Divine,1,4,Y,,one ally,Priest Alch Psi,one ally: HP + p d7 + p
+79,MAKE WOUNDS,Divine,1,3,Y,Y,enemy,Priest,single: p x 1d8 [MAGIC]
+80,MAGIC MISSILE,Divine,2,4,Y,Y,enemy,Mage,p+2 targets: p x 1d7 [MAGIC]
+81,DISPEL UNDEAD,Divine,2,7,Y,,enemy,Priest,"p targets: kills undead only (race 0x14) [LIFEFORCE], +3x level difference"
+82,ENCHANTED BLADE,Divine,2,4,Y,,none/self,Priest,"party weapon enchant: duration +35p; targets of party attacks get AC +max(cur,(p-1)/2+1) (easier to hit)"
+83,BLINK,Divine,3,7,Y,,none/self,Mage Psi,caster blinks out of combat: blink value +3p
+84,MAGIC SCREEN,Divine,4,8,Y,,none/self,Mage,"Magic Screen = max(cur, 10p): shrinks all incoming spell dice; party also gets duration +50p"
+85,CONJURATION,Divine,4,10,Y,,none/self,Mage Priest,"summon (tier ~p-1), random list: Vulture..Fiero or Spectral Moth..Myxlmynx"
+86,ANTI-MAGIC,Divine,5,7,Y,,enemy,Mage,"target side Anti-Magic = max(cur, 2p): their spells fizzle if random(AM+level+1) < AM"
+87,REMOVE CURSE,Divine,5,10,Y,,one ally,Priest,each inventory item: 15p% chance to clear its cursed flag
+88,HEALTHFULL,Divine,5,12,Y,,none/self,Priest,party: HP + p d4 each
+89,LIFESTEAL,Divine,6,12,Y,,enemy,Priest Psi,single: drains (4p) x (4p)d4 HP [LIFEFORCE]; caster heals (drain/7) d7 + drain/7
+90,ASTRAL GATE,Divine,6,8,Y,,enemy,Mage Priest,"p targets: banishes demons only (race 0x15) [LIFEFORCE], +3x level difference"
+91,ZAP UNDEAD,Divine,6,15,Y,,enemy,Mage,single: p x 7d7 [MAGIC]; non-undead get +100 resist (practically immune)
+92,RECHARGE,Divine,6,12,Y,,none/self,Mage Priest,"one item: fails if no spell, charges 0 or >99, 2p < item tier, special/cursed/scroll; else charges + 1..(2p - tier); then tier% chance the item is destroyed"
+93,WORD OF DEATH,Divine,7,18,Y,,none/self,Priest,all enemies: p x 4d4 [LIFEFORCE]
+94,RESURRECTION,Divine,7,20,Y,,one ally,Mage Priest Psi,"one ally (dead): revives if 3p > 21 - VIT; VIT -1, HP = max/3, stamina = max/10, death count +1, age +365..547 days"
+95,DEATH WISH,Divine,7,20,Y,,none/self,Priest,"all enemies: killed (""dies"") [LIFEFORCE]; targets above level p+4 immune"
+96,HOLY WATER,Divine,0,0,,,enemy,,"single undead/demon: p x 1d(8*HP/maxHP, min 2); others practically immune"
+97,HELPFOOD,Divine,0,0,,,none/self,,"self: stamina + p d8 + p, HP + p d2"
+98,MAGICFOOD,Divine,0,0,,,none/self,,self: SP + p d10 in every realm
+99,MAP,Divine,0,0,,,none/self,,"Journey Map Kit: 15x13 window around the party, walked squares only; detail 1 + (MAPPING>=10) + (>=30) + (>=70)"
+100,RESTORE LIFE,Divine,0,0,,,none/self,,"caster's side: full restore (HP, stamina, SP, all conditions cleared; VIT 0 -> 1)"
+101,INVISIBILITY,Divine,0,0,,,none/self,,self invisible: enemy spells/attacks miss it 2 times in 3

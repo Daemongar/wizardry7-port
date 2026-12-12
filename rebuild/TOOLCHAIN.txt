@@ -1,0 +1,292 @@
+DS.EXE TOOLCHAIN IDENTIFICATION (2026-12-11)
+============================================
+Compiler: Manx Aztec C86 4.2b (9/29/89), small model (C.LIB), Aztec overlay system.
+Copy: folder 42b, set as AZTEC in paths.cfg  (also 3.4b, 5.2a for comparison; source of www.aztecmuseum.ca)
+
+Evidence (rebuild/match.py, rebuild/azlib.py; object format from Aztec 5.2a INCLUDE/OBJ86.H):
+- DS.EXE code 0x4179-0x5055 is a contiguous run of Aztec 4.2b modules, all byte-exact
+  (relocated words masked): OVLD.O (overlay loader, 0x4179), then C.LIB bdos csread sprintf
+  movblock setmem strcat strcpy lmalloc csav malloc format open lsubs strlen sys sbegin(entry
+  0x4b3a) croot stkover io ttyio movmem isatty ssbrk.  3.4b and 5.2a libraries do not match.
+- Every overlay starts with OVBGN.O from 4.2b and links its own copies of cswit/strcmp/strncpy/swapmem.
+- Game functions use the Aztec prologue  mov ax,-framesize / call $csav (0x4450).
+- No floating point (format built without -lm: the "-lm first" string).
+
+Layout:
+- DS.EXE 0x0000-0x4179 : game resident code (~16.7 KB)      -> compiled C (to confirm)
+- DS.EXE 0x4179-0x5055 : Aztec runtime (exact library code)  -> link from 4.2b libs, no work
+- *.OVR                : header 7 words (magic 0x00F2 ... entry), OVBGN + game code + lib copies + data
+- Data segment at para 0x0FF6.
+
+Next: run the 4.2b tools (cc/as/ln are 16-bit DOS programs: need DOSBox-X or MS-DOS Player),
+compile a test function with candidate flags and compare against VINIT.OVR code.
+
+FIRST MATCH (2026-12-11)
+- DOS runner: DOSBox-X (winget joncampbell123.DOSBox-X, installed to C:\DOSBox-X).
+  rebuild/az.sh "dos cmd" ... runs commands headless with Aztec on C:\AZTECC86, rebuild/work on D:.
+- Compiler in the 4.2b package reports itself as Aztec C86 v4.10d (pass1 10-25-88, cgen 10-10-88, as 10-6-88).
+- Flags: +c  (the game's flags: $csav prologue AND multiply by constant with imul; +b gives the prologue but
+           strength-reduces x*3 into shifts, which the game does not do)
+  (old note) +b  (prologue "mov ax,-frame / call $csav", as the game uses; +c and +h give the same prologue)
+         -n  (no debug records in the .o; code unaffected)
+- work/VINIT1.C: hand-written C for VINIT 0x5055-0x5258 (ovl_main + 5 file-loading functions)
+  compiles to 515 bytes identical to the game (103 relocated bytes masked).  rebuild/cmpobj.py OBJ OVR START compares.
+- Style notes learned: K&R C; locals get offsets in declaration order (-2, -4...); switch cases are
+  emitted in source order with a cmp chain after them; casts like (int)size and (char far *)buf are explicit in the source.
+
+VINIT COMPLETE (2026-12-11)
+- src/VINIT.C : all 16 functions of VINIT.OVR.  "cc +c -n VINIT.C" -> code 5579 bytes, data 278, bss 2,
+  byte-identical to the game (1097 relocated bytes masked; they are checked only when linked).
+  VINIT.OVR = VINIT.O + Aztec OVBGN.O (62 code + 10 data bytes) exactly.
+- Matching idioms found:
+  * x ? a : b compiles as "load b; test x; jcc; load a"  ->  pick the arms so the else value loads first
+  * if ((v = f()) == 0) tests the register;  v = f(); if (v == 0) re-reads memory
+  * empty then-branch:  if (a || b) ; else stmt;
+  * n = *p; p++;  differs from  n = *p++;
+  * row scaling via 2-D arrays (pal[256][3]) gives imul by the row size
+  * unused locals still take frame space (match frame size via the prologue constant)
+
+LINK STEP WORKS (2026-12-11)
+- build.sh VINIT : cc + mkrsm.py + ln -> VINIT.OVR byte-identical to the game's file (5943 bytes, header included).
+- mkrsm.py writes a stand-in DS.RSM: header magic 0xcf56, code 0x5055, data 0xcf6, bss 0x83a2, absolute symbol values
+  (type 2 code, 3 data, 9 bss, flags 0x28).  Undefined symbols are SOLVED FROM THE GAME'S BYTES, so a symbol used
+  only once cannot be proven wrong by the comparison; repeated uses, internal references and 9 runtime symbols agree.
+- The overlay entry function must be named ovmain (OVBGN.O calls it).
+- mkrsm.py accepts several OBJ OVR pairs, to share one symbol table across overlays; conflicts are reported.
+- MEDINT object items are 12-bit values biased by 0x800.
+
+MODIFIED BUILD RUNS (2026-12-11)
+- mods/VINITM.C = VINIT.C + intro skipped (g_91b8 = 1) + "REBUILT FROM SOURCE" on the title screen.
+  Runs in DOSBox-X from tools/dsavant-test: title, main menu, and a loaded savegame in the maze view.
+- Modified sources must link against the DS.RSM made by the UNMODIFIED build (build.sh VINIT first);
+  never run mkrsm.py on a modified object: it solves symbols from matching game bytes.
+- shot.ps1 runs a game copy and captures only the DOSBox-X window, then stops that process.
+
+VMELE COMPLETE (2026-12-11)
+- build.sh VMELE : 42/42 functions, linked VMELE.OVR byte-identical (14225 bytes, sha256 e0076d2e...).
+  Symbols shared with VINIT: 0 conflicts.
+- Two spots (in f_5cae and f_6efb) are #asm db blocks, not C: they are hand-patched machine code (see below).
+- File-scope statics (bss) are laid out in REVERSE declaration order.
+- swapmem & co. are linked into each overlay from C.LIB; mkrsm.py must not list symbols >= 0x5055 as resident.
+- More idioms: x += y differs from x = x + y; "while" tests at top, nonconstant "for" jumps to a bottom test;
+  unsigned char return type gives cmp al.
+- Tools: lift.py OVR START END (Aztec-aware lifter, near-original C); fcmp.py OBJ OVR [func] (exact compare, names
+  resolved; does NOT check static placement, only the final link compare does);
+  variants.py SRC OVR FUNC_ <<< [(label, old, new), ...] (batch-test source variants; one line is VMELE-specific).
+
+THIS GAME COPY IS PATCHED BY A THIRD PARTY
+- Dated 2017-04-01: DS.EXE VBASE VMAZE VMELE VMNPC VPCLV VPCMK VPCVW VPOPS.  Dated 2013-12-08: VINIT VDOPT VMEXE VMEXT VTREA.
+- NOP runs / code the compiler cannot emit (some 80386, e.g. movsx) at: DS.EXE 1859 1990 1a03; VMELE 5e54 6f7b;
+  VMNPC 95e4 a5d7 a622; VBASE e00a e00d; VPCLV 5ae1 5d6d 7b8c 7c37 80ad 91d5 927a 9d7a; VPCMK 9fdc a0b2 a611 a6b7 aad7; VPCVW 6841 96b3 9fa9 a034 a31a c824;
+  VPOPS 887c 8b0e 8ca1 8cea 954c.  VMAZE has only a few unconfirmed byte-pattern hits; VMEXT is clean (it rebuilds from pure C).
+- Rules documented from those spots (e.g. the Human/Gnome usability exemption, VPCVW 96b3 / VMNPC a5d7) may be the
+  patcher's, not Sir-Tech's.  An unpatched copy would be needed to tell.
+
+VDOPT COMPLETE (2026-12-11)
+- build.sh VDOPT : 46/46 functions, linked VDOPT.OVR byte-identical (18253 bytes); pure C, no #asm.
+  769 internal references OK; VINIT, VMELE and VDOPT share one symbol table with 0 conflicts.
+- Large BSS (0xcde bytes) matched with the same reverse-declaration-order rule.
+- More idioms: !x ? 999 : nested  tests first, while  x == 0 ? 999 : nested  loads 999 first;
+  long compare direction matters (a <= b {..} differs from a > b ; else {..});
+  p = q = v  vs separate statements; (a || b && c ? 1 : 0); for (; i < n; i++) jumps to its test;
+  struct-returning function passed straight on: f_2105(f_2131(n, sides, plus)).
+- Tools: lift.py now decodes dense and sparse switch tables; funcs.py OVR lists functions; dis.py OVR START END raw disassembly.
+- Original bugs seen in the source (VDOPT shows no patching):
+  * f_6d16 case 66 (WATCHBELLS, dungeon cast): loops over the party but always uses the target index, so one character is
+    treated repeatedly and the others stay asleep.
+  * f_9624: cancelling the "which character" prompt (f_1ef8 returns -1) is tested but nothing is done; the spell is cast on
+    character -1 (memory just before the party records) and the spell points are still spent.  Items (f_91c3) cancel correctly.
+
+VPOPS COMPLETE (2026-12-11)
+- build.sh VPOPS : 42/42 functions, linked VPOPS.OVR byte-identical (20249 bytes); 683 internal references OK,
+  4 overlays share one symbol table with 0 conflicts.
+- f_8757 holds the third-party patch in 7 #asm db blocks (8785-87c0, 882c-888a, 89ba-89e1, 8ab6-8b66, 8bda-8cac,
+  8cb2-8ced, 94aa-955c).  Everything around them is C.  Jumps inside the blocks are raw displacements, so editing the C
+  between two blocks that jump to each other (8bda/8cb2) would break them.
+- Quirk: "if (x) stmt;" directly before #asm pulls the block inside the if (look-ahead for else): put a lone ; between.
+- Odd-sized static arrays are not padded: the byte at 0x9105 is an unused static char.
+- Tools: expand.py (template -> .C: @FUNC copies a function from another overlay, @ASM inserts game bytes as db lines);
+  mdiff.py (compare functions of two overlays); ldiff.py NAME (linked differences); rawdis.py (was dis.py).
+- VPOPS.C is the source to edit; VPOPS.TPL was only the starting point.
+- 14 VPOPS functions are copies of VDOPT's (spell and item pickers), with small differences in two.
+- Original oddity: the menu's "back" choices re-mark targets with g_90d8[group][target], while f_67d1 uses [group - 1].
+- Rules sitting in VPOPS patched code (may be the patcher's, not Sir-Tech's): party initiative and number of actions
+  (8785, 882c), who can HIDE (89ba: classes 3 4 6 12 13 or NINJUTSU > 0), which ammunition fits which launcher (8ab6),
+  the shield/status icons beside the order menu (8b0e, 8bfd), which weapon attacks are kept per round (94aa).
+
+VMEXT COMPLETE (2026-12-11)
+- build.sh VMEXT : 49/49 functions, linked VMEXT.OVR byte-identical (21313 bytes, sha256 252536e7...); pure C, no #asm.
+  1228 internal references OK; 5 overlays share one symbol table (407 symbols) with 0 conflicts.
+- Contents: 3D maze view (f_8ed3 and helpers 6a64-8d70), fountains (f_5f27), pick up item (f_6565), swap two
+  characters (f_65f6), the party's forced retreat/flight (f_5c66), tileset loading (f_52a9).
+- "near" is a reserved word in this compiler and using it as a variable name HANGS pass 1 (no error message).
+  az.sh now stops DOSBox-X after 90 s.  To find a hang: split the source into one file per function.
+- More idioms: a switch whose lowest case is 1 still gets a table from 0, so do not write "case 0: break;" (adds a jump);
+  x += f() + 6 loads x before the call, x = x + f() + 6 after it; if (p = f()) and if ((w = expr) && ..) test the register;
+  an inner "if (a || b) { .. } g = 1;" rather than an early return when the skip path still sets g.
+- Tools: sim.py OVR lists, for each function, the most similar one in the finished overlays (good source for @FUNC copies).
+- Sky: f_8d70 draws the sun (on screen 05:30 to 20:06), f_8bca the moon (8 phases, 3 days each).
+- Original oddities: g_91a8 % 1 is always 0, so the drifting sprite's wide range (30) is never used, always 10;
+  both branches of the random(80) test in f_5607 are the same call.
+
+VPCLV COMPLETE (2026-12-11)
+- build.sh VPCLV : 50/50 functions, linked VPCLV.OVR byte-identical (22560 bytes, sha256 6745c153...).
+  851 internal references OK; 6 overlays share one symbol table (443 symbols) with 0 conflicts.
+- Edit VPCLV.C, not VPCLV.TPL: several matching fixes exist only in the .C (the template is just the starting point).
+- Third-party patch = 8 #asm blocks in 5 functions (there are more spots than the NOP search had found):
+  * f_55b9 5acc-5afe: stamina % now divides the full 32-bit product.  f_9627 (97ab) does the same sum UNpatched in 16 bits,
+    so the stamina % flashed at a level-up is wrong once stamina is 328 or more (the sheet redrawn after it is right).
+  * f_55b9 5d60-5d91: condition icons are shown in the order 6 7 5 4 8 9 1 0.
+  * f_7b61 7b8c-7bb1 and 7c37-7c52: same rule as plain C (f581 = stat[5] + min(level, 15)), shortened code.
+  * f_7c53 8052-80d0: equipment resistance bonuses; race 3 (Gnome) counts the misc item (slot 2) twice.
+  * f_9187 91d1-91da and 927a-92b6: the test "i == 2" (personal skills) is still there but its jump now always falls through, so
+    personal points are rolled at each level; the second block zeroes them unless a personal skill is above 0.
+  * f_9d0c 9d35-9d96: stat gain: at most 3 tries for a stat below 18 (20 for race 0 = Human) not yet raised this level.
+  So the Human 20 cap, the Gnome doubling and personal-skill points at level-up all sit in patched code and may not be Sir-Tech's.
+- Unused in the binary: the 166 bytes at 0x9706 and the long at 0x942e (declared to keep the layout).
+- More idioms: (n * 13 + 1) * 6 - 2 is expanded to n * 13 * 6 + 4 WITHOUT merging 13 * 6, while n * 13 * 6 becomes n * 78;
+  a struct-returning function has a hidden static buffer, placed first in BSS; cond ? (char)' ' : (char)0 uses al;
+  x -= .. makes the next statement re-read x, x = x - .. does not; uchar += (unsigned char)int adds to memory directly;
+  a ? (v = 32) : 30 stores twice (f_999c has sk = school == 0 ? (sk = 32) : 30).
+- Tools: expand.py has @MAP / @COPY (copy a function from any finished overlay with per-overlay renames); lift.py stops at the
+  last function by itself; mkrsm.py handles the compiler's own statics.
+
+VPCMK COMPLETE (2026-12-11)
+- build.sh VPCMK : 74/74 functions, linked VPCMK.OVR byte-identical (sha256 a3b56691...).
+  7 overlays share one symbol table (471 symbols) with 0 conflicts.
+- Edit VPCMK.C.  It was generated once from lift/gen_vpcmk.py + lift/vpcmk_body.c (30 functions from VPCLV, 1 from VDOPT,
+  43 new); fixes made afterwards exist only in the .C.
+- Third-party patch = 6 #asm blocks in 3 functions:
+  * f_9fdc a007-a02c and a0b2-a0cd : same as VPCLV f_7b61.
+  * f_a5c7 a611-a61a and the end   : same as VPCLV f_9187 (personal pool rolled, then zeroed).
+  * f_aad1 aad7-ab24 : age, then f576[0] = 1 (2 for race 9, Rawulf) and f576[1] = 10.  The doubled Rawulf rest factor sits here,
+    so it may not be Sir-Tech's.  The high word of the age is set to 584 * c, right only because c is always 0 at creation.
+    The compiler forgets bx after #asm, so the following switch is written as labels plus its jump table in a second #asm block.
+- Unused in the binary: f_5303 (never called); the g_978a == 1 path (21+ bonus points) is never switched on.
+- More idioms: sizeof(x) is unsigned and is loaded separately from an equal int constant (584); a chained a = b = v gives
+  push/pop around the address; ?: with a simple value keeps it in ax across the test (a < 1 ? 1 : a).
+
+VBASE COMPLETE (2026-12-11)
+- build.sh VBASE : 74/74 functions, linked VBASE.OVR byte-identical (sha256 77992731...).
+- Edit VBASE.C.  It was generated once from lift/gen_vbase.py + lift/vbase_b1.c + lift/vbase_b2.c (7 functions from VPCMK,
+  1 VPOPS, 1 VMEXT), then corrected with lift/fix1.py, fix2.py.
+- Contents: main menu f_ba56, save/quit menu f_b904, load f_8036, save f_88d3, Bane import f_6ff6, options f_9d55,
+  add/remove members f_b0b4/f_b222, copy protection f_b32c, captions f_bd66..f_bfc0, scene animation f_c45c,
+  scenes f_d67b..f_deb2, introduction f_dfbb, endings f_c0b4.
+- Third-party patch, only in f_dfbb (3 #asm blocks: patched head, patched test, unreachable case selection):
+  * e00a: the jump to the case selection (e2c5) goes to e2e5 instead, past the whole switch: none of the introduction scenes
+    is ever shown.  Music still starts and stops, then the main screen appears.
+  * e00d: "cmp [bp+4],4" overwritten by nop nop add al,4 - dead code after the first change.
+- Original bug: f_6ff6 tests p->race == 5 (Faerie: 2/3 carrying capacity) before the race is copied; the record is zeroed
+  before that, so imported Faeries never get the reduced capacity.
+- Idioms: "x[i] -= 1; if (x[i] ..)" compares memory, "x[i]--; if" reloads into ax.  "x += f() + 1" loads x before the call.
+  "extern char far *a, far *b;" is a syntax error: one declaration each.  There is one unused zero byte in the data before
+  the "!%&]@#|" string (written as static char g_9113 = 0).
+  A compile that prints nothing but "compile failed" from build.sh: run az.sh "cc +c -n X.C" to see the message.
+
+VTREA COMPLETE (2026-12-11)
+- build.sh VTREA : 87/87 functions, linked VTREA.OVR byte-identical (sha256 01cc4d59...).  No third-party patch, pure C.
+- Edit VTREA.C.  It was generated once from lift/gen_vtrea.py + lift/vtrea_b1.c + lift/vtrea_b2.c (34 functions copied from
+  finished overlays), then corrected with lift/fix_t1.py and three expression edits: do not regenerate.
+- Contents: after a fight f_cfa1, chest f_d0e5, locked door f_d166, buttons/questions f_d1fd, hazard f_d222; chest menu f_9f53,
+  trap and suspects f_701c, disarm f_75f2, trap effects f_652e, loot f_a7d0, sharing items f_a38f, experience f_adc7,
+  pick lock f_b036, force door f_b732, hazard damage f_c934, spells on chests f_93af/f_929b.
+- Original bugs: f_652e trap 10 aims the flying picture with i before choosing the victim (i = party size then), so only its
+  side of the screen is wrong; f_93af case 66 loops over the party but always changes character `to`.
+- Idioms: "!x ? a : b" tests x first (jne), "x == 0 ? a : b" loads a first.  Early "return" gives ret, a wrapping
+  "if (..) { }" gives jmp to the end.  "(len * 6 + 22) * 3 - 4" keeps both multiplications and folds only the constant;
+  "len * 6 * 3" becomes * 18.  "if (p = f())" tests ax, "p = f(); if (p)" compares memory.
+
+VPCVW COMPLETE (2026-12-12)
+- build.sh VPCVW : 82/82 functions, linked VPCVW.OVR byte-identical.
+- Edit VPCVW.C.  It was generated once from lift/gen_vpcvw.py + lift/vpcvw_b1.c + lift/vpcvw_b2.c (45 functions copied from
+  finished overlays), then corrected with lift/fix_v1.py: do not regenerate.
+- Contents: sheet main loop f_b1b3, item menu f_a542, put on f_9a86, usable/place f_95ba, special power f_a097, use f_8d45,
+  describe f_c111, merge/split f_9468/f_954c, recipes f_93a2, recharge f_bfa9, camp spells f_7244/f_89bb, skills f_9136,
+  edit menu f_e787 (name f_e71c, picture f_e4d8, profession f_e2fa).
+- Third-party patches (#asm): f_95ba 9666 and f_c111 c7d7 (who can use an item), f_8d45 8dbd (learning a spell from a book),
+  f_9a86 9ef7/9f1c (armour class, resistances, regeneration), f_a097 a11c/a29f (powers 18, 19, 40 up), f_608d (copy of VPCLV).
+- Original bugs: f_c0b3 adds to a sum that is never set to 0; f_7244 case 66 (WATCHBELLS) again only treats the target.
+- Idioms: passing "long" handle as a far pointer + offset needs the variable declared "char far *" (no reload of dx);
+  NULL as (char *)0 and int 0 are separate constants (mov ax,0 again).  #asm inside an else with C labels after it works:
+  the patched switch of f_a097 is asm head + labelled C bodies with goto + asm tail.
+- Tools: go.sh NAME (build, short output), cc.sh NAME (compiler messages), lift/bisn.py NAME (first function that fails).
+
+VMEXE COMPLETE (2026-12-12)
+- build.sh VMEXE : 75/75 functions, linked VMEXE.OVR byte-identical.  Pure C, no third-party patch.
+- Edit VMEXE.C.  It was generated once from lift/gen_vmexe.py + lift/vmexe_b1.c + lift/vmexe_b2.c (19 functions copied from
+  finished overlays; fix_x1.py/fix_x2.py already applied to the b files): do not regenerate.
+- ovmain is NOT first here (f_5055 is), it sits between f_67d5 and f_6872; fcmp.py now handles that.
+- Contents: round f_bf7a, one turn f_b4bd, attack f_c9a9, extra effects of a hit f_c47b, cast f_afe8, spell effects f_8b4e,
+  summon f_8667, damage f_7289/f_7928, condition f_70e3/f_79df, both f_7ad2, resistance f_6f47, group shields f_7537/f_759a,
+  who is hit f_7617, breath f_e1fc, hide f_e8e2, run f_ea76, change places f_eea4, use item f_ef96, missile flight f_5fae.
+- Original quirks: f_7617 starts at random(count - n), so the last one of a group is never hit by an effect that covers only
+  part of the group; spell 29 always covers 3, whatever its power; f_bf7a calls f_e0d4 with 1 or 2 arguments too few.
+- Idioms: ternary loads b first, so "g == 0 ? 1 : 67" = mov ax,67 / cmp / jne / mov ax,1.  "x += n + 1" keeps bx for the next
+  statement, "x = x + n + 1" does not.  "a[i] += (unsigned char)d" adds bytes.  signed char compared with -1 = cmpb 0ffh,
+  unsigned char with 255 = widened.  sizeof(struct x) is a separate constant from 584 (mov ax again).
+  "if (a && b) ; else if (c)" gives the short jne/jmp pair.  while (n > 0) tests at the top, for jumps to the bottom test.
+
+VMAZE COMPLETE (2026-12-12)
+- build.sh VMAZE : 137/137 functions, linked VMAZE.OVR byte-identical.
+- THREE source files: VMAZE.C (steps, rest; 43 functions), VMAZE2.C (3D view, the same code as in VMEXT; 18), VMAZE3.C (texts,
+  features of the maps, search, people of the world; 76), all with VMAZE.H.  In one file the assembler runs out of memory, and
+  the original was split too: each file's data is padded to an even length (the odd 0 byte before "!%&]@#~", written as
+  "static char = 0" in VTREA.C and VBASE.C, is such a boundary), and the variables lie as the linker places plain globals:
+  after all statics, in order of first use in the first file, then the ones that file only declares (reverse of declaration).
+  VMAZE.H declares them with GLOBAL, empty in VMAZE.C and "extern" elsewhere (two definitions = "multiply defined").
+- build.sh/fcmp.py/mkrsm.py take several files: NAME.C, NAME2.C ... NAME4.C; objects are given as "A.O+B.O".
+- Generated once from lift/gen_vmaze.py + lift/vmaze_b1.c + lift/vmaze_b2.c (36 functions from VMEXT, VTREA, VDOPT).  Edit src/*.C.
+- Contents: step f_6835/f_6672, terrain f_654b, recovery f_69a3, rest f_6cdb, main loop f_725c, features f_d8ae, search f_dc8e,
+  open f_deb1, world tick f_fbe2, one person f_fb1a (states 0-7), route search f_e256/f_e070.
+- Third-party patches (#asm): f_69a3 6c0f-6c75 (conditions wear off; Dwarf x3, Hobbit stamina), f_6cdb 6ec4-6f28 (hourly hp/sp).
+- Original bugs: f_5fd5 passes ~f_5faf() where !f_5faf() was meant (harmless); f_c589 calls f_c529 and f_ef3e calls f_eac7
+  without the last argument (garbage from the stack); f_f601 compares hp with half of the SAME person's hp; f_6cdb works out
+  the hours of sleep owed and never uses them; f_725c has unreachable test code: type a number, fight that monster.
+- Idioms: "x += f() + a + 1" makes the next statement re-read x; pic[0] = (char)n + 1 gives inc al; a = b = v stores al twice;
+  do { } while (k < 22) compares memory, for (...) loads ax.
+
+VMNPC COMPLETE (2026-12-12) - ALL 13 OVERLAYS DONE
+- build.sh VMNPC : 128/128 functions, linked VMNPC.OVR byte-identical (sha256 447811bb...).  All 13 overlays rebuilt again
+  afterwards: every one IDENTICAL, one shared symbol table (641 symbols) with 0 conflicts.
+- TWO source files: VMNPC.C (pictures, menus, rumours, scripts, spells; 50 functions) and VMNPC2.C (trade, theft, truce,
+  meeting, talk; 78), with VMNPC.H (GLOBAL macro as in VMAZE.H).  The cut lies before f_955b.
+- Generated once from lift/gen_vmnpc.py + lift/vmnpc_b1.c + lift/vmnpc_b2.c (23 exact copies from VPOPS, VTREA, VMELE, 5 adapted
+  ones), then corrected with lift/fix_n1.py and two edits in f_b365: do not regenerate, edit src/*.C.
+- ovmain is f_7206 (not first).  Contents: meeting f_b7c1, scripts f_7bd5 (50 operations), triggers f_87ba, rumours f_74f5,
+  LORE f_78e8, goods f_be56, list f_9820, buy f_a5b8, sell f_a828, give f_abbb, steal f_b017, truce f_b365, TALK f_fbd4,
+  word classes f_dfcc, answer f_ed77, speech lines f_e5ce, line input f_f58d.
+- Third-party patches (#asm): f_955b 958e-95fb and f_a5b8 a5cc-a630 (who can use an item: Human/Gnome exemption as in VPCVW).
+- Original bugs: f_abbb passes a long to f_d640, so a gift never changes the standing with the people; f_7bd5 operation 12 with
+  amount 0 charges the speaker the last member's share once more; f_b365 never sets the PEACE factor back to 3;
+  f_b7c1 ends the meeting for sure when one of two values is bad and the other is 0 or more.
+- The compiler HANGS without a message on a struct member name that does not exist (as with "near").
+  lift/trunc.py A B writes functions A..B of VMNPC2.C to work/T.C to find such a place; AZT=15 ./az.sh sets a shorter time limit.
+- Idioms: "pct += c / 2 + b / 2 + a" evaluates a first (the sum is reversed by +=); int += long needs (int)(..) to add in 16 bits;
+  "while ((i = f()) != -1)" tests ax; "i = 0; while (i < 8)" keeps the test at the top where "for (i = 0; i < 8; ..)" drops it.
+
+DS.EXE COMPLETE (2026-12-12) - ALL 14 PROGRAM FILES (DS.EXE + 13 OVERLAYS) REBUILD FROM SOURCE
+- buildall.sh [NAME ...] : builds DS.EXE, then every overlay, and compares each with the game.  All 14 IDENTICAL;
+  DS.EXE sha256 278c92ee... (69206 bytes).
+- The overlays are now linked against the DS.RSM that the Aztec linker itself writes for DS.EXE (copy: work/ROOT.RSM), no longer
+  against the stand-in solved from the game's bytes.  So every shared address is now proven by the link.
+  addsym.py adds 35 names from src/ALIAS.TXT (parts of structures that the overlay sources declare as variables of their own).
+  rsm.py work/ROOT.RSM checks all f_XXXX / g_XXXX addresses (466 symbols, none wrong).
+- Link: ln -r +c af00 +d 2100 -o DS.EXE DS.O DSLOW.O OVLD.O -lc    (-r: write DS.RSM; +c / +d: room for the overlays' code / data).
+  Bigger overlays are possible only up to these reserves: VMNPC uses aecf of af00 for code; raise them for larger mods.
+  +c also moves the data segment; code (5055 + reserve) and data must each stay below 64 KB.
+- src/DS.C  : 74 C functions (0000-2d34), all tables (0002-0b73) and all shared variables.  Generated once by lift/gen_ds.py from
+  lift/ds_head.c + lift/ds_body.c: do not regenerate.
+- src/DSLOW.ASM : 2d35-4178, hand-written assembler in the original too, and for this same assembler: only 6 "jmp short" had to be
+  marked.  Generated once by lift/gen_low.py + lift/low_names.py.  It loads VGA.DRV or EGA.DRV and PLAY.DRV and calls them through
+  tables of far pointers (scr, snd); keyboard, mouse, random numbers, bit fields, Huffman texts are real code here.
+- Not rebuilt: VGA.DRV, EGA.DRV, PLAY.DRV (the drivers, separate binary files) and the setup/cheat programs.
+- Third-party patches (#asm): f_1823 (1829-187e, 1935-1a1f: taking off a thing: resistances, recovery) and f_2a11: the test of the
+  copy protection answer is now a plain jump (one byte at 2a45, 74 -> eb), so every answer is right.  Not in the earlier list.
+- The linker puts one 0 word at DS:0000 itself (do not declare it).  mkrsm.py/build.sh still work for single overlays.
+- Layout proof: variables lie in the order of their first use in DS.C, the unused ones after them in reverse order of declaration.
+- Idioms: "long == 0" gives cmp hi / jne L / cmp lo / L: jne;  (long)(a) * b + 128 adds in 32 bits;
+  x[i + 4] on a local array folds into the bp offset.
+- Random numbers (f_39a3): Wichmann-Hill, but the sum of the three parts (each 0-9999) is not wrapped, so the raw value is
+  bell-shaped over 0-29997.  random(n) takes it modulo n: simulated, that is even for every n tried
+  up to 5000 (only a range near 30000 itself would show the bell shape).

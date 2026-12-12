@@ -1,0 +1,86 @@
+INVENTORY AND EQUIP RULES
+Code: VPCVW 9a86 (equip), 95ba (slot choice + usability), a542 (pick up from a slot), 9468 (merge),
+      954c (split), c111 (assay), a097 (invoke prompt), a471/a3e5 (drop to floor), 8d45 (USE);
+      RESIDENT 1823 (unequip), 15d6 (load), 1541 (slot weight), 2105 (charge roll); VMNPC 7219 (add item),
+      732e (free slot). Combat AC copy VMEXE ~3970.
+
+INVENTORY
+  20 slots per character, two pages of 10 (char +0x40, 12 bytes each; the page button flips g_9434).
+  Slot: +0 item id, +2 weight, +4 type, +5 icon, +6 count/charges, +7 flags, +8/+9 two packed
+        resistance bonuses (high nibble = resistance index, low nibble x10 = amount), +A regen byte,
+        +B AC.
+  Slot flags (+7): 01 equipped, 02 cursed and stuck, 04 either-hand (item flag 08), 08 two-handed
+        (item flag 04), 10 (item flag 10, no item has it), 20 fires on its own (item flag 20), 40 quest
+        item (item flag 02), 80 identified.
+  Charges when an item is created: shops give the top of the charges dice (bonus + n*s); loot rolls it
+        (2105: bonus + n rolls of 1..s).
+  Load (15d6) = sum of weight x count (count only for items sold by count: types 2 thrown, 4 ammo,
+        12 potion/flask, 15). Encumbrance tiers: see time.txt.
+  Equipped items are always moved to the front of page 1, in slot order (9a86 compaction). Equipping
+        from page 2 when page 1 is full swaps page 1's 10th item onto page 2.
+
+ITEM MENU (on a held item): USE (the verb from item +0x3A: USE/READ/EAT/DRINK/INVOKE...), ASSAY, MERGE,
+  DROP. USE and DROP are greyed out in combat modes (screen modes 4 and 13); USE and ASSAY are greyed
+  out if the character is unconscious or worse, asleep or paralyzed.
+  Picking an item up (a542) unequips it at once. A cursed equipped item can't be picked up: you get
+  '* CURSED *' and, if it has a special power, the 'INVOKE ITS SPECIAL POWER?' prompt instead.
+  Trading = pick up, switch to another character (prev/next), put down; not in combat modes.
+  MERGE onto a slot holding the same stackable item: counts add, max 250 per stack (the rest stays in
+  the other stack). If either stack was identified, both become identified.
+  MERGE onto an empty slot = SPLIT: half (rounded down) moves to the new slot (needs a count of 2+).
+  DROP (a471) puts the item on the floor of the current square; it stays there (game-wide floor list,
+  127 entries; when full, an old non-quest item is overwritten, preferably one on another map).
+  The Astral Dominae (#553) can't be dropped.
+
+ASSAY / IDENTIFY (c111). No die roll:
+  ASSAY from the menu: identified if item tier (+0x3B) <= ARTIFACTS skill / 5. Failure shows
+    '* FAILURE *'; assaying does not train ARTIFACTS here.
+  IDENTIFY spell / items that cast it: identified if spell power x 3 >= item tier, else '* FAILURE *'.
+  Shop purchases arrive identified; stolen and looted items do not.
+  Equipping does not need identification.
+
+EQUIP SLOTS (char +0x154, 8 bytes holding inventory slot numbers, FF = empty)
+  0 PRIMARY    types 0 melee, 1 special, 2 thrown, 3 launcher, 12, 16
+  1 SECONDARY  type 4 ammo, 11 shield; types 0-3/12/16 with item flag 08 (either hand);
+               types 13-15 only with item flag 08
+  2 MISC       type 5 amulet/ring
+  3 HEAD 6 helm   4 BODY 7 upper armour   5 LEGS 8 lower armour   6 HANDS 9 gauntlets   7 FEET 10 boots
+  Anything else can't be equipped.
+
+EQUIP (9a86)
+  1. Usable check (95ba): the class, race AND gender masks must all allow the character, EXCEPT that
+     HUMANS may equip any type 0-4 (all weapons and ammo) and GNOMES any type 5 (amulet/ring)
+     regardless of the masks. Same exemption as the shop buy check; confirmed in the disassembly
+     (VPCVW 9674-9688). Item flag 0x08 weapons ask PRIMARY / SECONDARY unless one hand holds a cursed
+     item, in which case the other hand is picked.
+  2. Blocked ('* CURSED *') if the target slot holds a cursed item; if a two-handed weapon (item flag
+     04) goes to PRIMARY while SECONDARY is cursed; or if anything goes to SECONDARY while a cursed
+     two-handed weapon is in PRIMARY.
+  3. The old item in the slot is unequipped (it stays in the pack). A two-handed weapon also unequips
+     the SECONDARY item; equipping SECONDARY unequips a two-handed PRIMARY.
+  4. If the item is cursed (item +0x3D != 0, 33 items) the slot is marked stuck and '* CURSED *' shows.
+  5. Effects recomputed from all equipped items:
+     - AC (item +0x40): weapons and shield lower char +0x1B7 (hand AC); MISC lowers +0x1B8; armour
+       lowers its body location (+0x1B9..+0x1BD = head, body, legs, hands, feet; each starts at base
+       AC +0x1B6). Lower is better.
+       Dead code: a +25% armour AC bonus for class 100, which doesn't exist.
+     - Resistances: the two packed bonuses, x10, added to the base resistances (char +0x19A), cap 125.
+       GNOMES get double the resistance bonuses from their MISC item, and -1 AC from it when that
+       item gives no AC.
+     - Regen/drain (+0x3C): HP +low nibble, -high nibble per 10 min, summed; a LORD gets +1 regen
+       if nothing else gives regen.
+     - PRIMARY/SECONDARY weapons copy damage, to-hit, attack modes, special attacks and initiative
+       into the attack records (97da), plus the stat bonuses for STR/DEX traced in chargen.txt.
+  6. If the item has a special power (+0x3E), you are asked at once 'INVOKE ITS SPECIAL POWER?'
+     (codes in items.txt; 1-8 raise a stat by 1 up to 20 and use a charge).
+  In combat (VMEXE), each body location's AC = that location's AC + hand AC + MISC AC; the overall AC
+  is base + hand + MISC. SHOOT with a launcher uses the damage of the SECONDARY ammo unless the weapon
+  has item flag 0x20 (fires on its own).
+
+UNEQUIP (RESIDENT 1823): clears the slot and recomputes resistances and regen. An empty hand gets the
+  bare-hand attack again (164f, see chargen.txt). Class change unequips everything that isn't cursed.
+
+CURSES
+  A cursed item stays on until REMOVE CURSE (15 x power % per inventory item, see spells.txt) clears
+  the stuck flag. The item doesn't vanish; it can then be taken off, sold or dropped. Putting it back
+  on curses it again. The shop refuses to buy any equipped item.

@@ -1,0 +1,62 @@
+WIZARDRY VII - HOW PERSONAL SKILLS ARE GAINED
+==============================================
+Personal skills = skill indices 18-23 (char +0x18A..+0x18F, DS 0x5d7e..0x5d83).
+
+THE RULE (VPCMK a5c7 / VPCLV 9187, 8514, 8fe5)
+  No class has any personal skill in its trainable-skill flags ("000000" for all 14).
+  A skill appears in the skill-point screen if the class flag is '1' OR its value is already > 0.
+  The personal pool (PER+KAR based, class param 5) is still rolled every level, but it is capped
+  at the total headroom (100 - value) of the skills on offer, so it is 0 until some personal skill
+  is above 0. Once a personal skill is above 0, the character can put level-up points into it
+  like any other skill, whatever the class.
+  (g_95d0 is set at level-up when INT > 13 and PER > 13, but nothing ever reads it: a cut feature.)
+
+SO A PERSONAL SKILL HAS TO BE "OPENED" (raised from 0) BY ONE OF THESE:
+
+  FIREARMS     Lt. Gromo's firing range, map 21 block 1 (6,2). The chosen shooter fires three shots
+               (feature 22 stat tests, random(range) < DEX/2 + FIREARMS/3). The first shot's test
+               (range 21, code 0x15) calls the skill-practice routine for FIREARMS: from 0 it always
+               succeeds, so taking the test once gives FIREARMS 1. (Messages 23000-23056; the result
+               is called out as MISS/HIT/BULL'S-EYE.)
+               In combat, practice with a gun only happens if FIREARMS is already > 0.
+
+  REFLEXTION   Invoke RING = REFLEXTION (#478, 1 charge): +3..6.
+  SNAKE SPEED  Use SNAKESPEED (#560, potion): +3..6.
+  EAGLE EYE    Invoke HELAZOID PENDANT (#250, 1 charge): +3..6.
+  POWER STRIKE Invoke GEM = POWER (#444, 1 charge): +3..6.
+
+  MIND CONTROL The Dane meditation chamber, map 15 block 4 (2,2). After agreeing to learn and
+               finding "the word", choosing MEDITATE UPON THE WORD sets off a hazard square with
+               element 14 (a mental attack, resisted by HYPNOSIS). Every member it reaches who is
+               not ASLEEP (condition timer char+0x168 = 0) gets a MIND CONTROL practice roll;
+               from 0 this always succeeds.
+
+PRACTICE (skill gains from use: VMAZE c006, VMELE 6718, VMEXE 6c3b, VMNPC d6a9, VTREA 5f9b)
+  If skill < 100: +1 when random(skill) <= level * k  (k = 1..3 depending on the action).
+  So a skill at 0 always gains on its first practice; higher skills gain more rarely.
+
+WHAT THEY DO
+  Applied once at the start of every fight (VMELE 5cae, from combat setup 83d7):
+    POWER STRIKE  damage bonus      + (skill/10 + 2)
+    REFLEXTION    AC modifier       - (skill/15 + 2)   (better)
+    EAGLE EYE     to-hit modifier   - (skill/15 + 2)   (better)
+    SNAKE SPEED   initiative bonus  + (skill/10 + 2); the bonus decays by 1 per round but
+                  never drops below skill/10 + 2 (VMELE ~0x938)
+  FIREARMS: gun attacks use (85 + modifiers - FIREARMS/2) as the miss value instead of the
+            character's base miss value - (weapon skill)/3.
+  MIND CONTROL: resist HYPNOSIS + skill/2 and PSIONIC + skill/3 (level-up recompute, VPCLV 7a79);
+            cuts the strength of FRIGHTENED and VEGGIFIED (insanity) attacks on the character by skill/2
+            (VMEXE 1557); characters with MIND CONTROL > 0 are immune to the party sleep effect
+            in VMAZE 6672 (a maze effect that puts the party to sleep).
+
+ITEM INVOKE CODES (item record +0x3E, VPCVW a097; now decoded in items.py as 'invoke')
+   1-8   +1 to STR INT PIE VIT DEX SPD PER KAR (max 20)
+   9     attacks (DEX) raised to at least 4          10  attacks (SPD) raised to at least 4
+   11    full cure (conditions, HP, stamina)         12  youth: -1 year if over 18, VIT +1 (max 18)
+   13    max HP +2..6                                14  all spell points restored
+   15    DEX, SPD at least 18 and KIRIJUTSU +10..14  16  karma drain
+   17    full cure + youth                           18  SP growth die +1 in all realms
+   19    base miss value -1..5
+   40-48 skill +3..6 via table: POWER STRIKE, SWIMMING, REFLEXTION, ARTIFACTS, LEGERDEMAIN,
+         SKULDUGGERY, SCOUTING, CLIMBING, EAGLE EYE;  49+: skill (code-49) +3..6
+   Each invoke uses one charge.
