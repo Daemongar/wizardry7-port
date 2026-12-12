@@ -394,7 +394,8 @@ f_55b9(c) int c;
 	db	07dh,074h	; jge 0x5df8
 	db	0d1h,0e0h	; shl ax,1
 	db	08bh,0d8h	; mov bx,ax
-	db	08bh,087h,02ch,009h	; mov ax,WORD PTR [bx+0x92c]
+	db	08bh,087h	; mov ax,WORD PTR [bx+0x92c]
+	dw	offset g_092c_
 	db	03bh,046h,0fah	; cmp ax,WORD PTR [bp-0x6]
 	db	074h,067h	; je 0x5df8
 #endasm

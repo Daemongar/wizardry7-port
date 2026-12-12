@@ -299,3 +299,6 @@ SOURCE MADE MOVABLE (2026-12-12)
 - cc can fail with "f_XXXX_ is undefined" for a name that is defined, at certain sizes of the source (seen with VBASE.C).  The same
   code assembles when as runs by itself: cc +c -n -a, then as -ZAP (cc's own option; same bytes).  as -s packs jumps further: not used.
 - DS.EXE code + room for overlays (+c) must stay within 64 KB: with af00 DS.EXE can grow by 170 bytes.
+- Five more were missed at first (tables g_0620 and g_092c: VPCVW f_608d f_8d45, VPCLV f_55b9) and named by hand.  Tested by making the
+  spell table and the data before it larger: all five follow.  What is left in the #asm blocks are sizes and field positions.
+- Everything that differs from Sir-Tech's game, and the bugs left: game/FIXES.txt.

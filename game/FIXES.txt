@@ -1,19 +1,111 @@
-BUG FIXES IN game/src (against the original in rebuild/src; see them all: git diff --no-index rebuild/src game/src)
-testfix.py compares the corrected functions with the original ones in small DOS programs.
-Saved games are not affected (no data changed).
+CHANGES FROM THE ORIGINAL GAME
+==============================
+Everything known to differ from Sir-Tech's game, and the original bugs that are still in it.
 
-1. WATCHBELLS woke only the target character.  Now everybody.  VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.
-   (In combat, VMEXE, it always worked.)
-2. Cancelling "which character?" for a spell still cast it on character -1 (memory before the party) and took the spell
-   points and stamina.  Now nothing happens.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests); same cure as Sir-Tech's own in VMNPC.
-3. A gift never changed the standing with the person's people (a long passed for an int).  Now +5 to +9 per gift, as the
-   original code meant - whatever the gift is worth, so cheap gifts help too.  VMNPC f_abbb.
-4. The same spot: worth / 10 / (level + 1) above 32767 turned negative and made the person hate the giver.  Limited to 200
-   (the scale is -100 to 100).
+  Part 1  our fixes                    only in game/src
+  Part 2  the third-party patch        in game/src and rebuild/src (it was in the copy of the game this source was made from)
+  Part 3  original bugs, not fixed
+  Part 4  changes to the source that do not change the game
 
-Checked: testfix.py, all as expected.  In the game: start, load a saved game, dungeon, search, character sheet (VPCVW).
-NOT seen in the running game: casting in the dungeon (VDOPT), chests (VTREA), a meeting (VMNPC).
-VMNPC has only 18 bytes of code left (build.sh shows the room of every overlay).
+Names such as VDOPT f_6d16 are file and function in game/src.  Exact text of part 1:  git diff --no-index rebuild/src game/src
 
-Not a fix, same behaviour: the check for personal skill points (VPCLV f_9187, VPCMK f_a5c7) is C now, because the machine code of
-the 2017 patch held the address of a text, which moves when the source changes.
+
+PART 1 - OUR FIXES (2026-12-12)
+-------------------------------
+1. WATCHBELLS woke only one character when cast outside combat.  Now the whole party.
+   VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.  (In combat, VMEXE, it always worked.)
+2. Cancelling "which character?" for a spell still cast it, on memory in front of the party, and took the spell points and
+   stamina.  Now nothing happens.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests).
+3. A gift never changed the standing with the person's people.  Now +5 to +9 per gift, whatever it is worth.  VMNPC2 f_abbb.
+4. A very expensive gift turned negative and made the person hate the giver.  Its effect is now limited to 200 (the scale is
+   -100 to 100).  VMNPC2 f_abbb.
+
+Saved games are not affected.
+Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
+dungeon, search, character sheet.  NOT yet seen in the running game: casting in the dungeon, chests, a meeting.
+
+
+PART 2 - THE THIRD-PARTY PATCH (files dated 2017-04-01, SCENARIO.DBS 2017-04-09)
+--------------------------------------------------------------------------------
+Found as hand-written machine code in DS.EXE, VBASE, VMAZE, VMELE, VMNPC, VPCLV, VPCMK, VPCVW and VPOPS; kept as #asm blocks.
+VINIT, VDOPT, VMEXE, VMEXT and VTREA show no patch.  The author is unknown and left no notes.
+
+There is no unpatched copy to compare with.  What the patched code DOES is certain; what it replaced mostly is not.
+
+A. Certainly changed: the original code is still visible, or the result cannot be original
+ 1. Copy protection: every answer is right.  DS f_2a11.
+ 2. Introduction scenes are skipped; music and main screen remain.  VBASE f_dfbb.
+ 3. Personal skill points (skills 18-23) are rolled, then set to 0 unless one of those skills is above 0.  The original code
+    left them out with a test that is still there but no longer works.  VPCLV f_9187, VPCMK f_a5c7.
+ 4. Stamina percentage on the character sheet is right for large stamina.  VPCLV and VPCVW (f_55b9, f_608d).
+    (The same sum at a level-up was missed: part 3, no. 4.)
+
+B. Very likely changed: data
+ 5. All 556 monster attacks in SCENARIO.DBS have the value 50 as "kind of enemy hit harder", which matches nothing.  With the
+    value 0, as on ordinary weapons, every monster would roll one extra time for damage against Fighters (class 0).
+    The faulty test itself is still in VMEXE f_c9a9: part 3, no. 1.
+
+C. Rules that sit in patched code: they may be new, or Sir-Tech's own rules rewritten
+   Races
+ 6. Human: may use any weapon or ammunition (item types 0-4) whatever its class, race and sex limits.
+    VPCVW f_95ba f_c111, VMNPC2 f_955b f_a5b8.
+ 7. Human: stats rise up to 20 at a level-up, others up to 18; at most 3 tries for one that can rise.  VPCLV f_9d0c.
+ 8. Gnome: may use any amulet or ring (item type 5).  Same places as no. 6.
+ 9. Gnome: the item worn as MISC gives double resistance, and 1 point of armour if it has none.
+    VPCVW f_9a86, VPCLV f_7c53, DS f_1823.
+10. Dwarf: timed conditions wear off 3 times as fast outside combat, and 1 more per round in combat.  VMAZE f_69a3, VMELE f_6efb.
+11. Hobbit: +2 stamina per 10 minutes, +1 per round in combat.  VMAZE f_69a3, VMELE f_6efb.
+12. Rawulf: double level-based recovery of hit points while resting.  VPCMK f_aad1, VMAZE f_6cdb.
+13. Everybody: the hourly recovery of hit points depends on level, and on vitality above 15.  VMAZE f_6cdb.
+   Classes, at the start of a fight if awake (VMELE f_5cae)
+14. Mage: the party gets a fire, ice or air shield (one at random) of strength level + 15, at most 75.
+15. Priest with piety 16 or more: each member gets bonus damage, 1 to (piety - 14) / 2.
+16. Bard with personality 16 or more: each member gets bonus initiative, 2 to personality - 14.
+17. Bishop: Anti-Magic on the first enemy group, strength level / 4 + 1, at most 10.
+   Classes, other
+18. Lord: regenerates 1 hit point per 10 minutes if no item worn regenerates.  VPCVW f_9a86, DS f_1823.
+19. Fighter: keeps all actions when fighting with one weapon; other classes lose the last one if they have 3 or 4 (not when
+    throwing or shooting).  VPOPS f_8757.
+   Combat orders (VPOPS f_8757)
+20. Initiative and number of actions of the party.
+21. Who may hide: Thief, Ranger, Bard, Monk, Ninja, and anybody with Ninjutsu above 0.
+22. Which ammunition fits which launcher.
+23. Frightened characters may run in spite of their orders; personality lowers the chance.
+24. Signs of active shields beside the order menu.
+   Items (VPCVW)
+25. Learning a spell from a book: the class must fit and the level must be at least twice the spell's; its cost is added to the
+    points of its realm (at most 999).  f_8d45.
+26. Special powers 18 (faster return of spell points in every realm), 19 (to-hit value 1 to 5 better) and 40 and up
+    (+3 to +6 to a skill).  f_a097.
+   Display
+27. Order in which the condition signs are shown on the character sheet.  VPCLV f_55b9, VPCVW f_608d.
+
+
+PART 3 - ORIGINAL BUGS, NOT FIXED
+---------------------------------
+With an effect on play
+ 1. "Hits this kind harder" has no value for "nothing special": 0 also means Fighter.  So all ordinary weapons of the party roll
+    once more for damage against the 21 monster records of kind 0 (T'Rang, Umpani, Gorn Spearman and Leader, Rattkin Leader,
+    Paluke, Boerigard).  Fighters in the party are safe because of part 2, no. 5.  VMEXE f_c9a9.  Found by reading, not measured.
+ 2. A spell or breath that hits part of a group never hits its last member.  VMEXE f_7617.
+ 3. Faeries imported from Bane do not get their reduced carrying capacity: the race is tested before it is copied.  VBASE f_6ff6.
+ 4. The stamina percentage shown at a level-up is wrong from 328 stamina on.  VPCLV f_9627.
+ 5. A truce never sets the PEACE factor back to 3.  VMNPC2 f_b365.
+ 6. In talks, an answer can end the meeting for sure when one of two values is bad and the other is 0 or more.  VMNPC2 f_b7c1.
+ 7. Event operation 12 (pay) with amount 0 charges the speaker the last member's share once more.  VMNPC f_7bd5.
+ 8. When wandering NPCs meet, one's hit points are compared with half of its own, so the test is always true.  VMAZE3 f_f601.
+Without much effect
+ 9. Resting works out the hours of sleep owed and never uses them.  VMAZE f_6cdb.
+10. Several calls leave out arguments, so the function reads leftovers.  VMAZE3 f_c589 f_ef3e, VMEXE f_bf7a.
+11. A sum is used without a starting value.  VPCVW f_c0b3.
+12. One chest trap draws its missile on the wrong side.  VTREA f_652e.
+13. Harmless: ~ written for !.  VMAZE f_5fd5.
+
+
+PART 4 - SOURCE ONLY, SAME GAME
+-------------------------------
+- The addresses written as numbers in the patch's machine code are names now (about 150), so code and tables may move.
+  Checked: both trees build the same bytes as before, and the addresses follow when the tables are made larger.
+- The test for personal skill points (part 2, no. 3) is C in game/src: the machine code held the address of a text.
+- Still fixed in the machine code: sizes and positions of fields.  Changing the size or the order of struct pc (584 bytes),
+  slot (44), group, item in a pack (12) or spell (6) breaks the patched functions until they are rewritten.

@@ -2,7 +2,7 @@
 
 Reconstructed C and assembler source for `DS.EXE` and its 13 `.OVR` overlays.
 
-- **`game/`** is the version to play and change. It holds the bug fixes listed in `game/FIXES.txt`.
+- **`game/`** is the version to play and change. `game/FIXES.txt` lists the bug fixes, what a 2017 third-party patch changed, and the original bugs still there.
 - **`rebuild/`** is the reference. It rebuilds the original files byte for byte. Leave it as it is.
 
 The repository holds no game files and no compiler. You need your own copies.
@@ -50,7 +50,7 @@ The rules behind all this are written up in `out/` (`spells.txt`, `items.txt`, `
 - **Room.** `build.sh` prints the bytes left in each overlay. `VMNPC` has 18 and `VMAZE` 672; the others have 2,500 or more. `DS.EXE` itself can grow by 170 bytes. Make room by moving or shortening code.
 - **Raw machine code.** Some functions hold `#asm` blocks from a 2017 patch, with jumps that count bytes. Changing the C code between such blocks can break them. The build warns; rewrite the whole function in C instead.
 - **Old C.** No prototypes and no `//` comments. The compiler hangs, without a message, on an unknown struct member name or a variable called `near`; the build then stops after 90 seconds.
-- **Saved games.** Changing the character structure or the saved variables makes existing saves unusable.
+- **Saved games.** Changing the character structure or the saved variables makes existing saves unusable. Changing the size or field order of the structures also breaks the raw machine code (see `game/FIXES.txt`, part 4).
 
 ## Checks
 

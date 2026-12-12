@@ -638,7 +638,8 @@ f_608d(c) int c;
 	db	07dh,074h	; jge 0x5df8
 	db	0d1h,0e0h	; shl ax,1
 	db	08bh,0d8h	; mov bx,ax
-	db	08bh,087h,02ch,009h	; mov ax,WORD PTR [bx+0x92c]
+	db	08bh,087h	; mov ax,WORD PTR [bx+0x92c]
+	dw	offset g_092c_
 	db	03bh,046h,0fah	; cmp ax,WORD PTR [bp-0x6]
 	db	074h,067h	; je 0x5df8
 #endasm
@@ -1389,7 +1390,8 @@ f_8d45(c, p) int c; struct inv *p;
 	db	0b8h,006h,000h	; mov ax,0x6
 	db	0f7h,0eah	; imul dx
 	db	08bh,0d8h	; mov bx,ax
-	db	08ah,087h,021h,006h	; mov al,BYTE PTR [bx+0x621]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x621]
+	dw	offset g_0620_+1
 	db	02ah,0e4h	; sub ah,ah
 	db	0d1h,0e0h	; shl ax,1
 	db	05bh	; pop bx
@@ -1414,10 +1416,12 @@ f_8d45(c, p) int c; struct inv *p;
 	db	0b8h,006h,000h	; mov ax,0x6
 	db	0f7h,0eah	; imul dx
 	db	08bh,0d8h	; mov bx,ax
-	db	08ah,08fh,020h,006h	; mov cl,BYTE PTR [bx+0x620]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x620]
+	dw	offset g_0620_
 	db	02ah,0edh	; sub ch,ch
 	db	0c1h,0e1h,002h	; shl cx,0x2
-	db	08ah,097h,022h,006h	; mov dl,BYTE PTR [bx+0x622]
+	db	08ah,097h	; mov dl,BYTE PTR [bx+0x622]
+	dw	offset g_0620_+2
 	db	02ah,0f6h	; sub dh,dh
 	db	090h	; nop
 	db	090h	; nop
