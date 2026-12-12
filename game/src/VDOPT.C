@@ -102,7 +102,10 @@ ovmain()
 		f_1171(2);
 		f_2663(0, 14);
 	}
-	if (g_830a == 20) f_91c3(g_8af0);
+	if (g_830a == 20) {
+		if (g_8af0 == -1) mapkey();
+		else f_91c3(g_8af0);
+	}
 	g_830a = 5;
 	return 0;
 }
@@ -248,10 +251,15 @@ f_54fe(n) int n;
 
 f_55ac(msg) int msg;
 {
-	int x, x2;
-	long h;
 	char buf[80];
 	f_0582(msg, buf);
+	saytext(buf);
+}
+
+saytext(buf) char *buf;
+{
+	int x, x2;
+	long h;
 	f_3921(0, 146, 319, 152);
 	x = 161 - strlen(buf) * 6 / 2;
 	x2 = strlen(buf) * 6 + x;
@@ -1417,6 +1425,24 @@ f_91c3(who) int who;
 	}
 	f_3921(54, 142, 265, 198);
 	if (g_90b6 > 0) f_55ac(g_90b6);
+}
+
+/* key V: the map as with a JOURNEY MAP KIT (411), which anybody may carry, read by the best at MAPPING who is able to act */
+mapkey()
+{
+	int c, i, kit, best;
+	kit = 0;
+	best = -1;
+	for (c = 0; c < g_69c8; c++) {
+		for (i = 0; i < 20; i++)
+			if (g_5bf4[c].inv[i / 10][i % 10].id == 411) kit = 1;
+		if (f_1acc(c) && (best == -1 || g_5bf4[c].skill[26] > g_5bf4[best].skill[26])) best = c;
+	}
+	if (kit && best != -1) f_6d16(best, 99, 1, 0);
+	else {
+		g_90b8 = 1;
+		saytext("NO JOURNEY MAP KIT");
+	}
 }
 
 f_9624(who) int who;

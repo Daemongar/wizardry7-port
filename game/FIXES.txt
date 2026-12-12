@@ -22,6 +22,9 @@ PART 1 - OUR FIXES (2026-12-12)
 5. Not a bug fix: a new character is named at the end, after YES to "SAVE THIS CHARACTER?", not before the race.  An empty
    name or one already in use gives a message and asks again (the original went back to the menu); CANCEL returns to the save
    question.  VPCMK askname, f_b342, f_b6ba.  Seen in the running game.
+6. Not a bug fix: key V while exploring shows the map, as using a JOURNEY MAP KIT does.  Anybody in the party may carry the
+   kit; the detail follows the highest MAPPING skill among those able to act.  Without a kit only a message.  ENTER, ESC or a
+   click closes the map.  VMAZE (main loop), VDOPT mapkey.  Seen in the running game.
 
 Saved games are not affected.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
