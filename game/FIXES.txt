@@ -2,14 +2,17 @@ BUG FIXES IN game/src (against the original in rebuild/src; see them all: git di
 testfix.py compares the corrected functions with the original ones in small DOS programs.
 Saved games are not affected (no data changed).
 
-1. WATCHBELLS woke only the target character.  Now everybody.  VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.
+1. WATCHBELLS woke only the target character.  Now it works on everybody.  VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.
    (In combat, VMEXE, it always worked.)
 2. Cancelling "which character?" for a spell still cast it on character -1 (memory before the party) and took the spell
-   points and stamina.  Now nothing happens.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests); same cure as Sir-Tech's own in VMNPC.
+   points and stamina.  Now nothing it doesn't consume mana and stamina.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests); same cure as Sir-Tech's own in VMNPC.
 3. A gift never changed the standing with the person's people (a long passed for an int).  Now +5 to +9 per gift, as the
    original code meant - whatever the gift is worth, so cheap gifts help too.  VMNPC f_abbb.
 4. The same spot: worth / 10 / (level + 1) above 32767 turned negative and made the person hate the giver.  Limited to 200
-   (the scale is -100 to 100).
+   (the scale is -100 to 100). Kind of like Gandhi in Civilization!
+5. Fighter double damage bug. This is a no-brainer. 
+
+There are other bugs - like dropping critical items, maps never being given up.
 
 Checked: testfix.py, all as expected.  In the game: start, load a saved game, dungeon, search, character sheet (VPCVW).
 NOT seen in the running game: casting in the dungeon (VDOPT), chests (VTREA), a meeting (VMNPC).
