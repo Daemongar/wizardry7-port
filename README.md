@@ -14,12 +14,14 @@ The repository holds no game files and no compiler. You need your own copies.
 3. Copy over the Aztec C86 4.2b folder. It must be named `AZTECC86`.
 4. Copy `paths.example.cfg` to `paths.cfg` and set the folders. `GHIDRA` is needed only to decompile again.
 
-## Build and play (in Git Bash)
+On Linux: the same with `python3` and `dosbox-x` from the package manager, and Linux paths in `paths.cfg`. Git Bash is not needed.
+
+## Build and play (in Git Bash, or a Linux terminal)
 
     game/build.sh                     # about a minute the first time, then only what changed
     game/install.sh C:/Games/DSTEST   # makes a playable copy in a new folder, or updates one it made
 
-Start `PLAY.CMD` in that folder. The original game folder is only read. Updating keeps the saved games in the copy.
+Start `PLAY.CMD` (Linux: `PLAY.sh`) in that folder. The original game folder is only read. Updating keeps the saved games in the copy.
 
 ## Try something new
 

@@ -5,6 +5,7 @@ WORK=${WORK:-$R/work}	# another build folder can be given in WORK
 W=$(cygpath -w "$WORK")
 A=$(cygpath -w "$(dirname "$AZTEC")")
 rm -f "$WORK/OUT.TXT"
+[ "$(uname)" = Linux ] && export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy	# no window for every compiler run
 args=""
 cmds="SET CLIB=C:\\AZTECC86\\LIB\;"
 set -- "SET INCLUDE=C:\\AZTECC86\\INCLUDE\\" "SET PATH=C:\\AZTECC86\\BIN;Z:\\" "D:" "$@"

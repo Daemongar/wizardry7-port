@@ -1,0 +1,5 @@
+#!/bin/sh
+# Wizardry VII test copy, with sound.  The picture fills the window.
+# To change the window size, edit windowresolution=1280x960 below (keep it 4:3, e.g. 960x720 or 1600x1200).
+T=$(cd "$(dirname "$0")" && pwd)
+exec "@DOSBOX@" -nopromptfolder -defaultconf -set "dosbox quit warning=false" -set "sdl output=opengl" -set "sdl windowresolution=1280x960" -set "render aspect=true" -c "mount c \"$T\"" -c "c:" -c "DS"
