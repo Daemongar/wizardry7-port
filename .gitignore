@@ -12,7 +12,7 @@ ghidra_proj/
 # build output
 rebuild/work/
 rebuild/keep/
-rebuild/mods/fix/
 rebuild/b.txt
 __pycache__/
 *.bak
+game/build/

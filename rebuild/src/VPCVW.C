@@ -548,16 +548,20 @@ f_608d(c) int c;
 	db	0b8h,048h,002h	; mov ax,0x248
 	db	0f7h,06eh,004h	; imul WORD PTR [bp+0x4]
 	db	08bh,0d8h	; mov bx,ax
-	db	08bh,087h,010h,05ch	; mov ax,WORD PTR [bx+0x5c10]
+	db	08bh,087h	; mov ax,WORD PTR [bx+0x5c10]
+	dw	offset g_5bf4_+28
 	db	0b9h,064h,000h	; mov cx,0x64
 	db	0f7h,0e9h	; imul cx
-	db	08bh,08fh,012h,05ch	; mov cx,WORD PTR [bx+0x5c12]
+	db	08bh,08fh	; mov cx,WORD PTR [bx+0x5c12]
+	dw	offset g_5bf4_+30
 	db	090h	; nop
 	db	0f7h,0f9h	; idiv cx
 	db	089h,046h,0f8h	; mov WORD PTR [bp-0x8],ax
 	db	03dh,001h,000h	; cmp ax,0x1
 	db	07dh,00ch	; jge 0x5af8
-	db	083h,0bfh,010h,05ch,000h	; cmp WORD PTR [bx+0x5c10],0x0
+	db	083h,0bfh	; cmp WORD PTR [bx+0x5c10],0x0
+	dw	offset g_5bf4_+28
+	db	000h
 	db	07eh,005h	; jle 0x5af8
 	db	0b8h,001h,000h	; mov ax,0x1
 	db	0ebh,003h	; jmp 0x5afb
@@ -1366,7 +1370,8 @@ f_8d45(c, p) int c; struct inv *p;
 	db	0f7h,06eh,004h	; imul WORD PTR [bp+0x4]
 	db	08bh,0d8h	; mov bx,ax
 	db	050h	; push ax
-	db	08ah,087h,02dh,05eh	; mov al,BYTE PTR [bx+0x5e2d]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5e2d]
+	dw	offset g_5bf4_+569
 	db	02ah,0e4h	; sub ah,ah
 	db	050h	; push ax
 	db	08dh,046h,0e8h	; lea ax,[bp-0x18]
@@ -1389,7 +1394,8 @@ f_8d45(c, p) int c; struct inv *p;
 	db	0d1h,0e0h	; shl ax,1
 	db	05bh	; pop bx
 	db	053h	; push bx
-	db	08bh,08fh,018h,05ch	; mov cx,WORD PTR [bx+0x5c18]
+	db	08bh,08fh	; mov cx,WORD PTR [bx+0x5c18]
+	dw	offset g_5bf4_+36
 	db	03bh,0c1h	; cmp ax,cx
 	db	0b9h,0d1h,002h	; mov cx,0x2d1
 	db	077h,062h	; ja 0x8e6a
@@ -1397,7 +1403,8 @@ f_8d45(c, p) int c; struct inv *p;
 	db	050h	; push ax
 	db	068h,001h,000h	; push 0x1
 	db	0ffh,076h,0b4h	; push WORD PTR [bp-0x4c]
-	db	005h,012h,05eh	; add ax,0x5e12
+	db	005h	; add ax,0x5e12
+	dw	offset g_5bf4_+542
 	db	050h	; push ax
 	call	f_3c88_
 	db	083h,0c4h,006h	; add sp,0x6
@@ -1417,18 +1424,22 @@ f_8d45(c, p) int c; struct inv *p;
 	db	05bh	; pop bx
 	db	053h	; push bx
 	db	003h,0d9h	; add bx,cx
-	db	08bh,08fh,01eh,05ch	; mov cx,WORD PTR [bx+0x5c1e]
+	db	08bh,08fh	; mov cx,WORD PTR [bx+0x5c1e]
+	dw	offset g_5bf4_+42
 	db	003h,0cah	; add cx,dx
 	db	081h,0f9h,0e7h,003h	; cmp cx,0x3e7
 	db	07eh,003h	; jle 0x8e4f
 	db	0b9h,0e7h,003h	; mov cx,0x3e7
-	db	089h,08fh,01eh,05ch	; mov WORD PTR [bx+0x5c1e],cx
-	db	08bh,08fh,01ch,05ch	; mov cx,WORD PTR [bx+0x5c1c]
+	db	089h,08fh	; mov WORD PTR [bx+0x5c1e],cx
+	dw	offset g_5bf4_+42
+	db	08bh,08fh	; mov cx,WORD PTR [bx+0x5c1c]
+	dw	offset g_5bf4_+40
 	db	003h,0cah	; add cx,dx
 	db	081h,0f9h,0e7h,003h	; cmp cx,0x3e7
 	db	07eh,003h	; jle 0x8e62
 	db	0b9h,0e7h,003h	; mov cx,0x3e7
-	db	089h,08fh,01ch,05ch	; mov WORD PTR [bx+0x5c1c],cx
+	db	089h,08fh	; mov WORD PTR [bx+0x5c1c],cx
+	dw	offset g_5bf4_+40
 	db	0b9h,0d0h,002h	; mov cx,0x2d0
 	db	090h	; nop
 	db	05bh	; pop bx
@@ -1659,7 +1670,8 @@ f_95ba(c, it) int c; struct item *it;
 	db	08bh,0d8h	; mov bx,ax
 	db	08bh,076h,006h	; mov si,WORD PTR [bp+0x6]
 	db	083h,0c6h,038h	; add si,0x38
-	db	08ah,087h,02bh,05eh	; mov al,BYTE PTR [bx+0x5e2b]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5e2b]
+	dw	offset g_5bf4_+567
 	db	03ch,000h	; cmp al,0x0
 	db	075h,005h	; jne 0x9681
 	db	080h,03ch,004h	; cmp BYTE PTR [si],0x4
@@ -1669,17 +1681,20 @@ f_95ba(c, it) int c; struct item *it;
 	db	080h,03ch,005h	; cmp BYTE PTR [si],0x5
 	db	074h,044h	; je 0x96ce
 	db	08bh,044h,0feh	; mov ax,WORD PTR [si-0x2]
-	db	08ah,08fh,02ch,05eh	; mov cl,BYTE PTR [bx+0x5e2c]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x5e2c]
+	dw	offset g_5bf4_+568
 	db	0d3h,0e8h	; shr ax,cl
 	db	0a8h,001h	; test al,0x1
 	db	074h,032h	; je 0x96c9
 	db	08bh,044h,0fch	; mov ax,WORD PTR [si-0x4]
-	db	08ah,08fh,02bh,05eh	; mov cl,BYTE PTR [bx+0x5e2b]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x5e2b]
+	dw	offset g_5bf4_+567
 	db	0d3h,0e8h	; shr ax,cl
 	db	0a8h,001h	; test al,0x1
 	db	074h,025h	; je 0x96c9
 	db	08bh,044h,0fah	; mov ax,WORD PTR [si-0x6]
-	db	08ah,08fh,02dh,05eh	; mov cl,BYTE PTR [bx+0x5e2d]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x5e2d]
+	dw	offset g_5bf4_+569
 	db	0d3h,0e8h	; shr ax,cl
 	db	0a8h,001h	; test al,0x1
 	db	075h,01dh	; jne 0x96ce
@@ -1883,14 +1898,17 @@ f_9a86(c, p) int c; struct inv *p;
 	db	08bh,0d8h	; mov bx,ax
 	db	08ah,04eh,0dah	; mov cl,BYTE PTR [bp-0x26]
 	db	08bh,076h,0fah	; mov si,WORD PTR [bp-0x6]
-	db	080h,0bfh,02dh,05eh,064h	; cmp BYTE PTR [bx+0x5e2d],0x64
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5e2d],0x64
+	dw	offset g_5bf4_+569
+	db	064h
 	db	075h,00ch	; jne 0x9f18
 	db	083h,0feh,003h	; cmp si,0x3
 	db	07ch,007h	; jl 0x9f18
 	db	08ah,0d1h	; mov dl,cl
 	db	0c0h,0fah,002h	; sar dl,0x2
 	db	002h,0cah	; add cl,dl
-	db	028h,088h,0aah,05dh	; sub BYTE PTR [bx+si+0x5daa],cl
+	db	028h,088h	; sub BYTE PTR [bx+si+0x5daa],cl
+	dw	offset g_5bf4_+438
 #endasm
 	}
 	/* patched: resistances and regeneration computed again from all the items worn; class 10 regenerates 1 more */
@@ -1900,17 +1918,21 @@ f_9a86(c, p) int c; struct inv *p;
 	db	0f7h,06eh,004h	; imul WORD PTR [bp+0x4]
 	db	08bh,0d8h	; mov bx,ax
 	db	033h,0f6h	; xor si,si
-	db	08ah,080h,08eh,05dh	; mov al,BYTE PTR [bx+si+0x5d8e]
-	db	088h,080h,09ch,05dh	; mov BYTE PTR [bx+si+0x5d9c],al
+	db	08ah,080h	; mov al,BYTE PTR [bx+si+0x5d8e]
+	dw	offset g_5bf4_+410
+	db	088h,080h	; mov BYTE PTR [bx+si+0x5d9c],al
+	dw	offset g_5bf4_+424
 	db	046h	; inc si
 	db	083h,0feh,00eh	; cmp si,0xe
 	db	07ch,0f2h	; jl 0x9f26
 	db	033h,0c0h	; xor ax,ax
-	db	089h,087h,030h,05eh	; mov WORD PTR [bx+0x5e30],ax
+	db	089h,087h	; mov WORD PTR [bx+0x5e30],ax
+	dw	offset g_5bf4_+572
 	db	089h,046h,0feh	; mov WORD PTR [bp-0x2],ax
 	db	053h	; push bx
 	db	003h,05eh,0feh	; add bx,WORD PTR [bp-0x2]
-	db	00fh,0b6h,087h,048h,05dh	; movzx ax,BYTE PTR [bx+0x5d48]
+	db	00fh,0b6h,087h	; movzx ax,BYTE PTR [bx+0x5d48]
+	dw	offset g_5bf4_+340
 	db	03dh,0ffh,000h	; cmp ax,0xff
 	db	075h,003h	; jne 0x9f4e
 	db	0e9h,0ebh,000h	; jmp 0xa039
@@ -1918,25 +1940,30 @@ f_9a86(c, p) int c; struct inv *p;
 	db	0f7h,06eh,004h	; imul WORD PTR [bp+0x4]
 	db	08bh,0d8h	; mov bx,ax
 	db	08bh,076h,0feh	; mov si,WORD PTR [bp-0x2]
-	db	00fh,0b6h,080h,048h,05dh	; movzx ax,BYTE PTR [bx+si+0x5d48]
+	db	00fh,0b6h,080h	; movzx ax,BYTE PTR [bx+si+0x5d48]
+	dw	offset g_5bf4_+340
 	db	0b9h,00ch,000h	; mov cx,0xc
 	db	0f7h,0e9h	; imul cx
 	db	08bh,0f8h	; mov di,ax
 	db	033h,0c0h	; xor ax,ax
 	db	050h	; push ax
-	db	08ah,081h,03ch,05ch	; mov al,BYTE PTR [bx+di+0x5c3c]
+	db	08ah,081h	; mov al,BYTE PTR [bx+di+0x5c3c]
+	dw	offset g_5bf4_+72
 	db	0b9h,010h,000h	; mov cx,0x10
 	db	099h	; cwd
 	db	0f7h,0f9h	; idiv cx
 	db	08bh,0f0h	; mov si,ax
 	db	0b0h,00ah	; mov al,0xa
 	db	0f7h,0eah	; imul dx
-	db	080h,0bfh,02bh,05eh,003h	; cmp BYTE PTR [bx+0x5e2b],0x3
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5e2b],0x3
+	dw	offset g_5bf4_+567
+	db	003h
 	db	075h,008h	; jne 0x9f87
 	db	083h,07eh,0feh,002h	; cmp WORD PTR [bp-0x2],0x2
 	db	075h,002h	; jne 0x9f87
 	db	0d1h,0e0h	; shl ax,1
-	db	08ah,088h,09ch,05dh	; mov cl,BYTE PTR [bx+si+0x5d9c]
+	db	08ah,088h	; mov cl,BYTE PTR [bx+si+0x5d9c]
+	dw	offset g_5bf4_+424
 	db	003h,0c1h	; add ax,cx
 	db	03dh,07dh,000h	; cmp ax,0x7d
 	db	07eh,003h	; jle 0x9f95
@@ -1944,7 +1971,8 @@ f_9a86(c, p) int c; struct inv *p;
 	db	03dh,000h,000h	; cmp ax,0x0
 	db	07dh,002h	; jge 0x9f9c
 	db	03ch,000h	; cmp al,0x0
-	db	088h,080h,09ch,05dh	; mov BYTE PTR [bx+si+0x5d9c],al
+	db	088h,080h	; mov BYTE PTR [bx+si+0x5d9c],al
+	dw	offset g_5bf4_+424
 	db	058h	; pop ax
 	db	040h	; inc ax
 	db	047h	; inc di
@@ -1991,7 +2019,8 @@ f_9a86(c, p) int c; struct inv *p;
 	db	050h	; push ax
 	db	003h,046h,0feh	; add ax,WORD PTR [bp-0x2]
 	db	08bh,0d8h	; mov bx,ax
-	db	08ah,087h,048h,05dh	; mov al,BYTE PTR [bx+0x5d48]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5d48]
+	dw	offset g_5bf4_+340
 	db	02ah,0e4h	; sub ah,ah
 	db	0b9h,00ch,000h	; mov cx,0xc
 	db	0f7h,0e9h	; imul cx
@@ -1999,7 +2028,8 @@ f_9a86(c, p) int c; struct inv *p;
 	db	058h	; pop ax
 	db	003h,0c1h	; add ax,cx
 	db	08bh,0d8h	; mov bx,ax
-	db	08ah,087h,03eh,05ch	; mov al,BYTE PTR [bx+0x5c3e]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5c3e]
+	dw	offset g_5bf4_+74
 	db	02ah,0e4h	; sub ah,ah
 	db	0b9h,010h,000h	; mov cx,0x10
 	db	099h	; cwd
@@ -2011,20 +2041,31 @@ f_9a86(c, p) int c; struct inv *p;
 	db	08bh,0d8h	; mov bx,ax
 	db	05ah	; pop dx
 	db	058h	; pop ax
-	db	080h,0bfh,02dh,05eh,00ah	; cmp BYTE PTR [bx+0x5e2d],0xa
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5e2d],0xa
+	dw	offset g_5bf4_+569
+	db	00ah
 	db	075h,009h	; jne 0xa012
-	db	080h,0bfh,030h,05eh,000h	; cmp BYTE PTR [bx+0x5e30],0x0
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5e30],0x0
+	dw	offset g_5bf4_+572
+	db	000h
 	db	075h,002h	; jne 0xa012
 	db	0feh,0c2h	; inc dl
-	db	000h,097h,030h,05eh	; add BYTE PTR [bx+0x5e30],dl
-	db	000h,087h,031h,05eh	; add BYTE PTR [bx+0x5e31],al
-	db	080h,0bfh,02bh,05eh,003h	; cmp BYTE PTR [bx+0x5e2b],0x3
+	db	000h,097h	; add BYTE PTR [bx+0x5e30],dl
+	dw	offset g_5bf4_+572
+	db	000h,087h	; add BYTE PTR [bx+0x5e31],al
+	dw	offset g_5bf4_+573
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5e2b],0x3
+	dw	offset g_5bf4_+567
+	db	003h
 	db	075h,011h	; jne 0xa032
 	db	083h,07eh,0feh,002h	; cmp WORD PTR [bp-0x2],0x2
 	db	075h,00bh	; jne 0xa032
-	db	080h,0bfh,0ach,05dh,000h	; cmp BYTE PTR [bx+0x5dac],0x0
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5dac],0x0
+	dw	offset g_5bf4_+440
+	db	000h
 	db	075h,004h	; jne 0xa032
-	db	0feh,08fh,0ach,05dh	; dec BYTE PTR [bx+0x5dac]
+	db	0feh,08fh	; dec BYTE PTR [bx+0x5dac]
+	dw	offset g_5bf4_+440
 	db	0ebh,005h	; jmp 0xa039
 	db	090h	; nop
 	db	090h	; nop
@@ -2113,7 +2154,8 @@ l16:
 	db	033h,0c0h	; xor ax,ax
 	db	03ch,005h	; cmp al,0x5
 	db	077h,008h	; ja 0xa2b5
-	db	0feh,087h,054h,05dh	; inc BYTE PTR [bx+0x5d54]
+	db	0feh,087h	; inc BYTE PTR [bx+0x5d54]
+	dw	offset g_5bf4_+352
 	db	040h	; inc ax
 	db	043h	; inc bx
 	db	0ebh,0f4h	; jmp 0xa2a9
@@ -2152,11 +2194,13 @@ l16:
 	db	059h	; pop cx
 	db	040h	; inc ax
 	db	05bh	; pop bx
-	db	08ah,08fh,03ah,05eh	; mov cl,BYTE PTR [bx+0x5e3a]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x5e3a]
+	dw	offset g_5bf4_+582
 	db	02ah,0c8h	; sub cl,al
 	db	07dh,002h	; jge 0xa30f
 	db	033h,0c9h	; xor cx,cx
-	db	088h,08fh,03ah,05eh	; mov BYTE PTR [bx+0x5e3a],cl
+	db	088h,08fh	; mov BYTE PTR [bx+0x5e3a],cl
+	dw	offset g_5bf4_+582
 	db	0e9h,0bfh,000h	; jmp 0xa3d5
 	db	007h	; pop es
 	db	05fh	; pop di
@@ -2252,50 +2296,55 @@ l16:
 	db	090h	; nop
 	db	090h	; nop
 	db	090h	; nop
-	db	022h,0a1h,039h,0a1h	; and ah,BYTE PTR [bx+di-0x5ec7]
-	db	050h	; push ax
-	db	0a1h,095h,0a1h	; mov ax,ds:0xa195
-	db	0ebh,0a1h	; jmp 0xa320
-	db	00dh,0a2h,039h	; or ax,0x39a2
-	db	0a2h,071h,0a2h	; mov ds:0xa271,al
-	db	050h	; push ax
-	db	0a1h,09fh,0a2h	; mov ax,ds:0xa29f
-	db	0f5h	; cmc
-	db	0a2h,0d5h,0a3h	; mov ds:0xa3d5,al
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0d5h,0a3h	; aad 0xa3
-	db	0b8h,0a2h,090h	; mov ax,0x90a2
+usetab:
+	dw	offset usetab-595	; 9
+	dw	offset usetab-572	; 10
+	dw	offset usetab-549	; 11
+	dw	offset usetab-480	; 12
+	dw	offset usetab-394	; 13
+	dw	offset usetab-360	; 14
+	dw	offset usetab-316	; 15
+	dw	offset usetab-260	; 16
+	dw	offset usetab-549	; 17
+	dw	offset usetab-214	; 18
+	dw	offset usetab-128	; 19
+	dw	offset usetab+96	; 20
+	dw	offset usetab+96	; 21
+	dw	offset usetab+96	; 22
+	dw	offset usetab+96	; 23
+	dw	offset usetab+96	; 24
+	dw	offset usetab+96	; 25
+	dw	offset usetab+96	; 26
+	dw	offset usetab+96	; 27
+	dw	offset usetab+96	; 28
+	dw	offset usetab+96	; 29
+	dw	offset usetab+96	; 30
+	dw	offset usetab+96	; 31
+	dw	offset usetab+96	; 32
+	dw	offset usetab+96	; 33
+	dw	offset usetab+96	; 34
+	dw	offset usetab+96	; 35
+	dw	offset usetab+96	; 36
+	dw	offset usetab+96	; 37
+	dw	offset usetab+96	; 38
+	dw	offset usetab+96	; 39
+	dw	offset usetab+96	; 40
+	dw	offset usetab+96	; 41
+	dw	offset usetab+96	; 42
+	dw	offset usetab+96	; 43
+	dw	offset usetab+96	; 44
+	dw	offset usetab+96	; 45
+	dw	offset usetab+96	; 46
+	dw	offset usetab-189	; 47
+	db	090h
 	db	02ch,009h	; sub al,0x9
 	db	08bh,0d8h	; mov bx,ax
 	db	03ch,01fh	; cmp al,0x1f
 	db	072h,002h	; jb 0xa3ce
 	db	0b3h,026h	; mov bl,0x26
 	db	0d1h,0e3h	; shl bx,1
-	db	02eh,0ffh,0a7h,075h,0a3h	; jmp WORD PTR cs:[bx-0x5c8b]
+	db	02eh,0ffh,0a7h	; jmp WORD PTR cs:[bx+usetab]
+	dw	offset usetab
 #endasm
 		}
 done:
@@ -3076,7 +3125,8 @@ f_c111(c, p, name, pow) int c; struct inv *p; char *name; int pow;
 	db	08bh,0d8h	; mov bx,ax
 	db	08dh,076h,086h	; lea si,[bp-0x7a]
 	db	083h,0c6h,038h	; add si,0x38
-	db	08ah,087h,02bh,05eh	; mov al,BYTE PTR [bx+0x5e2b]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5e2b]
+	dw	offset g_5bf4_+567
 	db	03ch,000h	; cmp al,0x0
 	db	075h,005h	; jne 0xc7f2
 	db	080h,03ch,004h	; cmp BYTE PTR [si],0x4
@@ -3086,17 +3136,20 @@ f_c111(c, p, name, pow) int c; struct inv *p; char *name; int pow;
 	db	080h,03ch,005h	; cmp BYTE PTR [si],0x5
 	db	074h,055h	; je 0xc850
 	db	08bh,044h,0feh	; mov ax,WORD PTR [si-0x2]
-	db	08ah,08fh,02ch,05eh	; mov cl,BYTE PTR [bx+0x5e2c]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x5e2c]
+	dw	offset g_5bf4_+568
 	db	0d3h,0e8h	; shr ax,cl
 	db	0a8h,001h	; test al,0x1
 	db	074h,029h	; je 0xc831
 	db	08bh,044h,0fch	; mov ax,WORD PTR [si-0x4]
-	db	08ah,08fh,02bh,05eh	; mov cl,BYTE PTR [bx+0x5e2b]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x5e2b]
+	dw	offset g_5bf4_+567
 	db	0d3h,0e8h	; shr ax,cl
 	db	0a8h,001h	; test al,0x1
 	db	074h,01ch	; je 0xc831
 	db	08bh,044h,0fah	; mov ax,WORD PTR [si-0x6]
-	db	08ah,08fh,02dh,05eh	; mov cl,BYTE PTR [bx+0x5e2d]
+	db	08ah,08fh	; mov cl,BYTE PTR [bx+0x5e2d]
+	dw	offset g_5bf4_+569
 	db	0d3h,0e8h	; shr ax,cl
 	db	0a8h,001h	; test al,0x1
 	db	075h,02eh	; jne 0xc850

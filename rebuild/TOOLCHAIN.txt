@@ -290,3 +290,12 @@ DS.EXE COMPLETE (2026-12-12) - ALL 14 PROGRAM FILES (DS.EXE + 13 OVERLAYS) REBUI
 - Random numbers (f_39a3): Wichmann-Hill, but the sum of the three parts (each 0-9999) is not wrapped, so the raw value is
   bell-shaped over 0-29997.  random(n) takes it modulo n: simulated, that is even for every n tried
   up to 5000 (only a range near 30000 itself would show the bell shape).
+
+SOURCE MADE MOVABLE (2026-12-12)
+- lift/symbolize.py named 146 fixed addresses in the #asm blocks of the overlays; the two jump tables (VPCMK clstab, VPCVW usetab)
+  count from a label.  All 14 files still IDENTICAL.  Only VPCLV 91e5 and VPCMK 90d2 (address of a text) are fixed numbers here.
+- game/ is the version to change.  Tested by moving everything: a function and variables added to the front of DS.C and of every
+  overlay; the game started, loaded a save, showed the dungeon and a character sheet.
+- cc can fail with "f_XXXX_ is undefined" for a name that is defined, at certain sizes of the source (seen with VBASE.C).  The same
+  code assembles when as runs by itself: cc +c -n -a, then as -ZAP (cc's own option; same bytes).  as -s packs jumps further: not used.
+- DS.EXE code + room for overlays (+c) must stay within 64 KB: with af00 DS.EXE can grow by 170 bytes.

@@ -1523,16 +1523,19 @@ f_9fdc(c, max, a1, b1, a2, b2) int c, max, a1, b1, a2, b2;
 	clamp(g_5bf4[c].f580, 1, max);
 #asm
 	db	05bh	; pop bx
-	db	088h,087h,038h,05eh	; mov BYTE PTR [bx+0x5e38],al
+	db	088h,087h	; mov BYTE PTR [bx+0x5e38],al
+	dw	offset g_5bf4_+580
 	db	08bh,046h,0feh	; mov ax,WORD PTR [bp-0x2]
 	db	03ch,00fh	; cmp al,0xf
 	db	07eh,002h	; jle 0x7c45
 	db	0b0h,00fh	; mov al,0xf
-	db	002h,087h,069h,05dh	; add al,BYTE PTR [bx+0x5d69]
+	db	002h,087h	; add al,BYTE PTR [bx+0x5d69]
+	dw	offset g_5bf4_+373
 	db	08bh,04eh,004h	; mov cx,WORD PTR [bp+0x4]
 	db	090h	; nop
 	db	090h	; nop
-	db	088h,087h,039h,05eh	; mov BYTE PTR [bx+0x5e39],al
+	db	088h,087h	; mov BYTE PTR [bx+0x5e39],al
+	dw	offset g_5bf4_+581
 #endasm
 }
 
@@ -1640,14 +1643,17 @@ f_a5c7(c, p0, p1, p3) int c, p0, p1, p3;
 	db	0b8h,048h,002h	; mov ax,0x248
 	db	0f7h,06eh,004h	; imul WORD PTR [bp+0x4]
 	db	08bh,0d8h	; mov bx,ax
-	db	08ah,097h,02dh,05eh	; mov dl,BYTE PTR [bx+0x5e2d]
+	db	08ah,097h	; mov dl,BYTE PTR [bx+0x5e2d]
+	dw	offset g_5bf4_+569
 	db	0b9h,0d2h,090h	; mov cx,0x90d2
 	db	0b0h,026h	; mov al,0x26
 	db	0f6h,0eah	; imul dl
 	db	003h,0c8h	; add cx,ax
 	db	0b8h,012h,000h	; mov ax,0x12
 	db	003h,0d8h	; add bx,ax
-	db	080h,0bfh,06ch,05dh,000h	; cmp BYTE PTR [bx+0x5d6c],0x0
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5d6c],0x0
+	dw	offset g_5bf4_+376
+	db	000h
 	db	077h,01bh	; ja 0x92b6
 	db	053h	; push bx
 	db	08bh,0d9h	; mov bx,cx
@@ -1659,7 +1665,9 @@ f_a5c7(c, p0, p1, p3) int c, p0, p1, p3;
 	db	041h	; inc cx
 	db	03dh,017h,000h	; cmp ax,0x17
 	db	07eh,0e8h	; jle 0x9294
-	db	0c7h,006h,00ch,096h,000h,000h	; mov WORD PTR ds:0x960c,0x0
+	db	0c7h,006h	; mov WORD PTR ds:0x960c,0x0
+	dw	offset g_9608_+4
+	db	000h,000h
 	db	0ebh,002h	; jmp 0x92b6
 	db	07eh,0d2h	; jle 0x9288
 #endasm
@@ -1755,27 +1763,35 @@ f_aad1(c) int c;
 	db	0b8h,048h,002h	; mov ax,0x248
 	db	0f7h,06eh,004h	; imul WORD PTR [bp+0x4]
 	db	08bh,0d8h	; mov bx,ax
-	db	089h,087h,0feh,05bh	; mov WORD PTR [bx+0x5bfe],ax
-	db	089h,08fh,0fch,05bh	; mov WORD PTR [bx+0x5bfc],cx
+	db	089h,087h	; mov WORD PTR [bx+0x5bfe],ax
+	dw	offset g_5bf4_+10
+	db	089h,08fh	; mov WORD PTR [bx+0x5bfc],cx
+	dw	offset g_5bf4_+8
 	db	033h,0c0h	; xor ax,ax
 	db	040h	; inc ax
-	db	080h,0bfh,02bh,05eh,009h	; cmp BYTE PTR [bx+0x5e2b],0x9
+	db	080h,0bfh	; cmp BYTE PTR [bx+0x5e2b],0x9
+	dw	offset g_5bf4_+567
+	db	009h
 	db	075h,001h	; jne 0xaafe
 	db	040h	; inc ax
 	db	0b4h,00ah	; mov ah,0xa
-	db	089h,087h,034h,05eh	; mov WORD PTR [bx+0x5e34],ax
+	db	089h,087h	; mov WORD PTR [bx+0x5e34],ax
+	dw	offset g_5bf4_+576
 	db	090h	; nop
 	db	090h	; nop
 	db	090h	; nop
 	db	090h	; nop
 	db	090h	; nop
-	db	08ah,087h,064h,05dh	; mov al,BYTE PTR [bx+0x5d64]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5d64]
+	dw	offset g_5bf4_+368
 	db	02ah,0e4h	; sub ah,ah
 	db	089h,046h,0f8h	; mov WORD PTR [bp-0x8],ax
-	db	08ah,087h,067h,05dh	; mov al,BYTE PTR [bx+0x5d67]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5d67]
+	dw	offset g_5bf4_+371
 	db	02ah,0e4h	; sub ah,ah
 	db	089h,046h,0f6h	; mov WORD PTR [bp-0xa],ax
-	db	08ah,087h,02dh,05eh	; mov al,BYTE PTR [bx+0x5e2d]
+	db	08ah,087h	; mov al,BYTE PTR [bx+0x5e2d]
+	dw	offset g_5bf4_+569
 	db	02ah,0e4h	; sub ah,ah
 	db	0e9h,0f3h,001h	; jmp 0xad17
 #endasm
@@ -1794,25 +1810,27 @@ cl11:	hp = random(4) + random(4) + 6; f_a74d(c); g_5bf4[c].tohit -= 5; goto done
 cl12:	hp = random(4) + 4; f_a74d(c); g_5bf4[c].tohit -= 2; goto done;
 cl13:	hp = random(5) + 4; f_a74d(c); g_5bf4[c].tohit -= 2; goto done;
 #asm
-	dw	0ab24h	; class 0
-	dw	0ab49h	; class 1
-	dw	0ab60h	; class 2
-	dw	0ab78h	; class 3
-	dw	0ab9ch	; class 4
-	dw	0abd2h	; class 5
-	dw	0abeah	; class 6
-	dw	0ac01h	; class 7
-	dw	0ac19h	; class 8
-	dw	0ac3eh	; class 9
-	dw	0ac56h	; class 10
-	dw	0ac7bh	; class 11
-	dw	0acadh	; class 12
-	dw	0acd4h	; class 13
+clstab:
+	dw	offset clstab-471	; class 0
+	dw	offset clstab-434	; class 1
+	dw	offset clstab-411	; class 2
+	dw	offset clstab-387	; class 3
+	dw	offset clstab-351	; class 4
+	dw	offset clstab-297	; class 5
+	dw	offset clstab-273	; class 6
+	dw	offset clstab-250	; class 7
+	dw	offset clstab-226	; class 8
+	dw	offset clstab-189	; class 9
+	dw	offset clstab-165	; class 10
+	dw	offset clstab-128	; class 11
+	dw	offset clstab-78	; class 12
+	dw	offset clstab-39	; class 13
 	db	03dh,00eh,000h	; cmp ax,0xe
 	db	073h,008h	; jae 0xad24
 	db	093h	; xchg bx,ax
 	db	0d1h,0e3h	; shl bx,1
-	db	02eh,0ffh,0a7h,0fbh,0ach	; jmp WORD PTR cs:[bx-0x5305]
+	db	02eh,0ffh,0a7h	; jmp WORD PTR cs:[bx+clstab]
+	dw	offset clstab
 #endasm
 done:
 	sta = (vit * 2 + str) * 3;

@@ -1,7 +1,6 @@
-BUG-FIX BUILD (2026-12-12)
-fixes.py applies the corrections to copies of src/ in mods/fix/; buildfix.sh builds VDOPT, VTREA, VPCVW and VMNPC from them
-(against work/ROOT.RSM); testfix.py compares the corrected functions with the game's in small DOS programs.
-Installed only in the test copy (mods/install.sh makes one), never in the original game folder.  Saved games are not affected (no data changed).
+BUG FIXES IN game/src (against the original in rebuild/src; see them all: git diff --no-index rebuild/src game/src)
+testfix.py compares the corrected functions with the original ones in small DOS programs.
+Saved games are not affected (no data changed).
 
 1. WATCHBELLS woke only the target character.  Now everybody.  VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.
    (In combat, VMEXE, it always worked.)
@@ -14,4 +13,7 @@ Installed only in the test copy (mods/install.sh makes one), never in the origin
 
 Checked: testfix.py, all as expected.  In the game: start, load a saved game, dungeon, search, character sheet (VPCVW).
 NOT seen in the running game: casting in the dungeon (VDOPT), chests (VTREA), a meeting (VMNPC).
-VMNPC has only 18 bytes of code left below the room reserved in DS.EXE (link +c af00).
+VMNPC has only 18 bytes of code left (build.sh shows the room of every overlay).
+
+Not a fix, same behaviour: the check for personal skill points (VPCLV f_9187, VPCMK f_a5c7) is C now, because the machine code of
+the 2017 patch held the address of a text, which moves when the source changes.
