@@ -989,7 +989,7 @@ f_dc8e(say) int say;
 	} else if (say) {
 		none = 1;
 		f_60db(0x7fb);
-		f_5fd5(g_905a);
+		keywait(g_905a / 3);
 	}
 	f_3921(0, 146, 319, 152);
 	i = g_0e12->first[g_8f3e];
@@ -1011,13 +1011,13 @@ f_dc8e(say) int say;
 	}
 	if (none == 2) {
 		f_60db(0x7fb);
-		f_5fd5(g_905a);
+		keywait(g_905a / 3);
 		f_3921(0, 146, 319, 152);
 	}
-	if (none) {
+	if (none && f_3a97(1) == 0) {	/* a key pressed meanwhile would be forgotten by f_60db */
 		f_60db(0x7fd);
 		f_0827(0);
-		f_5fd5(g_905a / 2);
+		keywait(g_905a / 2);
 	}
 	f_3921(0, 146, 319, 152);
 }

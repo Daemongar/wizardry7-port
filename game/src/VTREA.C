@@ -336,8 +336,23 @@ f_5932(n) int n;
 	f_3c5e();
 	end = n + *g_0002;
 	while (*g_0002 < end) {
+		if (f_3a97(1)) {		/* any key */
+			f_3b79(1);
+			return;
+		}
 		if (f_0b36()) return;
-		if (f_3a97(1) && f_3b79(1) == 13) return;
+		if (f_58b2() == 0) f_d2f0();
+	}
+}
+
+/* the same for a story text: ENTER, ESC or a click only */
+textwait(n) int n;
+{
+	long end;
+	f_3c5e();
+	end = n + *g_0002;
+	while (*g_0002 < end) {
+		if (f_0b36()) return;
 		if (f_58b2() == 0) f_d2f0();
 	}
 }
@@ -361,7 +376,7 @@ f_599b(show) int show;
 f_5a61(timed) int timed;
 {
 	f_0b7a(55, 146, 265, 198);
-	if (timed) f_5932(g_598c ? g_905a * 2 : g_905a);
+	if (timed) textwait(g_598c ? g_905a * 2 : g_905a);
 	else while (f_0b36() == 0) f_58b2();
 	f_599b(0);
 	g_9150 = 0;
@@ -410,7 +425,7 @@ f_5b70(s) unsigned char *s;
 			s++;
 			f_5ab1(g_9154);
 			f_0b7a(55, 146, 265, 198);
-			f_5932(g_905a);
+			textwait(g_905a);
 			break;
 		case 2:
 			s++;

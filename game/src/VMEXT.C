@@ -284,7 +284,7 @@ f_562d(n) int n;
 	end = n + *g_0002;
 	while (1) {
 		if (*g_0002 >= end) break;
-		if (f_0b36()) return;
+		if (f_3a97(1) || f_0b36()) return;	/* the key is left for the walking loop */
 		if (f_55e1() == 0) f_5607();
 	}
 }

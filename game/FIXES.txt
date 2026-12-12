@@ -25,6 +25,15 @@ PART 1 - OUR FIXES (2026-12-12)
 6. Not a bug fix: key V while exploring shows the map, as using a JOURNEY MAP KIT does.  Anybody in the party may carry the
    kit; the detail follows the highest MAPPING skill among those able to act.  Without a kit only a message.  ENTER, ESC or a
    click closes the map.  VMAZE (main loop), VDOPT mapkey.  Seen in the running game.
+7. Not a bug fix: arrows and ENTER work in the menus with a mouse present too.  The arrows put the mouse pointer on the next
+   button, ENTER presses the button under it.  In lists up and down choose the next row and scroll.  Screens that use
+   these keys themselves (walking, character sheet) keep them.  DS f_0954, keymove, listmove.  Seen in the running game.
+8. Not a bug fix: any key ends the wait after most messages (before: ENTER, ESC or a click), and while exploring the key also
+   does its own work.  "SEARCHING" takes 1 second instead of 3.  Story texts and talks are as before.  VMAZE keywait,
+   DS f_07a5, VDOPT f_530a, VMEXT f_562d, VTREA f_5932, VMELE f_5149, VMEXE f_6aa6.  Seen: exploring, combat.
+9. Not a bug fix: key Q while exploring saves as QUICKSAV.DBS, beside the other saved games; key Q in the window LOAD SAVEGAME
+   loads it.  The usual file and its name stay as they are.  VBASE quicksave, f_88d3, f_8036, f_5f3e.  Seen in the running game.
+   V closes the map too (no. 6).  VDOPT mapdone.
 
 Saved games are not affected.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
@@ -120,5 +129,6 @@ PART 4 - SOURCE ONLY, SAME GAME
 - The addresses written as numbers in the patch's machine code are names now (about 150), so code and tables may move.
   Checked: both trees build the same bytes as before, and the addresses follow when the tables are made larger.
 - The test for personal skill points (part 2, no. 3) is C in game/src: the machine code held the address of a text.
+- For room in DS.EXE the copy protection functions stand in VINIT2.C and VBASE2.C, and the unused f_0660 is gone.
 - Still fixed in the machine code: sizes and positions of fields.  Changing the size or the order of struct pc (584 bytes),
   slot (44), group, item in a pack (12) or spell (6) breaks the patched functions until they are rewritten.

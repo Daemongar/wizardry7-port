@@ -492,22 +492,6 @@ f_0347(s, sub, mark) unsigned char *s; char *sub, mark;
 	strcpy(s, buf);
 }
 
-/* copy protection: is the answer in g_0e36 still the one for its question? */
-f_03d0()
-{
-	int sum, i;
-	unsigned char buf[80];
-	f_0582(g_0e36.ask + 2500, buf);
-	sum = 0;
-	i = strlen(buf) - 4;
-	while (i > 0) {
-		i--;
-		if ((char)((buf[i + 4] * 37 + 17 * i) % 255) != g_0e36.code[i]) return;
-		sum = (buf[i + 4] * i + sum) % 255;
-	}
-	if (g_0e36.sum == (char)sum) g_100a = g_1008;
-}
-
 /* find the block of texts with number n */
 struct textblock *f_045d(n) int n;
 {
@@ -579,13 +563,6 @@ f_0582(n, out) int n; char *out;
 	g_5216 = 0;
 }
 
-f_0660(n, font) int n, font;
-{
-	char buf[255];
-	f_0582(n, buf);
-	f_3895(buf, font);
-}
-
 /* read (wr = 0) or write record n of table kind of SCENARIO.DBS */
 f_0683(kind, p, n, wr) int kind, n, wr; char *p;
 {
@@ -608,12 +585,16 @@ f_0683(kind, p, n, wr) int kind, n, wr; char *p;
 	}
 }
 
-/* wait n clock ticks or for a key */
+/* wait n clock ticks or for a key; a wait long enough to read something ends with any key */
 f_07a5(n) int n;
 {
 	long t;
 	t = n + *g_0002;
 	while (*g_0002 < t) {
+		if (n > 9 && f_3a97(1)) {
+			f_3b79(1);
+			return;
+		}
 		if (f_0b36()) return;
 		f_34d0(10);
 	}
@@ -647,11 +628,6 @@ f_0827(n) int n;
 	if (vol > 0) f_3f4e(snd, g_5576[n].rate, vol, g_5576[n].f11);
 }
 
-f_08d7()
-{
-	if (g_5990[0] == g_59f4 && g_59f6 > 0) g_59f8 = g_0e34;
-}
-
 /* show a mouse pointer picture, or none */
 f_08f6(p) unsigned char far *p;
 {
@@ -664,53 +640,102 @@ f_08f6(p) unsigned char far *p;
 	f_3c5e();
 }
 
+static int nextrow;	/* row to choose after scrolling, for f_0954 */
+
+/* put the mouse pointer on field n */
+pointat(n) int n;
+{
+	int *f;
+	f = g_59fe + n * 4;
+	f_40a7((char far *)0, 0, 0, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2);
+}
+
+/* arrow key c in a menu: point at the next field that way, or around to the other end; on: the field pointed at now */
+keymove(c, on) int c, on;
+{
+	int i, x, y, p, q, best, score, *f;
+	f_409a(&x, &y);
+	best = on;
+	score = 9999;
+	f = g_59fe;
+	for (i = 0; *f != -1; i++) {
+		p = (f[0] + f[2]) / 2 - x;
+		q = (f[1] + f[3]) / 2 - y;
+		f += 4;
+		if (c & 1) {			/* 9 up, 11 down; 8 left, 10 right */
+			p ^= q;
+			q ^= p;
+			p ^= q;
+		}
+		if (c < 10) p = -p;
+		if (q < 0) q = -q;
+		if (p * 8 <= q) p += 1000;	/* behind, or as good as level */
+		p += q * 2;
+		if (i != on && p < score) {
+			score = p;
+			best = i;
+		}
+	}
+	if (best >= 0) pointat(best);
+}
+
+/* up or down (c = 9, 11) in a list with a scroll bar, whose arrow is field i: the field to choose, a row or the arrow */
+listmove(c, i, on) int c, i, on;
+{
+	int top, end;
+	top = 5;			/* the rows come last and have no keys */
+	while (g_59fe[top * 4] != -1 && g_5afe[top][0]) top++;
+	end = top;
+	while (g_59fe[end * 4] != -1) end++;
+	if (top == end) return i;
+	if (on < top) on = top;
+	else {
+		on += c - 10;
+		if (on < top || on == end) {
+			nextrow = on - c + 11;
+			return i;
+		}
+	}
+	pointat(on);
+	return on;
+}
+
 /* key or mouse click: number of the field; g_5b3e = 1: chosen, otherwise only pointed at */
 f_0954(area) int *area;
 {
-	int i, c;
+	int i, c, on;
 	g_59fa = 0;
 	g_59fc = 0;
+	if (i = nextrow) {
+		nextrow = 0;
+		g_5b3e = 1;
+		return i;
+	}
 	if (f_3a97(1)) {
 		if ((c = f_3b79(1)) == 27) g_59fa = 1;
 		if (c == ' ') g_59fc = 1;
+		on = g_0e32 ? f_408d(area) - 1 : -1;
 		i = 0;
 		while (g_59fe[i * 4] != -1) {
 			if (g_5afe[i][0] == c || g_5afe[i][1] == c) {
+				if (g_0e32 && (c == 9 || c == 11) && g_5afe[1][0] == 9 && g_5afe[2][0] == 11) i = listmove(c, i, on);
 				g_5b3e = 1;
 				return i + 1;
 			}
 			i++;
+		}
+		if (g_0e32 && c <= 13 && g_5afe[1][0] != 8) {	/* not while exploring, where field 1 has the key 8 */
+			if (c != 13) keymove(c, on);
+			else if (on >= 0) {
+				g_5b3e = 1;
+				return on + 1;
+			}
 		}
 	}
 	i = 0;
 	if (g_0e32) i = f_408d(area);
 	g_5b3e = i < 0 ? 1 : 0;
 	return i < 0 ? -i : i;
-}
-
-/* copy protection: hide the answer to question g_5990[0] in the table of random numbers and in g_0e36 */
-f_0a0b()
-{
-	int sum, i;
-	unsigned char buf[80];
-	g_5b40 = random(24) + 1;
-	g_5b42 = random(25) + 25;
-	g_5b44 = random(25) + 50;
-	g_5b46 = random(25) + 75;
-	f_0582(g_5990[0] + 2500, buf);
-	g_5990[g_5b40] = buf[0];
-	g_5990[g_5b42] = buf[1];
-	g_5990[g_5b44] = buf[2];
-	g_5990[g_5b46] = buf[3];
-	sum = 0;
-	i = strlen(buf) - 4;
-	g_59f6 = i;
-	while (i > 0) {
-		i--;
-		g_0e36.code[i] = (buf[i + 4] * 37 + 17 * i) % 255;
-		sum = (buf[i + 4] * i + sum) % 255;
-	}
-	g_0e36.sum = sum;
 }
 
 /* field n for f_0954: rectangle and two keys */
@@ -1175,14 +1200,6 @@ f_1a6e(c, bag, i) int c, bag, i;
 		g_5bf4[c].inv[bag][i].charges--;
 		if (g_5bf4[c].inv[bag][i].charges == 0) f_1a2f(c, bag, i);
 	}
-}
-
-/* copy protection: choose a question */
-f_1ab1()
-{
-	g_59f4 = random(75);
-	g_5990[0] = g_59f4;
-	g_0e36.ask = g_5990[0];
 }
 
 /* able to act? */

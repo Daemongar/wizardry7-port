@@ -140,7 +140,10 @@ ovmain()
 {
 	if (g_830a == 7) f_b79d();
 	if (g_830a == 4) f_ba56();
-	if (g_830a == 24) f_b904();
+	if (g_830a == 24) {
+		if (g_8af0 == -2) quicksave();
+		else f_b904();
+	}
 	return 0;
 }
 
@@ -454,6 +457,10 @@ f_5f3e(msg, b1, b2, b3, path, file) int msg, b1, b2, b3; char *path, *file;
 	f_0aed(3, x + 8, y + 23, x + 80, y + 31, 13, 0);
 	f_0aed(4, x + 8, y + 39, x + 80, y + 47, 27, 0);
 	f_0aed(5, -1, 0, 0, 0, 0, 0);
+	if (msg == 0x578) {		/* loading: key Q loads the quick save; its field lies under the button LOAD */
+		f_0aed(5, x + 8, y + 23, x + 80, y + 31, 'Q', 0);
+		f_0aed(6, -1, 0, 0, 0, 0, 0);
+	}
 	f_3921(x - 1, y - 1, x2 + 1, y2 + 1);
 	run = 1;
 	do {
@@ -499,6 +506,11 @@ f_5f3e(msg, b1, b2, b3, path, file) int msg, b1, b2, b3; char *path, *file;
 					g_9050 = 1;
 					run = 0;
 				}
+				break;
+			case 5:
+				strcpy(file, "QUICKSAV.DBS");
+				g_9050 = 1;
+				run = 0;
 				break;
 			case 4:
 				if (b3) {
@@ -1103,7 +1115,7 @@ f_6ff6()
 f_8036(mode) int mode;
 {
 	int i, j, n, r, fd, flag, drive, x;
-	char err[20], msg[20];
+	char err[20], msg[20], file[20];
 	flag = 0;
 	drive = g_5218;
 	drive = g_5642.mode == 5 && drive > 0 ? drive + 2 : drive;
@@ -1116,7 +1128,9 @@ f_8036(mode) int mode;
 		strcpy(g_91ee, mkname("NEWGAME.DBS", 1));
 	} else {
 		g_95b2 = 0;
-		if (f_5f3e(0x578, 0, 1, 1, g_5642.path[2], g_5642.path[3]) == 2) return -1;
+		strcpy(file, g_5642.path[3]);
+		if (f_5f3e(0x578, 0, 1, 1, g_5642.path[2], file) == 2) return -1;
+		if (strcmp(file, "QUICKSAV.DBS")) strcpy(g_5642.path[3], file);	/* the quick save is never proposed for saving */
 		f_2159(g_91c6, g_5642.path[0], ':');
 		f_2159(g_91da, g_5642.path[2], ':');
 		strcpy(g_91ee, g_5642.path[2]);
@@ -1127,7 +1141,7 @@ f_8036(mode) int mode;
 				g_91ee[i + 2] = 0;
 			}
 		}
-		strcat(g_91ee, g_5642.path[3]);
+		strcat(g_91ee, file);
 		if (g_5642.mode == 1 && strcmp(g_91c6, g_91da) == 0) ;
 		else if (strlen(g_91da) > 0) {
 			if (strcmp(g_91c6, g_91da) == 0 || g_5642.mode == 5) flag = 1;
@@ -1270,11 +1284,12 @@ f_88d3(mode) int mode;
 	if (mode == 1) {
 		strcpy(file, "CRUSADER.END");
 		m = 0x591;
-	} else {
+	} else if (mode == 2) strcpy(file, "QUICKSAV.DBS");
+	else {
 		strcpy(file, g_5642.path[3]);
 		m = 0x582;
 	}
-	if (f_5f3e(m, 0, 1, 1, g_5642.path[2], file) == 2) return -1;
+	if (mode != 2 && f_5f3e(m, 0, 1, 1, g_5642.path[2], file) == 2) return -1;
 	if (mode == 0) strcpy(g_5642.path[3], file);
 	f_2159(g_91c6, g_5642.path[0], ':');
 	f_2159(g_91da, g_5642.path[2], ':');
@@ -2151,6 +2166,15 @@ f_b847()
 	f_1171(6);
 	f_1171(8);
 	f_1171(14);
+}
+
+/* key Q: save as QUICKSAV.DBS in the directory of the saved games, without questions */
+quicksave()
+{
+	g_8af0 = 0;		/* -2 asked for this */
+	g_830a = 25;
+	f_3948(72, 32, 247, 143, 0);
+	f_88d3(2);
 }
 
 f_b904()

@@ -174,7 +174,7 @@ f_530a(n) int n;
 	end = n + *g_0002;
 	while (1) {
 		if (*g_0002 >= end) break;
-		if (f_0b36()) return;
+		if (f_3a97(1) || f_0b36()) return;	/* the key is left for the walking loop */
 		f_52fb();
 	}
 }
@@ -454,6 +454,21 @@ f_5fc6(x, y, c, dx, dy) int x, y, c, dx, dy;
 	f_4018(15, 7 * x + g_9b0c + dx, 7 * y + g_9b0a + dy, 72, 248, 33, 143, 0, buf, 0, 0);
 }
 
+/* a third of a second; 1: the map is to be closed */
+mapdone()
+{
+	int i, c;
+	for (i = 0; i < 10; i++) {
+		if (f_3a97(1)) {
+			c = f_3b79(1);
+			if (c == 13 || c == 27 || c == 'V') return 1;
+		}
+		if (f_0b36()) return 1;
+		f_34d0(30);
+	}
+	return 0;
+}
+
 f_601a(n, all, find) int n, all, find;
 {
 	int i, j, w, h, cx, cy, u1;
@@ -599,13 +614,13 @@ f_601a(n, all, find) int n, all, find;
 	f_3921(72, 33, 248, 141);
 	f_3c5e();
 	sv = f_396f(w / 2 * 7 + g_9b0c, h / 2 * 7 + g_9b0a, w / 2 * 7 + g_9b0c + 7, h / 2 * 7 + g_9b0a + 7);
-	while (f_0b36() == 0) {
+	while (1) {
 		f_5fc6(w / 2, h / 2, g_82ee + 32, 0, 0);
 		f_3921(w / 2 * 7 + g_9b0c, h / 2 * 7 + g_9b0a, w / 2 * 7 + g_9b0c + 7, h / 2 * 7 + g_9b0a + 7);
-		f_34d0(300);
+		if (mapdone()) break;
 		f_3996(sv, 0);
 		f_3921(w / 2 * 7 + g_9b0c, h / 2 * 7 + g_9b0a, w / 2 * 7 + g_9b0c + 7, h / 2 * 7 + g_9b0a + 7);
-		f_34d0(300);
+		if (mapdone()) break;
 	}
 	f_3996(sv, 1);
 	f_1171(15);

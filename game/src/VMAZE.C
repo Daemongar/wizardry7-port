@@ -445,6 +445,17 @@ f_5fd5(n) int n;
 	}
 }
 
+/* the same; a key ends it too and is left for the walking loop.  After a search both messages go at once. */
+keywait(n) int n;
+{
+	long end;
+	end = n + *g_0002;
+	while (*g_0002 < end) {
+		if (f_3a97(1) || f_0b36()) return;
+		f_5eed(~f_5faf());
+	}
+}
+
 f_6025(s) char *s;
 {
 	int x, x2;
@@ -544,7 +555,7 @@ f_631a(msg, snd, t) int msg, snd, t;
 	f_60db(msg);
 	f_3c5e();
 	f_0827(snd);
-	f_5fd5(t);
+	keywait(t);
 	f_3921(0, 146, 319, 152);
 }
 
@@ -1182,39 +1193,40 @@ f_725c()
 		}
 		f_0aed(24, 305, 185, 316, 196, 71, 0);
 		f_0aed(25, 400, 0, 400, 0, 'V', 0);	/* view the map: a key only, no place on the screen */
-		f_0aed(26, -1, 0, 0, 0, 0, 0);
+		f_0aed(26, 400, 0, 400, 0, 'Q', 0);	/* quick save */
+		f_0aed(27, -1, 0, 0, 0, 0, 0);
 		act = 0;
 		f_7f9c(pos, &f, &fdir);
 		if (f > 0) {
 			if (f == 14) {
-				f_0aed(26, 138, 118, 182, 141, 67, 0);
+				f_0aed(27, 138, 118, 182, 141, 67, 0);
 				act = 3;
 			} else if ((f == 8 || f == 9) && g_82ee % 2 == fdir % 2) {
 				if (f == 8) {
-					f_0aed(26, 138, 107, 182, 141, 67, 0);
+					f_0aed(27, 138, 107, 182, 141, 67, 0);
 					act = 1;
 				} else {
-					f_0aed(26, 138, 34, 182, 94, 67, 0);
+					f_0aed(27, 138, 34, 182, 94, 67, 0);
 					act = 2;
 				}
 			} else if (g_82ee == fdir) {
 				switch (f) {
 				case 4:
-					f_0aed(26, 130, 54, 188, 95, 70, 0);
+					f_0aed(27, 130, 54, 188, 95, 70, 0);
 					break;
 				case 5:
 				case 6:
-					if (g_5b6e == 1) f_0aed(26, 156, 65, 162, 71, 0, 0);
-					else f_0aed(26, 156, 59, 162, 65, 0, 0);
+					if (g_5b6e == 1) f_0aed(27, 156, 65, 162, 71, 0, 0);
+					else f_0aed(27, 156, 59, 162, 65, 0, 0);
 					break;
 				case 10:
 				case 11:
-					f_0aed(26, 154, 59, 164, 77, 0, 0);
+					f_0aed(27, 154, 59, 164, 77, 0, 0);
 					break;
 				}
 			}
 		}
-		f_0aed(27, -1, 0, 0, 0, 0, 0);
+		f_0aed(28, -1, 0, 0, 0, 0, 0);
 		drop = g_91b4 ? 1 : 0;
 		g_919a = *g_0002 + 36;
 		do {
@@ -1275,6 +1287,10 @@ f_725c()
 				g_830a = 20;
 				break;
 			case 26:
+				g_8af0 = -2;	/* VBASE: quick save, no menu */
+				g_830a = 24;
+				break;
+			case 27:
 				if (act > 0) {
 					f_df61(act - 1);
 					if (g_830a != 5) return;

@@ -696,8 +696,11 @@ f_6aa6(n) int n;
 	f_3c5e();
 	end = n + *g_0002;
 	while (*g_0002 < end) {
+		if (f_3a97(1)) {		/* any key */
+			f_3b79(1);
+			return;
+		}
 		if (f_0b36()) return;
-		if (f_3a97(1) && f_3b79(1) == 13) return;
 		f_68ef();
 	}
 }
