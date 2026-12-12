@@ -1,6 +1,6 @@
 # testfix.py : compiles single functions, as they are in the game (rebuild/src/) and corrected (game/src/), into small DOS programs with
 # stubs for screen, files and menus, runs them in DOSBox-X and compares what they do.  Uses only the Aztec tools.
-import re,os,subprocess,sys
+import re,os,glob,shutil,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__))+'/../rebuild'; os.makedirs(R+'/work',exist_ok=True); os.chdir(R+'/work'); sys.path.insert(0,R)
 from azlib import modules,symbols
 SPELLS=re.search(r'struct spell g_0620\[102\] = \{.*?\n\};',open(R+'/src/DS.C').read(),re.S)[0]
@@ -12,6 +12,7 @@ def run(cmds): return subprocess.run(['sh','../az.sh']+cmds,capture_output=True,
 def test(src,f,stubs,body,defs=''):
     out=[]
     for d in ('src','../game/src'):
+        for h in glob.glob(f'{R}/{d}/*.H'): shutil.copy(h,'.')
         for x in ('TA.O','TB.O','TT.EXE'):
             if os.path.exists(x): os.remove(x)
         open('TA.C','w',newline='\r\n').write(cut(f'{R}/{d}/{src}.C',f)); o=run(['cc +c -n TA.C']); assert os.path.exists('TA.O'),o
