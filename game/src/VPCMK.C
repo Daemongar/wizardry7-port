@@ -1935,17 +1935,12 @@ f_b2b5(c) int c;
 	g_5bf4[c].f581 = g_5bf4[c].stat[5] + 1;
 }
 
-f_b342(name, slot) char *name; int slot;
+f_b342(slot) int slot;
 {
 	int i, n, c, fd, list[20];
-	struct pc tmp;
 	long h;
 	c = 0;
-	setmem(&g_5bf4[c], sizeof(struct pc), 0);
-	strcpy(g_5bf4[c].name, name);
-	f_386a(0, 0);
-	f_3850(40 - strlen(g_5bf4[c].name) * 6 / 2, 76);
-	f_3895(g_5bf4[c].name, 0);
+	setmem(&g_5bf4[c], sizeof(struct pc), 0);	/* no name yet: askname() at the end */
 	g_9594 = -1;
 	f_9402(c);
 	f_94df(c);
@@ -1982,7 +1977,9 @@ f_b342(name, slot) char *name; int slot;
 	list[0] = 1;
 	list[1] = 1;
 	list[2] = -1;
-	n = f_548c(0x468, 0x467, 74, 180, 11, 106, 12, 1, 2, 1, -1, 0, list);
+	do {
+		n = f_548c(0x468, 0x467, 74, 180, 11, 106, 12, 1, 2, 1, -1, 0, list);
+	} while (n == 0 && askname(c) == 0);	/* name cancelled: ask again whether to save */
 	if (n == 0) {
 		f_50cc(&g_5bf4[c], slot, 1);
 		g_9076[slot] = 1;
@@ -2014,16 +2011,27 @@ f_b66d(name) char *name;
 	return 0;
 }
 
-f_b6ba(slot) int slot;
+/* asks for the name of the new character until it is a free one; 0: cancelled */
+askname(c) int c;
 {
 	char name[20];
 	name[0] = 0;
-	if (f_623b(0x47e, 0, 1, 1, name) == 2) return;
-	g_978a = 0;
-	if (name[0]) {
-		if (f_b66d(name) == -1) ;
-		else f_b342(name, slot);
+	while (f_623b(0x47e, 0, 1, 1, name) != 2) {
+		f_3921(0, 0, 319, 199);
+		if (name[0] == 0) f_70d7("ENTER A NAME", 1);
+		else if (f_b66d(name) == -1) f_70d7("NAME ALREADY IN USE", 1);
+		else {
+			strcpy(g_5bf4[c].name, name);
+			return 1;
+		}
 	}
+	return 0;
+}
+
+f_b6ba(slot) int slot;
+{
+	g_978a = 0;
+	f_b342(slot);
 }
 
 f_b70a(c, slot) int c, slot;

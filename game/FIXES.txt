@@ -19,6 +19,9 @@ PART 1 - OUR FIXES (2026-12-12)
 3. A gift never changed the standing with the person's people.  Now +5 to +9 per gift, whatever it is worth.  VMNPC2 f_abbb.
 4. A very expensive gift turned negative and made the person hate the giver.  Its effect is now limited to 200 (the scale is
    -100 to 100).  Kind of like Gandhi in Civilization!  VMNPC2 f_abbb.
+5. Not a bug fix: a new character is named at the end, after YES to "SAVE THIS CHARACTER?", not before the race.  An empty
+   name or one already in use gives a message and asks again (the original went back to the menu); CANCEL returns to the save
+   question.  VPCMK askname, f_b342, f_b6ba.  Seen in the running game.
 
 Saved games are not affected.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
