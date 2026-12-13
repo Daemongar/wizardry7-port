@@ -1664,9 +1664,10 @@ f_9f53(p) struct chest *p;
 	g_911e = 0;
 	n = f_701c(p);
 	if (p->kind == 2) {
-		do {
+		i = 0;
+		do {			/* when nobody is able, anyone alive will do */
 			who = random(g_69c8);
-		} while (f_1acc(who) == 0);
+		} while (g_5bf4[who].status || (f_1acc(who) == 0 && i++ < 100));
 		g_9114 = 1;
 		f_0827(1);
 		f_652e(g_91fe, who, p->pow);
@@ -2029,7 +2030,7 @@ f_af45(map, type, b, x, y, val, b2, x2, y2) int map, type, b, x, y, val, b2, x2,
 	if ((i = f_aecf(map, type, b, x, y)) == -1) {
 		i = g_590e;
 		g_590e++;
-		if (g_590e >= 512)
+		if (g_590e >= 600)
 			while (1) f_0827(0);
 	}
 	p = &g_0e10[i];

@@ -213,7 +213,7 @@ f_53ef()
 	if (g_0e14 == 0) fatal(13);
 	g_0e12 = malloc(g_552a);
 	if (g_0e12 == 0) fatal(13);
-	g_0e10 = malloc(0xc00);
+	g_0e10 = malloc(600 * 6);		/* changes made to maps, struct lock; tested in three overlays */
 	if (g_0e10 == 0) fatal(13);
 	g_0e0e = malloc(0x400);
 	if (g_0e0e == 0) fatal(13);

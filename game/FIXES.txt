@@ -49,8 +49,22 @@ PART 1 - OUR FIXES (2026-12-12)
 12. The game crashed or locked up when somebody used (SCRIBE) the spell book of a spell his class cannot learn, after YOU ARE NOT
    ELIGIBLE TO LEARN THIS SPELL.  The fault is in the third-party patch (part 2, no. 25): a jump one byte too far left a word on
    the stack.  VPCVW f_8d45.  Seen in the running game: crash before, none after.
+13. The game crashed in talks when a typed line held six or more of the words NEWS, INFO, HINT, RUMOR and NAME: each is replaced
+   by a longer phrase, and the line grew past its 80 bytes.  It has 160 now; the longest possible line takes 159.  VMNPC2 f_fbd4
+   f_fada.  Seen in the running game: crash before, none after.
+14. The game stopped on a division by zero when the COIN WELL (level 0) was offered a bribe under TRUCE, which it only gets when
+   the party is disliked there.  Now it takes nothing and the bribe does nothing.  VMNPC2 f_b365.
+15. The game locked up on opening a chest whose trap goes off at once when everybody alive was asleep or paralysed: it went on
+   looking for somebody able.  After 100 tries it takes anybody alive.  VTREA f_9f53.
+16. The game locked up for good, also from later saves, when the 512th change to the maps was stored (doors opened, walls moved and
+   so on; they are never removed).  Counted from the map data there can be 597, so only a party that does nearly everything gets
+   there.  There is room for 599 now.  VDOPT f_53c9, VMAZE3 f_ba1d, VTREA f_af45, VINIT f_53ef.  A saved game with more than 511
+   changes must not be loaded with an older version.
+17. The game locked up in fights when 13 pictures (monsters, spells, a door) had to be drawn at once; the list has 12.  Now the
+   13th is left out of that frame.  VMEXE f_59c0.
+   Nos. 14 to 17 are tested with testfix.py only, not in the running game.
 
-Saved games are not affected.
+Saved games are not affected, except as no. 16 says.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
 dungeon, search, character sheet.  NOT yet seen in the running game: casting in the dungeon, chests, a meeting.
 

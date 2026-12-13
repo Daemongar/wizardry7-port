@@ -67,6 +67,34 @@ def cut(path,f):   # f_abbb together with f_d640
 gift=gift.replace('*(signed char *)','*(char *)')
 r=test('VMNPC2','f_abbb',{'clamp':CL,'random':'random() { return 3; }','f_0683':'f_0683(k, p, n, w) int k, n, w; char *p; { setmem(p, 72, 0); *(long *)(p + 22) = price; return 0; }'},gift,'long price;')
 show('VMNPC: gift to a person of level 4; standing of the giver with him and of the party with his people',r,r if [re.findall(r'-?\d+',l)[1:] for l in r[1]]==[['20','8'],['0','8'],['100','8']] and [re.findall(r'-?\d+',l)[2] for l in r[0][:2]]==['0','0'] else 'people +8')
+# places where the game stopped for good; the stubs end the program when that happens
+END='f_0827(n) int n; { if (n == 0) { printf("R hangs\\n"); exit(0); } return 0; }'
+def crash(t,r,want): show(t,r,[['R hangs']]+[[want]] if r[0]!=[] else [[],[want]])
+crash('VMEXE: 13 pictures in a list for 12; picture 13 in front of and behind the others',test('VMEXE','f_59c0',{'f_0827':END},'''	for (i = 0; i < 12; i++) W(g_846a,2*i) = (int)(pics + 24*i);
+	W(g_8468,0) = 0;
+	for (i = 0; i < 12; i++) f_59c0(i + 1, i, 0, 0, 0, 0, 0, 0, "A");
+	f_59c0(0, 99, 0, 0, 0, 0, 0, 0, "A");
+	f_59c0(50, 99, 0, 0, 0, 0, 0, 0, "A");
+	printf("R %d pictures, first %d, last %d, behind the list %d", W(g_8468,0), B(pics,21), B(pics,11*24+21), B(pics,12*24+21));''','char pics[400];'),'R 12 pictures, first 0, last 11, behind the list 0')
+crash('VTREA: chest with an instant trap, everybody asleep, only character 4 alive',test('VTREA','f_9f53',{'f_0827':'f_0827() { return 0; }','random':'int n; random() { if (n++ > 5000) { printf("R hangs\\n"); exit(0); } return n % 6; }','f_652e':'f_652e(a, who) int a, who; { printf("R trap on %d", who); return 0; }'},'''	for (i = 0; i < 6; i++) if (i != 4) B(PC(i,571),0) = 1;
+	B(chest,53) = 2;
+	f_9f53(chest);''','char chest[54];'),'R trap on 4')
+bribe='''	for (i = 0; i < 2; i++) {
+		B(g_9138,141) = 10 * i;
+		W(PC(0,20),0) = 100;
+		step = 0;
+		printf("R level %d: ", 10 * i);
+		f_b365(0);
+		printf("gold left %d", W(PC(0,20),0));
+		if (i == 0) printf("\\n");
+	}'''
+r=test('VMNPC2','f_b365',{'random':'random() { return 0; }','clamp':CL,'f_adda':'f_adda() { return ++step == 1 ? 1 : 5; }'},bribe,'int step;')
+show('VMNPC: bribe to a person of level 0 (COIN WELL) and of level 10; the game stops on a division by zero',r,r if r[0]==[] and r[1]==['R level 0: gold left 100','R level 10: gold left 0'] else 'no gold taken at level 0')
+for s,f,g in (('VDOPT','f_53c9','f_5353'),('VMAZE3','f_ba1d','f_b9a7'),('VTREA','f_af45','f_aecf')):
+    crash(f'{s}: change number 512 to the maps is stored',test(s,f,{'f_0827':END,g:g+'() { return -1; }'},'''	W(g_0e10,0) = (int)list;
+	W(g_590e,0) = 511;
+	%s(7, 1, 2, 3, 4, 5, 0, 0, 0);
+	printf("R count %%d, map %%d, value %%d", W(g_590e,0), B(list,511*6), W(list,511*6+4));'''%f,'char list[3600];'),'R count 512, map 7, value 5')
 for x in ('TA.C','TA.O','TB.C','TB.O','TT.EXE'):
     if os.path.exists(x): os.remove(x)
 print('ALL AS EXPECTED' if ok else 'SOMETHING IS WRONG')

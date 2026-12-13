@@ -312,11 +312,10 @@ f_569d(g, m, row, col, tick, str) int g, m, row, col, tick; unsigned char *str;
 f_59c0(z, gfx, x, y, x1, x2, flip, scale, str) int z, gfx, x, y, x1, x2, flip, scale; char *str;
 {
 	int i, j;
+	if (g_8468 >= 12) return;		/* no room: leave this picture out */
 	i = 0;
 	while (i < g_8468 && g_846a[i]->z <= z) i++;
 	for (j = g_8468; j > i; j--) *g_846a[j] = *g_846a[j - 1];
-	if (i >= 12)
-		while (1) f_0827(0);
 	g_846a[i]->z = z;
 	g_846a[i]->gfx = gfx;
 	g_846a[i]->x = x;

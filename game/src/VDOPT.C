@@ -203,7 +203,7 @@ f_53c9(map, type, b, x, y, val, b2, x2, y2) int map, type, b, x, y, val, b2, x2,
 	if ((i = f_5353(map, type, b, x, y)) == -1) {
 		i = g_590e;
 		g_590e++;
-		if (g_590e >= 512)
+		if (g_590e >= 600)
 			while (1) f_0827(0);
 	}
 	p = &g_0e10[i];

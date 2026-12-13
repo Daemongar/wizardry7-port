@@ -741,7 +741,7 @@ f_b365(who) int who;
 				v = (random(4) * 10 + 20) * g_9138.level;
 				if (g_5bf4[who].gold < v) v = g_5bf4[who].gold;
 				g_5bf4[who].gold -= v;
-				pct += (int)(v / 10 / g_9138.level);
+				if (g_9138.level) pct += (int)v / 10 / g_9138.level;
 				if (f_87ba(who, 2, (int)(v / 256), (unsigned char)(v % 256), 0)) {
 					pick = 5;
 					run = 0;
@@ -2544,7 +2544,8 @@ f_f87e(s, prompt) char *s, *prompt;
 /* asks question msg until an answer fits (once: 1 if none does) */
 f_fada(who, msg, once) int who, msg, once;
 {
-	char *p, a[80], prompt[20];
+	static char a[160];		/* f_def4 may make the line longer */
+	char *p, prompt[20];
 	unsigned char ans[80];
 	int i, len;
 	f_0582(msg, ans);
@@ -2574,8 +2575,9 @@ f_fada(who, msg, once) int who, msg, once;
 /* TALK */
 f_fbd4(who) int who;
 {
+	static char a[160];		/* f_def4 may make the line longer */
 	int i, u1, magic;
-	char a[80], prompt[20];
+	char prompt[20];
 	g_b04e = who;
 	g_93ee = 0;
 	setmem(&g_9e42, 66, 0);
