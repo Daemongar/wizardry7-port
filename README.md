@@ -49,7 +49,7 @@ The rules behind all this are written up in `out/` (`spells.txt`, `items.txt`, `
 
 ## Limits to know
 
-- **Room.** `build.sh` prints the bytes left in each overlay. `VMNPC` has 7 and `VMAZE` 300; the others have 2,500 or more. `DS.EXE` itself is full (about 10 bytes left). Make room by moving or shortening code.
+- **Room.** `build.sh` prints the bytes left in each overlay. `VMNPC` has 7 and `VMAZE` 24; the others have 2,500 or more. `DS.EXE` itself is full (about 10 bytes left). Make room by moving or shortening code.
 - **Raw machine code.** Some functions hold `#asm` blocks from a 2017 patch, with jumps that count bytes. Changing the C code between such blocks can break them. The build warns; rewrite the whole function in C instead.
 - **Old C.** No prototypes and no `//` comments. The compiler hangs, without a message, on an unknown struct member name or a variable called `near`; the build then stops after 90 seconds.
 - **Saved games.** Changing the character structure or the saved variables makes existing saves unusable. Changing the size or field order of the structures also breaks the raw machine code (see `game/FIXES.txt`, part 4).
