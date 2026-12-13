@@ -46,6 +46,9 @@ PART 1 - OUR FIXES (2026-12-12)
    Looked at and in order: DAME KE-LI (always there), XEN XHENG (travels after his story), all who travel, and fights among them
    (the winner takes the maps).  VMAZE3 comeback, keepmaps.  Seen in the running game: five such people back in an edited saved
    game, MAGNA DANE met again.  NOT yet seen: running from a real fight after the kill.
+12. The game crashed or locked up when somebody used (SCRIBE) the spell book of a spell his class cannot learn, after YOU ARE NOT
+   ELIGIBLE TO LEARN THIS SPELL.  The fault is in the third-party patch (part 2, no. 25): a jump one byte too far left a word on
+   the stack.  VPCVW f_8d45.  Seen in the running game: crash before, none after.
 
 Saved games are not affected.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,

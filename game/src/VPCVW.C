@@ -1381,7 +1381,7 @@ f_8d45(c, p) int c; struct inv *p;
 	db	083h,0c4h,004h	; add sp,0x4
 	db	085h,0c0h	; test ax,ax
 	db	0b9h,0d2h,002h	; mov cx,0x2d2
-	db	00fh,084h,08bh,000h	; je 0x8e6b
+	db	00fh,084h,08ah,000h	; je 0x8e6a, to the pop (the patch jumped past it, to 0x8e6b, and the game crashed)
 	db	08bh,046h,0d8h	; mov ax,WORD PTR [bp-0x28]
 	db	0b9h,000h,001h	; mov cx,0x100
 	db	099h	; cwd
