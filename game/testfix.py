@@ -95,6 +95,44 @@ for s,f,g in (('VDOPT','f_53c9','f_5353'),('VMAZE3','f_ba1d','f_b9a7'),('VTREA',
 	W(g_590e,0) = 511;
 	%s(7, 1, 2, 3, 4, 5, 0, 0, 0);
 	printf("R count %%d, map %%d, value %%d", W(g_590e,0), B(list,511*6), W(list,511*6+4));'''%f,'char list[3600];'),'R count 512, map 7, value 5')
+# things on the floor: a full list (a key with the mark 64, an INN KEY, a thing on this map, 124 on another), what goes when one more is dropped
+DROPS={'f_a471':'f_a3e5','f_8702':'f_8676','f_8625':'f_8599'}
+one=cut
+def cut(path,f):
+    t=one(path,f)
+    if f in DROPS: u=two(path,DROPS[f]); t+='\n'+u[u.rindex('\n'+DROPS[f]+'('):]
+    return t
+floor='''	W(g_0e0e,0) = (int)list;
+	W(g_830c,0) = 5;
+	for (c = 0; c < 6; c++) {
+		W(g_5910,0) = c == 5 ? 10 : 127;
+		setmem(list, 1024, 238);
+		for (i = 0; i < W(g_5910,0); i++) {
+			B(list,8*i) = i < 2 ? 1 : i == 2 || c == 1 ? 5 : 2;
+			B(list,8*i+1) = i == 0 || c == 3 ? 64 : 0;
+			W(list,8*i+4) = i == 0 ? 424 : i == 1 || c == 2 ? 420 : 1;
+			B(list,8*i+6) = i;
+		}
+		if (c == 4) B(list,8*10) = 255;
+		W(thing,0) = 7;
+		THING;
+		%s(thing);
+		n = -1;
+		k = 0;
+		for (i = 0; i < W(g_5910,0) - 1; i++) {
+			if (B(list,8*i+6) != k) {
+				if (n == -1 && B(list,8*i+6) == k + 1) n = k++;
+				else n = -99;
+			}
+			k++;
+		}
+		printf("R case %%d: %%d things, gone %%d, last %%d on map %%d, behind %%d\\n", c, W(g_5910,0), n, W(list,8*i+4), B(list,8*i), B(list,8*i+8));
+	}'''
+floor=floor.replace('\t\tTHING;\n','')
+want=[f'R case {c}: {n} things, gone {g}, last 7 on map 5, behind 238' for c,n,g in ((0,127,3),(1,127,2),(2,127,1),(3,127,0),(4,127,10),(5,11,-1))]
+for s,f in (('VPCVW','f_a471'),('VDOPT','f_8702'),('VTREA','f_8625')):
+    r=test(s,f,{'f_0827':END,'random':'int rn; random() { return rn++; }'},floor%f,'char list[1024], thing[16]; int k, n;')
+    show(s+': thing dropped; list full, others here, only INN KEYs, only marked things, a free place, room left',r,[r[0],want])
 for x in ('TA.C','TA.O','TB.C','TB.O','TT.EXE'):
     if os.path.exists(x): os.remove(x)
 print('ALL AS EXPECTED' if ok else 'SOMETHING IS WRONG')

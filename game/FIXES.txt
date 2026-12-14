@@ -63,6 +63,14 @@ PART 1 - OUR FIXES (2026-12-12)
 17. The game locked up in fights when 13 pictures (monsters, spells, a door) had to be drawn at once; the list has 12.  Now the
    13th is left out of that frame.  VMEXE f_59c0.
    Nos. 14 to 17 are tested with testfix.py only, not in the running game.
+18. Things lying on the floor could vanish although they are needed.  The list holds 127 for all maps together; when it is full the
+   next thing dropped takes the place of another.  Story items carry a mark against this, but 27 useful ones do not: the INN, IRON,
+   PEWTER, BRASS and SILVER KEY, KEY OF LIGHT, HELAZOID'S BANNER, GOLDEN MEDALLION, CREDIT CARD, things to be used at one place and
+   what goes into SNAKESPEED.  And the choice, made by chance, nearly always fell on things dropped lately.  Now the oldest goes:
+   first an ordinary one on another map, then an ordinary one on this map, then one of the 27.  Nothing changes before the list is
+   full.  Where several things lie on one spot, the oldest is always picked up first.  Works for things already on the floor too.
+   VPCVW f_a3e5 f_a471, VDOPT f_8676 f_8702, VTREA f_8599 f_8625 (three copies).  Tested with testfix.py; dropping from the
+   character sheet with a full list also seen in the running game.
 
 Saved games are not affected, except as no. 16 says.
 Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,

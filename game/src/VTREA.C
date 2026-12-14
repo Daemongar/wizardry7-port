@@ -1141,42 +1141,36 @@ f_75f2(who, msg, b1, b2, n, pow) int who, msg, b1, b2, n, pow;
 	return g_9050;
 }
 
-f_8599(any) int any;
+/* Things on the floor, at most 127, the oldest first.  Place of the oldest that may go; -1 = none.  n = 0: ordinary things on
+   other maps; 1: ordinary things; 2: also things in keep, which are of use but do not carry the mark 64; 3: anything */
+f_8599(n) int n;
 {
-	int i;
+	static int keep[] = {
+		263, 264, 265, 393, 420, 426, 427, 468, 474, 475, 477, 499, 500, 501, 502, 503, 512, 521, 539, 541, 542, 556,
+		557, 558, 559, 560, 561, 0
+	};
+	int i, k;
 	struct drop *p;
-	int other, here;
-	other = -1;
-	here = -1;
 	p = g_0e0e;
 	for (i = 0; i < g_5910; i++) {
-		if (p->map == 255) return i;
-		if ((p->flags & 64) == 0 && (other == -1 || random(7) == 0)) {
-			if (p->map == g_830c) here = i;
-			else other = i;
-		}
+		for (k = 0; keep[k] && keep[k] != p->id; k++) ;
+		if (n == 3 || (p->flags & 64) == 0 && (n == 2 || keep[k] == 0) && (n || p->map != g_830c)) return i;
 		p++;
-	}
-	if (any) {
-		if (other == -1) return here;
-		return other;
 	}
 	return -1;
 }
 
+/* put it on the floor: at the end of the list, where a free place or the thing to go was the rest moves up */
 f_8625(it) struct inv *it;
 {
-	int i;
+	int i, n;
 	struct drop *p;
-	if ((i = f_8599(0)) == -1) {
-		if (g_5910 >= 127) {
-			if ((i = f_8599(1)) == -1)
-				while (1) f_0827(0);
-		} else {
-			i = g_5910;
-			g_5910++;
-		}
+	for (i = 0; i < g_5910 && g_0e0e[i].map != 255; i++) ;
+	if (i == g_5910) {
+		if (g_5910 < 127) g_5910++;
+		else for (n = 0; (i = f_8599(n)) == -1; n++) ;
 	}
+	for (; i < g_5910 - 1; i++) g_0e0e[i] = g_0e0e[i + 1];
 	p = &g_0e0e[i];
 	p->map = g_830c;
 	p->flags = it->flags;
