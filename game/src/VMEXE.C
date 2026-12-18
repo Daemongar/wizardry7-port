@@ -2822,7 +2822,7 @@ f_c9a9(p, a, mode) struct slot *p; int a, mode;
 	}
 	if (g_8464 != 0 && shot == 0 && g_8490[1]->sound > 0 && g_8490[g_8464]->sound == g_8490[1]->sound) f_0827(16);
 	f_6aa6(g_9058 / 2);
-	if (at->f17 == g_8490[g]->kind) mult++;
+	if (at->f17 != 0 && at->f17 == g_8490[g]->kind) mult++;	/* 0: nothing special, not Fighters */
 	for (n = 0; n < swings && g_8482[g]->s[m].status < 3; n++) {
 		roll = g_905c == 0 ? random(100) : 0;
 		if (g == 0) {

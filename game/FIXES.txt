@@ -128,15 +128,22 @@ D. Conveniences (not bug fixes)
     Tested: played (exploring, combat).
 
 
-E. Wanted next (not in the code yet)
-------------------------------------
-- Extra damage against Fighters: take the faulty test itself out (part 3, no. 1).
+E. Fights
+---------
+19. "Hits this kind harder" had no value for "nothing special": 0 also meant Fighter.  Now 0 means nothing special.
+    - With unpatched data files every monster rolled its damage dice once more against Fighters; the 2017 patch got around that
+      in SCENARIO.DBS (part 2, no. 6).  Now Fighters are safe with either.
+    - The ordinary weapons of the party rolled once more against the 21 monster records of kind 0 (T'Rang, Umpani, Gorn Spearman
+      and Leader, Rattkin Leader, Paluke, Boerigard).  No longer: these fights are a little harder than before.
+    Weapons made against a kind of enemy (20, 22, 24, 26) work as before.
+    Code: VMEXE f_c9a9.   Tested: native version, scripted fights with patched and unpatched data.  NOT yet built for DOS.
 
 
 PART 2 - THE 2017 FAN PATCH
 ===========================
-Files dated 2017-04-01, SCENARIO.DBS 2017-04-09.  The author is unknown and left no notes.  There is no unpatched copy to compare
-with: what the patched code DOES is certain, what it replaced mostly is not.
+Files dated 2017-04-01, SCENARIO.DBS 2017-04-09.  The author is unknown and left no notes.  What the patched code DOES is certain;
+what it replaced mostly is not.  The copy sold on Steam (2026) is unpatched: DS.EXE has the same size and a SHA-256 starting with
+14a94f85.  Its data files have been compared with the patched ones (B); its program files not yet, which would settle C.
 
 Found as hand-written machine code in DS.EXE, VBASE, VMAZE, VMELE, VMNPC, VPCLV, VPCMK, VPCVW and VPOPS.  VINIT, VDOPT, VMEXE, VMEXT
 and VTREA show no patch.
@@ -155,11 +162,17 @@ A. Certainly changed: the original code is still visible, or the result cannot b
     VPCLV f_7b61 (level-up), VPCMK f_9fdc (new character).
 
 
-B. Very likely changed: data
-----------------------------
- 6. All 556 monster attacks in SCENARIO.DBS have the value 50 as "kind of enemy hit harder", which matches nothing.  With the
-    value 0, as on ordinary weapons, every monster would roll one extra time for damage against Fighters (class 0).
-    The faulty test itself is still there: part 3, no. 1.
+B. Changed data (seen by comparing with the Steam copy)
+-------------------------------------------------------
+The native version uses the data files of the player's own copy, so with an unpatched copy these changes are not there.
+ 6. SCENARIO.DBS: all monster attacks have the value 50 as "kind of enemy hit harder", which matches nothing; unpatched 0, which
+    meant Fighter (now corrected in the code: part 1, no. 19).
+    24 of the 250 monsters are changed otherwise as well, mostly made easier: weaker attacks and smaller chances of poison,
+    paralysis and the like, and for 19 of them more experience (ALLIPHOOT 1216 -> 4216, PSIMUNK 55495 -> 110495).  They are the
+    PHOOTs, EERIE MOTHs, VENOM WEEVIL, BITTERBUG, CREEPING CRUDs, MUNKs, RATTKIN ROGUE, BANDIT and THIEF, SAVANT TROOPERs and
+    SAVANT GUARD.  Items, shops, people, events and treasure are the same.
+    MSG.DBS: one text is new, no. 400, SPECIAL, the name of a resistance on the character sheet; unpatched it is empty.
+    Also changed: two fonts (VBFONT0.VGA, VCFONT2.VGA), and brightness and contrast in SCENARIO.HDR.
 
 
 C. Rules in patched code: they may be new, or Sir-Tech's own rules rewritten
@@ -205,9 +218,7 @@ Display
 PART 3 - ORIGINAL BUGS, NOT FIXED
 =================================
 With an effect on play
- 1. "Hits this kind harder" has no value for "nothing special": 0 also means Fighter.  So all ordinary weapons of the party roll
-    once more for damage against the 21 monster records of kind 0 (T'Rang, Umpani, Gorn Spearman and Leader, Rattkin Leader,
-    Paluke, Boerigard).  Fighters in the party are safe because of part 2, no. 6.  VMEXE f_c9a9.  Found by reading, not measured.
+ 1. (Fixed: part 1, no. 19.)
  2. A spell or breath that hits part of a group never hits its last member.  VMEXE f_7617.
  3. Faeries imported from Bane do not get their reduced carrying capacity: the race is tested before it is copied.  VBASE f_6ff6.
  4. The stamina percentage shown at a level-up is wrong from 328 stamina on.  VPCLV f_9627.
