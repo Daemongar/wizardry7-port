@@ -11,6 +11,14 @@ game in `v0.2.1`: the extra damage against Fighters is fixed (`game/FIXES.txt`, 
 
 Nothing is half done. What could come next is under "After that".
 
+**Clones from before the evening of 2026-12-18 must be reset before any work or push.** The last commits were rewritten to take out a
+private e-mail address, and the repository was made anew on GitHub, with the same name, tags and releases. In such a clone, when
+`git status` shows nothing unsaved or unpushed:
+
+    git fetch origin --prune --tags --force
+    git switch main && git reset --hard origin/main
+    git config user.email        # should be the owner's GitHub no-reply address; if not, ask before committing
+
 ## Done on Windows (Windows 11)
 
 - Built with MSYS2 (gcc 16.1, SDL2 2.32.10): no errors; about 210 warnings about `return` with no value, from the game's own C.
@@ -38,8 +46,7 @@ Nothing is half done. What could come next is under "After that".
 - The unpatched copy sold on Steam compared with the patched one, and tried: `load_save.sh` OK, 8 scripted games without a difference in
   3.5 million drawing calls. What the patch changed in the data is in `game/FIXES.txt`, part 2 B.
 - The Fighter fix: the rule was measured in scripted fights, before and after, with both copies.
-- The branch `windows-check` is merged into `main` and not needed any more; the owner decides on deleting it. From it comes, among
-  other things, the story before a new game: **the owner wants it kept**.
+- The branch `windows-check` was merged into `main` and is gone from GitHub. From it comes, among other things, the story before a new game: **the owner wants it kept**.
 
 ## After that
 
@@ -97,3 +104,5 @@ the Linux sessions are on the Linux side only, those made on Windows in the `pla
   keep it is undecided.
 - Beside the clone, a folder `play`: the copy of the game folder used for playing and tests, with the program of `v0.2.1` in it.
   `paths.cfg` there names it.
+- Beside it too, `github-backup`: the release files and notes, and the history as it was put back on GitHub.
+- An older clone, `wiz-rebuild/wizardry7-port`, on the old branch `windows-check`: not to be pushed from.
