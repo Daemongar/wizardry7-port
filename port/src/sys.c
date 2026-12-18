@@ -1,7 +1,7 @@
 /* sys.c : the window, time, keys and mouse, through SDL2.
  *
  * Without a window, for trying the game out from a script: WIZ7_KEYS gives the keys, e.g. WIZ7_KEYS='{ENTER}N{ESC}';
- * {LEFT} {UP} {RIGHT} {DOWN} {ESC} {ENTER} {BS} name keys. Each key waits until the game has settled (it has looked
+ * {LEFT} {UP} {RIGHT} {DOWN} {ESC} {ENTER} {BS} {TAB} name keys. Each key waits until the game has settled (it has looked
  * for a key many times since the last one); when they run out and the game waits for one, the program ends.
  * WIZ7_FAST=1 skips the game's waits. WIZ7_TEXT=1 writes what the game prints, the keys and the overlays.
  * WIZ7_NOMOUSE=1: no mouse, as in DOS without one. */
@@ -204,7 +204,7 @@ static int next_key(int take)
 {
 	static const struct { const char *name; int code; } names[] = {
 		{"{LEFT}", 0x14b}, {"{UP}", 0x148}, {"{RIGHT}", 0x14d}, {"{DOWN}", 0x150},
-		{"{ESC}", 27}, {"{ENTER}", 13}, {"{BS}", 8},
+		{"{ESC}", 27}, {"{ENTER}", 13}, {"{BS}", 8}, {"{TAB}", 9},
 	};
 	size_t i;
 	int c;

@@ -82,3 +82,10 @@ FILE: VPCVW.C
 + extern long g_0e1e;
 - 	char far *h2;
 + 	long h2;
+
+FILE: VPCMK.C
+# The name window reads a message longer than its 20-byte buffer (in DOS it ran on into the locals set after it).
+- 	int x, y, x2, y2, u1, u2, key, run;
+- 	char buf[20];
++ 	int x, y, x2, y2, u1, u2, key, run;
++ 	char buf[80];
