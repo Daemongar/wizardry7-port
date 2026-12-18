@@ -35,6 +35,9 @@ add_custom_command(
 add_executable(wiz7 ${GEN_C} ${PORT_C})
 target_include_directories(wiz7 PRIVATE ${CMAKE_SOURCE_DIR}/port ${GEN})
 target_link_libraries(wiz7 PRIVATE SDL2::SDL2)
+if(UNIX)
+	target_link_libraries(wiz7 PRIVATE m)	# opl.c's tables: sin, log2, exp2
+endif()
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 	# the game was written for a 16-bit compiler: it reads memory through other types and leaves return values out.
 	target_compile_options(wiz7 PRIVATE -fno-strict-aliasing -fwrapv
