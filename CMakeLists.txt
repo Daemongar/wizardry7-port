@@ -45,3 +45,18 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 		target_compile_options(wiz7 PRIVATE -fpermissive)
 	endif()
 endif()
+
+# port/tests/vgacmp.c: the port beside the player's own VGA.DRV, every drawing call compared. Not built unless asked for:
+#   cmake --build build --target wiz7-vgacmp
+add_executable(wiz7-vgacmp EXCLUDE_FROM_ALL ${GEN_C} ${PORT_C} ${CMAKE_SOURCE_DIR}/port/nuked-opl3/opl3.c
+	${CMAKE_SOURCE_DIR}/port/tests/vgacmp.c)
+target_include_directories(wiz7-vgacmp PRIVATE ${CMAKE_SOURCE_DIR}/port ${GEN})
+target_link_libraries(wiz7-vgacmp PRIVATE SDL2::SDL2)
+get_target_property(WIZ7_OPTIONS wiz7 COMPILE_OPTIONS)
+if(WIZ7_OPTIONS)
+	target_compile_options(wiz7-vgacmp PRIVATE ${WIZ7_OPTIONS})
+endif()
+foreach(f vga_start game_main scr_char f_34d0 f_386a f_3850 f_40dd f_392e f_3921 f_393b f_3948 f_3955 f_4066 f_400b f_3ffe f_40ea
+		f_411e f_404c f_4104 f_4111 f_4059 f_3ff1 f_4025 f_4018 f_4152 f_396f f_3996 f_397c f_3989)
+	target_link_options(wiz7-vgacmp PRIVATE -Wl,--wrap=${f})
+endforeach()

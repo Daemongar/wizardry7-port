@@ -82,3 +82,24 @@ evenly (f_329f), and darkens by pct / 12: c + d, or the end of c's ramp (table 3
 gives under + c, or the end of under's ramp. Clipping too leaves out columns and rows: the first ones on the side the
 picture starts from, then, for columns, all after as many as can be seen; rows past the bottom (or top, upside down)
 end the drawing.
+
+An edge of the clip box below 0 counts as a large number (the driver compares without sign): with x2 < x1 or y2 < y1, so
+seen, nothing is drawn.
+
+## Checked against the driver
+
+`port/tests/vgacmp.c` gives every drawing call to `port/src/vga.c` and to the player's `VGA.DRV`, and compares the back
+buffer, the screen and the colours after each; for fades, at each step too. No difference was left in:
+
+- 13 scripted games with random keys, from several saved games: 5.6 million calls. They walked, rested, fought, and
+  looked at the map and the characters; the overlays reached include `VMEXE`, `VTREA` and `VPCLV`.
+- 6 batches of random calls (seeds 11-16) over the game's fonts, pictures and walls: 55,724 calls.
+
+It found one fault, in the clip box of entry 6 (above). Not compared:
+
+- the mouse pointer (entries 0-2, 10, 23, 24, 33, 34): the driver draws it into the screen, the port over the window;
+- entries that draw nothing themselves and are not wrapped: 14, 26 (saving a screen), 29, 37, 40;
+- talking to people met in the maze (overlay `VMNPC`): no script got there. It draws through the same entries.
+
+With a clip box and a size far out of range, which the game was not seen to ask for, the driver writes over its own code
+(at 2E6Ch). The port does not; the test puts the driver's code back, goes on, and counts how often.

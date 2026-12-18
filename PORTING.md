@@ -31,8 +31,9 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 2. Files, memory and text: start-up runs, data files and saved games load. **Done.**
 3. Keyboard, mouse, timing: an SDL2 window (4:3, resizable), DOS key codes, the mouse as the driver's handler kept it.
    **Written;** to be tried by hand.
-4. `VGA.DRV`: fonts and menus first, then the 3D view, monsters and effects.  Compare screens with the DOS build.
-   **Every entry the game calls is written** (`port/src/vga.c`, notes in `port/VGA.md`); not yet compared with DOS.
+4. `VGA.DRV`: fonts and menus first, then the 3D view, monsters and effects. **Done:** every entry the game calls is
+   written (`port/src/vga.c`, notes in `port/VGA.md`), and what it draws is the same, point by point, as what the
+   driver's own code draws (`port/tests/vgacmp.c`). The mouse pointer is not compared; to be tried by hand.
 5. The 2017 patch's machine code in C. **Done:** all 23 functions (`port/replace/`).
 6. Sound and music. **Done:** `PLAY.DRV` in C (`port/src/snd.c`, notes in `port/PLAY.md`), the AdLib chip by Nuked OPL3.
 7. Windows and Linux releases.
@@ -84,9 +85,16 @@ Run in a copy of the game folder:
 - `WIZ7_FAST`: no waiting; the clock moves on a thousandth of a second each time the game looks for a key.
 - `WIZ7_NOMOUSE`: as DOS without a mouse: menus by keys.
 - `WIZ7_SHOT=file.ppm`: the screen as shown, written when the keys run out (`port/tools/ppm2png.py` makes a PNG).
+- `WIZ7_SETTLE=n`, `WIZ7_PATIENCE=n`: how many times the game looks for a key before it gets the next one (3000), and
+  before it counts as waiting when there are none left (200000). Lower is faster, for long scripts.
 - `WIZ7_WAV=file.wav`: the sound and music, written to a file (slower: a few seconds for each minute).
 
 `port/tests/load_save.sh` loads the saved game, saves it again at once, and checks the file is the same byte for byte.
+
+`cmake --build build --target wiz7-vgacmp` builds the port with the player's own `VGA.DRV` beside it, run in a small 8086
+interpreter (`port/tests/i8086.h`): every drawing call goes to both, and the pictures and colours are compared after each.
+Run it in a copy of the game folder, with the same variables as above, or with `VGACMP_RANDOM=1` for random calls. It
+ends with `OK` or `FAIL` and the number of calls; its other settings are at the top of `port/tests/vgacmp.c`.
 
 Where it stands: the game starts, loads the saved game, walks, rests, fights (tried: an ambush while resting, orders,
 a round), shows the character sheet, and saves. Everything is drawn, and sounds and music

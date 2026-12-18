@@ -4,6 +4,8 @@
  * {LEFT} {UP} {RIGHT} {DOWN} {ESC} {ENTER} {BS} {TAB} name keys. Each key waits until the game has settled (it has looked
  * for a key many times since the last one); when they run out and the game waits for one, the program ends.
  * WIZ7_FAST=1 skips the game's waits. WIZ7_TEXT=1 writes what the game prints, the keys and the overlays.
+ * WIZ7_PATIENCE=n: with no keys left, looks for a key before it counts as waiting for one (200000).
+ * WIZ7_SETTLE=n: looks for a key before the next one is given (3000).
  * WIZ7_NOMOUSE=1: no mouse, as in DOS without one. */
 #include "port.h"
 #include "sys.h"
@@ -15,6 +17,7 @@ static const char *keys;
 static int fast, text_on;
 static double skipped;			/* time the fast mode left out, still counted on the clock */
 static Uint64 t0;
+static long idle, settle = 3000, patience = 200000;	/* looks for a key since the last one */
 
 static SDL_Window *win;
 static SDL_Renderer *ren;
@@ -136,6 +139,8 @@ void sys_start(void)
 {
 	keys = getenv("WIZ7_KEYS");
 	script = keys != 0;
+	if (getenv("WIZ7_SETTLE")) settle = atol(getenv("WIZ7_SETTLE"));
+	if (getenv("WIZ7_PATIENCE")) patience = atol(getenv("WIZ7_PATIENCE"));
 	if (!keys) keys = "";
 	fast = getenv("WIZ7_FAST") != 0;
 	text_on = getenv("WIZ7_TEXT") != 0;
@@ -245,8 +250,6 @@ static void out_of_keys(void)
 	exit(0);
 }
 
-static long idle;
-
 int sys_key_waiting(void)
 {
 	if (!script) {
@@ -260,9 +263,9 @@ int sys_key_waiting(void)
 	}
 	if (fast) skipped += 1;		/* fast: each look takes a thousandth of a second, so loops on the clock end */
 	tick();
-	if (++idle < 3000) return 0;
+	if (++idle < settle) return 0;
 	if (next_key(0) >= 0) return 1;
-	if (idle > 200000) out_of_keys();	/* the game only looks, again and again: it waits all the same */
+	if (idle > patience) out_of_keys();	/* the game only looks, again and again: it waits all the same */
 	return 0;
 }
 

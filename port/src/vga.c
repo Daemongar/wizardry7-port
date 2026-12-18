@@ -387,7 +387,7 @@ void f_4018(i16 k, i16 x, i16 y, i16 x1, i16 x2, i16 y1, i16 y2, i16 flags, void
 	const unsigned char *rec;
 	u16 base, count, w, h, W, H, lclip, rclip, tclip, bclip, vis, pos, cnt, pre, dim;
 	i16 t;
-	if ((u16)(x2 - x1) & 0x8000 || (u16)(y2 - y1) & 0x8000) return;	/* jb: x2 < x1 */
+	if ((u16)x2 < (u16)x1 || (u16)y2 < (u16)y1) return;	/* as the driver: an edge below 0 counts as a large number */
 	if (!slot || !str[0]) return;
 	base = (u16)(y * 320 + x);
 	count = fw(slot);
