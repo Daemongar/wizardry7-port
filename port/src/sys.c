@@ -4,11 +4,16 @@
  * {LEFT} {UP} {RIGHT} {DOWN} {ESC} {ENTER} {BS} {TAB} name keys. Each key waits until the game has settled (it has looked
  * for a key many times since the last one); when they run out and the game waits for one, the program ends.
  * WIZ7_FAST=1 skips the game's waits. WIZ7_TEXT=1 writes what the game prints, the keys and the overlays.
- * WIZ7_NOMOUSE=1: no mouse, as in DOS without one. */
+ * WIZ7_WAV=FILE: the sound goes into that file instead of being heard, timed by the game's clock.
+ * WIZ7_NOMOUSE=1: no mouse, as in DOS without one.
+ * WIZ7_SCRIPT=FILE: keys and mouse from a file while the game runs as for a player (SDL_VIDEODRIVER=dummy: unseen). Its lines:
+ *   wait MS / key CODE / arrow CODE / text ABC / move X Y / click X Y / shot FILE.ppm / quit
+ *   skip VBASE: ESC again and again until that overlay runs
+ *   luck V N: the next N random numbers are V (999 60 and a turn meets monsters) */
+#include <SDL.h>	/* before port.h, whose strlen upsets the system's headers on Windows */
+#include <stdio.h>
 #include "port.h"
 #include "sys.h"
-#include <stdio.h>
-#include <SDL.h>
 
 static int script;			/* keys from WIZ7_KEYS, no window */
 static const char *keys;
@@ -22,7 +27,12 @@ static SDL_Texture *tex;
 static Uint32 last_draw;
 
 static double now_ms(void) { return (double)(SDL_GetPerformanceCounter() - t0) * 1000.0 / SDL_GetPerformanceFrequency(); }
-static void tick(void) { port_ticks = (i32)((now_ms() + skipped) * 18.2065 / 1000.0); }
+double sys_ms(void) { return now_ms() + skipped; }
+static void tick(void)
+{
+	port_ticks = (i32)(sys_ms() * 18.2065 / 1000.0);
+	snd_run();
+}
 
 /* ---- keys typed in the window: DOS codes, as int 21h function 7 gave them --------------------------------------- */
 static int kq[64], kn;
@@ -45,6 +55,15 @@ static void key_down(const SDL_KeyboardEvent *e)
 		else if ((e->keysym.mod & KMOD_CTRL) && e->keysym.sym >= 'a' && e->keysym.sym <= 'z') push_key(e->keysym.sym - 'a' + 1);
 		break;
 	}
+}
+
+/* the colour at a place of the screen, the pointer on it included (0FFh clear) */
+static int shown(int x, int y)
+{
+	const unsigned char *p = vga_mouse.shown ? vga_pointer() : 0;
+	int px = x - vga_mouse.x, py = y - vga_mouse.y;
+	if (p && px >= 0 && py >= 0 && px < vga_mouse.pw && py < vga_mouse.ph && p[py * vga_mouse.pw + px] != 0xff) return p[py * vga_mouse.pw + px];
+	return vga_screen[y * 320 + x];
 }
 
 /* ---- the window ---------------------------------------------------------------------------------------------------- */
@@ -80,10 +99,66 @@ static void mouse_at(int wx, int wy)
 	if (vga_mouse.y > 199) vga_mouse.y = 199;
 }
 
+static void press(int bit, int down)
+{
+	if (down) {
+		vga_mouse.buttons |= bit;
+		vga_mouse.click = vga_mouse.buttons;	/* the driver's handler: buttons and place of the press */
+		vga_mouse.cx = vga_mouse.x;
+		vga_mouse.cy = vga_mouse.y;
+	} else vga_mouse.buttons &= ~bit;
+}
+
+static void write_shot(const char *name);
+int sys_luck, sys_luck_left;
+const char *sys_overlay = "";
+
+static void script_mouse(int x, int y) { if (!vga_mouse.held) { vga_mouse.x = x; vga_mouse.y = y; vga_dirty = 1; } }
+
+static void run_script(void)
+{
+	static FILE *f;
+	static int opened, up;
+	static Uint32 next;
+	static char skip[20];
+	char l[200];
+	int x, y;
+	if (!opened) {
+		opened = 1;
+		if (getenv("WIZ7_SCRIPT") && !(f = fopen(getenv("WIZ7_SCRIPT"), "r"))) { fprintf(stderr, "no script\n"); exit(1); }
+	}
+	if (!f || (Sint32)(next - SDL_GetTicks()) > 0) return;
+	if (up) { press(1, 0); up = 0; }
+	if (skip[0]) {
+		if (strcmp(skip, sys_overlay) != 0) { push_key(27); next = SDL_GetTicks() + 300; return; }
+		skip[0] = 0;
+	}
+	while (fgets(l, sizeof l, f)) {
+		l[strcspn(l, "\r\n")] = 0;
+		if (sscanf(l, "wait %d", &x) == 1) { next = SDL_GetTicks() + x; return; }
+		if (sscanf(l, "skip %19s", skip) == 1) return;
+		if (sscanf(l, "key %d", &x) == 1) push_key(x);
+		else if (sscanf(l, "arrow %d", &x) == 1) push_key(0x100 + x);
+		else if (strncmp(l, "text ", 5) == 0) for (x = 5; l[x]; x++) push_key(l[x]);
+		else if (sscanf(l, "move %d %d", &x, &y) == 2) script_mouse(x, y);
+		else if (sscanf(l, "click %d %d", &x, &y) == 2) {
+			script_mouse(x, y);
+			press(1, 1);
+			up = 1;
+			next = SDL_GetTicks() + 60;
+			return;
+		} else if (strncmp(l, "shot ", 5) == 0) write_shot(l + 5);
+		else if (sscanf(l, "luck %d %d", &x, &y) == 2) { sys_luck = x; sys_luck_left = y; }
+		else if (strcmp(l, "quit") == 0) exit(0);
+		else if (l[0]) fprintf(stderr, "script: %s?\n", l);
+	}
+}
+
 void sys_poll(void)
 {
 	SDL_Event e;
 	if (script) return;
+	run_script();
 	while (SDL_PollEvent(&e)) {
 		switch (e.type) {
 		case SDL_QUIT: exit(0);
@@ -98,12 +173,7 @@ void sys_poll(void)
 			int bit = e.button.button == SDL_BUTTON_LEFT ? 1 : e.button.button == SDL_BUTTON_RIGHT ? 2 : 0;
 			if (!bit) break;
 			if (!vga_mouse.held) mouse_at(e.button.x, e.button.y);
-			if (e.type == SDL_MOUSEBUTTONDOWN) {
-				vga_mouse.buttons |= bit;
-				vga_mouse.click = vga_mouse.buttons;	/* the driver's handler: buttons and place of the press */
-				vga_mouse.cx = vga_mouse.x;
-				vga_mouse.cy = vga_mouse.y;
-			} else vga_mouse.buttons &= ~bit;
+			press(bit, e.type == SDL_MOUSEBUTTONDOWN);
 			break;
 		}
 		case SDL_WINDOWEVENT: vga_dirty = 1; break;
@@ -157,11 +227,13 @@ void sys_start(void)
 		SDL_StartTextInput();
 		draw();
 	}
+	snd_start(!script && !fast);
 	tick();
 }
 
 void sys_end(void)
 {
+	snd_end();
 	if (win) SDL_DestroyWindow(win);
 	SDL_Quit();
 }
@@ -220,15 +292,14 @@ static int next_key(int take)
 }
 
 /* WIZ7_SHOT=FILE: the screen as it is shown, as a PPM picture, when the keys run out */
-static void shot(void)
+static void write_shot(const char *name)
 {
-	const char *name = getenv("WIZ7_SHOT");
 	FILE *f;
 	int i;
 	if (!name || !(f = fopen(name, "wb"))) return;
 	fprintf(f, "P6\n320 200\n255\n");
 	for (i = 0; i < 64000; i++) {
-		const unsigned char *c = vga_dac + vga_screen[i] * 3;
+		const unsigned char *c = vga_dac + shown(i % 320, i / 320) * 3;
 		fputc((c[0] & 63) << 2 | (c[0] & 63) >> 4, f);
 		fputc((c[1] & 63) << 2 | (c[1] & 63) >> 4, f);
 		fputc((c[2] & 63) << 2 | (c[2] & 63) >> 4, f);
@@ -238,7 +309,7 @@ static void shot(void)
 
 static void out_of_keys(void)
 {
-	shot();
+	write_shot(getenv("WIZ7_SHOT"));
 	fflush(stdout);
 	fprintf(stderr, "out of keys: the game waits for one\n");
 	exit(0);
@@ -292,6 +363,8 @@ void text_flush(void)
 	if (linelen && text_on) printf("[%3d,%3d] %s\n", linex, liney, line);
 	linelen = 0;
 }
+
+void sys_note(const char *what, int n) { if (text_on) { text_flush(); printf("--- %s %d\n", what, n); } }
 
 void sys_text_char(int c, int x, int y)
 {

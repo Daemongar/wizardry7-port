@@ -45,3 +45,6 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 		target_compile_options(wiz7 PRIVATE -fpermissive)
 	endif()
 endif()
+if(WIN32)	# SDL2.dll beside the program, so that it starts from anywhere
+	add_custom_command(TARGET wiz7 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL2::SDL2> $<TARGET_FILE_DIR:wiz7> VERBATIM)
+endif()

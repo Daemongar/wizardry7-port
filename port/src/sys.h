@@ -7,11 +7,15 @@ void sys_end(void);
 void sys_wait_ms(unsigned ms);		/* also keeps port_ticks, the BIOS clock, going, and the window up to date */
 int sys_key_waiting(void);
 int sys_key_get(void);			/* waits: a character, or 0x100 + scan code for keys without one */
+double sys_ms(void);			/* the game's clock in ms, the time WIZ7_FAST left out included */
 void sys_poll(void);			/* takes in what happened in the window: keys, mouse */
 int sys_has_mouse(void);
 void sys_mouse_move(int x, int y);	/* puts the mouse there (0-319, 0-199) */
 void sys_text_char(int c, int x, int y);	/* WIZ7_TEXT: the game printed c at x, y */
 void text_flush(void);
+void sys_note(const char *what, int n);	/* WIZ7_TEXT: --- what n */
+extern const char *sys_overlay;			/* the overlay started last */
+extern int sys_luck, sys_luck_left;	/* a script set the next random numbers */
 
 /* vga.c */
 struct mouse {
@@ -30,5 +34,7 @@ void scr_char(i16 c, i16 k);		/* print character c of font k at the cursor */
 void scr_flush_keys(void);
 unsigned char *port_font(i16 k);
 
-/* sound: nothing yet */
-#define snd_idle() ((void)0)
+/* snd.c */
+void snd_start(int player);		/* player: someone is listening (else the sound only takes its time) */
+void snd_end(void);
+void snd_run(void);			/* without a sound device: brings the sound up to the game's clock */

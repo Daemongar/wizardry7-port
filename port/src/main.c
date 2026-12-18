@@ -1,8 +1,10 @@
 /* main.c : starts the game.  The overlays of the DOS game are all in this one program; ovloader runs one of them. */
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 #include "port.h"
 #include "proto.h"
+#include "sys.h"
 
 #include "ovl.h"
 
@@ -15,6 +17,7 @@ i16 ovloader(const char *name)
 	for (o = port_ovls; o->name; o++)
 		if (strcmp(o->name, name) == 0) {
 			if (getenv("WIZ7_TEXT")) printf("--- overlay %s\n", name);
+			sys_overlay = o->name;
 			o->vars(0);
 			return o->run();
 		}
@@ -36,7 +39,12 @@ void port_missing(const char *what)
 int main(int argc, char **argv)
 {
 	const struct port_ovl *o;
-	(void)argc; (void)argv;
+	if (argc > 1 && chdir(argv[1])) { fprintf(stderr, "There is no folder %s\n", argv[1]); return 1; }
+	if (!az_exists("SCENARIO.DBS")) {
+		fprintf(stderr, "The game's files (SCENARIO.DBS and the others) are not here.\n"
+			"Start this program in the game folder, or give the folder: wiz7 FOLDER\n");
+		return 1;
+	}
 	for (o = port_ovls; o->name; o++) o->vars(1);
 	game_main();
 	return 0;

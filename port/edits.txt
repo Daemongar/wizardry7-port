@@ -20,15 +20,18 @@ FILE: DS.C
 + 	} else f_40a7(0L, 0, 0, -1, -1);
 - 	f_40a7((char far *)0, 0, 0, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2);
 + 	f_40a7(0L, 0, 0, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2);
-# Until the port plays music (step 6): no music device, as in DOS with music off. Resting lasts as long as the
-# rest music plays when there is music, and with none playing it would end at once.
-- 	return (g_5642.f835 == 1 || g_5642.f835 > 3) && g_5642.volume[3] > 0 ? 1 : 0;
-+ 	return 0;
+# Music set to "Roland" loads other patches, for that synthesizer; the port always plays through its AdLib chip.
+- 	if (dev == 5) strcat(name, ".PBL");
+- 	else strcat(name, ".PBA");
++ 	strcat(name, ".PBA");
 
 # Arrays the game indexes past their end, into the variable DOS kept next (port/alias.txt): made the full size.
 - int g_05fe[1][4] = { 88, 44, 22, 11 };
 - int g_0606[4] = { 11, 22, 44, 88 };
 + int g_05fe[2][4] = { 88, 44, 22, 11, 11, 22, 44, 88 };	/* g_05fe[1] is g_0606 */
+- int g_010c = 33;
+- int g_010e[9] = { 39, 38, 32, 38, 38, 32, 32, 32, 32 };
++ int g_010c[10] = { 33, 39, 38, 32, 38, 38, 32, 32, 32, 32 };	/* the songs' tempos; g_010c[1] is g_010e */
 - long g_9064, g_9060[1];
 + long g_9060[2];	/* g_9060[1] is g_9064 */
 - unsigned char g_9076[18];
@@ -42,6 +45,11 @@ FILE: VINIT.C
 + 	far_put(buf, x, (int)size);
 
 FILE: VBASE.C
+# x = x--: the game's compiler stored x and then took 1 off; others leave it as it was. The ship climbs as it flies off.
+- 			if (g_a5ea[4] > 50) g_a5ea[4] = g_a5ea[4]--;
++ 			if (g_a5ea[4] > 50) g_a5ea[4]--;
+- 			if (g_a5ea[4] > 40) g_a5ea[4] = g_a5ea[4]--;
++ 			if (g_a5ea[4] > 40) g_a5ea[4]--;
 - extern char far *g_0e1a;
 - extern char far *g_0e16;
 + extern long g_0e1a;

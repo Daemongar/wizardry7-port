@@ -1,5 +1,6 @@
 /* low.c : DSLOW.ASM in C, the routines that do their own work (the others passed the call to VGA.DRV: screen.c).
  * Each follows the assembler, quirks included, so the game behaves the same: comments name what is kept on purpose. */
+#include <time.h>
 #include "port.h"
 #include "sys.h"
 #include <stdio.h>
@@ -12,6 +13,8 @@ i16 f_2e67(i16 flags)
 	i16 r;
 	sys_start();
 	seed2 = (u16)(port_ticks + 2);		/* seedclk: from the BIOS clock */
+	if (!getenv("WIZ7_KEYS") && !getenv("WIZ7_SCRIPT"))	/* DOS's counts from midnight, the port's from the start of the game */
+		seed2 = (u16)(time(0) % 30000 + 2);
 	r = 1;					/* VGA (the game asks for EGA without flag 1: VGA all the same) */
 	if (flags != 4 && sys_has_mouse()) r |= 0x1000;	/* a mouse */
 	f_392e(0);
@@ -115,6 +118,7 @@ static u16 part(u16 seed, u16 m) { return (u16)((u32)(seed % m) * 10000 / m) & 0
 
 i16 f_39a3(void)
 {
+	if (sys_luck_left > 0) { sys_luck_left--; return (i16)sys_luck; }	/* WIZ7_SCRIPT */
 	nextrnd();
 	return (i16)((part(seed1, 0x763d) + part(seed2, 0x7663) + part(seed3, 0x7673)) & 0x7fff);
 }
@@ -173,7 +177,6 @@ unsigned char f_3b79(i16 what)
 			if (wanted(what, keybuf.k[0])) { keybuf.n--; return keybuf.k[0]; }
 			drop_first();
 		}
-		snd_idle();
 		c = sys_key_get();
 		if (what == 0) return c >= 0x100 ? 0 : (unsigned char)c;
 		take(c);
