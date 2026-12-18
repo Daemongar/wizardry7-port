@@ -20,8 +20,8 @@ the old commits: that brings the address back. In such a clone, when `git status
     git switch main && git reset --hard origin/main
     git config user.email        # should be the owner's GitHub no-reply address; if not, ask before committing
 
-**Do not merge from `wizardry7-rebuild` for now** (`PORTING.md` tells how). Its commits still have the old ids and the address, so a
-merge would bring both back. It must be rewritten in the same way first; whether to do that is the owner's decision.
+`wizardry7-rebuild` was rewritten in the same way, so merging from it (`PORTING.md`) works as before. Clones of it from before then
+must be reset too.
 
 ## Done on Windows (Windows 11)
 
