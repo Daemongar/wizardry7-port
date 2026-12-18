@@ -11,13 +11,17 @@ game in `v0.2.1`: the extra damage against Fighters is fixed (`game/FIXES.txt`, 
 
 Nothing is half done. What could come next is under "After that".
 
-**Clones from before the evening of 2026-12-18 must be reset before any work or push.** The last commits were rewritten to take out a
-private e-mail address, and the repository was made anew on GitHub, with the same name, tags and releases. In such a clone, when
-`git status` shows nothing unsaved or unpushed:
+**Clones that do not have the commit "Handoff: the history was rewritten again" must be reset before any work or push.** On
+2026-12-18 the history was rewritten twice to take a private e-mail address out of the commits, the second time in all of them, back
+to the first. The files, dates and messages are the same, but nearly every commit has a new id, and the tags were moved. Never merge or push
+the old commits: that brings the address back. In such a clone, when `git status` shows nothing unsaved or unpushed:
 
     git fetch origin --prune --tags --force
     git switch main && git reset --hard origin/main
     git config user.email        # should be the owner's GitHub no-reply address; if not, ask before committing
+
+**Do not merge from `wizardry7-rebuild` for now** (`PORTING.md` tells how). Its commits still have the old ids and the address, so a
+merge would bring both back. It must be rewritten in the same way first; whether to do that is the owner's decision.
 
 ## Done on Windows (Windows 11)
 
@@ -31,7 +35,7 @@ private e-mail address, and the repository was made anew on GitHub, with the sam
   Linux only.
 - New: `WIZ7_SCREEN`; SDL2's license now gets into a download built with MSYS2 (`CMakeLists.txt`).
 - `README.md` begins with the native version. `game/FIXES.txt` is put in order and numbered anew: numbers in commit messages up
-  to `8641f97` are the old ones. The copy in `wizardry7-rebuild` has not been changed, so a merge from there may conflict in it.
+  to `f2bfea5` are the old ones. The copy in `wizardry7-rebuild` has not been changed, so a merge from there may conflict in it.
 
 ## Done on Linux
 
@@ -39,7 +43,7 @@ private e-mail address, and the repository was made anew on GitHub, with the sam
 - The drawing compared with the player's own `VGA.DRV`, run beside the port: no difference in 8.0 million calls of scripted play and
   87,493 random calls. Details and limits in `port/VGA.md`.
 - Step 7 begun: `port/mingw.cmake`, and `--target package` for the downloads. Both are published as the pre-release
-  `v0.1.0`, made from `440cffe`.
+  `v0.1.0`, made from `d521343`.
 - The Linux download of `v0.2.0`: `load_save.sh` OK with three saved games, 6,604 random drawing calls without a difference, and
   its window opens. The owner played the Linux download of `v0.1.0` by hand, all good, and saved a game under a new name; the
   program of `v0.2.0` differs from it only in where the window opens. `WIZ7_SCREEN=2` opens on the second screen.
