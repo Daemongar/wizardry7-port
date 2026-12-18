@@ -1,16 +1,67 @@
-# Wizardry VII: Crusaders of the Dark Savant, rebuilt from source
+# Wizardry VII: Crusaders of the Dark Savant, for Windows and Linux
 
-> **This repository is the native port, in progress.** The aim is to run the game on Windows and Linux without DOSBox; see
-> [`PORTING.md`](PORTING.md), and [`HANDOFF.md`](HANDOFF.md) for where it stands. The finished DOS build lives in
-> [wizardry7-rebuild](https://github.com/Daemongar/wizardry7-rebuild), and everything below describes that DOS build.
+*Wizardry VII: Crusaders of the Dark Savant* (Sir-Tech, 1992) as an ordinary program for Windows and Linux, without DOSBox. It
+is still the same game, with the same rules, difficulty and saved games, and it needs your own copy of the DOS version.
 
-Remember *Wizardry VII: Crusaders of the Dark Savant* (Sir-Tech, 1992)? This project rebuilds the game's program as readable C
-source, which compiles back to the exact original files, byte for byte, with the same old DOS compiler. That made it possible to
-fix bugs that have been in the game since 1992, and to add a few conveniences. It is still the same game, with the same rules and
-difficulty, played in DOSBox-X with your own copy of the game's files.
+**This is a test version.** It starts, loads and saves DOS saved games, and plays with its graphics, sound and music, but it has
+not been played through yet. Keep to a copy of your game folder.
 
-This is a *matching decompilation*, like the well-known Super Mario 64 and Ocarina of Time projects: the C code was written by hand,
-function by function, until the compiler turned it back into the program Sir-Tech shipped.
+It is built from [wizardry7-rebuild](https://github.com/Daemongar/wizardry7-rebuild), which turned the game's program back into
+readable C source that compiles to the original files, byte for byte. The game can still be built for DOS as well: see
+[The DOS build](#the-dos-build).
+
+## Install and play
+
+You need your own copy of the DOS version of *Crusaders of the Dark Savant* (sold today together with *Wizardry 6*). No game
+files are in this repository or its downloads. The port has been tried with a copy that has the 2017 fan patch; other releases
+have not been tried.
+
+1. Download the newest version from the [Releases page](https://github.com/Daemongar/wizardry7-port/releases):
+   - Windows (64-bit): `wiz7-windows-x64.zip`
+   - Linux (64-bit Intel/AMD): `wiz7-linux-x86_64.tar.gz`. It needs SDL2 from your package manager (Debian and Ubuntu:
+     `libsdl2-2.0-0`).
+2. Make a **copy** of your game folder, the one with `VGA.DRV`, `MSG.DBS` and `SCENARIO.DBS` in it.
+3. Unpack the download and put its files into that copy.
+4. Start `wiz7.exe` there (Linux: `./wiz7`).
+
+Windows may warn about an unknown publisher, because the program is not signed.
+
+**Saved games** are the same files as in the DOS game. They are kept in the game folder, or in a `DSAVANT` folder inside it if
+there is one. The port never looks in `C:\DSAVANT`, even though the game's settings name it: copy saved games from there
+yourself.
+
+**While exploring**, **Q** saves quickly and **V** shows the map.
+
+## Build it yourself
+
+Only needed to change the program, or to have something newer than the download. DOSBox and the DOS compiler are not needed.
+
+1. Install the tools: Git, a C compiler, CMake, Python 3 and SDL2.
+   - Windows: install [MSYS2](https://www.msys2.org), then in its **UCRT64** terminal:
+
+         pacman -S git mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,python,SDL2}
+
+   - Debian and Ubuntu:
+
+         sudo apt install git build-essential cmake python3 libsdl2-dev
+
+2. Get the source and build it (Windows: in the same UCRT64 terminal):
+
+       git clone https://github.com/Daemongar/wizardry7-port.git
+       cd wizardry7-port
+       cmake -B build && cmake --build build
+
+   Many warnings about `return` with no value are expected with newer compilers: they come from the game's 1992 code.
+3. Start it with the folder of your copy of the game:
+
+       build/wiz7 /path/to/copy           # Windows: build/wiz7.exe C:/path/to/copy
+
+   Or copy `wiz7` (Windows: `wiz7.exe` and `SDL2.dll`) into that folder and start it there.
+
+With more than one screen, set `WIZ7_SCREEN=2` (or 3, ...) to choose the one the window opens on.
+
+How the port works, its tests and its other settings are in [`PORTING.md`](PORTING.md); where it stands is in
+[`HANDOFF.md`](HANDOFF.md).
 
 ## What is different from the original
 
@@ -35,13 +86,20 @@ Conveniences:
 - Arrow keys and Enter work in menus and lists, also with a mouse connected. This could be expanded. 
 - Any key skips a timed message, and searching takes 1 second instead of 3.
 
-Every change, with the original bugs that are deliberately left alone, is listed in [`game/FIXES.txt`](game/FIXES.txt). The
-copy of the game this was made from carries a fan patch from 2017 (it also removed the copy protection), so its changes are
-in here too; `FIXES.txt` part 2 lists them.
+In the native version only:
+
+- The story before a new game, which the 2017 patch skipped, is shown again with its music.
+
+Every change to the game, with the original bugs that are deliberately left alone, is listed in
+[`game/FIXES.txt`](game/FIXES.txt). The copy of the game this was made from carries a fan patch from 2017 (it also removed the
+copy protection), so its changes are in here too; `FIXES.txt` part 2 lists them.
+
+# The DOS build
+
+The same game source, built with the original DOS compiler and played in DOSBox-X. You do not need any of this for the
+native version above.
 
 ## What you need
-
-The repository holds only source code: no game files and no compiler. You need:
 
 - **The game**: your own copy of the DOS version of *Crusaders of the Dark Savant* (sold today together with *Wizardry 6*).
   The source was made from a copy with the 2017 fan patch (its `DS.EXE` has a SHA-256 starting with `278c92ee`). The build
@@ -52,7 +110,7 @@ The repository holds only source code: no game files and no compiler. You need:
 - **DOSBox-X**, which runs both the compiler and the game.
 - **Python 3** and **Git**. On Windows, use Git for Windows: its Git Bash runs the build scripts.
 
-## Build and play
+## Build and play in DOSBox-X
 
 1. Install the tools.
    - Windows: Git for Windows, Python 3, and DOSBox-X (`winget install joncampbell123.DOSBox-X`).
@@ -83,6 +141,10 @@ with ALL AS EXPECTED.
 
 # Working on the source
 
+Both versions are built from `game/src`. The commands below are for the DOS build; for the native version, build again with
+`cmake --build build`.
+
+- **`port/`** is the part written for the native version. See [`PORTING.md`](PORTING.md).
 - **`game/`** is the version to play and change. `game/FIXES.txt` lists the bug fixes, what the 2017 patch changed, and the
   original bugs still there.
 - **`rebuild/`** is the reference. It rebuilds the original files byte for byte. Leave it as it is.
@@ -116,7 +178,7 @@ The rules behind all this are written up in `out/` (`spells.txt`, `items.txt`, `
 - **Room.** `build.sh` prints the bytes left in each overlay. `VMNPC` has 23 (and 2 bytes of data) and `VMAZE` 24; the others have 2,500 or more. `DS.EXE` itself is full (about 10 bytes left). Make room by moving or shortening code.
 - **Raw machine code.** Some functions hold `#asm` blocks from a 2017 patch, with jumps that count bytes. Changing the C code between such blocks can break them. The build warns; rewrite the whole function in C instead.
 - **Old C.** No prototypes and no `//` comments. The compiler hangs, without a message, on an unknown struct member name or a variable called `near`; the build then stops after 90 seconds.
-- **Saved games.** Changing the character structure or the saved variables makes existing saves unusable. Changing the size or field order of the structures also breaks the raw machine code (see `game/FIXES.txt`, part 4).
+- **Saved games.** Changing the character structure or the saved variables makes existing saves unusable. Changing the size or field order of the structures also breaks the raw machine code (see `game/FIXES.txt`, part 5).
 
 ## Checks
 

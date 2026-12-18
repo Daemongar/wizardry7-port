@@ -2,149 +2,212 @@ CHANGES FROM THE ORIGINAL GAME
 ==============================
 Everything known to differ from Sir-Tech's game, and the original bugs that are still in it.
 
-  Part 1  our fixes                    only in game/src
-  Part 2  the third-party patch        in game/src and rebuild/src (it was in the copy of the game this source was made from)
-  Part 3  original bugs, not fixed
-  Part 4  changes to the source that do not change the game
+  Part 1  Our changes                  bugs fixed (1-13) and conveniences (14-18)
+  Part 2  The 2017 fan patch           was already in the copy of the game this source was made from
+  Part 3  Original bugs, not fixed
+  Part 4  The native version           what differs from the DOS build
+  Part 5  Notes for programmers
 
-Names such as VDOPT f_6d16 are file and function in game/src.  Exact text of part 1:  git diff --no-index rebuild/src game/src
+Parts 1 to 3 hold for both versions, the DOS build and the native one for Windows and Linux, except where part 4 says otherwise.
+
+"Code:" names file and function in game/src, such as VDOPT f_6d16.  Part 1 is only in game/src; the patch of part 2 is in
+rebuild/src as well.  Every line changed in part 1:  git diff --no-index rebuild/src game/src
 
 
-PART 1 - OUR FIXES (2026-12-12)
+PART 1 - OUR CHANGES
+====================
+"Tested:" says how, in the DOS build:
+  played     seen in the running game
+  testfix    compared with the original code by game/testfix.py
+Not yet noted as seen in the running game: casting in the dungeon (no. 10, 11), chests (no. 4, 11), a meeting (no. 3, 12, 13).
+
+Saved games from before these changes work.  One limit the other way: see no. 5.
+
+
+A. Crashes and lock-ups
+-----------------------
+ 1. Spell books.  Using (SCRIBE) the book of a spell the class cannot learn crashed or locked up the game, after YOU ARE NOT
+    ELIGIBLE TO LEARN THIS SPELL.  The fault was in the 2017 patch (part 2, no. 21).
+    Code: VPCVW f_8d45.   Tested: played, crash before, none after.
+
+ 2. Talking.  A typed line with six or more of the words NEWS, INFO, HINT, RUMOR and NAME crashed the game: each is replaced by a
+    longer phrase, and the line grew past its 80 bytes.  It has 160 now; the longest possible line takes 159.
+    Code: VMNPC2 f_fbd4 f_fada.   Tested: played, crash before, none after.
+
+ 3. COIN WELL (level 0).  Offering it a bribe under TRUCE, which it only gets when the party is disliked there, stopped the game
+    on a division by zero.  Now it takes nothing and the bribe does nothing.
+    Code: VMNPC2 f_b365.   Tested: testfix.
+
+ 4. Chests.  The game locked up when a trap went off at once while everybody alive was asleep or paralysed: it went on looking
+    for somebody able.  After 100 tries it now takes anybody alive.
+    Code: VTREA f_9f53.   Tested: testfix.
+
+ 5. Very long games.  The 512th change to the maps (doors opened, walls moved and so on; they are never removed) locked up the
+    game for good, also from later saves.  There can be 597, counted from the map data, so only a party that does nearly
+    everything gets there.  There is room for 599 now.
+    LIMIT: a saved game with more than 511 changes must not be loaded with an older version.
+    Code: VDOPT f_53c9, VMAZE3 f_ba1d, VTREA f_af45, VINIT f_53ef.   Tested: testfix.
+
+ 6. Crowded fights.  The game locked up when 13 pictures (monsters, spells, a door) had to be drawn at once; the list has 12.
+    Now the 13th is left out of that frame.
+    Code: VMEXE f_59c0.   Tested: testfix.
+
+
+B. Maps and items lost for good
 -------------------------------
-1. WATCHBELLS woke only one character when cast outside combat.  Now it works on everybody.
-   VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.  (In combat, VMEXE, it always worked.)
-2. Cancelling "which character?" for a spell still cast it, on memory in front of the party, and took the spell points and
-   stamina.  Now it doesn't consume mana and stamina.  VDOPT f_9624 (dungeon), VTREA f_9b1f (chests).
-3. A gift never changed the standing with the person's people.  Now +5 to +9 per gift, whatever it is worth.  VMNPC2 f_abbb.
-4. A very expensive gift turned negative and made the person hate the giver.  Its effect is now limited to 200 (the scale is
-   -100 to 100).  Kind of like Gandhi in Civilization!  VMNPC2 f_abbb.
-5. Not a bug fix: a new character is named at the end, after YES to "SAVE THIS CHARACTER?", not before the race.  An empty
-   name or one already in use gives a message and asks again (the original went back to the menu); CANCEL returns to the save
-   question.  VPCMK askname, f_b342, f_b6ba.  Seen in the running game.
-6. Not a bug fix: key V while exploring shows the map, as using a JOURNEY MAP KIT does.  Anybody in the party may carry the
-   kit; the detail follows the highest MAPPING skill among those able to act.  Without a kit only a message.  ENTER, ESC or a
-   click closes the map.  VMAZE (main loop), VDOPT mapkey.  Seen in the running game.
-7. Not a bug fix: arrows and ENTER work in the menus with a mouse present too.  The arrows put the mouse pointer on the next
-   button, ENTER presses the button under it.  In lists up and down choose the next row and scroll.  Screens that use
-   these keys themselves (walking, character sheet) keep them.  DS f_0954, keymove, listmove.  Seen in the running game.
-8. Not a bug fix: any key ends the wait after most messages (before: ENTER, ESC or a click), and while exploring the key also
-   does its own work.  "SEARCHING" takes 1 second instead of 3.  Story texts and talks are as before.  VMAZE keywait,
-   DS f_07a5, VDOPT f_530a, VMEXT f_562d, VTREA f_5932, VMELE f_5149, VMEXE f_6aa6.  Seen: exploring, combat.
-9. Not a bug fix: key Q while exploring saves as QUICKSAV.DBS, beside the other saved games; key Q in the window LOAD SAVEGAME
-   loads it.  The usual file and its name stay as they are.  VBASE quicksave, f_88d3, f_8036, f_5f3e.  Seen in the running game.
-   V closes the map too (no. 6).  VDOPT mapdone.
-10. Maps could be lost for good with Don BARLONE', *LEGEND* too, and the game could not be finished.  He never travels, but other
-   people bring him maps; after his deal for 40000 gold, or once he has attacked the party, he was gone, with any map he still had
-   or got later.  Now he comes back within an hour of game time while he has a map (also in games saved before this fix), gives
-   his maps away in the deal instead of copies, and gets no more maps when he is gone.
-   VMAZE3 comeback, keepmaps, f_fbe2; VMNPC f_7bd5 operation 37.  Seen in the running game: gone, back, the deal, the attack.
-11. The same loss with other people, two ways.  (a) H'JENN-RA, King ULGAR and MAGNA DANE also never travel and were gone for good
-   once they had attacked the party (MAGNA DANE: once met), while others still bring them maps.  Now they come back while they have
-   a map.  (b) Anybody the party killed kept his maps, dead, if one of the party ran from that fight or the chest was left
-   alone.  Now he turns out to be alive, with 10 to 19 strength.  Both within an hour of game time, also in older saved games.
-   Looked at and in order: DAME KE-LI (always there), XEN XHENG (travels after his story), all who travel, and fights among them
-   (the winner takes the maps).  VMAZE3 comeback, keepmaps.  Seen in the running game: five such people back in an edited saved
-   game, MAGNA DANE met again.  NOT yet seen: running from a real fight after the kill.
-12. The game crashed or locked up when somebody used (SCRIBE) the spell book of a spell his class cannot learn, after YOU ARE NOT
-   ELIGIBLE TO LEARN THIS SPELL.  The fault is in the third-party patch (part 2, no. 25): a jump one byte too far left a word on
-   the stack.  VPCVW f_8d45.  Seen in the running game: crash before, none after.
-13. The game crashed in talks when a typed line held six or more of the words NEWS, INFO, HINT, RUMOR and NAME: each is replaced
-   by a longer phrase, and the line grew past its 80 bytes.  It has 160 now; the longest possible line takes 159.  VMNPC2 f_fbd4
-   f_fada.  Seen in the running game: crash before, none after.
-14. The game stopped on a division by zero when the COIN WELL (level 0) was offered a bribe under TRUCE, which it only gets when
-   the party is disliked there.  Now it takes nothing and the bribe does nothing.  VMNPC2 f_b365.
-15. The game locked up on opening a chest whose trap goes off at once when everybody alive was asleep or paralysed: it went on
-   looking for somebody able.  After 100 tries it takes anybody alive.  VTREA f_9f53.
-16. The game locked up for good, also from later saves, when the 512th change to the maps was stored (doors opened, walls moved and
-   so on; they are never removed).  Counted from the map data there can be 597, so only a party that does nearly everything gets
-   there.  There is room for 599 now.  VDOPT f_53c9, VMAZE3 f_ba1d, VTREA f_af45, VINIT f_53ef.  A saved game with more than 511
-   changes must not be loaded with an older version.
-17. The game locked up in fights when 13 pictures (monsters, spells, a door) had to be drawn at once; the list has 12.  Now the
-   13th is left out of that frame.  VMEXE f_59c0.
-   Nos. 14 to 17 are tested with testfix.py only, not in the running game.
-18. Things lying on the floor could vanish although they are needed.  The list holds 127 for all maps together; when it is full the
-   next thing dropped takes the place of another.  Story items carry a mark against this, but 27 useful ones do not: the INN, IRON,
-   PEWTER, BRASS and SILVER KEY, KEY OF LIGHT, HELAZOID'S BANNER, GOLDEN MEDALLION, CREDIT CARD, things to be used at one place and
-   what goes into SNAKESPEED.  And the choice, made by chance, nearly always fell on things dropped lately.  Now the oldest goes:
-   first an ordinary one on another map, then an ordinary one on this map, then one of the 27.  Nothing changes before the list is
-   full.  Where several things lie on one spot, the oldest is always picked up first.  Works for things already on the floor too.
-   VPCVW f_a3e5 f_a471, VDOPT f_8676 f_8702, VTREA f_8599 f_8625 (three copies).  Tested with testfix.py; dropping from the
-   character sheet with a full list also seen in the running game.
+ 7. Don BARLONE' could vanish with maps, *LEGEND* too, and the game could not be finished.  He never travels, but other people
+    bring him maps.  After his deal for 40000 gold, or once he had attacked the party, he was gone, with any map he still had or
+    got later.  Now he comes back within an hour of game time while he has a map, gives his maps away in the deal instead of
+    copies, and gets no more maps when he is gone.  Works in older saved games too.
+    Code: VMAZE3 comeback, keepmaps, f_fbe2; VMNPC f_7bd5 operation 37.
+    Tested: played (gone, back, the deal, the attack).
 
-Saved games are not affected, except as no. 16 says.
-Checked: testfix.py compares the fixed functions with the original ones, all as expected.  In the running game: start, load,
-dungeon, search, character sheet.  NOT yet seen in the running game: casting in the dungeon, chests, a meeting.
+ 8. The same loss with other people, in two ways.  Works in older saved games too.
+    a. H'JENN-RA, King ULGAR and MAGNA DANE never travel either, and were gone for good once they had attacked the party (MAGNA
+       DANE: once met).  Now they come back within an hour of game time while they have a map.
+    b. Anybody the party killed kept his maps, dead, if one of the party ran from that fight or the chest was left alone.  Now he
+       turns out to be alive, within an hour, with 10 to 19 strength.
+    Looked at and in order: DAME KE-LI (always there), XEN XHENG (travels after his story), all who travel, and fights among them
+    (the winner takes the maps).
+    Code: VMAZE3 comeback, keepmaps.
+    Tested: played (five such people back in an edited saved game, MAGNA DANE met again).  NOT yet seen: running from a real
+    fight after the kill.
+
+ 9. Things on the floor could vanish although they are needed.  The list holds 127 for all maps together; when it is full, the
+    next thing dropped takes the place of another.
+    - Story items carry a mark against this, but 27 useful ones do not: the INN, IRON, PEWTER, BRASS and SILVER KEY, KEY OF LIGHT,
+      HELAZOID'S BANNER, GOLDEN MEDALLION, CREDIT CARD, things to be used at one place, and what goes into SNAKESPEED.
+    - Before, the choice was made by chance and nearly always fell on things dropped lately.
+    - Now the oldest goes: first an ordinary one on another map, then an ordinary one on this map, then one of the 27.
+    - Where several things lie on one spot, the oldest is always picked up first.
+    Nothing changes before the list is full.  Works for things already on the floor too.
+    Code: VPCVW f_a3e5 f_a471, VDOPT f_8676 f_8702, VTREA f_8599 f_8625 (three copies).
+    Tested: testfix; played (dropping from the character sheet with a full list).
 
 
-WANTED NEXT (not in the code yet)
-- Fighter double damage bug.  This is a no-brainer.  (Part 2, no. 5 and part 3, no. 1: the party's Fighters are safe through the
-  patched data; the faulty test in VMEXE f_c9a9 is still there.)
-- Dropping critical items.  (Not looked into yet.)
+C. Spells and gifts
+-------------------
+10. WATCHBELLS woke only one character when cast outside combat.  Now it works on everybody, as it always did in combat.
+    Code: VDOPT f_6d16, VTREA f_93af, VPCVW f_7244.   Tested: testfix.
+
+11. Cancelling "which character?" for a spell still cast it, on memory in front of the party, and took the spell points and
+    stamina.  Now it costs nothing.
+    Code: VDOPT f_9624 (dungeon), VTREA f_9b1f (chests).   Tested: testfix.
+
+12. A gift never changed the standing with the person's people.  Now +5 to +9 per gift, whatever it is worth.
+    Code: VMNPC2 f_abbb.   Tested: testfix.
+
+13. A very expensive gift turned negative and made the person hate the giver.  (Kind of like Gandhi in Civilization!)  Its effect
+    is now limited to 200; the scale is -100 to 100.
+    Code: VMNPC2 f_abbb.   Tested: testfix.
 
 
-PART 2 - THE THIRD-PARTY PATCH (files dated 2017-04-01, SCENARIO.DBS 2017-04-09)
---------------------------------------------------------------------------------
-Found as hand-written machine code in DS.EXE, VBASE, VMAZE, VMELE, VMNPC, VPCLV, VPCMK, VPCVW and VPOPS; kept as #asm blocks.
-VINIT, VDOPT, VMEXE, VMEXT and VTREA show no patch.  The author is unknown and left no notes.
+D. Conveniences (not bug fixes)
+-------------------------------
+14. New characters are named at the end, after YES to "SAVE THIS CHARACTER?", not before the race.  An empty name or one already
+    in use gives a message and asks again (the original went back to the menu); CANCEL returns to the save question.
+    Code: VPCMK askname, f_b342, f_b6ba.   Tested: played.
 
-There is no unpatched copy to compare with.  What the patched code DOES is certain; what it replaced mostly is not.
+15. V shows the map while exploring, as using a JOURNEY MAP KIT does.  Anybody in the party may carry the kit; the detail follows
+    the highest MAPPING skill among those able to act.  Without a kit there is only a message.  V, ENTER, ESC or a click closes
+    the map.
+    Code: VMAZE (main loop), VDOPT mapkey, mapdone.   Tested: played.
+
+16. Q saves quickly while exploring, as QUICKSAV.DBS beside the other saved games; Q in the window LOAD SAVEGAME loads it.  The
+    usual file and its name stay as they are.
+    Code: VBASE quicksave, f_88d3, f_8036, f_5f3e.   Tested: played.
+
+17. Arrows and ENTER work in the menus with a mouse present too.  The arrows put the mouse pointer on the next button, ENTER
+    presses the button under it.  In lists, up and down choose the next row and scroll.  Screens that use these keys themselves
+    (walking, character sheet) keep them.
+    Code: DS f_0954, keymove, listmove.   Tested: played.
+
+18. Less waiting.  Any key ends the wait after most messages (before: ENTER, ESC or a click), and while exploring the key also does
+    its own work.  "SEARCHING" takes 1 second instead of 3.  Story texts and talks are as before.
+    Code: VMAZE keywait, DS f_07a5, VDOPT f_530a, VMEXT f_562d, VTREA f_5932, VMELE f_5149, VMEXE f_6aa6.
+    Tested: played (exploring, combat).
+
+
+E. Wanted next (not in the code yet)
+------------------------------------
+- Extra damage against Fighters: take the faulty test itself out (part 3, no. 1).
+
+
+PART 2 - THE 2017 FAN PATCH
+===========================
+Files dated 2017-04-01, SCENARIO.DBS 2017-04-09.  The author is unknown and left no notes.  There is no unpatched copy to compare
+with: what the patched code DOES is certain, what it replaced mostly is not.
+
+Found as hand-written machine code in DS.EXE, VBASE, VMAZE, VMELE, VMNPC, VPCLV, VPCMK, VPCVW and VPOPS.  VINIT, VDOPT, VMEXE, VMEXT
+and VTREA show no patch.
+
 
 A. Certainly changed: the original code is still visible, or the result cannot be original
+------------------------------------------------------------------------------------------
  1. Copy protection: every answer is right.  DS f_2a11.
- 2. Introduction scenes are skipped; music and main screen remain.  VBASE f_dfbb.
+ 2. The story scenes before a new game are skipped; music and main screen remain.  VBASE f_dfbb.  (Native version: shown again.)
  3. Personal skill points (skills 18-23) are rolled, then set to 0 unless one of those skills is above 0.  The original code
     left them out with a test that is still there but no longer works.  VPCLV f_9187, VPCMK f_a5c7.
- 4. Stamina percentage on the character sheet is right for large stamina.  VPCLV and VPCVW (f_55b9, f_608d).
+ 4. The stamina percentage on the character sheet is right for large stamina.  VPCLV f_55b9, VPCVW f_608d.
     (The same sum at a level-up was missed: part 3, no. 4.)
+ 5. The number of attacks has a highest value, by class and level, as the number of swings has; the original worked the limit out
+    and did not use it.  Initiative is set in the same place: speed + level, the level counting for at most 15.
+    VPCLV f_7b61 (level-up), VPCMK f_9fdc (new character).
+
 
 B. Very likely changed: data
- 5. All 556 monster attacks in SCENARIO.DBS have the value 50 as "kind of enemy hit harder", which matches nothing.  With the
+----------------------------
+ 6. All 556 monster attacks in SCENARIO.DBS have the value 50 as "kind of enemy hit harder", which matches nothing.  With the
     value 0, as on ordinary weapons, every monster would roll one extra time for damage against Fighters (class 0).
-    The faulty test itself is still in VMEXE f_c9a9: part 3, no. 1.
+    The faulty test itself is still there: part 3, no. 1.
 
-C. Rules that sit in patched code: they may be new, or Sir-Tech's own rules rewritten
-   Races
- 6. Human: may use any weapon or ammunition (item types 0-4) whatever its class, race and sex limits.
+
+C. Rules in patched code: they may be new, or Sir-Tech's own rules rewritten
+----------------------------------------------------------------------------
+Races
+ 7. Human: may use any weapon or ammunition (item types 0-4) whatever its class, race and sex limits.
     VPCVW f_95ba f_c111, VMNPC2 f_955b f_a5b8.
- 7. Human: stats rise up to 20 at a level-up, others up to 18; at most 3 tries for one that can rise.  VPCLV f_9d0c.
- 8. Gnome: may use any amulet or ring (item type 5).  Same places as no. 6.
- 9. Gnome: the item worn as MISC gives double resistance, and 1 point of armour if it has none.
+ 8. Human: stats rise up to 20 at a level-up, others up to 18; at most 3 tries for one that can rise.  VPCLV f_9d0c.
+ 9. Gnome: may use any amulet or ring (item type 5).  Same places as no. 7.
+10. Gnome: the item worn as MISC gives double resistance, and 1 point of armour if it has none.
     VPCVW f_9a86, VPCLV f_7c53, DS f_1823.
-10. Dwarf: timed conditions wear off 3 times as fast outside combat, and 1 more per round in combat.  VMAZE f_69a3, VMELE f_6efb.
-11. Hobbit: +2 stamina per 10 minutes, +1 per round in combat.  VMAZE f_69a3, VMELE f_6efb.
-12. Rawulf: double level-based recovery of hit points while resting.  VPCMK f_aad1, VMAZE f_6cdb.
-13. Everybody: the hourly recovery of hit points depends on level, and on vitality above 15.  VMAZE f_6cdb.
-   Classes, at the start of a fight if awake (VMELE f_5cae)
-14. Mage: the party gets a fire, ice or air shield (one at random) of strength level + 15, at most 75.
-15. Priest with piety 16 or more: each member gets bonus damage, 1 to (piety - 14) / 2.
-16. Bard with personality 16 or more: each member gets bonus initiative, 2 to personality - 14.
-17. Bishop: Anti-Magic on the first enemy group, strength level / 4 + 1, at most 10.
-   Classes, other
-18. Lord: regenerates 1 hit point per 10 minutes if no item worn regenerates.  VPCVW f_9a86, DS f_1823.
-19. Fighter: keeps all actions when fighting with one weapon; other classes lose the last one if they have 3 or 4 (not when
+11. Dwarf: timed conditions wear off 3 times as fast outside combat, and 1 more per round in combat.  VMAZE f_69a3, VMELE f_6efb.
+12. Hobbit: +2 stamina per 10 minutes, +1 per round in combat.  VMAZE f_69a3, VMELE f_6efb.
+13. Rawulf: double level-based recovery of hit points while resting.  VPCMK f_aad1, VMAZE f_6cdb.
+14. Everybody: the hourly recovery of hit points depends on level, and on vitality above 15.  VMAZE f_6cdb.
+
+Classes
+15. At the start of a fight, if awake (VMELE f_5cae):
+    - Mage: the party gets a fire, ice or air shield (one at random) of strength level + 15, at most 75.
+    - Priest with piety 16 or more: each member gets bonus damage, 1 to (piety - 14) / 2.
+    - Bard with personality 16 or more: each member gets bonus initiative, 2 to personality - 14.
+    - Bishop: Anti-Magic on the first enemy group, strength level / 4 + 1, at most 10.
+16. Lord: regenerates 1 hit point per 10 minutes if no item worn regenerates.  VPCVW f_9a86, DS f_1823.
+17. Fighter: keeps all actions when fighting with one weapon; other classes lose the last one if they have 3 or 4 (not when
     throwing or shooting).  VPOPS f_8757.
-   Combat orders (VPOPS f_8757)
-20. Initiative and number of actions of the party.
-21. Who may hide: Thief, Ranger, Bard, Monk, Ninja, and anybody with Ninjutsu above 0.
-22. Which ammunition fits which launcher.
-23. Frightened characters may run in spite of their orders; personality lowers the chance.
-24. Signs of active shields beside the order menu.
-   Items (VPCVW)
-25. Learning a spell from a book: the class must fit and the level must be at least twice the spell's; its cost is added to the
-    points of its realm (at most 999).  f_8d45.
-26. Special powers 18 (faster return of spell points in every realm), 19 (to-hit value 1 to 5 better) and 40 and up
+
+Combat orders (VPOPS f_8757)
+18. Initiative and number of actions of the party in each round; which ammunition fits which launcher; signs of active shields
+    beside the order menu.
+19. Who may hide: Thief, Ranger, Bard, Monk, Ninja, and anybody with Ninjutsu above 0.
+20. Frightened characters may run in spite of their orders; personality lowers the chance.
+
+Items (VPCVW)
+21. Learning a spell from a book: the class must fit and the level must be at least twice the spell's; its cost is added to the
+    points of its realm (at most 999).  f_8d45.  (Its crash is fixed: part 1, no. 1.)
+22. Special powers 18 (faster return of spell points in every realm), 19 (to-hit value 1 to 5 better) and 40 and up
     (+3 to +6 to a skill).  f_a097.
-   Display
-27. Order in which the condition signs are shown on the character sheet.  VPCLV f_55b9, VPCVW f_608d.
+
+Display
+23. Order in which the condition signs are shown on the character sheet.  VPCLV f_55b9, VPCVW f_608d.
 
 
 PART 3 - ORIGINAL BUGS, NOT FIXED
----------------------------------
+=================================
 With an effect on play
  1. "Hits this kind harder" has no value for "nothing special": 0 also means Fighter.  So all ordinary weapons of the party roll
     once more for damage against the 21 monster records of kind 0 (T'Rang, Umpani, Gorn Spearman and Leader, Rattkin Leader,
-    Paluke, Boerigard).  Fighters in the party are safe because of part 2, no. 5.  VMEXE f_c9a9.  Found by reading, not measured.
+    Paluke, Boerigard).  Fighters in the party are safe because of part 2, no. 6.  VMEXE f_c9a9.  Found by reading, not measured.
  2. A spell or breath that hits part of a group never hits its last member.  VMEXE f_7617.
  3. Faeries imported from Bane do not get their reduced carrying capacity: the race is tested before it is copied.  VBASE f_6ff6.
  4. The stamina percentage shown at a level-up is wrong from 328 stamina on.  VPCLV f_9627.
@@ -152,19 +215,40 @@ With an effect on play
  6. In talks, an answer can end the meeting for sure when one of two values is bad and the other is 0 or more.  VMNPC2 f_b7c1.
  7. Event operation 12 (pay) with amount 0 charges the speaker the last member's share once more.  VMNPC f_7bd5.
  8. When wandering NPCs meet, one's hit points are compared with half of its own, so the test is always true.  VMAZE3 f_f601.
+
 Without much effect
  9. Resting works out the hours of sleep owed and never uses them.  VMAZE f_6cdb.
 10. Several calls leave out arguments, so the function reads leftovers.  VMAZE3 f_c589 f_ef3e, VMEXE f_bf7a.
+    (Native version: the missing ones are 0.)
 11. A sum is used without a starting value.  VPCVW f_c0b3.
 12. One chest trap draws its missile on the wrong side.  VTREA f_652e.
 13. Harmless: ~ written for !.  VMAZE f_5fd5.
 
 
-PART 4 - SOURCE ONLY, SAME GAME
--------------------------------
+PART 4 - THE NATIVE VERSION (Windows and Linux)
+===============================================
+Built from the same game/src, so parts 1 to 3 hold, with the same data files and saved games.  It differs from the DOS build in this:
+
+ 1. The story before a new game, which the 2017 patch skips, is shown again with its music: for a new party, and for parties from
+    each of Bane's endings.  port/replace/VBASE_f_dfbb.c
+ 2. Music always plays on an emulated AdLib chip, and sounds as on a sound card, also when the game is set to Roland or the PC
+    speaker.  port/edits.txt, port/src/snd.c
+ 3. Arguments left out of a call (part 3, no. 10) are always 0, not leftovers.  port/gen.py
+ 4. The random numbers start from the date and time, as the game's clock starts at 0 each time.  port/src/low.c
+ 5. C:\DSAVANT in the game's settings means the folder DSAVANT inside the game folder, or the game folder itself.
+    port/src/aztec.c
+
+How it is built and tested: PORTING.md.  The edits to the game's text it needs are in port/edits.txt, the patch's machine code
+rewritten in C in port/replace/.
+
+
+PART 5 - NOTES FOR PROGRAMMERS
+==============================
+These changes to game/src do not change the game:
 - The addresses written as numbers in the patch's machine code are names now (about 150), so code and tables may move.
   Checked: both trees build the same bytes as before, and the addresses follow when the tables are made larger.
 - The test for personal skill points (part 2, no. 3) is C in game/src: the machine code held the address of a text.
 - For room in DS.EXE the copy protection functions stand in VINIT2.C and VBASE2.C, and the unused f_0660 is gone.
-- Still fixed in the machine code: sizes and positions of fields.  Changing the size or the order of struct pc (584 bytes),
-  slot (44), group, item in a pack (12) or spell (6) breaks the patched functions until they are rewritten.
+
+Still fixed in the patch's machine code (#asm blocks): sizes and positions of fields.  Changing the size or the order of struct pc
+(584 bytes), slot (44), group, item in a pack (12) or spell (6) breaks the patched functions until they are rewritten.
