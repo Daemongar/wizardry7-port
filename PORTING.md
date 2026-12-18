@@ -37,8 +37,8 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 5. The 2017 patch's machine code in C. **Done:** all 23 functions (`port/replace/`).
 6. Sound and music. **Done:** `PLAY.DRV` in C (`port/src/snd.c`, notes in `port/PLAY.md`), the AdLib chip by Nuked OPL3.
 7. Windows and Linux releases. **The Windows program is built** (`port/mingw.cmake`) and tried under Wine: the same text,
-   screens and saved games as on Linux; then built and played on Windows 11. Test versions are published: `v0.2.0` for
-   Windows, `v0.1.0` for both; still to do: the Linux download of `v0.2.0`, and a full release.
+   screens and saved games as on Linux; then built and played on Windows 11. Test versions are published for
+   both, the newest `v0.2.0`; still to do: a full release.
 
 ## How it is built
 

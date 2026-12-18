@@ -1,39 +1,13 @@
-# Handoff: the native port, next stop Linux
+# Handoff: the native port
 
-Written 2026-12-18, on Windows. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
+Written 2026-12-18, on Linux. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
 each file does.
 
 ## Where it stands
 
 The port works on Linux and on Windows 11, with sound, music and the story. The test version `v0.2.0` is on the Releases page (a
-pre-release; the repository is private, so sign in), **for Windows only so far**. Everything is in `main`; nothing in
+pre-release; the repository is private, so sign in), for Windows and Linux, both built from the tag. Everything is in `main`; nothing in
 the clone on the Windows PC is left uncommitted.
-
-## Do this first on Linux: the download for v0.2.0
-
-1. `git status` must show nothing unsaved. Then:
-
-       git fetch origin --tags
-       git switch main && git pull --ff-only
-       git switch --detach v0.2.0
-
-2. Build into a **new** folder, as `build` may hold an older version's, and test. `GAME` in `paths.cfg` (not in git) names a copy
-   of the game folder with `SAVEGAME.DBS` in it:
-
-       cmake -B build/v0.2.0 && cmake --build build/v0.2.0 --target package
-       port/tests/load_save.sh build/v0.2.0/wiz7      # should end: OK: loaded, saved, the same: ...
-
-3. Unpack `build/v0.2.0/wiz7-linux-x86_64.tar.gz` into a copy of the game folder and start it once.
-4. The owner has agreed to `v0.2.0` going out, Windows first and the Linux file later. Ask once more before adding it:
-
-       gh release upload v0.2.0 build/v0.2.0/wiz7-linux-x86_64.tar.gz
-       git switch main
-
-5. Afterwards, say so in three places: the release notes (the paragraph "Linux: there is no Linux download ..."), `README.md`
-   ("for now in v0.1.0 only") and `PORTING.md` (step 7).
-
-To try on Linux: `WIZ7_SCREEN=n`, the screen the window opens on. It is new and was only seen on Windows; on Wayland the desktop
-may place windows itself.
 
 ## Done on Windows (Windows 11)
 
@@ -53,6 +27,9 @@ may place windows itself.
   73,017 random calls. Details and limits in `port/VGA.md`.
 - Step 7 begun: `port/mingw.cmake`, and `--target package` for the downloads. Both are published as the pre-release
   `v0.1.0`, made from `440cffe`.
+- The Linux download of `v0.2.0`: `load_save.sh` OK with three saved games, 6,604 random drawing calls without a difference, and
+  its window opens. The owner played the Linux download of `v0.1.0` by hand, all good, and saved a game under a new name; the
+  program of `v0.2.0` differs from it only in where the window opens. `WIZ7_SCREEN=2` opens on the second screen (X11, or XWayland; the window was seen by `xwininfo`).
 - The branch `windows-check` is merged into `main` and not needed any more; the owner decides on deleting it. From it comes, among
   other things, the story before a new game: **the owner wants it kept**.
 
@@ -60,7 +37,10 @@ may place windows itself.
 
 1. A party from *Bane of the Cosmic Forge* is untried: the owner has no saved game from it.
 2. A full release in place of the test versions, when the owner says so. Nobody has played the port through yet.
-3. Wanted in the game itself: the extra damage against Fighters (`game/FIXES.txt`, part 1 E).
+3. After `v0.2.0`: the extra damage against Fighters is fixed in `game/src` (`game/FIXES.txt`, part 1, no. 19), so it is not in the
+   downloads of `v0.2.0` yet. The DOS build has not been made with it.
+   Tried on Linux with the unpatched copy from Steam: works (saved games, scripted play, drawing). Not tried with it: a new character
+   and a new game, and Windows. Its program files could settle which rules are the patch's (`game/FIXES.txt`, part 2 C).
 4. An idea offered, not decided: a real installer, which asks for the game folder, makes the copy and a Start menu entry. The
    downloads now are only unpacked.
 5. An idea offered, not decided: Esc skips the whole story. Now it turns one page of about 30, as in the original.

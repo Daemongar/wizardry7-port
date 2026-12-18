@@ -13,12 +13,13 @@ readable C source that compiles to the original files, byte for byte. The game c
 ## Install and play
 
 You need your own copy of the DOS version of *Crusaders of the Dark Savant* (sold today together with *Wizardry 6*). No game
-files are in this repository or its downloads. The port has been tried with a copy that has the 2017 fan patch; other releases
-have not been tried.
+files are in this repository or its downloads. The port has been tried with a copy that has the 2017 fan patch, and
+with the unpatched copy sold on Steam: both work. The rules of the patch are part of this program either way, but monsters come from
+your copy, and some are tougher and give less experience without the patch. Other releases have not been tried.
 
 1. Download the newest version from the [Releases page](https://github.com/Daemongar/wizardry7-port/releases):
    - Windows (64-bit): `wiz7-windows-x64.zip`
-   - Linux (64-bit Intel/AMD): `wiz7-linux-x86_64.tar.gz`, for now in v0.1.0 only. It needs SDL2 from your package manager (Debian and Ubuntu:
+   - Linux (64-bit Intel/AMD): `wiz7-linux-x86_64.tar.gz`. It needs SDL2 from your package manager (Debian and Ubuntu:
      `libsdl2-2.0-0`).
 2. Make a **copy** of your game folder, the one with `VGA.DRV`, `MSG.DBS` and `SCENARIO.DBS` in it.
 3. Unpack the download and put its files into that copy.
