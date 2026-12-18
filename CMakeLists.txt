@@ -27,7 +27,7 @@ add_custom_command(
 	OUTPUT ${GEN_C} ${GEN}/proto.h ${GEN}/low.h ${GEN}/vgapal.h
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/port/gen.py ${SRC} ${GEN}
 	DEPENDS ${GAME_C} ${GAME_H} ${SRC}/ALIAS.TXT ${SRC}/DSLOW.ASM ${PORT_C} ${PORT_REPLACE}
-		${CMAKE_SOURCE_DIR}/port/gen.py ${CMAKE_SOURCE_DIR}/port/edits.txt
+		${CMAKE_SOURCE_DIR}/port/gen.py ${CMAKE_SOURCE_DIR}/port/edits.txt ${CMAKE_SOURCE_DIR}/port/alias.txt
 		${CMAKE_SOURCE_DIR}/port/lib.txt ${CMAKE_SOURCE_DIR}/port/low.txt
 	COMMENT "Turning game/src into C for this compiler"
 	VERBATIM)

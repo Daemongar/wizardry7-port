@@ -135,7 +135,7 @@ def defined(t, hdr=''):
     return names
 
 alias = {}
-for line in open(os.path.join(SRC, 'ALIAS.TXT')):
+for line in open(os.path.join(SRC, 'ALIAS.TXT')).readlines() + open(os.path.join(PORT, 'alias.txt')).readlines():
     m = re.match(r'(\w+)_ = (\w+)_ \+ (\d+)', line)
     if m: alias[m.group(1)] = (m.group(2), int(m.group(3)))
 
@@ -234,6 +234,8 @@ for f, t in text.items():
             new = head + '{\n\tport_missing("' + (f'{g} ' if g != 'DS' else '') + name + '");\n\treturn 0;\n}\n'
             missing.append(f'{g} {name}')
         t = t[:a] + new + t[b:]
+    # the BIOS clock: DOS read it from memory, which the timer moved; the port asks for it (port/src/sys.c)
+    t = re.sub(r'(?<!far )(?<!long )\*g_0002\b', 'port_clock()', t)
     t = retype(t)
     t = ''.join(RENAME.get(s, s) if is_id(s) else s for s in toks(t))
     for h in headers: t = t.replace(f'#include "{h}"', f'#include "{g}_{h}"')

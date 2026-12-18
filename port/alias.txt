@@ -1,0 +1,10 @@
+# Like game/src/ALIAS.TXT, for the port: names that DOS kept right after a DS.C array, which the game reads as part of
+# it (indexes past its end). port/edits.txt makes the array the full size; these names become macros on its parts.
+g_9064_ = g_9060_ + 4
+g_0606_ = g_05fe_ + 8
+# The header of PCFILE.DBS, read as 24 bytes into g_906e and on into the variables after it: record size, number of
+# records, where they start, and a used flag for each.
+g_906e_ = port_pcfile_ + 0
+g_9070_ = port_pcfile_ + 2
+g_9072_ = port_pcfile_ + 4
+g_9076_ = port_pcfile_ + 8

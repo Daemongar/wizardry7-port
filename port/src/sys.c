@@ -183,6 +183,22 @@ void sys_wait_ms(unsigned ms)
 	tick();
 }
 
+/* The game reads the BIOS clock (*g_0002) in its own waiting loops, which DOS's timer moved on; gen.py makes each
+ * read a call here. Asked again within the same millisecond, it rests one, as a DOS loop on the clock took no more of
+ * the machine than that; fast: each read moves the clock on a thousandth of a second, as a look for a key does. */
+i32 port_clock(void)
+{
+	static Uint32 last;
+	if (fast) skipped += 1;
+	else {
+		if (SDL_GetTicks() == last) SDL_Delay(1);
+		last = SDL_GetTicks();
+		sys_poll();
+	}
+	tick();
+	return port_ticks;
+}
+
 /* ---- keys: from the script, or typed in the window ----------------------------------------------------------------- */
 static int next_key(int take)
 {

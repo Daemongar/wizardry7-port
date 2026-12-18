@@ -11,8 +11,9 @@ trap 'rm -rf "$T"' EXIT
 cp -r "$GAME"/. "$T"/
 cd "$T"
 before=$(md5sum < SAVEGAME.DBS)
-# space: past the title; down, enter: LOAD SAVEGAME; X, enter: the copy protection; enter: LOAD; Q: quick save
-WIZ7_NOMOUSE=1 WIZ7_FAST=1 WIZ7_TEXT=1 WIZ7_KEYS=' {DOWN}{ENTER}X{ENTER}{ENTER}Q' "$BIN" > out.txt 2> err.txt || true
+# spaces: past the title and the credits; down, enter: on to the menu; down twice, enter: LOAD SAVEGAME; X, enter: the copy
+# protection; enter: LOAD; Q: quick save
+WIZ7_NOMOUSE=1 WIZ7_FAST=1 WIZ7_TEXT=1 WIZ7_KEYS='  {DOWN}{ENTER}{DOWN}{DOWN}{ENTER}X{ENTER}{ENTER}Q' "$BIN" > out.txt 2> err.txt || true
 grep -q -- "--- overlay VMAZE" out.txt || { echo "FAIL: the maze was not reached"; tail -5 out.txt err.txt; exit 1; }
 grep -q "SAVING" out.txt || { echo "FAIL: no save"; exit 1; }
 after=$(md5sum < SAVEGAME.DBS)
