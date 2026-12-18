@@ -91,8 +91,9 @@ seen, nothing is drawn.
 `port/tests/vgacmp.c` gives every drawing call to `port/src/vga.c` and to the player's `VGA.DRV`, and compares the back
 buffer, the screen and the colours after each; for fades, at each step too. No difference was left in:
 
-- 16 scripted games with random keys, from several saved games: 6.4 million calls. They walked, rested, fought, and
+- 18 scripted games with random keys, from several saved games: 6.7 million calls. They walked, rested, fought, and
   looked at the map and the characters; the overlays reached include `VMEXE`, `VTREA`, `VPCLV` and `VMNPC`.
+- the story before a new game, all four versions: 165,279 calls, the way there included;
 - 8 batches of random calls (seeds 11-16, 21, 22) over the game's fonts, pictures and walls: 73,017 calls.
 
 It found one fault, in the clip box of entry 6 (above). Not compared:

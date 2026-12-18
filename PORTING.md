@@ -15,7 +15,7 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 | `DSLOW.ASM` | 2,400 lines of assembler | Rewritten in C: keyboard, mouse, timing, fonts, text unpacking, random numbers, bit fields |
 | `#asm` blocks of the 2017 patch | 40 blocks in 9 files | Rewritten in C, from the descriptions in `game/FIXES.txt` part 2 |
 | `VGA.DRV` | 18 KB, binary only | Taken apart and rewritten in C: all drawing (walls, monsters, fonts, effects), shown through SDL2 |
-| `PLAY.DRV` | 7 KB, binary only | Taken apart and rewritten: music and sound through an emulated AdLib chip (last; silent until then) |
+| `PLAY.DRV` | 7 KB, binary only | Taken apart and rewritten: music and sound through an emulated AdLib chip |
 | Overlays, EMS, far pointers | throughout | Gone: everything is linked into one program, memory is plain memory |
 
 ## Rules
@@ -49,7 +49,7 @@ For Windows, built on Linux with MinGW-w64 and the SDL2 development files for Mi
     cmake --build build-win
 
 `--target package` with either makes the download: the program, `port/PLAYING.txt` and the licenses, with `SDL2.dll` for
-Windows. No game files are in it. The program looks for the game's files in the folder it is started in, then in its own.
+Windows. No game files are in it. The program looks for the game's files in the folder given (`wiz7 FOLDER`), or in the one it is started in, then in its own.
 
 `port/gen.py` reads `game/src` (which it never changes) and writes modern C into `build/gen`:
 
@@ -70,7 +70,7 @@ Windows. No game files are in it. The program looks for the game's files in the 
 - `main.c`: start, `ovloader`. As in DOS, an overlay's variables start as they are in its file each time it runs (the
   Aztec loader read them from the .OVR again and zeroed the rest); `ovl.c`, generated, keeps a copy of each.
 - `aztec.c`: the Aztec C library. Files are found whatever the case of their names; a DOS path with a drive letter or
-  from the root (the game's settings hold `C:\DSAVANT\`) means the game folder.
+  from the root (the game's settings hold `C:\DSAVANT\`) means that folder inside the game folder, or the game folder itself.
 - `farmem.c`: far memory. DOS far addresses were longs; here they are 32-bit handles, so the game's sums on them work.
 - `low.c`: `DSLOW.ASM` in C: fonts, text unpacking, random numbers, bit fields, the keyboard buffer, waiting. It
   follows the assembler, quirks included (keys typed ahead, characters from 128 on in fonts).
@@ -82,6 +82,10 @@ Windows. No game files are in it. The program looks for the game's files in the 
 
 `port/low.txt` gives what each `DSLOW.ASM` routine takes and returns; every call is checked against it.
 
+On Windows: MSYS2 (UCRT64) with the packages `gcc`, `cmake`, `ninja`, `python` and `SDL2`. The build puts `SDL2.dll` beside
+`wiz7.exe`. Start the game as `wiz7 FOLDER`, or in the game folder. A folder `DSAVANT` in the game folder, as
+`game/install.sh` makes, holds the saved games (`C:\DSAVANT\` in the game's settings); without one they are in the game folder.
+
 ## Trying it without a window
 
 Run in a copy of the game folder:
@@ -90,22 +94,27 @@ Run in a copy of the game folder:
 
 - `WIZ7_KEYS`: the keys, each given once the game has settled; `{UP}` `{DOWN}` `{LEFT}` `{RIGHT}` `{ENTER}` `{ESC}` `{BS}`.
   When they run out and the game waits for one, the program ends.
-- `WIZ7_TEXT`: writes what the game prints, with its place on the screen, the keys and the overlays.
+- `WIZ7_TEXT`: writes what the game prints, with its place on the screen, the keys, the overlays and the songs.
 - `WIZ7_FAST`: no waiting; the clock moves on a thousandth of a second each time the game looks for a key.
 - `WIZ7_NOMOUSE`: as DOS without a mouse: menus by keys.
 - `WIZ7_SHOT=file.ppm`: the screen as shown, written when the keys run out (`port/tools/ppm2png.py` makes a PNG).
 - `WIZ7_SETTLE=n`, `WIZ7_PATIENCE=n`: how many times the game looks for a key before it gets the next one (3000), and
   before it counts as waiting when there are none left (200000). Lower is faster, for long scripts.
 - `WIZ7_WAV=file.wav`: the sound and music, written to a file (slower: a few seconds for each minute).
+- `WIZ7_SCRIPT=file`: keys and the mouse from a file, with pictures on the way, at the normal speed; its commands are in
+  `port/src/sys.c`. With `SDL_VIDEODRIVER=dummy` no window is shown.
 
 `port/tests/load_save.sh` loads the saved game, saves it again at once (quick save), and checks the new file is the same
-byte for byte, but for the game's clock and the player's folders and settings. A second argument names another saved game.
+byte for byte, but for the game's clock and the player's folders and settings: with music, without, and with the saved games
+in a `DSAVANT` folder. A second argument names another saved game.
 
 `cmake --build build --target wiz7-vgacmp` builds the port with the player's own `VGA.DRV` beside it, run in a small 8086
 interpreter (`port/tests/i8086.h`): every drawing call goes to both, and the pictures and colours are compared after each.
 Run it in a copy of the game folder, with the same variables as above, or with `VGACMP_RANDOM=1` for random calls. It
 ends with `OK` or `FAIL` and the number of calls; its other settings are at the top of `port/tests/vgacmp.c`.
 
-Where it stands: the game starts, loads the saved game, walks, rests, fights (tried: an ambush while resting, orders,
-a round), shows the character sheet, and saves. Everything is drawn, and sounds and music
-play. As in DOS, resting lasts as long as its music, about a minute, unless a key is pressed.
+Where it stands: the game starts, loads the saved game, walks, rests, fights, shows the character sheet, and saves. Everything
+is drawn, and sounds and music play; the title music agrees with a recording of the DOS game. As in DOS, resting lasts as long
+as its music, about a minute, unless a key is pressed. The story before a new game, which the 2017 patch skips in DOS, is shown
+again with its music (`port/replace/VBASE_f_dfbb.c`): for a new party, and for parties from each of Bane's endings. Enter, Esc or
+a click turns the page, as in the original.

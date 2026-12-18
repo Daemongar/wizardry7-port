@@ -3,34 +3,17 @@
 Written 2026-12-18, on Linux. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
 each file does. It replaces the handoff on the branch `windows-check`, written the same day for the way from Windows to Linux.
 
-## First: two branches did the same work
+## The two branches are one again
 
-The Linux session started from `main` and missed the branch **`windows-check`**, which only existed on GitHub, and its handoff.
-So both have their own step 6 (sound and music), both made after `aac2ebd`. Nothing is lost; they have not been merged.
+The Linux session first missed the branch `windows-check` and did step 6 (sound and music) a second time. Both are now merged into
+`main`: the sound is `main`'s (`port/src/snd.c` with Nuked OPL3); from `windows-check` come the story before a new game with its
+music (**the owner wants it kept**), the ship that climbs as it flies off, saved games in a `DSAVANT` folder, `wiz7 FOLDER`, the
+AdLib patches for music set to "Roland", other random numbers in each game, and `WIZ7_SCRIPT`. `opl.c`, that branch's sound chip,
+is gone; it stays in the history. Work on `main`; `windows-check` is not needed any more (the owner decides on deleting it).
 
-| | `main` (this one) | `windows-check` |
-|---|---|---|
-| Sound chip | Nuked OPL3, a copy (LGPL 2.1) | `opl.c`, written for the port |
-| Sound checked by | all 6 songs: same orders to the chip as `PLAY.DRV` | the same, and the title music against a recording of DOS |
-| Drawing checked against `VGA.DRV` | yes, `port/tests/vgacmp.c`, with one fault found and fixed (`f_4018`) | no |
-| `load_save.sh` | fixed: compares `QUICKSAV.DBS` | cannot fail: compares a file that Q never writes; but runs with music and without |
-| Downloads, Windows build from Linux | yes | no |
-| A missing game file | a message box; also looks beside the program | a line of text |
-
-Only `windows-check` has these:
-
-- the story before a new game, with its music, which the 2017 patch skips (`port/replace/VBASE_f_dfbb.c`). **The owner wants it kept.**
-- the ship that climbs as it flies off: `x = x--` in `port/edits.txt`
-- saved games in a `DSAVANT` folder inside the game folder (`port/src/aztec.c`). **`main` looks only in the game folder itself,
-  so it does not see saved games in such a subfolder**, which is where `game/install.sh` puts them
-- the game folder as an argument: `wiz7 FOLDER`
-- music set to "Roland" plays the AdLib patches (`port/edits.txt`)
-- `WIZ7_SCRIPT`: keys, mouse and pictures from a file, in a real window
-
-**Suggested:** merge `windows-check` into `main`, keep `main`'s `snd.c` with Nuked OPL3, and bring over the list above. Git
-reports conflicts in `CMakeLists.txt`, `PORTING.md`, `port/edits.txt`, `port/tests/load_save.sh` and, in `port/src`,
-`main.c`, `snd.c`, `sys.c` and `sys.h`. Not only there: files that merge by themselves may still call the other branch's sound
-code (`snd_start`, `snd_end`). The owner decides on the merge, and may want to listen to both first.
+Checked after the merge: `load_save.sh` with three saved games, on Linux and for the Windows program under Wine; all four versions
+of the story against `VGA.DRV`, no difference; scripted play, the same. The story was reached by a change in a scratch copy, not by
+starting a new game: that is still to be done by hand.
 
 ## Start on Windows
 
@@ -40,18 +23,20 @@ code (`snd_start`, `snd_end`). The owner decides on the merge, and may want to l
        git switch main
        git pull --ff-only
 
-2. Build with the same tools as before (MinGW gcc, CMake, Python 3, SDL2), into a **new** folder, as `build` there holds the other
-   branch's:
+2. Build with the same tools as before (MinGW gcc, CMake, Python 3, SDL2), into a **new** folder, as `build` there may hold
+   the old branch's:
 
        cmake -B build-win && cmake --build build-win
 
    `main` has been built for Windows only from Linux (gcc 13, SDL2 2.32.10), not yet on Windows itself.
-3. Set `GAME` in `paths.cfg` (not in git) to a **copy** of the game folder that has `SAVEGAME.DBS` in it, not in a subfolder.
+3. Set `GAME` in `paths.cfg` (not in git) to a **copy** of the game folder that has `SAVEGAME.DBS` in it: the
+   test takes that one and tries it in a `DSAVANT` subfolder as well.
 4. In Git Bash, with `python3` in the path:
 
-       port/tests/load_save.sh build-win/wiz7.exe     # should end: OK: loaded, saved, the same (...)
+       port/tests/load_save.sh build-win/wiz7.exe     # should end: OK: loaded, saved, the same: ...
 
-5. To play: copy `wiz7.exe` and `SDL2.dll` into the copy of the game folder and start it there.
+5. To play: copy `wiz7.exe` and `SDL2.dll` into the copy of the game folder and start it there,
+   or give the folder: `wiz7.exe C:\path\to\copy`.
 
 ## What to check on Windows, by hand
 
@@ -66,17 +51,15 @@ the title music. Nobody has looked at it or listened to it on Windows.
 ## Done on Linux
 
 - Sound and music, `port/src/snd.c`, notes in `port/PLAY.md`.
-- The drawing compared with the player's own `VGA.DRV`, run beside the port: no difference in 6.4 million calls of scripted play and
+- The drawing compared with the player's own `VGA.DRV`, run beside the port: no difference in 6.9 million calls of scripted play and
   73,017 random calls. Details and limits in `port/VGA.md`.
-- `load_save.sh` passes with four saved games on the final Linux and Windows builds (the latter under Wine).
 - Step 7 begun: `port/mingw.cmake`, and `--target package` for the downloads. Nothing is published.
 
 ## After that
 
-1. The merge above, then every check again: `load_save.sh`, `wiz7-vgacmp`.
-2. Importing a party from *Bane of the Cosmic Forge*, and saving a newly made character, by hand.
-3. The releases, when the owner says so.
-4. An idea offered, not decided: Esc skips the whole story. On `windows-check` it turns one page of about 30, as in the original.
+1. By hand: a new character made and saved, a new game with its story, and a party from *Bane of the Cosmic Forge*.
+2. The releases, when the owner says so.
+3. An idea offered, not decided: Esc skips the whole story. Now it turns one page of about 30, as in the original.
 
 ## Rules
 

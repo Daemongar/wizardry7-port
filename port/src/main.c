@@ -3,9 +3,9 @@
 #include <string.h>
 #include "port.h"
 #include "proto.h"
+#include "sys.h"
 
 #include "ovl.h"
-#include "sys.h"
 
 i16 game_main(void);
 
@@ -16,6 +16,7 @@ i16 ovloader(const char *name)
 	for (o = port_ovls; o->name; o++)
 		if (strcmp(o->name, name) == 0) {
 			if (getenv("WIZ7_TEXT")) printf("--- overlay %s\n", name);
+			sys_overlay = o->name;
 			o->vars(0);
 			return o->run();
 		}
@@ -37,8 +38,7 @@ void port_missing(const char *what)
 int main(int argc, char **argv)
 {
 	const struct port_ovl *o;
-	(void)argc; (void)argv;
-	sys_folder();
+	sys_folder(argc > 1 ? argv[1] : 0);
 	for (o = port_ovls; o->name; o++) o->vars(1);
 	game_main();
 	return 0;

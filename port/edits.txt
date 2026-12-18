@@ -48,6 +48,11 @@ FILE: VINIT.C
 + 	far_put(buf, x, (int)size);
 
 FILE: VBASE.C
+# x = x--: the game's compiler stored x and then took 1 off; others leave it as it was. The ship climbs as it flies off.
+- 			if (g_a5ea[4] > 50) g_a5ea[4] = g_a5ea[4]--;
++ 			if (g_a5ea[4] > 50) g_a5ea[4]--;
+- 			if (g_a5ea[4] > 40) g_a5ea[4] = g_a5ea[4]--;
++ 			if (g_a5ea[4] > 40) g_a5ea[4]--;
 - extern char far *g_0e1a;
 - extern char far *g_0e16;
 + extern long g_0e1a;

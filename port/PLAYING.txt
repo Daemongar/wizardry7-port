@@ -15,7 +15,8 @@ libsdl2-2.0-0).
 Windows may warn about a program from an unknown publisher, as this one is not
 signed.
 
-Saved games are the same files as in the DOS game, and stay in that folder.
+Saved games are the same files as in the DOS game, and stay in that folder,
+or in its DSAVANT folder if it has one.
 While exploring: Q saves quickly (Q in the load window loads it), V shows the map.
 
 Source code: https://github.com/Daemongar/wizardry7-port

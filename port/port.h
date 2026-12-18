@@ -41,6 +41,7 @@ int az_write(int fd, const void *buf, int n);
 i32 az_lseek(int fd, i32 pos, int how);
 int az_close(int fd);
 int az_unlink(const char *name);
+int az_exists(const char *name);
 i16 ovloader(const char *name);		/* runs the ovmain of that overlay */
 
 #include "low.h"			/* DSLOW.ASM, rewritten in C */
