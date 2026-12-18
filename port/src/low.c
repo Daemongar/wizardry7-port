@@ -13,7 +13,7 @@ i16 f_2e67(i16 flags)
 	sys_start();
 	seed2 = (u16)(port_ticks + 2);		/* seedclk: from the BIOS clock */
 	r = 1;					/* VGA (the game asks for EGA without flag 1: VGA all the same) */
-	if (flags != 4 && !getenv("WIZ7_NOMOUSE")) r |= 0x1000;	/* a mouse */
+	if (flags != 4 && sys_has_mouse()) r |= 0x1000;	/* a mouse */
 	f_392e(0);
 	return r;
 }

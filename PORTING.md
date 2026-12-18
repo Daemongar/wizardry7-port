@@ -29,8 +29,10 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 
 1. Build system (CMake, SDL2) and a program that compiles every game file, with stubs for screen, sound and DOS calls. **Done.**
 2. Files, memory and text: start-up runs, data files and saved games load. **Done.**
-3. Keyboard, mouse, timing.
+3. Keyboard, mouse, timing: an SDL2 window (4:3, resizable), DOS key codes, the mouse as the driver's handler kept it.
+   **Written;** to be tried by hand.
 4. `VGA.DRV`: fonts and menus first, then the 3D view, monsters and effects.  Compare screens with the DOS build.
+   **Every entry the game calls is written** (`port/src/vga.c`, notes in `port/VGA.md`); not yet compared with DOS.
 5. The 2017 patch's machine code in C.
 6. Sound and music.
 7. Windows and Linux releases.
@@ -76,9 +78,10 @@ Run in a copy of the game folder:
   When they run out and the game waits for one, the program ends.
 - `WIZ7_TEXT`: writes what the game prints, with its place on the screen, the keys and the overlays.
 - `WIZ7_FAST`: no waiting; the clock moves on a thousandth of a second each time the game looks for a key.
-- `WIZ7_NOMOUSE`: as DOS without a mouse: menus by keys (the mouse comes with step 3).
+- `WIZ7_NOMOUSE`: as DOS without a mouse: menus by keys.
+- `WIZ7_SHOT=file.ppm`: the screen as shown, written when the keys run out (`port/tools/ppm2png.py` makes a PNG).
 
 `port/tests/load_save.sh` loads the saved game, saves it again at once, and checks the file is the same byte for byte.
 
 Where it stands: the game starts, shows the title and the credits, the main menu, asks the copy-protection question,
-loads the saved game, enters the maze and moves; a quick save writes the same file. Nothing is drawn yet.
+loads the saved game, enters the maze and moves; a quick save writes the same file. Everything is drawn; there is no sound yet.

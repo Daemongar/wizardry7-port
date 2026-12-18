@@ -347,6 +347,17 @@ ovl.append('const struct port_ovl port_ovls[] = {')
 ovl += [f'\t{{"{g}", {g}_ovmain, vars_{g}}},' for g in sorted(ovl_files)]
 ovl.append('\t{0, 0, 0}\n};')
 open(os.path.join(OUT, 'ovl.c'), 'w').write('\n'.join(ovl) + '\n')
+# DSLOW.ASM's palette, for the port's VGA.DRV
+asm = open(os.path.join(SRC, 'DSLOW.ASM'), encoding='latin-1').read()
+part = asm[asm.index('vgapal\tdb'):asm.index('\nsetvga:')]
+vals = []
+for m in re.finditer(r'\bdb\s+([^;\n]*)', part):
+    for v in m.group(1).split(','):
+        v = v.strip()
+        vals.append(int(v[:-1], 16) if v.endswith('h') else int(v))
+if len(vals) != 768: raise SystemExit(f'DSLOW.ASM: vgapal has {len(vals)} values')
+open(os.path.join(OUT, 'vgapal.h'), 'w').write('/* generated from DSLOW.ASM: the palette set at the start */\nstatic const unsigned char vgapal[768] = {\n'
+    + ',\n'.join(', '.join(str(v) for v in vals[i:i + 24]) for i in range(0, 768, 24)) + '\n};\n')
 open(os.path.join(OUT, 'missing.txt'), 'w').write('\n'.join(missing) + '\n')
 open(os.path.join(OUT, 'padded.txt'), 'w').write('\n'.join(padded) + '\n')
 print(f'{len(text)} files, {len(plines)} functions, {len(missing)} with machine code still to write in C')
