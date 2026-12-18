@@ -38,7 +38,7 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 6. Sound and music. **Done:** `PLAY.DRV` in C (`port/src/snd.c`, notes in `port/PLAY.md`), the AdLib chip by Nuked OPL3.
 7. Windows and Linux releases. **The Windows program is built** (`port/mingw.cmake`) and tried under Wine: the same text,
    screens and saved games as on Linux; then built and played on Windows 11. Test versions are published for
-   both, the newest `v0.2.0`; still to do: a full release.
+   both, the newest `v0.2.0`; still to do: one with the latest fix to the game (`HANDOFF.md`), and a full release.
 
 ## How it is built
 

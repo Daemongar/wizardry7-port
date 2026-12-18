@@ -6,8 +6,12 @@ each file does.
 ## Where it stands
 
 The port works on Linux and on Windows 11, with sound, music and the story. The test version `v0.2.0` is on the Releases page (a
-pre-release; the repository is private, so sign in), for Windows and Linux, both built from the tag. Everything is in `main`; nothing in
-the clone on the Windows PC is left uncommitted.
+pre-release; the repository is private, so sign in), for Windows and Linux,
+both built from the tag. Everything is in `main`, which is ahead of that release by one change to the game: the extra damage against
+Fighters is fixed (`game/FIXES.txt`, part 1, no. 19).
+
+**Next: a release `v0.2.1` with that fix,** when the owner says so. The Linux download is built and tested, but only on the Linux PC
+(`build/v0.2.1`); the Windows program has not been built with the fix yet.
 
 ## Done on Windows (Windows 11)
 
@@ -23,13 +27,16 @@ the clone on the Windows PC is left uncommitted.
 ## Done on Linux
 
 - Sound and music, `port/src/snd.c`, notes in `port/PLAY.md`.
-- The drawing compared with the player's own `VGA.DRV`, run beside the port: no difference in 6.9 million calls of scripted play and
-  73,017 random calls. Details and limits in `port/VGA.md`.
+- The drawing compared with the player's own `VGA.DRV`, run beside the port: no difference in 8.0 million calls of scripted play and
+  87,493 random calls. Details and limits in `port/VGA.md`.
 - Step 7 begun: `port/mingw.cmake`, and `--target package` for the downloads. Both are published as the pre-release
   `v0.1.0`, made from `440cffe`.
 - The Linux download of `v0.2.0`: `load_save.sh` OK with three saved games, 6,604 random drawing calls without a difference, and
   its window opens. The owner played the Linux download of `v0.1.0` by hand, all good, and saved a game under a new name; the
-  program of `v0.2.0` differs from it only in where the window opens. `WIZ7_SCREEN=2` opens on the second screen (X11, or XWayland; the window was seen by `xwininfo`).
+  program of `v0.2.0` differs from it only in where the window opens. `WIZ7_SCREEN=2` opens on the second screen.
+- The unpatched copy sold on Steam compared with the patched one, and tried: `load_save.sh` OK, 8 scripted games without a difference in
+  3.5 million drawing calls. What the patch changed in the data is in `game/FIXES.txt`, part 2 B.
+- The Fighter fix: the rule was measured in scripted fights, before and after, with both copies.
 - The branch `windows-check` is merged into `main` and not needed any more; the owner decides on deleting it. From it comes, among
   other things, the story before a new game: **the owner wants it kept**.
 
@@ -37,13 +44,13 @@ the clone on the Windows PC is left uncommitted.
 
 1. A party from *Bane of the Cosmic Forge* is untried: the owner has no saved game from it.
 2. A full release in place of the test versions, when the owner says so. Nobody has played the port through yet.
-3. After `v0.2.0`: the extra damage against Fighters is fixed in `game/src` (`game/FIXES.txt`, part 1, no. 19), so it is not in the
-   downloads of `v0.2.0` yet. The DOS build has not been made with it.
-   Tried on Linux with the unpatched copy from Steam: works (saved games, scripted play, drawing). Not tried with it: a new character
-   and a new game, and Windows. Its program files could settle which rules are the patch's (`game/FIXES.txt`, part 2 C).
-4. An idea offered, not decided: a real installer, which asks for the game folder, makes the copy and a Start menu entry. The
+3. The DOS build has not been made with the Fighter fix.
+4. The unpatched copy: a new character and a new game are untried, and so is Windows.
+5. An idea offered, not decided: compare the program files of the two copies, to settle which rules are Sir-Tech's and which the
+   patch's (`game/FIXES.txt`, part 2 C).
+6. An idea offered, not decided: a real installer, which asks for the game folder, makes the copy and a Start menu entry. The
    downloads now are only unpacked.
-5. An idea offered, not decided: Esc skips the whole story. Now it turns one page of about 30, as in the original.
+7. An idea offered, not decided: Esc skips the whole story. Now it turns one page of about 30, as in the original.
 
 ## Where saved games are
 
@@ -56,7 +63,7 @@ the Linux sessions are on the Linux side only, those made on Windows in the `pla
 ## Rules
 
 - No game files and no compiler in git. Never work in the original game folder, only in copies.
-- The port never changes `game/src`: what it needs goes in `port/edits.txt`, `port/alias.txt` or `port/replace/`.
+- `game/src` changes only for the game itself (fixes, noted in `game/FIXES.txt`), never for the port: what that needs goes in `port/edits.txt`, `port/alias.txt` or `port/replace/`.
   `rebuild/` stays as it is.
 - Saved games and data files keep the DOS format.
 - Nothing is committed, pushed, merged or published without the owner's word.

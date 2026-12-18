@@ -2,7 +2,7 @@ CHANGES FROM THE ORIGINAL GAME
 ==============================
 Everything known to differ from Sir-Tech's game, and the original bugs that are still in it.
 
-  Part 1  Our changes                  bugs fixed (1-13) and conveniences (14-18)
+  Part 1  Our changes                  bugs fixed (1-13, 19) and conveniences (14-18)
   Part 2  The 2017 fan patch           was already in the copy of the game this source was made from
   Part 3  Original bugs, not fixed
   Part 4  The native version           what differs from the DOS build
@@ -16,7 +16,7 @@ rebuild/src as well.  Every line changed in part 1:  git diff --no-index rebuild
 
 PART 1 - OUR CHANGES
 ====================
-"Tested:" says how, in the DOS build:
+"Tested:" says how, in the DOS build (no. 19: in the native version):
   played     seen in the running game
   testfix    compared with the original code by game/testfix.py
 Not yet noted as seen in the running game: casting in the dungeon (no. 10, 11), chests (no. 4, 11), a meeting (no. 3, 12, 13).

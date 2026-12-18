@@ -13,9 +13,14 @@ readable C source that compiles to the original files, byte for byte. The game c
 ## Install and play
 
 You need your own copy of the DOS version of *Crusaders of the Dark Savant* (sold today together with *Wizardry 6*). No game
-files are in this repository or its downloads. The port has been tried with a copy that has the 2017 fan patch, and
-with the unpatched copy sold on Steam: both work. The rules of the patch are part of this program either way, but monsters come from
-your copy, and some are tougher and give less experience without the patch. Other releases have not been tried.
+files are in this repository or its downloads.
+
+**Which copy of the game?** Two have been tried, and both work: one with the 2017 fan patch, and the unpatched one sold on Steam
+(with that one, not yet making a character and starting a new game, and only on Linux). Other releases have not been tried.
+
+- The patch's rules for races, classes and attacks are part of this program, so you get them with either copy.
+- Monsters come from your copy. The patch changed 24 of the 250, mostly early ones: without it they hit harder, poison and
+  paralyse more often, or give less experience.
 
 1. Download the newest version from the [Releases page](https://github.com/Daemongar/wizardry7-port/releases):
    - Windows (64-bit): `wiz7-windows-x64.zip`
@@ -76,6 +81,9 @@ Bugs fixed:
   the party ran from. This also works in older saved games.
 - **Items vanishing from the floor**: once 127 items lie around, dropping another removes an old one. Keys and other useful
   items now go last, after all the ordinary junk, and the oldest goes first.
+- **Fighters hurt too much**: with an unpatched copy of the game, every monster rolled its damage once more against Fighters. The
+  same mistake gave the party's ordinary weapons extra damage against T'Rang, Umpani and a few others, so those fights are now a
+  little harder. *Newer than the v0.2.0 download: for now, build it yourself to have it.*
 - **Smaller fixes**: WATCHBELLS woke only one character outside combat; cancelling a spell's target still used the spell
   points; gifts never improved your standing with a person's people, and a very expensive gift made them hate you. 
 
@@ -104,8 +112,8 @@ native version above.
 
 - **The game**: your own copy of the DOS version of *Crusaders of the Dark Savant* (sold today together with *Wizardry 6*).
   The source was made from a copy with the 2017 fan patch (its `DS.EXE` has a SHA-256 starting with `278c92ee`). The build
-  takes only the data files (maps, monsters, pictures, text) from your copy. Other releases have not been tried; their data
-  files may differ.
+  takes only the data files (maps, monsters, pictures, text) from your copy. Other releases have not been tried with the
+  DOS build; their data files may differ.
 - **Aztec C86 4.2b**, the DOS compiler the game was written with, free from the Aztec C Museum (aztecmuseum.ca). Keep its
   folder named `AZTECC86`.
 - **DOSBox-X**, which runs both the compiler and the game.
