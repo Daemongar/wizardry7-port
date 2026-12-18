@@ -1,5 +1,9 @@
 # Wizardry VII: Crusaders of the Dark Savant, rebuilt from source
 
+> **This repository is the native port, in progress.** The aim is to run the game on Windows and Linux without DOSBox; see
+> [`PORTING.md`](PORTING.md). The finished DOS build lives in
+> [wizardry7-rebuild](https://github.com/Daemongar/wizardry7-rebuild), and everything below describes that DOS build.
+
 Remember *Wizardry VII: Crusaders of the Dark Savant* (Sir-Tech, 1992)? This project rebuilds the game's program as readable C
 source, which compiles back to the exact original files, byte for byte, with the same old DOS compiler. That made it possible to
 fix bugs that have been in the game since 1992, and to add a few conveniences. It is still the same game, with the same rules and
