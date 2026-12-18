@@ -5,13 +5,18 @@ each file does.
 
 ## Where it stands
 
-The port works on Linux and on Windows 11, with sound, music and the story. The test version `v0.2.0` is on the Releases page (a
-pre-release; the repository is private, so sign in), for Windows and Linux,
-both built from the tag. Everything is in `main`, which is ahead of that release by one change to the game: the extra damage against
-Fighters is fixed (`game/FIXES.txt`, part 1, no. 19).
+The port works on Linux and on Windows 11, with sound, music and the story. The test versions are on the Releases page (pre-releases;
+the repository is private, so sign in): `v0.2.0` for Windows and Linux, and `v0.2.1` **for Linux only so far**. The one change to the
+game in `v0.2.1`: the extra damage against Fighters is fixed (`game/FIXES.txt`, part 1, no. 19). Everything is in `main`.
 
-**Next: a release `v0.2.1` with that fix,** when the owner says so. The Linux download is built and tested, but only on the Linux PC
-(`build/v0.2.1`); the Windows program has not been built with the fix yet.
+**Next: the Windows download of `v0.2.1`.** The owner has agreed to it being added once it is built:
+
+1. `git fetch origin --tags`, then `git switch --detach v0.2.1` (first look that `git status` shows nothing unsaved).
+2. In MSYS2's UCRT64 terminal: `cmake -B build-v0.2.1 && cmake --build build-v0.2.1 --target package`
+3. `port/tests/load_save.sh build-v0.2.1/wiz7.exe`, and start the program from the unpacked zip once.
+4. `gh release upload v0.2.1 build-v0.2.1/wiz7-windows-x64.zip`, then `git switch main`.
+5. Say so in the release notes ("Windows: ..."), in `README.md` ("for now in v0.2.0 only", "not in the Windows download yet"), in
+   `PORTING.md` (step 7) and here.
 
 ## Done on Windows (Windows 11)
 

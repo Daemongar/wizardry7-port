@@ -23,7 +23,7 @@ files are in this repository or its downloads.
   paralyse more often, or give less experience.
 
 1. Download the newest version from the [Releases page](https://github.com/Daemongar/wizardry7-port/releases):
-   - Windows (64-bit): `wiz7-windows-x64.zip`
+   - Windows (64-bit): `wiz7-windows-x64.zip`, for now in v0.2.0 only
    - Linux (64-bit Intel/AMD): `wiz7-linux-x86_64.tar.gz`. It needs SDL2 from your package manager (Debian and Ubuntu:
      `libsdl2-2.0-0`).
 2. Make a **copy** of your game folder, the one with `VGA.DRV`, `MSG.DBS` and `SCENARIO.DBS` in it.
@@ -83,7 +83,7 @@ Bugs fixed:
   items now go last, after all the ordinary junk, and the oldest goes first.
 - **Fighters hurt too much**: with an unpatched copy of the game, every monster rolled its damage once more against Fighters. The
   same mistake gave the party's ordinary weapons extra damage against T'Rang, Umpani and a few others, so those fights are now a
-  little harder. *Newer than the v0.2.0 download: for now, build it yourself to have it.*
+  little harder. *New in v0.2.1, so not in the Windows download yet.*
 - **Smaller fixes**: WATCHBELLS woke only one character outside combat; cancelling a spell's target still used the spell
   points; gifts never improved your standing with a person's people, and a very expensive gift made them hate you. 
 
