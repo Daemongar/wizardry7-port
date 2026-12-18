@@ -100,9 +100,12 @@ the Linux sessions are on the Linux side only, those made on Windows in the `pla
 
 ## Left on the Windows PC
 
-- An earlier attempt at the port, uncommitted, in `wizardry7-rebuild/native` (branch `native-port`). Not needed to build; whether to
-  keep it is undecided.
+- An earlier attempt at the port, uncommitted, in `wiz-rebuild/wizardry7-rebuild` (branch `native-port`): the folder `native`, and
+  changes to `game/check.py`, `.gitignore` and nine files in `game/src`. They exist only there. Not needed to build; whether to keep
+  it is undecided.
 - Beside the clone, a folder `play`: the copy of the game folder used for playing and tests, with the program of `v0.2.1` in it.
   `paths.cfg` there names it.
 - Beside it too, `github-backup`: the release files and notes, and the history as it was put back on GitHub.
-- An older clone, `wiz-rebuild/wizardry7-port`, on the old branch `windows-check`: not to be pushed from.
+- The older clone `wiz-rebuild/wizardry7-port`, on the old branch `windows-check`, is gone: the owner deleted it. All its commits had
+  been pushed.
+- Git's name and e-mail address are set there for all repositories, the address being the owner's GitHub no-reply one.
