@@ -101,6 +101,7 @@ Run in a copy of the game folder:
 - `WIZ7_SETTLE=n`, `WIZ7_PATIENCE=n`: how many times the game looks for a key before it gets the next one (3000), and
   before it counts as waiting when there are none left (200000). Lower is faster, for long scripts.
 - `WIZ7_WAV=file.wav`: the sound and music, written to a file (slower: a few seconds for each minute).
+- `WIZ7_SCREEN=n`: the window opens on screen n, counted from 1 (without it, on 1, usually the main one).
 - `WIZ7_SCRIPT=file`: keys and the mouse from a file, with pictures on the way, at the normal speed; its commands are in
   `port/src/sys.c`. With `SDL_VIDEODRIVER=dummy` no window is shown.
 

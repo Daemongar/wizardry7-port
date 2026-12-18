@@ -7,6 +7,7 @@
  * WIZ7_PATIENCE=n: with no keys left, looks for a key before it counts as waiting for one (200000).
  * WIZ7_SETTLE=n: looks for a key before the next one is given (3000).
  * WIZ7_NOMOUSE=1: no mouse, as in DOS without one.
+ * WIZ7_SCREEN=n: the window opens on screen n, counted from 1 (1, usually the main one).
  * WIZ7_SCRIPT=FILE: keys and mouse from a file while the game runs as for a player (SDL_VIDEODRIVER=dummy: unseen). Its lines:
  *   wait MS / key CODE / arrow CODE / text ABC / move X Y / click X Y / shot FILE.ppm / quit
  *   skip VBASE: ESC again and again until that overlay runs
@@ -251,7 +252,10 @@ void sys_start(void)
 	t0 = SDL_GetPerformanceCounter();
 	vga_start();
 	if (!script) {
-		win = SDL_CreateWindow("Wizardry VII: Crusaders of the Dark Savant", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+		int screen = getenv("WIZ7_SCREEN") ? atoi(getenv("WIZ7_SCREEN")) - 1 : 0, at;
+		if (screen < 0 || screen >= SDL_GetNumVideoDisplays()) screen = 0;
+		at = SDL_WINDOWPOS_CENTERED_DISPLAY(screen);
+		win = SDL_CreateWindow("Wizardry VII: Crusaders of the Dark Savant", at, at,
 				       960, 720, SDL_WINDOW_RESIZABLE);
 		if (!win) fail(SDL_GetError());
 		ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
