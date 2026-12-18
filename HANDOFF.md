@@ -6,7 +6,7 @@ each file does.
 ## Where it stands
 
 The port works on Linux and on Windows 11, with sound, music and the story. The test versions are on the Releases page (pre-releases;
-the repository is private, so sign in): the newest is `v0.2.1`, for Windows and Linux. The one change to the
+the repository is public): the newest is `v0.2.1`, for Windows and Linux. The one change to the
 game in `v0.2.1`: the extra damage against Fighters is fixed (`game/FIXES.txt`, part 1, no. 19). Everything is in `main`.
 
 Nothing is half done. What could come next is under "After that".
@@ -23,7 +23,7 @@ Nothing is half done. What could come next is under "After that".
   Linux only.
 - New: `WIZ7_SCREEN`; SDL2's license now gets into a download built with MSYS2 (`CMakeLists.txt`).
 - `README.md` begins with the native version. `game/FIXES.txt` is put in order and numbered anew: numbers in commit messages up
-  to `d07f58d` are the old ones. The copy in `wizardry7-rebuild` has not been changed, so a merge from there may conflict in it.
+  to `8641f97` are the old ones. The copy in `wizardry7-rebuild` has not been changed, so a merge from there may conflict in it.
 
 ## Done on Linux
 
