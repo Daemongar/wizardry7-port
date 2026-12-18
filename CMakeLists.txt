@@ -2,6 +2,9 @@
 #   cmake -B build && cmake --build build
 cmake_minimum_required(VERSION 3.16)
 project(wiz7 C)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+	set(CMAKE_BUILD_TYPE Release CACHE STRING "Debug or Release" FORCE)
+endif()
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_EXTENSIONS ON)
@@ -35,6 +38,12 @@ add_custom_command(
 add_executable(wiz7 ${GEN_C} ${PORT_C} ${CMAKE_SOURCE_DIR}/port/nuked-opl3/opl3.c)
 target_include_directories(wiz7 PRIVATE ${CMAKE_SOURCE_DIR}/port ${GEN})
 target_link_libraries(wiz7 PRIVATE SDL2::SDL2)
+if(WIN32)
+	set_target_properties(wiz7 PROPERTIES WIN32_EXECUTABLE ON)	# no console window behind the game
+	# SDL2.dll beside the program, where Windows looks for it
+	add_custom_command(TARGET wiz7 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+		$<TARGET_FILE:SDL2::SDL2> $<TARGET_FILE_DIR:wiz7> VERBATIM)
+endif()
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 	# the game was written for a 16-bit compiler: it reads memory through other types and leaves return values out.
 	target_compile_options(wiz7 PRIVATE -fno-strict-aliasing -fwrapv
@@ -45,6 +54,26 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 		target_compile_options(wiz7 PRIVATE -fpermissive)
 	endif()
 endif()
+
+# the download: cmake --build build --target package
+install(TARGETS wiz7 RUNTIME DESTINATION .)
+install(FILES port/PLAYING.txt DESTINATION .)
+install(FILES port/nuked-opl3/LICENSE DESTINATION . RENAME LICENSE-Nuked-OPL3.txt)
+set(CPACK_GENERATOR TGZ)
+set(CPACK_PACKAGE_FILE_NAME wiz7-linux-${CMAKE_SYSTEM_PROCESSOR})
+if(WIN32)
+	set(CPACK_GENERATOR ZIP)
+	set(CPACK_PACKAGE_FILE_NAME wiz7-windows-x64)
+	install(FILES $<TARGET_FILE:SDL2::SDL2> DESTINATION .)
+	find_file(SDL2_LICENSE LICENSE.txt PATHS ${SDL2_DIR}/../../../.. NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
+	if(SDL2_LICENSE)
+		install(FILES ${SDL2_LICENSE} DESTINATION . RENAME LICENSE-SDL2.txt)
+	else()
+		message(WARNING "SDL2's LICENSE.txt was not found: add it to the download by hand")
+	endif()
+endif()
+set(CPACK_STRIP_FILES ON)
+include(CPack)
 
 # port/tests/vgacmp.c: the port beside the player's own VGA.DRV, every drawing call compared. Not built unless asked for:
 #   cmake --build build --target wiz7-vgacmp

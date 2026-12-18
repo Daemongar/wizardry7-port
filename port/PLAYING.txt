@@ -1,0 +1,23 @@
+WIZARDRY VII: CRUSADERS OF THE DARK SAVANT, native version
+
+This is the game's program only. You need your own copy of the DOS game for its
+data files (maps, monsters, pictures, text).
+
+To play
+  1. Make a copy of your game folder, so the original stays as it is. The right
+     folder is the one with VGA.DRV, MSG.DBS and SCENARIO.DBS in it.
+  2. Put the files of this download into that copy.
+  3. Start wiz7 (wiz7.exe on Windows). No DOSBox is needed.
+
+On Linux the game needs SDL2 from your package manager (Debian and Ubuntu:
+libsdl2-2.0-0).
+
+Windows may warn about a program from an unknown publisher, as this one is not
+signed.
+
+Saved games are the same files as in the DOS game, and stay in that folder.
+While exploring: Q saves quickly (Q in the load window loads it), V shows the map.
+
+Source code: https://github.com/Daemongar/wizardry7-port
+The AdLib sound is by Nuked OPL3, under the LGPL 2.1 (LICENSE-Nuked-OPL3.txt).
+The Windows download also holds SDL2 (LICENSE-SDL2.txt).

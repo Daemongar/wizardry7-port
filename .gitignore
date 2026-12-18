@@ -18,3 +18,4 @@ __pycache__/
 game/build/
 # the native port: cmake output
 build/
+build-win/

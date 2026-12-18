@@ -7,10 +7,12 @@
  * WIZ7_PATIENCE=n: with no keys left, looks for a key before it counts as waiting for one (200000).
  * WIZ7_SETTLE=n: looks for a key before the next one is given (3000).
  * WIZ7_NOMOUSE=1: no mouse, as in DOS without one. */
-#include "port.h"
-#include "sys.h"
 #include <stdio.h>
+#include <unistd.h>
+#define SDL_MAIN_HANDLED		/* main is in main.c, as everywhere */
 #include <SDL.h>
+#include "port.h"		/* after the system's: it gives open, read, strlen ... other meanings */
+#include "sys.h"
 
 static int script;			/* keys from WIZ7_KEYS, no window */
 static const char *keys;
@@ -135,6 +137,43 @@ void sys_mouse_move(int x, int y)
 }
 
 /* ---- start and end ------------------------------------------------------------------------------------------------- */
+static void fail(const char *what)
+{
+	fprintf(stderr, "%s\n", what);
+	if (!getenv("WIZ7_KEYS")) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Wizardry VII", what, win);
+	exit(1);
+}
+
+/* a file the game cannot do without and that is not here, or 0 */
+static const char *lacking(void)
+{
+	static const char *const need[] = {"VGA.DRV", "MSG.DBS", "SCENARIO.DBS"};
+	size_t i;
+	for (i = 0; i < sizeof need / sizeof need[0]; i++) {
+		int fd = az_open(need[i], 0);
+		if (fd < 0) return need[i];
+		az_close(fd);
+	}
+	return 0;
+}
+
+/* the game's files are in the folder it is started in, or else beside the program */
+void sys_folder(void)
+{
+	const char *f;
+	char *base, text[300];
+	SDL_SetMainReady();
+	if (!lacking()) return;
+	if ((base = SDL_GetBasePath()) != 0) {
+		if (chdir(base) != 0) fprintf(stderr, "cannot go to %s\n", base);
+		SDL_free(base);
+	}
+	if (!(f = lacking())) return;
+	snprintf(text, sizeof text, "%s was not found.\n\nPut this program in the folder of your own copy of Wizardry VII: "
+		 "Crusaders of the Dark Savant, the one with VGA.DRV, MSG.DBS and SCENARIO.DBS in it, and start it there.", f);
+	fail(text);
+}
+
 void sys_start(void)
 {
 	keys = getenv("WIZ7_KEYS");
@@ -144,16 +183,13 @@ void sys_start(void)
 	if (!keys) keys = "";
 	fast = getenv("WIZ7_FAST") != 0;
 	text_on = getenv("WIZ7_TEXT") != 0;
-	if (SDL_Init(script ? SDL_INIT_TIMER : SDL_INIT_VIDEO | SDL_INIT_TIMER) != 0) {
-		fprintf(stderr, "SDL: %s\n", SDL_GetError());
-		exit(1);
-	}
+	if (SDL_Init(script ? SDL_INIT_TIMER : SDL_INIT_VIDEO | SDL_INIT_TIMER) != 0) fail(SDL_GetError());
 	t0 = SDL_GetPerformanceCounter();
 	vga_start();
 	if (!script) {
 		win = SDL_CreateWindow("Wizardry VII: Crusaders of the Dark Savant", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
 				       960, 720, SDL_WINDOW_RESIZABLE);
-		if (!win) { fprintf(stderr, "SDL: %s\n", SDL_GetError()); exit(1); }
+		if (!win) fail(SDL_GetError());
 		ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
 		if (!ren) ren = SDL_CreateRenderer(win, -1, 0);
 		SDL_RenderSetLogicalSize(ren, 320, 240);

@@ -5,6 +5,7 @@
 #include "proto.h"
 
 #include "ovl.h"
+#include "sys.h"
 
 i16 game_main(void);
 
@@ -37,6 +38,7 @@ int main(int argc, char **argv)
 {
 	const struct port_ovl *o;
 	(void)argc; (void)argv;
+	sys_folder();
 	for (o = port_ovls; o->name; o++) o->vars(1);
 	game_main();
 	return 0;

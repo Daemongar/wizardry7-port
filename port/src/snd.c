@@ -6,10 +6,10 @@
  * The samples are made by SDL's audio thread. Without a window (WIZ7_KEYS), or when there is no sound device or it has
  * stopped asking for samples, snd_run makes them as the clock goes on, so that the game's waits for a sound or the end
  * of the music still end. WIZ7_WAV=FILE writes them to a file, then always without a device.  WIZ7_TEXT tells what is played. */
-#include "port.h"
-#include "sys.h"
 #include <stdio.h>
 #include <SDL.h>
+#include "port.h"		/* after the system's: it gives open, read, strlen ... other meanings */
+#include "sys.h"
 #include "../nuked-opl3/opl3.h"
 
 #define RATE 49716

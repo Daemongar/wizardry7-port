@@ -2,6 +2,7 @@
 #pragma once
 
 /* sys.c */
+void sys_folder(void);			/* finds the game's files, or says which is missing and ends */
 void sys_start(void);			/* a window, unless WIZ7_KEYS gives the keys (then none: for trying things out) */
 void sys_end(void);
 void sys_wait_ms(unsigned ms);		/* also keeps port_ticks, the BIOS clock, going, and the window up to date */

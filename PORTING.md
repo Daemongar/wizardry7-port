@@ -36,11 +36,20 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
    driver's own code draws (`port/tests/vgacmp.c`). The mouse pointer is not compared; to be tried by hand.
 5. The 2017 patch's machine code in C. **Done:** all 23 functions (`port/replace/`).
 6. Sound and music. **Done:** `PLAY.DRV` in C (`port/src/snd.c`, notes in `port/PLAY.md`), the AdLib chip by Nuked OPL3.
-7. Windows and Linux releases.
+7. Windows and Linux releases. **The Windows program is built** (`port/mingw.cmake`) and tried under Wine: the same text,
+   screens and saved games as on Linux. Both downloads can be made; still to do: a try on Windows itself, and publishing.
 
 ## How it is built
 
     cmake -B build && cmake --build build      # needs a C compiler, CMake, Python 3 and SDL2
+
+For Windows, built on Linux with MinGW-w64 and the SDL2 development files for MinGW (where to get them: `port/mingw.cmake`):
+
+    cmake -B build-win -DCMAKE_TOOLCHAIN_FILE=port/mingw.cmake -DSDL2_DIR=.../SDL2-2.x/x86_64-w64-mingw32/lib/cmake/SDL2
+    cmake --build build-win
+
+`--target package` with either makes the download: the program, `port/PLAYING.txt` and the licenses, with `SDL2.dll` for
+Windows. No game files are in it. The program looks for the game's files in the folder it is started in, then in its own.
 
 `port/gen.py` reads `game/src` (which it never changes) and writes modern C into `build/gen`:
 
@@ -89,7 +98,8 @@ Run in a copy of the game folder:
   before it counts as waiting when there are none left (200000). Lower is faster, for long scripts.
 - `WIZ7_WAV=file.wav`: the sound and music, written to a file (slower: a few seconds for each minute).
 
-`port/tests/load_save.sh` loads the saved game, saves it again at once, and checks the file is the same byte for byte.
+`port/tests/load_save.sh` loads the saved game, saves it again at once (quick save), and checks the new file is the same
+byte for byte, but for the game's clock and the player's folders and settings. A second argument names another saved game.
 
 `cmake --build build --target wiz7-vgacmp` builds the port with the player's own `VGA.DRV` beside it, run in a small 8086
 interpreter (`port/tests/i8086.h`): every drawing call goes to both, and the pictures and colours are compared after each.
