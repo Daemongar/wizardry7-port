@@ -53,9 +53,9 @@ The repository holds only source code: no game files and no compiler. You need:
 1. Install the tools.
    - Windows: Git for Windows, Python 3, and DOSBox-X (`winget install joncampbell123.DOSBox-X`).
    - Linux: `git`, `python3` and `dosbox-x` from your package manager.
-2. Get the source, with the fixes:
+2. Get the source:
 
-       git clone --branch quality-of-life https://github.com/Daemongar/wizardry7-rebuild.git
+       git clone https://github.com/Daemongar/wizardry7-rebuild.git
        cd wizardry7-rebuild
 
 3. Copy `paths.example.cfg` to `paths.cfg`, and set `GAME` to your game folder, `AZTEC` to the `AZTECC86` folder and `DOSBOX`
