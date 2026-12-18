@@ -1,4 +1,4 @@
-# Handoff: the native port
+# Handoff: the native port, next stop Windows
 
 Written 2026-12-18, on Linux. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
 each file does.
@@ -12,9 +12,9 @@ game in `v0.2.1`: the extra damage against Fighters is fixed (`game/FIXES.txt`, 
 **Next: the Windows download of `v0.2.1`.** The owner has agreed to it being added once it is built:
 
 1. `git fetch origin --tags`, then `git switch --detach v0.2.1` (first look that `git status` shows nothing unsaved).
-2. In MSYS2's UCRT64 terminal: `cmake -B build-v0.2.1 && cmake --build build-v0.2.1 --target package`
-3. `port/tests/load_save.sh build-v0.2.1/wiz7.exe`, and start the program from the unpacked zip once.
-4. `gh release upload v0.2.1 build-v0.2.1/wiz7-windows-x64.zip`, then `git switch main`.
+2. In MSYS2's UCRT64 terminal: `cmake -B build/v0.2.1 && cmake --build build/v0.2.1 --target package`
+3. `port/tests/load_save.sh build/v0.2.1/wiz7.exe`, and start the program from the unpacked zip once.
+4. `gh release upload v0.2.1 build/v0.2.1/wiz7-windows-x64.zip`, then `git switch main`.
 5. Say so in the release notes ("Windows: ..."), in `README.md` ("for now in v0.2.0 only", "not in the Windows download yet"), in
    `PORTING.md` (step 7) and here.
 
