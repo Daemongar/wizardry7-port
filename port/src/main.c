@@ -4,23 +4,20 @@
 #include "port.h"
 #include "proto.h"
 
+#include "ovl.h"
+
 i16 game_main(void);
-i16 VINIT_ovmain(void), VBASE_ovmain(void), VPCVW_ovmain(void), VPCLV_ovmain(void), VPCMK_ovmain(void),
-	VMAZE_ovmain(void), VMEXT_ovmain(void), VMELE_ovmain(void), VPOPS_ovmain(void), VMEXE_ovmain(void),
-	VDOPT_ovmain(void), VTREA_ovmain(void), VMNPC_ovmain(void);
 
-static const struct { const char *name; i16 (*run)(void); } overlays[] = {
-	{"VINIT", VINIT_ovmain}, {"VBASE", VBASE_ovmain}, {"VPCVW", VPCVW_ovmain}, {"VPCLV", VPCLV_ovmain},
-	{"VPCMK", VPCMK_ovmain}, {"VMAZE", VMAZE_ovmain}, {"VMEXT", VMEXT_ovmain}, {"VMELE", VMELE_ovmain},
-	{"VPOPS", VPOPS_ovmain}, {"VMEXE", VMEXE_ovmain}, {"VDOPT", VDOPT_ovmain}, {"VTREA", VTREA_ovmain},
-	{"VMNPC", VMNPC_ovmain},
-};
-
+/* run an overlay; as in DOS, its variables start as they were in its file each time */
 i16 ovloader(const char *name)
 {
-	size_t i;
-	for (i = 0; i < sizeof overlays / sizeof overlays[0]; i++)
-		if (strcmp(overlays[i].name, name) == 0) return overlays[i].run();
+	const struct port_ovl *o;
+	for (o = port_ovls; o->name; o++)
+		if (strcmp(o->name, name) == 0) {
+			if (getenv("WIZ7_TEXT")) printf("--- overlay %s\n", name);
+			o->vars(0);
+			return o->run();
+		}
 	fprintf(stderr, "no overlay %s\n", name);
 	exit(1);
 }
@@ -38,7 +35,9 @@ void port_missing(const char *what)
 
 int main(int argc, char **argv)
 {
+	const struct port_ovl *o;
 	(void)argc; (void)argv;
+	for (o = port_ovls; o->name; o++) o->vars(1);
 	game_main();
 	return 0;
 }

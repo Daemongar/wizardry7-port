@@ -28,7 +28,7 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 ## Steps
 
 1. Build system (CMake, SDL2) and a program that compiles every game file, with stubs for screen, sound and DOS calls. **Done.**
-2. Files, memory and text: start-up runs, data files and saved games load.
+2. Files, memory and text: start-up runs, data files and saved games load. **Done.**
 3. Keyboard, mouse, timing.
 4. `VGA.DRV`: fonts and menus first, then the 3D view, monsters and effects.  Compare screens with the DOS build.
 5. The 2017 patch's machine code in C.
@@ -51,8 +51,34 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 - A function with `#asm` is replaced by `port/replace/OVERLAY_NAME.c`, or by a stub until that is written
   (`missing.txt`); a `DSLOW.ASM` routine not yet in `port/src` gets a stub in `low_stubs.c`. A stub reports itself once.
 
-`port/src` is the part written for the port: `main.c` (start, overlay table), `aztec.c` (the Aztec C library: files with
-any case of name), `farmem.c` (far memory: DOS far addresses were longs, here they are 32-bit handles, so the game's sums on
-them still work).
+`port/src` is the part written for the port:
 
-Where it stands: the program builds and starts, and stops at the first screen routine (`f_2e67`, graphics mode).
+- `main.c`: start, `ovloader`. As in DOS, an overlay's variables start as they are in its file each time it runs (the
+  Aztec loader read them from the .OVR again and zeroed the rest); `ovl.c`, generated, keeps a copy of each.
+- `aztec.c`: the Aztec C library. Files are found whatever the case of their names; a DOS path with a drive letter or
+  from the root (the game's settings hold `C:\DSAVANT\`) means the game folder.
+- `farmem.c`: far memory. DOS far addresses were longs; here they are 32-bit handles, so the game's sums on them work.
+- `low.c`: `DSLOW.ASM` in C: fonts, text unpacking, random numbers, bit fields, the keyboard buffer, waiting. It
+  follows the assembler, quirks included (keys typed ahead, characters from 128 on in fonts).
+- `screen.c`: what `VGA.DRV` did, so far: the screen in memory, saving and restoring pieces of it, cursor and colours.
+- `sys.c`: time and keys. No window yet: keys come from a script.
+- `port/replace/`: the 2017 patch's machine code in C (so far `f_2a11`, the copy protection that takes any answer).
+
+`port/low.txt` gives what each `DSLOW.ASM` routine takes and returns; every call is checked against it.
+
+## Trying it without a window
+
+Run in a copy of the game folder:
+
+    WIZ7_NOMOUSE=1 WIZ7_FAST=1 WIZ7_TEXT=1 WIZ7_KEYS=' {DOWN}{ENTER}X{ENTER}{ENTER}' build/wiz7
+
+- `WIZ7_KEYS`: the keys, each given once the game has settled; `{UP}` `{DOWN}` `{LEFT}` `{RIGHT}` `{ENTER}` `{ESC}` `{BS}`.
+  When they run out and the game waits for one, the program ends.
+- `WIZ7_TEXT`: writes what the game prints, with its place on the screen, the keys and the overlays.
+- `WIZ7_FAST`: no waiting; the clock moves on a thousandth of a second each time the game looks for a key.
+- `WIZ7_NOMOUSE`: as DOS without a mouse: menus by keys (the mouse comes with step 3).
+
+`port/tests/load_save.sh` loads the saved game, saves it again at once, and checks the file is the same byte for byte.
+
+Where it stands: the game starts, shows the title and the credits, the main menu, asks the copy-protection question,
+loads the saved game, enters the maze and moves; a quick save writes the same file. Nothing is drawn yet.

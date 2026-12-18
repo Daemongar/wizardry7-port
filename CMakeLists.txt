@@ -15,7 +15,8 @@ set(GEN ${CMAKE_BINARY_DIR}/gen)
 file(GLOB GAME_C CONFIGURE_DEPENDS ${SRC}/*.C)
 file(GLOB GAME_H CONFIGURE_DEPENDS ${SRC}/*.H)
 file(GLOB PORT_C CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/port/src/*.c)
-set(GEN_C ${GEN}/low_stubs.c)
+file(GLOB PORT_REPLACE CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/port/replace/*.c)
+set(GEN_C ${GEN}/low_stubs.c ${GEN}/ovl.c)
 foreach(f ${GAME_C})
 	get_filename_component(n ${f} NAME_WE)
 	string(TOLOWER ${n} n)
@@ -25,7 +26,7 @@ endforeach()
 add_custom_command(
 	OUTPUT ${GEN_C} ${GEN}/proto.h ${GEN}/low.h
 	COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/port/gen.py ${SRC} ${GEN}
-	DEPENDS ${GAME_C} ${GAME_H} ${SRC}/ALIAS.TXT ${PORT_C}
+	DEPENDS ${GAME_C} ${GAME_H} ${SRC}/ALIAS.TXT ${PORT_C} ${PORT_REPLACE}
 		${CMAKE_SOURCE_DIR}/port/gen.py ${CMAKE_SOURCE_DIR}/port/edits.txt
 		${CMAKE_SOURCE_DIR}/port/lib.txt ${CMAKE_SOURCE_DIR}/port/low.txt
 	COMMENT "Turning game/src into C for this compiler"

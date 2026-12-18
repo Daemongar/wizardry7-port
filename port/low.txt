@@ -1,1 +1,89 @@
-f_2e67 f_2ea3 f_34bc f_34d0 f_363e f_3660 f_378a f_37f6 f_3850 f_385d f_386a f_3877 f_3895 f_38ca f_3921 f_392e f_393b f_3948 f_3955 f_3962 f_396f f_397c f_3989 f_3996 f_39a3 f_3a97 f_3b79 f_3c5e f_3c88 f_3cbb f_3ceb f_3d3d f_3d81 f_3da9 f_3e02 f_3e91 f_3eca f_3f34 f_3f41 f_3f4e f_3f5b f_3f68 f_3f75 f_3fa3 f_3fb0 f_3fbd f_3fca f_3fd7 f_3fe4 f_3ff1 f_3ffe f_400b f_4018 f_4025 f_4032 f_403f f_404c f_4059 f_4066 f_4073 f_4080 f_408d f_409a f_40a7 f_40b4 f_40dd f_40ea f_40f7 f_4104 f_4111 f_411e f_412b f_4138 f_4145 f_4152 f_415f f_416c
+# DSLOW.ASM: what each routine takes and gives, as the game calls it. gen.py writes these into low.h, and a stub for
+# each one port/src does not define yet. Routines marked "screen" passed the call on to VGA.DRV (scrN: its entry N).
+# start and end
+i16 f_2e67(i16 flags);		/* start: 1 VGA; | 0x1000 mouse */
+i16 f_2ea3(void);			/* end: back to text mode */
+void f_34bc(i16 n);			/* f_34d0 for the drivers */
+void f_34d0(i16 n);			/* wait n units */
+i16 f_363e(void);			/* speed of the computer */
+# fonts and text
+void f_3660(i16 fd, i16 k);		/* load font k from an open file */
+void f_378a(i16 fd, i16 k, i16 rec, i16 c);	/* load character c of font k, record rec of the file */
+unsigned char *f_37f6(i16 k, i16 c, i16 *w, i16 *h);	/* size and picture of character c of font k */
+void f_3850(i16 x, i16 y);		/* screen 13: cursor to x, y */
+void f_385d(void);			/* screen 14 */
+void f_386a(i16 fg, i16 bg);		/* screen 12: colours of text */
+void f_3877(i16 c, i16 k);		/* print character c in font k (screen 11) */
+void f_3895(char *s, i16 k);		/* print a string */
+i16 f_38ca(char *s, i16 k);		/* width of a string */
+# drawing and saving parts of the screen
+void f_3921(i16 x1, i16 y1, i16 x2, i16 y2);	/* screen 16 */
+void f_392e(i16 a);			/* screen 15 */
+void f_393b(i16 x, i16 y, i16 c);	/* screen 17 */
+void f_3948(i16 x1, i16 y1, i16 x2, i16 y2, i16 c);	/* screen 18 */
+void f_3955(i16 x1, i16 y1, i16 x2, i16 y2);	/* screen 19 */
+i32 f_3962(i16 kind, i16 page);	/* screen 40: memory free of a kind */
+i32 f_396f(i16 x1, i16 y1, i16 x2, i16 y2);	/* screen 20: save a piece of the screen */
+i32 f_397c(i16 x1, i16 y1, i16 x2, i16 y2, i16 kind, i16 fd);	/* screen 39: save a piece, in memory of a kind */
+void f_3989(i32 h, i16 end, i16 fd);	/* screen 41: put it back; end: and free it */
+void f_3996(i32 h, i16 end);		/* screen 21: put back what f_396f saved; end: and free it */
+# random numbers, keyboard
+i16 f_39a3(void);			/* next random number, 0-7fff */
+i16 f_3a97(i16 what);			/* key waiting? */
+unsigned char f_3b79(i16 what);	/* wait for a key */
+void f_3c5e(void);			/* forget the keys typed ahead; screen 10 */
+# bit fields
+void f_3c88(void *p, i16 n, i16 on);	/* bit n: set or clear */
+i16 f_3cbb(void *p, i16 n);		/* bit n */
+void f_3ceb(void *p, i16 i, i16 w, i16 v);	/* number i of w-bit numbers: set */
+i16 f_3d3d(void *p, i16 i, i16 w);	/* number i of w-bit numbers */
+i16 f_3d81(u16 a, i16 n, i16 w);	/* w bits of a from bit n */
+# texts
+void f_3da9(i16 fd);			/* load the tree for f_3e02 */
+void f_3e02(unsigned char *src, char *dst);	/* unpack a text */
+i16 f_3e91(char *s, i16 c);		/* place of c in s, or -1 */
+i16 f_3eca(char *s, char *t);		/* place of t in s, or -1 */
+# screen 44-48 and sound
+void f_3f34(i16 k);			/* screen 45 */
+i16 f_3f41(i16 fd, i16 k);		/* screen 44 */
+void f_3f4e(i16 snd, i16 rate, i16 vol, i16 f11);	/* screen 46: play a noise */
+void f_3f5b(i16 a);			/* screen 47 */
+void f_3f68(void);			/* screen 48 */
+void f_3f75(i16 e, i16 c);		/* music driver 5 */
+i16 f_3fa3(i16 f1, i16 f2, i16 dev, i16 loop);	/* screen 49: load music */
+void f_3fb0(i16 a, i16 b, i16 vol, i16 c);	/* screen 50: start the music */
+void f_3fbd(i16 a);			/* screen 51 */
+i16 f_3fca(void);			/* screen 52: music playing? */
+i16 f_3fd7(void);			/* screen 53: stop the music */
+void f_3fe4(i16 a, i16 vol);		/* screen 54: music volume */
+# pictures
+void f_3ff1(i16 fd, i16 k);		/* screen 5 */
+void f_3ffe(i16 k);			/* screen 22 */
+void f_400b(i16 a);			/* screen 35 */
+void f_4018(i16 k, i16 x, i16 y, i16 x1, i16 x2, i16 y1, i16 y2, i16 a, void *p, i16 b, i16 c);	/* screen 6: draw */
+void f_4025(i16 fd, i16 a);		/* screen 7 */
+void f_4032(void);			/* screen 36 */
+void f_403f(void);			/* screen 26 */
+void f_404c(i16 x1, i16 y1, i16 x2, i16 y2, i16 c);	/* screen 27 */
+void f_4059(i16 fd, i16 k, i16 a);	/* screen 8 */
+void f_4066(i16 a, i16 b, i16 c, i16 d);	/* screen 9 */
+# mouse
+void f_4073(void);			/* screen 0: mouse on */
+void f_4080(void);			/* screen 1: mouse off */
+i16 f_408d(i16 *area);			/* screen 2: field under the mouse */
+i16 f_409a(i16 *x, i16 *y);		/* screen 23: mouse place and buttons */
+void f_40a7(i32 p, i16 w, i16 h, i16 x, i16 y);	/* screen 24: mouse pointer picture (far), place */
+void f_40b4(i16 x, i16 y);		/* move the mouse */
+# palette and the rest
+void f_40dd(i16 a);			/* screen 25 */
+void f_40ea(i16 c, i16 r, i16 g, i16 b);	/* screen 28: one colour */
+void f_40f7(void);			/* screen 29 */
+void f_4104(i16 a);			/* screen 30 */
+void f_4111(i16 a, i16 b, i16 c, i16 d);	/* screen 31 */
+void f_411e(i16 a, i16 b, i16 c);	/* screen 32 */
+void f_412b(i16 x, i16 y, i16 a);	/* screen 33 */
+void f_4138(i16 x, i16 y, i16 a);	/* screen 34 */
+void f_4145(void);			/* screen 37 */
+void f_4152(void *pal, void *map);	/* screen 38 */
+void f_415f(void);			/* screen 42 */
+void f_416c(void);			/* screen 43 */

@@ -18,30 +18,29 @@
 #define O_BINARY 0
 #endif
 
-/* a DOS path (backslashes, any case) -> an existing path here, or the name as given */
+/* a DOS path -> a path here. The game's settings hold the folders of its DOS install (C:\DSAVANT\): a path with a drive
+   letter or starting at the root means the game folder, so only its last part counts. Names are found whatever their
+   case; a name not found (a file to be made) stays as given. */
 static const char *hostpath(const char *name, char *out, size_t size)
 {
-	char tmp[512], *p, *slash;
+	char tmp[512], *p, *last;
 	DIR *d;
 	struct dirent *e;
 	snprintf(tmp, sizeof tmp, "%s", name);
 	for (p = tmp; *p; p++) if (*p == '\\') *p = '/';
-	if (tmp[1] == ':') memmove(tmp, tmp + 2, strlen(tmp + 2) + 1);	/* drive letters mean the game folder */
-	snprintf(out, size, "%s", tmp);
-	if (access(out, F_OK) == 0) return out;
-	slash = strrchr(tmp, '/');
-	{
-		char dir[512];
-		const char *base = slash ? slash + 1 : tmp;
-		if (slash) { *slash = 0; snprintf(dir, sizeof dir, "%s", *tmp ? tmp : "/"); } else snprintf(dir, sizeof dir, ".");
-		if ((d = opendir(dir)) != NULL) {
-			while ((e = readdir(d)) != NULL)
-				if (strcasecmp(e->d_name, base) == 0) {
-					snprintf(out, size, "%s/%s", dir, e->d_name);
-					break;
-				}
-			closedir(d);
-		}
+	last = strrchr(tmp, '/');
+	if (tmp[0] && tmp[1] == ':') p = last ? last + 1 : tmp + 2;	/* C:\DSAVANT\FILE or C:FILE: the game folder */
+	else if (tmp[0] == '/') p = last + 1;
+	else p = tmp;
+	snprintf(out, size, "%s", p);
+	if (access(out, F_OK) == 0 || strchr(out, '/')) return out;
+	if ((d = opendir(".")) != NULL) {
+		while ((e = readdir(d)) != NULL)
+			if (strcasecmp(e->d_name, out) == 0) {
+				snprintf(out, size, "%s", e->d_name);
+				break;
+			}
+		closedir(d);
 	}
 	return out;
 }
