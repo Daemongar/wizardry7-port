@@ -34,7 +34,7 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 4. `VGA.DRV`: fonts and menus first, then the 3D view, monsters and effects.  Compare screens with the DOS build.
    **Every entry the game calls is written** (`port/src/vga.c`, notes in `port/VGA.md`); not yet compared with DOS.
 5. The 2017 patch's machine code in C. **Done:** all 23 functions (`port/replace/`).
-6. Sound and music.
+6. Sound and music. **Done:** `PLAY.DRV` in C (`port/src/snd.c`, notes in `port/PLAY.md`), the AdLib chip by Nuked OPL3.
 7. Windows and Linux releases.
 
 ## How it is built
@@ -65,6 +65,7 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 - `low.c`: `DSLOW.ASM` in C: fonts, text unpacking, random numbers, bit fields, the keyboard buffer, waiting. It
   follows the assembler, quirks included (keys typed ahead, characters from 128 on in fonts).
 - `vga.c`: `VGA.DRV` in C (notes in `port/VGA.md`).
+- `snd.c`: `PLAY.DRV` in C (notes in `port/PLAY.md`); `port/nuked-opl3/` is the AdLib chip, a copy of Nuked OPL3 (LGPL 2.1).
 - `sys.c`: the window, time, keys and mouse (SDL2); keys from a script for tests.
 - `port/replace/`: the 2017 patch's machine code in C, each function whole, as the game's C with the machine code
   read into C. Where it leaned on DOS (a word past an array, registers left by the code before), the C says so.
@@ -75,7 +76,7 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 
 Run in a copy of the game folder:
 
-    WIZ7_NOMOUSE=1 WIZ7_FAST=1 WIZ7_TEXT=1 WIZ7_KEYS='  {DOWN}{ENTER}{DOWN}{DOWN}{ENTER}X{ENTER}{ENTER}' build/wiz7
+    WIZ7_NOMOUSE=1 WIZ7_FAST=1 WIZ7_TEXT=1 WIZ7_KEYS='{ESC}{DOWN}{DOWN}{ENTER}X{ENTER}{ENTER}' build/wiz7
 
 - `WIZ7_KEYS`: the keys, each given once the game has settled; `{UP}` `{DOWN}` `{LEFT}` `{RIGHT}` `{ENTER}` `{ESC}` `{BS}`.
   When they run out and the game waits for one, the program ends.
@@ -83,9 +84,10 @@ Run in a copy of the game folder:
 - `WIZ7_FAST`: no waiting; the clock moves on a thousandth of a second each time the game looks for a key.
 - `WIZ7_NOMOUSE`: as DOS without a mouse: menus by keys.
 - `WIZ7_SHOT=file.ppm`: the screen as shown, written when the keys run out (`port/tools/ppm2png.py` makes a PNG).
+- `WIZ7_WAV=file.wav`: the sound and music, written to a file (slower: a few seconds for each minute).
 
 `port/tests/load_save.sh` loads the saved game, saves it again at once, and checks the file is the same byte for byte.
 
 Where it stands: the game starts, loads the saved game, walks, rests, fights (tried: an ambush while resting, orders,
-a round), shows the character sheet, and saves. Everything is drawn; there is no sound yet, and until there is, the
-game is told there is no music (`port/edits.txt`), as resting would otherwise last as long as music that never plays.
+a round), shows the character sheet, and saves. Everything is drawn, and sounds and music
+play. As in DOS, resting lasts as long as its music, about a minute, unless a key is pressed.

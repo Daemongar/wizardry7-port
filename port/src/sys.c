@@ -22,6 +22,7 @@ static SDL_Texture *tex;
 static Uint32 last_draw;
 
 static double now_ms(void) { return (double)(SDL_GetPerformanceCounter() - t0) * 1000.0 / SDL_GetPerformanceFrequency(); }
+double sys_now_ms(void) { return now_ms() + skipped; }
 static void tick(void) { port_ticks = (i32)((now_ms() + skipped) * 18.2065 / 1000.0); }
 
 /* ---- keys typed in the window: DOS codes, as int 21h function 7 gave them --------------------------------------- */

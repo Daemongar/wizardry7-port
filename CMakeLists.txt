@@ -32,7 +32,7 @@ add_custom_command(
 	COMMENT "Turning game/src into C for this compiler"
 	VERBATIM)
 
-add_executable(wiz7 ${GEN_C} ${PORT_C})
+add_executable(wiz7 ${GEN_C} ${PORT_C} ${CMAKE_SOURCE_DIR}/port/nuked-opl3/opl3.c)
 target_include_directories(wiz7 PRIVATE ${CMAKE_SOURCE_DIR}/port ${GEN})
 target_link_libraries(wiz7 PRIVATE SDL2::SDL2)
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")

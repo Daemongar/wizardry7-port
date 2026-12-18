@@ -30,5 +30,7 @@ void scr_char(i16 c, i16 k);		/* print character c of font k at the cursor */
 void scr_flush_keys(void);
 unsigned char *port_font(i16 k);
 
-/* sound: nothing yet */
-#define snd_idle() ((void)0)
+double sys_now_ms(void);		/* the clock, with the time the fast mode left out */
+
+/* snd.c */
+void snd_run(void);			/* without a sound device: what would have been played by now */

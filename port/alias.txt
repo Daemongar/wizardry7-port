@@ -2,6 +2,7 @@
 # it (indexes past its end). port/edits.txt makes the array the full size; these names become macros on its parts.
 g_9064_ = g_9060_ + 4
 g_0606_ = g_05fe_ + 8
+g_010e_ = g_010c_ + 2
 # The header of PCFILE.DBS, read as 24 bytes into g_906e and on into the variables after it: record size, number of
 # records, where they start, and a used flag for each.
 g_906e_ = port_pcfile_ + 0

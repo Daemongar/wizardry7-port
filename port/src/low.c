@@ -173,7 +173,6 @@ unsigned char f_3b79(i16 what)
 			if (wanted(what, keybuf.k[0])) { keybuf.n--; return keybuf.k[0]; }
 			drop_first();
 		}
-		snd_idle();
 		c = sys_key_get();
 		if (what == 0) return c >= 0x100 ? 0 : (unsigned char)c;
 		take(c);

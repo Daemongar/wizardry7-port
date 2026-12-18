@@ -65,8 +65,8 @@ call to the entry, near call to the routine). A far pointer argument takes two w
 | 23 | f_409a | | the mouse's place and buttons |
 | 24 | f_40a7 | | the pointer's picture (far pointer, 0: the arrow at 1E69h), width, height, and (unless -1) place |
 | 33, 34 | f_412b, f_4138 | | the pointer glides to x, y (33 keeps it held there, 34 lets it go) |
-| 44-48 | f_3f41 ... f_3f68 | | sounds, through PLAY.DRV (not yet in the port) |
-| 49-54 | f_3fa3 ... | | music, through PLAY.DRV (not yet in the port) |
+| 44-48 | f_3f41 ... f_3f68 | | sounds, through PLAY.DRV (`port/PLAY.md`, `port/src/snd.c`) |
+| 49-54 | f_3fa3 ... | | music, through PLAY.DRV (the same) |
 
 ## Entry 6: pictures
 
