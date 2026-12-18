@@ -21,14 +21,14 @@ Bugs fixed:
 - **Items vanishing from the floor**: once 127 items lie around, dropping another removes an old one. Keys and other useful
   items now go last, after all the ordinary junk, and the oldest goes first.
 - **Smaller fixes**: WATCHBELLS woke only one character outside combat; cancelling a spell's target still used the spell
-  points; gifts never improved your standing with a person's people, and a very expensive gift made them hate you.
+  points; gifts never improved your standing with a person's people, and a very expensive gift made them hate you. 
 
 Conveniences:
 
 - Name a new character at the end, after you choose to save them, so you can roll until you like what you get.
-- **V** shows the map while exploring, as using a JOURNEY MAP KIT does (anyone in the party may carry the kit).
-- **Q** quick-saves while exploring; **Q** in the load window loads that save. Your usual save file is left alone.
-- Arrow keys and Enter work in menus and lists, also with a mouse connected.
+- **V** shows the map while exploring, as using a JOURNEY MAP KIT does (anyone in the party may carry the kit). Shows the map at the skill of the party member with the highest Mapping skill in the party. 
+- **Q** quick-saves while exploring; **Q** in the load window loads that save. Your usual save file is left alone. This kind of works ok.
+- Arrow keys and Enter work in menus and lists, also with a mouse connected. This could be expanded. 
 - Any key skips a timed message, and searching takes 1 second instead of 3.
 
 Every change, with the original bugs that are deliberately left alone, is listed in [`game/FIXES.txt`](game/FIXES.txt). The
