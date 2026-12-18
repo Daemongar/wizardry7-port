@@ -15,6 +15,16 @@ Checked after the merge: `load_save.sh` with three saved games, on Linux and for
 of the story against `VGA.DRV`, no difference; scripted play, the same. The story was reached by a change in a scratch copy, not by
 starting a new game: that is still to be done by hand.
 
+## The quickest try on Windows
+
+The test version 0.1.0 is on the repository's Releases page (tag `v0.1.0`, a pre-release; the repository is private, so sign in).
+Unpack `wiz7-windows-x64.zip`, put its files into a **copy** of the game folder, start `wiz7.exe`. No building needed.
+
+**Where saved games are:** the game asks for `C:\DSAVANT\...`, the folder in its settings. The port drops the drive letter and looks
+for a `DSAVANT` folder *inside the game folder*; if there is none, it uses the game folder itself (`hostpath` in `port/src/aztec.c`).
+The real `C:\DSAVANT` of the PC is never looked at, unless the game is played from it: copy saved games from there. A `DSAVANT` folder
+added later hides the saved games beside it. The saved games of the Linux sessions are on the Linux side only, not in git.
+
 ## Start on Windows
 
 1. In the clone there, look before switching: `git status` must show nothing unsaved. Then:
@@ -53,13 +63,16 @@ the title music. Nobody has looked at it or listened to it on Windows.
 - Sound and music, `port/src/snd.c`, notes in `port/PLAY.md`.
 - The drawing compared with the player's own `VGA.DRV`, run beside the port: no difference in 6.9 million calls of scripted play and
   73,017 random calls. Details and limits in `port/VGA.md`.
-- Step 7 begun: `port/mingw.cmake`, and `--target package` for the downloads. Nothing is published.
+- Step 7 begun: `port/mingw.cmake`, and `--target package` for the downloads. Both are published as the pre-release
+  `v0.1.0`, made from `440cffe`.
 
 ## After that
 
 1. By hand: a new character made and saved, a new game with its story, and a party from *Bane of the Cosmic Forge*.
-2. The releases, when the owner says so.
-3. An idea offered, not decided: Esc skips the whole story. Now it turns one page of about 30, as in the original.
+2. What Windows turns up, then a full release in place of the pre-release, when the owner says so.
+3. An idea offered, not decided: a real installer, which asks for the game folder, makes the copy and a Start menu entry. The
+   downloads now are only unpacked.
+4. An idea offered, not decided: Esc skips the whole story. Now it turns one page of about 30, as in the original.
 
 ## Rules
 
