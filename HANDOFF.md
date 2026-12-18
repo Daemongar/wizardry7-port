@@ -1,22 +1,15 @@
-# Handoff: the native port, next stop Windows
+# Handoff: the native port
 
-Written 2026-12-18, on Linux. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
+Written 2026-12-18, last on Windows. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
 each file does.
 
 ## Where it stands
 
 The port works on Linux and on Windows 11, with sound, music and the story. The test versions are on the Releases page (pre-releases;
-the repository is private, so sign in): `v0.2.0` for Windows and Linux, and `v0.2.1` **for Linux only so far**. The one change to the
+the repository is private, so sign in): the newest is `v0.2.1`, for Windows and Linux. The one change to the
 game in `v0.2.1`: the extra damage against Fighters is fixed (`game/FIXES.txt`, part 1, no. 19). Everything is in `main`.
 
-**Next: the Windows download of `v0.2.1`.** The owner has agreed to it being added once it is built:
-
-1. `git fetch origin --tags`, then `git switch --detach v0.2.1` (first look that `git status` shows nothing unsaved).
-2. In MSYS2's UCRT64 terminal: `cmake -B build/v0.2.1 && cmake --build build/v0.2.1 --target package`
-3. `port/tests/load_save.sh build/v0.2.1/wiz7.exe`, and start the program from the unpacked zip once.
-4. `gh release upload v0.2.1 build/v0.2.1/wiz7-windows-x64.zip`, then `git switch main`.
-5. Say so in the release notes ("Windows: ..."), in `README.md` ("for now in v0.2.0 only", "not in the Windows download yet"), in
-   `PORTING.md` (step 7) and here.
+Nothing is half done. What could come next is under "After that".
 
 ## Done on Windows (Windows 11)
 
@@ -25,6 +18,9 @@ game in `v0.2.1`: the extra damage against Fighters is fixed (`game/FIXES.txt`, 
 - `wiz7-vgacmp`: 152,003 drawing calls (scripted play and random calls), no difference.
 - Played by hand by the owner, all good: sound, resizing the window, saving, loading and quitting, making a character, and the
   story before a new game. Not reported on: the mouse pointer by itself, and a screen scaled above 100%.
+- The Windows download of `v0.2.1`: `load_save.sh` OK with four saved games, 144,033 drawing calls (scripted play and random
+  calls) without a difference, and its window opens on the screen `WIZ7_SCREEN` names. The Fighter fix itself was measured on
+  Linux only.
 - New: `WIZ7_SCREEN`; SDL2's license now gets into a download built with MSYS2 (`CMakeLists.txt`).
 - `README.md` begins with the native version. `game/FIXES.txt` is put in order and numbered anew: numbers in commit messages up
   to `d07f58d` are the old ones. The copy in `wizardry7-rebuild` has not been changed, so a merge from there may conflict in it.
@@ -99,5 +95,5 @@ the Linux sessions are on the Linux side only, those made on Windows in the `pla
 
 - An earlier attempt at the port, uncommitted, in `wizardry7-rebuild/native` (branch `native-port`). Not needed to build; whether to
   keep it is undecided.
-- Beside the clone, a folder `play`: the copy of the game folder used for playing and tests, with the program of `v0.2.0` in it.
+- Beside the clone, a folder `play`: the copy of the game folder used for playing and tests, with the program of `v0.2.1` in it.
   `paths.cfg` there names it.
