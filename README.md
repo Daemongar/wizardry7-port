@@ -18,7 +18,7 @@ have not been tried.
 
 1. Download the newest version from the [Releases page](https://github.com/Daemongar/wizardry7-port/releases):
    - Windows (64-bit): `wiz7-windows-x64.zip`
-   - Linux (64-bit Intel/AMD): `wiz7-linux-x86_64.tar.gz`. It needs SDL2 from your package manager (Debian and Ubuntu:
+   - Linux (64-bit Intel/AMD): `wiz7-linux-x86_64.tar.gz`, for now in v0.1.0 only. It needs SDL2 from your package manager (Debian and Ubuntu:
      `libsdl2-2.0-0`).
 2. Make a **copy** of your game folder, the one with `VGA.DRV`, `MSG.DBS` and `SCENARIO.DBS` in it.
 3. Unpack the download and put its files into that copy.

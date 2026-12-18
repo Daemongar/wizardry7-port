@@ -1,6 +1,6 @@
-# Handoff: the native port, next stop Windows
+# Handoff: the native port, tried on Windows
 
-Written 2026-12-18, on Linux. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
+Written 2026-12-18, on Linux, and brought up to date the same day on Windows. Read this first, then [`PORTING.md`](PORTING.md), which explains how the port is built and what
 each file does. It replaces the handoff on the branch `windows-check`, written the same day for the way from Windows to Linux.
 
 ## The two branches are one again
@@ -12,12 +12,12 @@ AdLib patches for music set to "Roland", other random numbers in each game, and 
 is gone; it stays in the history. Work on `main`; `windows-check` is not needed any more (the owner decides on deleting it).
 
 Checked after the merge: `load_save.sh` with three saved games, on Linux and for the Windows program under Wine; all four versions
-of the story against `VGA.DRV`, no difference; scripted play, the same. The story was reached by a change in a scratch copy, not by
-starting a new game: that is still to be done by hand.
+of the story against `VGA.DRV`, no difference; scripted play, the same. The story was reached by a change in a scratch copy there; since
+then the owner has seen it on Windows by starting a new game.
 
 ## The quickest try on Windows
 
-The test version 0.1.0 is on the repository's Releases page (tag `v0.1.0`, a pre-release; the repository is private, so sign in).
+The test version 0.2.0 is on the repository's Releases page (tag `v0.2.0`, a pre-release, Windows only so far; the repository is private, so sign in).
 Unpack `wiz7-windows-x64.zip`, put its files into a **copy** of the game folder, start `wiz7.exe`. No building needed.
 
 **Where saved games are:** the game asks for `C:\DSAVANT\...`, the folder in its settings. The port drops the drive letter and looks
@@ -38,7 +38,6 @@ added later hides the saved games beside it. The saved games of the Linux sessio
 
        cmake -B build-win && cmake --build build-win
 
-   `main` has been built for Windows only from Linux (gcc 13, SDL2 2.32.10), not yet on Windows itself.
 3. Set `GAME` in `paths.cfg` (not in git) to a **copy** of the game folder that has `SAVEGAME.DBS` in it: the
    test takes that one and tries it in a `DSAVANT` subfolder as well.
 4. In Git Bash, with `python3` in the path:
@@ -48,15 +47,17 @@ added later hides the saved games beside it. The saved games of the Linux sessio
 5. To play: copy `wiz7.exe` and `SDL2.dll` into the copy of the game folder and start it there,
    or give the folder: `wiz7.exe C:\path\to\copy`.
 
-## What to check on Windows, by hand
+## Done on Windows (2026-12-18, Windows 11)
 
-`main`'s Windows program ran only under Wine: the same screens, text and saved games as on Linux, and a window that opens and starts
-the title music. Nobody has looked at it or listened to it on Windows.
-
-- Mouse: the pointer follows, and clicks land where it points. The pointer is the one part of the drawing not compared with DOS.
-- Sound and music: no crackle or delay. The owner listened on Linux and liked it.
-- The window: resizing, and a screen scaled above 100%.
-- A game saved on Windows loads again, there and on Linux or in DOS.
+- Built there with MSYS2 (gcc 16.1, SDL2 2.32.10): no errors; about 210 warnings about `return` with no value, from the game's own C.
+- `load_save.sh`: OK with four saved games from DOS.
+- `wiz7-vgacmp`: 152,003 drawing calls (scripted play and random calls), no difference.
+- Played by hand by the owner, all good: sound, resizing the window, saving, loading and quitting, making a
+  character, and the story before a new game. Not reported on: the mouse
+  pointer by itself, and a screen scaled above 100%.
+- New: `WIZ7_SCREEN=n`, the screen the window opens on. It is in `v0.2.0`, not in `v0.1.0`.
+- `README.md` now begins with the native version, and `game/FIXES.txt` is put in order and numbered anew: numbers in commit
+  messages up to `d07f58d` are the old ones.
 
 ## Done on Linux
 
@@ -68,8 +69,9 @@ the title music. Nobody has looked at it or listened to it on Windows.
 
 ## After that
 
-1. By hand: a new character made and saved, a new game with its story, and a party from *Bane of the Cosmic Forge*.
-2. What Windows turns up, then a full release in place of the pre-release, when the owner says so.
+1. A party from *Bane of the Cosmic Forge* is untried: the owner has no saved game from it.
+2. The Linux download for `v0.2.0`: on Linux, `git switch --detach v0.2.0`, build `--target package`, and add the file to the
+   release, when the owner says so. Then take "for now in v0.1.0 only" out of `README.md`. Later a full release.
 3. An idea offered, not decided: a real installer, which asks for the game folder, makes the copy and a Start menu entry. The
    downloads now are only unpacked.
 4. An idea offered, not decided: Esc skips the whole story. Now it turns one page of about 30, as in the original.
