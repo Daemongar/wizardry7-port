@@ -27,10 +27,32 @@ with `git fetch upstream && git merge upstream/main`; the C stays in `game/src` 
 
 ## Steps
 
-1. Build system (CMake, SDL2) and a program that compiles every game file, with stubs for screen, sound and DOS calls.
+1. Build system (CMake, SDL2) and a program that compiles every game file, with stubs for screen, sound and DOS calls. **Done.**
 2. Files, memory and text: start-up runs, data files and saved games load.
 3. Keyboard, mouse, timing.
 4. `VGA.DRV`: fonts and menus first, then the 3D view, monsters and effects.  Compare screens with the DOS build.
 5. The 2017 patch's machine code in C.
 6. Sound and music.
 7. Windows and Linux releases.
+
+## How it is built
+
+    cmake -B build && cmake --build build      # needs a C compiler, CMake, Python 3 and SDL2
+
+`port/gen.py` reads `game/src` (which it never changes) and writes modern C into `build/gen`:
+
+- `int`, `long`, `unsigned` become `i16`, `i32`, `u16`; `far` and `near` go; every structure is packed. A structure whose
+  comment gives its DOS size is checked to have that size (81 of them).
+- Old-style function headers become prototypes, all collected in `proto.h`. A call that leaves out its last arguments
+  (5 in the game) gets 0 for them; `padded.txt` lists them.
+- Overlays were loaded one at a time and reuse names: each overlay's own names get its name in front (`VMEXE_f_5055`).
+- The names in `ALIAS.TXT` become macros on the part of the DS.C variable they stand for.
+- `port/edits.txt` holds the few changes to the game's text the port needs, each found exactly once or the build stops.
+- A function with `#asm` is replaced by `port/replace/OVERLAY_NAME.c`, or by a stub until that is written
+  (`missing.txt`); a `DSLOW.ASM` routine not yet in `port/src` gets a stub in `low_stubs.c`. A stub reports itself once.
+
+`port/src` is the part written for the port: `main.c` (start, overlay table), `aztec.c` (the Aztec C library: files with
+any case of name), `farmem.c` (far memory: DOS far addresses were longs, here they are 32-bit handles, so the game's sums on
+them still work).
+
+Where it stands: the program builds and starts, and stops at the first screen routine (`f_2e67`, graphics mode).

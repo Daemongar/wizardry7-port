@@ -1,0 +1,46 @@
+# The native port: game/src is turned into modern C by port/gen.py at build time, then compiled with port/src.
+#   cmake -B build && cmake --build build
+cmake_minimum_required(VERSION 3.16)
+project(wiz7 C)
+
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_EXTENSIONS ON)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+find_package(SDL2 REQUIRED)
+
+set(SRC ${CMAKE_SOURCE_DIR}/game/src)
+set(GEN ${CMAKE_BINARY_DIR}/gen)
+
+# what gen.py writes: one .c for each game file, its headers, and the generated declarations
+file(GLOB GAME_C CONFIGURE_DEPENDS ${SRC}/*.C)
+file(GLOB GAME_H CONFIGURE_DEPENDS ${SRC}/*.H)
+file(GLOB PORT_C CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/port/src/*.c)
+set(GEN_C ${GEN}/low_stubs.c)
+foreach(f ${GAME_C})
+	get_filename_component(n ${f} NAME_WE)
+	string(TOLOWER ${n} n)
+	list(APPEND GEN_C ${GEN}/${n}.c)
+endforeach()
+
+add_custom_command(
+	OUTPUT ${GEN_C} ${GEN}/proto.h ${GEN}/low.h
+	COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/port/gen.py ${SRC} ${GEN}
+	DEPENDS ${GAME_C} ${GAME_H} ${SRC}/ALIAS.TXT ${PORT_C}
+		${CMAKE_SOURCE_DIR}/port/gen.py ${CMAKE_SOURCE_DIR}/port/edits.txt
+		${CMAKE_SOURCE_DIR}/port/lib.txt ${CMAKE_SOURCE_DIR}/port/low.txt
+	COMMENT "Turning game/src into C for this compiler"
+	VERBATIM)
+
+add_executable(wiz7 ${GEN_C} ${PORT_C})
+target_include_directories(wiz7 PRIVATE ${CMAKE_SOURCE_DIR}/port ${GEN})
+target_link_libraries(wiz7 PRIVATE SDL2::SDL2)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+	# the game was written for a 16-bit compiler: it reads memory through other types and leaves return values out.
+	target_compile_options(wiz7 PRIVATE -fno-strict-aliasing -fwrapv
+		-Wno-return-type -Wno-incompatible-pointer-types -Wno-pointer-sign
+		-Werror=int-conversion)	# an address in an int would lose its top half here
+	if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL 14)
+		# newer gcc makes these errors; they are the game's own and checked by hand
+		target_compile_options(wiz7 PRIVATE -fpermissive)
+	endif()
+endif()

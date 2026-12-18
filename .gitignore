@@ -16,3 +16,5 @@ rebuild/b.txt
 __pycache__/
 *.bak
 game/build/
+# the native port: cmake output
+build/

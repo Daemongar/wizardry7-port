@@ -1,0 +1,68 @@
+# Changes gen.py makes to game/src on the way, for a 32/64-bit machine. Each "-" text must be found exactly once
+# in that file; "+" is what takes its place. A file is named by a line "FILE: NAME".
+#
+# Far memory: DOS kept far addresses in longs. The port keeps them as 32-bit handles (port/src/farmem.c), so the
+# game's long variables and the sums on them stay as they are. Copies between near memory and far memory
+# (f_0013 with a (char far *) argument) become far_put / far_get.
+
+FILE: DS.C
+- long far *g_0002 = (long far *)1132L;	/* the BIOS clock */
++ long far *g_0002 = &port_ticks;	/* the BIOS clock: the port counts its ticks */
+- f_0000(n) long n;
++ long f_0000(n) long n;
+- f_08f6(p) unsigned char far *p;
++ f_08f6(p) long p;
+- 		w = p[0];
+- 		h = p[1];
++ 		w = far_ptr(p)[0];
++ 		h = far_ptr(p)[1];
+- 	} else f_40a7((char far *)0, 0, 0, -1, -1);
++ 	} else f_40a7(0L, 0, 0, -1, -1);
+- 	f_40a7((char far *)0, 0, 0, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2);
++ 	f_40a7(0L, 0, 0, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2);
+
+FILE: VINIT.C
+- 	f_0013((char far *)buf, x, (int)size);
++ 	far_put(buf, x, (int)size);
+
+FILE: VBASE.C
+- extern char far *g_0e1a;
+- extern char far *g_0e16;
++ extern long g_0e1a;
++ extern long g_0e16;
+- 		f_0013((char far *)g_9900, g_0e1a + j * 128, 128);
+- 		f_0013((char far *)g_9980, g_0e16 + j * 128, 128);
++ 		far_put(g_9900, g_0e1a + j * 128, 128);
++ 		far_put(g_9980, g_0e16 + j * 128, 128);
+- 		f_0013((char far *)g_8b7e, g_0e1a + g_830c * 128, 128);
+- 		f_0013((char far *)g_8afe, g_0e16 + g_830c * 128, 128);
++ 		far_put(g_8b7e, g_0e1a + g_830c * 128, 128);
++ 		far_put(g_8afe, g_0e16 + g_830c * 128, 128);
+- 		f_0013(g_0e1a + j * 128, (char far *)g_9900, 128);
+- 		f_0013(g_0e16 + j * 128, (char far *)g_9980, 128);
++ 		far_get(g_0e1a + j * 128, g_9900, 128);
++ 		far_get(g_0e16 + j * 128, g_9980, 128);
+
+FILE: VMAZE.H
+- extern char far *g_0e1a;
+- extern char far *g_0e16;
++ extern long g_0e1a;
++ extern long g_0e16;
+
+FILE: VMAZE.C
+- 	f_0013(g_0e1a + (g_830c << 7), (char far *)g_8b7e, 128);
+- 	f_0013(g_0e16 + (g_830c << 7), (char far *)g_8afe, 128);
++ 	far_get(g_0e1a + (g_830c << 7), g_8b7e, 128);
++ 	far_get(g_0e16 + (g_830c << 7), g_8afe, 128);
+
+FILE: VMAZE3.C
+- 	f_0013((char far *)g_8b7e, g_0e1a + (g_830c << 7), 128);
+- 	f_0013((char far *)g_8afe, g_0e16 + (g_830c << 7), 128);
++ 	far_put(g_8b7e, g_0e1a + (g_830c << 7), 128);
++ 	far_put(g_8afe, g_0e16 + (g_830c << 7), 128);
+
+FILE: VPCVW.C
+- extern char far *g_0e1e;
++ extern long g_0e1e;
+- 	char far *h2;
++ 	long h2;

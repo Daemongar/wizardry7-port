@@ -1,0 +1,1 @@
+close exit free lfree lmalloc lseek malloc movblock movmem open read setmem strcat strcmp strcpy strlen strncmp strncpy swapmem unlink write ovloader
