@@ -67,6 +67,9 @@ The repository holds only source code: no game files and no compiler. You need:
 
 5. Start `PLAY.CMD` (Linux: `PLAY.sh`) in that folder.
 
+The build prints one WARNING about `VPCVW.C f_8d45`. That one is expected: it marks a spot where this project fixed the 2017
+patch's machine code.
+
 Your original game folder is only read, never changed. The new folder gets a full copy of the game, with the rebuilt program
 files on top, and your saved games are copied into its `DSAVANT` subfolder. Running `game/install.sh` again on that folder
 replaces only the program files, so saved games stay.
