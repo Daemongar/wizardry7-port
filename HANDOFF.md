@@ -50,6 +50,9 @@ must be reset too.
 - The unpatched copy sold on Steam compared with the patched one, and tried: `load_save.sh` OK, 8 scripted games without a difference in
   3.5 million drawing calls. What the patch changed in the data is in `game/FIXES.txt`, part 2 B.
 - The Fighter fix: the rule was measured in scripted fights, before and after, with both copies.
+- The Linux downloads of all three releases were replaced: the same files, but owned by `0/0`, not by the builder's login name.
+  `port/neutral-owner.cmake` now does this in every Linux `--target package` (`5dc05fb`). Nothing in the releases holds an
+  e-mail address but SDL's (`slouken@libsdl.org`, in `SDL2.dll`).
 - The branch `windows-check` was merged into `main` and is gone from GitHub. From it comes, among other things, the story before a new game: **the owner wants it kept**.
 
 ## After that
