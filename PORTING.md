@@ -50,7 +50,8 @@ For Windows, built on Linux with MinGW-w64 and the SDL2 development files for Mi
     cmake --build build-win
 
 `--target package` with either makes the download: the program, `port/PLAYING.txt` and the licenses, with `SDL2.dll` for
-Windows. No game files are in it. The program looks for the game's files in the folder given (`wiz7 FOLDER`), or in the one it is started in, then in its own.
+Windows. No game files are in it. The Linux `.tar.gz` is packed again by `port/neutral-owner.cmake` (GNU tar, CMake 3.19 or
+later), so its files belong to owner 0, not to the login name of whoever built it. The program looks for the game's files in the folder given (`wiz7 FOLDER`), or in the one it is started in, then in its own.
 
 `port/gen.py` reads `game/src` (which it never changes) and writes modern C into `build/gen`:
 

@@ -1,0 +1,27 @@
+# Run by CPack after it makes the Linux download (CPACK_POST_BUILD_SCRIPTS in CMakeLists.txt): packs the .tar.gz again with
+# owner and group 0, so the download does not carry the login name of whoever built it. Contents, modes and dates stay.
+# Needs GNU tar.
+foreach(pkg IN LISTS CPACK_PACKAGE_FILES)
+	if(NOT pkg MATCHES "\\.tar\\.gz$")
+		continue()
+	endif()
+	set(tmp "${pkg}.repack")
+	file(REMOVE_RECURSE "${tmp}")
+	file(MAKE_DIRECTORY "${tmp}")
+	execute_process(COMMAND tar tzf "${pkg}" OUTPUT_VARIABLE names RESULT_VARIABLE r)
+	if(r)
+		message(FATAL_ERROR "neutral-owner: cannot list ${pkg}")
+	endif()
+	string(STRIP "${names}" names)
+	string(REPLACE "\n" ";" names "${names}")
+	execute_process(COMMAND tar xzpf "${pkg}" -C "${tmp}" RESULT_VARIABLE r)
+	if(r)
+		message(FATAL_ERROR "neutral-owner: cannot unpack ${pkg}")
+	endif()
+	execute_process(COMMAND tar -C "${tmp}" --owner=0 --group=0 --numeric-owner --no-recursion -czf "${pkg}" ${names}
+		RESULT_VARIABLE r)
+	if(r)
+		message(FATAL_ERROR "neutral-owner: cannot pack ${pkg} again (GNU tar needed)")
+	endif()
+	file(REMOVE_RECURSE "${tmp}")
+endforeach()
